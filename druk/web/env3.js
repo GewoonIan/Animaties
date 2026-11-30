@@ -157,6 +157,6 @@ function planner(ctx, x, y, w, h, t, opts) {
   for (let i = 0; i < 6; i++) { circle(ctx, -w / 2 + 30 + i * (w - 60) / 5, -h / 2 - 2, 14); fillStroke(ctx, '#c9ced8', 5); }
   text(ctx, opts.title, 0, -h / 2 + 70, 54, INK, INK, 0);
   const rows = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
-  rows.forEach((r, i) => { const yy = -h / 2 + 140 + i * (h - 170) / 7; line(ctx, -w / 2 + 20, yy, w / 2 - 20, yy, 3, 'rgba(34,28,34,.2)'); text(ctx, r, -w / 2 + 60, yy + 40, 34, '#6a7488', INK, 0, 'Poppins', 700, 'center'); if (opts.row === i) opts.draw(ctx, -w / 2 + 110, yy + 8, w - 150, (h - 170) / 7 - 16); });
+  rows.forEach((r, i) => { const yy = -h / 2 + 140 + i * (h - 170) / 7; line(ctx, -w / 2 + 20, yy, w / 2 - 20, yy, 3, 'rgba(34,28,34,.2)'); text(ctx, r, -w / 2 + 60, yy + 40, 34, '#6a7488', INK, 0, 'Poppins', 700, 'center'); if (opts.row === i || opts.row === 'all') opts.draw(ctx, -w / 2 + 110, yy + 8, w - 150, (h - 170) / 7 - 16); });
   ctx.restore();
 }
