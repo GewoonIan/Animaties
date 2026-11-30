@@ -1,0 +1,134 @@
+{
+  "el_voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.28,
+  "lines": [
+    {
+      "scene": 0,
+      "say": "GTA zes gaat over een stel dat alles samen doet, maar sloopt ondertussen relaties in heel Nederland.",
+      "show": "GTA 6 gaat over een stel dat alles samen doet, maar sloopt ondertussen relaties in heel Nederland.",
+      "pause": 0.15
+    },
+    {
+      "scene": 1,
+      "say": "Middernacht, negentien november.",
+      "show": "Middernacht, 19 november.",
+      "pause": 0.1
+    },
+    {
+      "scene": 1,
+      "say": "Tim zit klaar met een zak chips.",
+      "show": "Tim zit klaar met een zak chips.",
+      "pause": 0.1
+    },
+    {
+      "scene": 1,
+      "say": "Dertien jaar heeft hij hierop gewacht.",
+      "show": "Dertien jaar heeft hij hierop gewacht.",
+      "pause": 0.15
+    },
+    {
+      "scene": 2,
+      "say": "Sanne vraagt of hij meekomt naar bed.",
+      "show": "Sanne vraagt of hij meekomt naar bed.",
+      "pause": 0.1
+    },
+    {
+      "scene": 2,
+      "say": "Nog één missie.",
+      "show": "'Nog één missie.'",
+      "pause": 0.15
+    },
+    {
+      "scene": 2,
+      "say": "Vier uur geleden.",
+      "show": "Vier uur geleden.",
+      "pause": 0.15
+    },
+    {
+      "scene": 3,
+      "say": "Dag acht: Sanne appt hem.",
+      "show": "Dag acht: Sanne appt hem.",
+      "pause": 0.1
+    },
+    {
+      "scene": 3,
+      "say": "Vanuit de keuken.",
+      "show": "Vanuit de keuken.",
+      "pause": 0.15
+    },
+    {
+      "scene": 4,
+      "say": "Wacht.",
+      "show": "Wacht.",
+      "pause": 0.12
+    },
+    {
+      "scene": 4,
+      "say": "Waarom kan Tim niet gewoon stoppen?",
+      "show": "Waarom kan Tim niet gewoon stoppen?",
+      "pause": 0.15
+    },
+    {
+      "scene": 5,
+      "say": "Kijk, je brein wil afmaken waar het aan begonnen is: het Ovsiankina-effect.",
+      "show": "Kijk, je brein wil afmaken waar het aan begonnen is: het Ovsiankina-effect.",
+      "pause": 0.1
+    },
+    {
+      "scene": 5,
+      "say": "Ja, echt.",
+      "show": "Ja, echt.",
+      "pause": 0.12
+    },
+    {
+      "scene": 6,
+      "say": "En GTA is één grote berg halve missies.",
+      "show": "En GTA is één grote berg halve missies.",
+      "pause": 0.1
+    },
+    {
+      "scene": 7,
+      "say": "Net als een open zak chips: die gaat ook altijd leeg.",
+      "show": "Net als een open zak chips: die gaat ook altijd leeg.",
+      "pause": 0.15
+    },
+    {
+      "scene": 8,
+      "say": "Tim maakt dus gewoon af waar hij in tweeduizenddertien werd onderbroken.",
+      "show": "Tim maakt dus gewoon af waar hij in 2013 werd onderbroken.",
+      "pause": 0.12
+    },
+    {
+      "scene": 8,
+      "say": "Toen riep mam: Naar bed!",
+      "show": "Toen riep mam: 'Naar bed!'",
+      "pause": 0.12
+    },
+    {
+      "scene": 9,
+      "say": "Nu roept Sanne het.",
+      "show": "Nu roept Sanne het.",
+      "pause": 0.12
+    },
+    {
+      "scene": 9,
+      "say": "Zijn antwoord?",
+      "show": "Zijn antwoord?",
+      "pause": 0.12
+    },
+    {
+      "scene": 9,
+      "say": "Nog steeds: Nog één missie.",
+      "show": "Nog steeds: 'Nog één missie.'",
+      "pause": 0.0
+    }
+  ]
+}
