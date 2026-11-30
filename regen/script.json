@@ -2,15 +2,70 @@
   "voice": "nl_NL-ronnie-medium",
   "length_scale": 1.08,
   "lines": [
-    { "scene": 0, "say": "Regent het in Nederland echt altijd?", "show": "Regent het in Nederland écht altijd?", "pause": 0.35 },
-    { "scene": 1, "say": "Bijna.", "show": "Bijna.", "pause": 0.3 },
-    { "scene": 1, "say": "Ergens in Nederland regent het op honderdtweeënnegentig dagen per jaar.", "show": "Ergens in Nederland regent het op 192 dagen per jaar.", "pause": 0.35 },
-    { "scene": 2, "say": "Tel je alle regen van een jaar bij elkaar op, dan staat heel Nederland vijfentachtig centimeter onder water.", "show": "Tel je alle regen van een jaar bij elkaar op, dan staat heel Nederland 85 centimeter onder water.", "pause": 0.35 },
-    { "scene": 3, "say": "Het regent niet vaker dan zestig jaar geleden.", "show": "Het regent niet vaker dan 60 jaar geleden.", "pause": 0.25 },
-    { "scene": 3, "say": "Maar wel harder.", "show": "Maar wel harder.", "pause": 0.4 },
-    { "scene": 4, "say": "Goed nieuws: na regen komt zonneschijn.", "show": "Goed nieuws: na regen komt zonneschijn.", "pause": 0.2 },
-    { "scene": 4, "say": "Dat klopt echt.", "show": "Dat klopt echt.", "pause": 0.4 },
-    { "scene": 5, "say": "Meestal.", "show": "Meestal…", "pause": 0.55 },
-    { "scene": 5, "say": "Binnen drie dagen.", "show": "binnen 3 dagen.", "pause": 0.0, "nocap": true }
-  ]
+    {
+      "scene": 0,
+      "say": "Regent het in Nederland echt altijd?",
+      "show": "Regent het in Nederland écht altijd?",
+      "pause": 0.35,
+      "say_el": "Regent het in Nederland écht altijd?"
+    },
+    {
+      "scene": 1,
+      "say": "Bijna.",
+      "show": "Bijna.",
+      "pause": 0.3
+    },
+    {
+      "scene": 1,
+      "say": "Ergens in Nederland regent het op honderdtweeënnegentig dagen per jaar.",
+      "show": "Ergens in Nederland regent het op 192 dagen per jaar.",
+      "pause": 0.35
+    },
+    {
+      "scene": 2,
+      "say": "Tel je alle regen van een jaar bij elkaar op, dan staat heel Nederland vijfentachtig centimeter onder water.",
+      "show": "Tel je alle regen van een jaar bij elkaar op, dan staat heel Nederland 85 centimeter onder water.",
+      "pause": 0.35,
+      "say_el": "Tel je alle regen van een jaar bij elkaar op, dan staat heel Nederland 85 centimeter onder water."
+    },
+    {
+      "scene": 3,
+      "say": "Het regent niet vaker dan zestig jaar geleden.",
+      "show": "Het regent niet vaker dan 60 jaar geleden.",
+      "pause": 0.25
+    },
+    {
+      "scene": 3,
+      "say": "Maar wel harder.",
+      "show": "Maar wel harder.",
+      "pause": 0.4
+    },
+    {
+      "scene": 4,
+      "say": "Goed nieuws: na regen komt zonneschijn.",
+      "show": "Goed nieuws: na regen komt zonneschijn.",
+      "pause": 0.2
+    },
+    {
+      "scene": 4,
+      "say": "Dat klopt echt.",
+      "show": "Dat klopt echt.",
+      "pause": 0.4
+    },
+    {
+      "scene": 5,
+      "say": "Meestal.",
+      "show": "Meestal…",
+      "pause": 0.55,
+      "say_el": "Meestal..."
+    },
+    {
+      "scene": 5,
+      "say": "Binnen drie dagen.",
+      "show": "binnen 3 dagen.",
+      "pause": 0.0,
+      "nocap": true
+    }
+  ],
+  "el_voice": "TX3LPaxmHKxFdv7VOQHJ"
 }
