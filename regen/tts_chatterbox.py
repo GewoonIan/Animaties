@@ -44,6 +44,10 @@ for li, line in enumerate(cfg['lines']):
         if best is None or score > best[0]: best = (score, a, hyp)
         if score > .97: break
     score, a, hyp = best
+    # cut to what Whisper heard (drops hallucinated tails and breaths)
+    if hyp:
+        s0, e0 = max(0, int((hyp[0][1] - .05) * SR)), min(len(a), int((hyp[-1][2] + .15) * SR))
+        a = a[s0:e0]; hyp = [(w, s - s0 / SR, e - s0 / SR) for w, s, e in hyp]
     show = line['show'].split()
     # word times: whisper words matched to the script words by position (counts usually agree)
     if len(hyp) == len(show):
