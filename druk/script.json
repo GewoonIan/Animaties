@@ -1,0 +1,110 @@
+{
+  "el_voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.2,
+  "lines": [
+    {
+      "scene": 0,
+      "say": "Nederlanders werken de minste uren van de EU, en toch heeft iedereen het druk, druk, druk.",
+      "show": "Nederlanders werken de minste uren van de EU, en toch heeft iedereen het druk, druk, druk.",
+      "pause": 0.15
+    },
+    {
+      "scene": 1,
+      "say": "Tim werkt vier dagen.",
+      "show": "Tim werkt vier dagen.",
+      "pause": 0.1
+    },
+    {
+      "scene": 1,
+      "say": "Vrijdag is hij vrij.",
+      "show": "Vrijdag is hij vrij.",
+      "pause": 0.15
+    },
+    {
+      "scene": 2,
+      "say": "Vrijdag: sportschool, verjaardag, klusjes.",
+      "show": "Vrijdag: sportschool, verjaardag, klusjes.",
+      "pause": 0.1
+    },
+    {
+      "scene": 2,
+      "say": "Zaterdag: hockey, en om half vijf even bijpraten.",
+      "show": "Zaterdag: hockey, en om half vijf 'even bijpraten'.",
+      "pause": 0.15
+    },
+    {
+      "scene": 3,
+      "say": "Kees wil spontaan langskomen.",
+      "show": "Kees wil spontaan langskomen.",
+      "pause": 0.1
+    },
+    {
+      "scene": 3,
+      "say": "Tim: Over vijf weken heb ik een gaatje.",
+      "show": "Tim: 'Over vijf weken heb ik een gaatje.'",
+      "pause": 0.15
+    },
+    {
+      "scene": 4,
+      "say": "Wacht.",
+      "show": "Wacht.",
+      "pause": 0.12
+    },
+    {
+      "scene": 4,
+      "say": "Heeft Tim het nou écht zo druk?",
+      "show": "Heeft Tim het nou écht zo druk?",
+      "pause": 0.15
+    },
+    {
+      "scene": 5,
+      "say": "Kijk, het Planbureau mat het: we hebben niet méér te doen dan vroeger, en gemiddeld bijna vierenveertig uur vrije tijd per week.",
+      "show": "Kijk, het Planbureau mat het: we hebben niet méér te doen dan vroeger, en gemiddeld bijna 44 uur vrije tijd per week.",
+      "pause": 0.1
+    },
+    {
+      "scene": 6,
+      "say": "Maar we doen alles tegelijk, en alles in je agenda voelt als werk.",
+      "show": "Maar we doen alles tegelijk, en alles in je agenda voelt als werk.",
+      "pause": 0.15
+    },
+    {
+      "scene": 7,
+      "say": "Zelfs een verjaardag wordt een vergadering, maar met taart.",
+      "show": "Zelfs een verjaardag wordt een vergadering, maar met taart.",
+      "pause": 0.15
+    },
+    {
+      "scene": 8,
+      "say": "Tim heeft het dus niet druk.",
+      "show": "Tim heeft het dus niet druk.",
+      "pause": 0.1
+    },
+    {
+      "scene": 8,
+      "say": "Hij vóelt zich druk.",
+      "show": "Hij vóelt zich druk.",
+      "pause": 0.1
+    },
+    {
+      "scene": 8,
+      "say": "Daarom plant hij nu een avondje niks.",
+      "show": "Daarom plant hij nu een avondje niks.",
+      "pause": 0.1
+    },
+    {
+      "scene": 8,
+      "say": "Over drie weken.",
+      "show": "Over drie weken.",
+      "pause": 0.0
+    }
+  ]
+}
