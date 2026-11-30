@@ -111,21 +111,40 @@ function room(ctx, era, t, o = {}) {
 function timSitting(x, y, s, finger, extra = {}, floorY = null) {
   // sitting, facing the tv on the left; seat at y, feet on floorY
   const oy = y + .39 * s; const fy = floorY == null ? -.12 : (floorY - oy) / s;
-  return Object.assign({ x, y: oy, s, shadow: false, shoes: 'side', flip: -1, legs: { L: [.2, fy, 1], R: [.1, fy, 1] },
+  return Object.assign({ x, y: oy, s, shadow: false, shoes: 'side', flip: -1, legs: { L: [-.045 + .174, fy, -1], R: [.045 + .174, fy, -1] },
     arms: finger ? { L: [-.18, -.5, 1], R: [.21, -.93, 1] } : { L: [-.18, -.5, 1], R: [-.06, -.5, -1] },
     face: { eyes: 'half', mouth: 'flat', turn: .7, look: [1, 0] } }, extra);
 }
 function brain(ctx, x, y, s, pct, t, blink = true) {
+  // side view: cerebrum with folds, cerebellum at the back, brain stem
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  ctx.beginPath(); const bumps = [[-150, -40, 90], [-60, -110, 100], [60, -110, 100], [150, -40, 90], [110, 60, 90], [0, 70, 90], [-110, 60, 90]];
-  bumps.forEach(([bx, by, r]) => { ctx.moveTo(bx + r, by); ctx.arc(bx, by, r, 0, TAU); }); ctx.fillStyle = '#ffb3c7'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK;
-  bumps.forEach(([bx, by, r]) => { ctx.beginPath(); ctx.arc(bx, by, r, 0, TAU); ctx.stroke(); });
-  ctx.beginPath(); bumps.forEach(([bx, by, r]) => { ctx.moveTo(bx + r - 4, by); ctx.arc(bx, by, r - 4, 0, TAU); }); ctx.fillStyle = '#ffb3c7'; ctx.fill();
-  ctx.strokeStyle = 'rgba(190,80,110,.6)'; ctx.lineWidth = 7; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-170 + i * 60, -60 + (i % 2) * 40); ctx.quadraticCurveTo(-140 + i * 60, -20, -170 + i * 60 + 30, 30 + (i % 2) * 20); ctx.stroke(); }
+  const outline = () => { ctx.beginPath(); const n = 22;
+    for (let i = 0; i <= n; i++) { const a = Math.PI * .92 + i / n * Math.PI * 1.25; const rx = 230, ry = 165; const wob = 1 + .045 * Math.sin(i * 2.7);
+      const px = Math.cos(a) * rx * wob, py = Math.sin(a) * ry * wob - 10; if (!i) ctx.moveTo(px, py); else { const am = a - Math.PI * 1.25 / n / 2; ctx.quadraticCurveTo(Math.cos(am) * rx * 1.07, Math.sin(am) * ry * 1.07 - 10, px, py); } }
+    ctx.quadraticCurveTo(170, 120, 60, 105); ctx.quadraticCurveTo(-60, 130, -150, 95); ctx.quadraticCurveTo(-235, 70, -228, 15); ctx.closePath(); };
+  // brain stem + cerebellum (behind)
+  ctx.beginPath(); ctx.moveTo(40, 90); ctx.quadraticCurveTo(70, 170, 50, 230); ctx.lineTo(10, 230); ctx.quadraticCurveTo(20, 160, -10, 100); ctx.closePath(); fillStroke(ctx, '#f3a3b5', 8);
+  ctx.beginPath(); ctx.ellipse(120, 105, 95, 58, -.15, 0, TAU); fillStroke(ctx, '#f08aa4', 8);
+  ctx.save(); ctx.beginPath(); ctx.ellipse(120, 105, 95, 58, -.15, 0, TAU); ctx.clip(); ctx.strokeStyle = 'rgba(150,40,70,.55)'; ctx.lineWidth = 5;
+  for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(30, 105 + i * 16); ctx.quadraticCurveTo(120, 95 + i * 16, 215, 110 + i * 16); ctx.stroke(); } ctx.restore();
+  // cerebrum
+  outline(); fillStroke(ctx, '#ffb3c7', 9);
+  ctx.save(); outline(); ctx.clip();
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(-60, -90, 120, 40, -.2, 0, TAU); ctx.fill();
+  ctx.strokeStyle = 'rgba(190,70,100,.75)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  const R = rng(12);
+  for (let k = 0; k < 16; k++) { // winding gyri
+    const cx = -190 + R() * 380, cy = -140 + R() * 220, len = 70 + R() * 70, ang = R() * Math.PI;
+    ctx.beginPath(); for (let j = 0; j <= 14; j++) { const u = j / 14 - .5; const px = cx + Math.cos(ang) * u * len - Math.sin(ang) * Math.sin(j * 1.3) * 14, py = cy + Math.sin(ang) * u * len + Math.cos(ang) * Math.sin(j * 1.3) * 14; j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); }
+  // lateral fissure
+  ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(150,40,70,.8)'; ctx.beginPath(); ctx.moveTo(-150, 60); ctx.quadraticCurveTo(-40, 20, 80, 0); ctx.quadraticCurveTo(110, -5, 130, -30); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(10, -175); ctx.quadraticCurveTo(30, -100, 0, -20); ctx.stroke();
+  ctx.restore();
+  outline(); fillStroke(ctx, null, 9);
   // loading bar
-  rrect(ctx, -230, 190, 460, 70, 35); fillStroke(ctx, '#ffffff', 8);
-  ctx.save(); rrect(ctx, -222, 198, 444 * clamp(pct / 100), 54, 27); ctx.fillStyle = '#4cc36b'; ctx.fill(); ctx.restore();
-  const on = !blink || Math.sin(t * 8) > -.3; if (on) text(ctx, `${Math.round(pct)}%`, 0, 226, 46, INK, INK, 0);
+  rrect(ctx, -230, 260, 460, 70, 35); fillStroke(ctx, '#ffffff', 8);
+  ctx.save(); rrect(ctx, -222, 268, 444 * clamp(pct / 100), 54, 27); ctx.fillStyle = '#4cc36b'; ctx.fill(); ctx.restore();
+  const on = !blink || Math.sin(t * 8) > -.3; if (on) text(ctx, `${Math.round(pct)}%`, 0, 296, 46, INK, INK, 0);
   ctx.restore();
 }
 function gameMap(ctx, x, y, w, h, t, nBang, labels) {
