@@ -2,22 +2,23 @@
 // Scale: Tim s=620 px is 1.8 m, so 1 m = 344 px in the wide shots.
 // Scissors seen from above. Pivot at (x,y); blades point along rot. L = total length in px.
 function scissors(ctx, x, y, L, rot = 0, open = .1, alpha = 1, handle = '#ff7a1a') {
+  // classic, instantly readable scissors: blades open in an X, two big finger rings
   if (alpha <= 0) return; ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot);
-  const bl = L * .58, hl = L * .42, lw = L * .02;
+  const op = Math.max(open, .22), lw = L * .028;
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   for (const sd of [-1, 1]) {
-    ctx.save(); ctx.rotate(sd * open);
-    // blade: long tapered steel
-    ctx.beginPath(); ctx.moveTo(-L * .05, -sd * L * .012); ctx.quadraticCurveTo(bl * .5, -sd * L * .045, bl, -sd * L * .004); ctx.lineTo(bl * .98, sd * L * .006); ctx.quadraticCurveTo(bl * .5, sd * L * .01, -L * .05, sd * L * .02); ctx.closePath();
-    fillStroke(ctx, '#dfe5ee', lw); ctx.strokeStyle = 'rgba(80,90,110,.45)'; ctx.lineWidth = lw * .6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bl * .9, -sd * L * .006); ctx.stroke();
-    // handle: plastic loop
-    ctx.save(); ctx.translate(-hl * .62, sd * L * .07); ctx.rotate(sd * .25);
-    const rx = sd > 0 ? hl * .42 : hl * .36, ry = sd > 0 ? L * .075 : L * .062;
-    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, TAU); ctx.ellipse(0, 0, rx * .62, ry * .5, 0, 0, TAU, true); fillStroke(ctx, handle, lw);
-    ctx.restore();
-    ctx.beginPath(); ctx.moveTo(-L * .04, sd * L * .02); ctx.lineTo(-hl * .35, sd * L * .05); ctx.lineWidth = L * .04; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineWidth = L * .026; ctx.strokeStyle = handle; ctx.stroke();
+    ctx.save(); ctx.rotate(sd * op);
+    // shank + ring (behind the blade)
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-L * .2, 0); ctx.lineWidth = L * .075; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = L * .045; ctx.strokeStyle = handle; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(-L * .3, 0, L * .13, L * .1, 0, 0, TAU); ctx.ellipse(-L * .3, 0, L * .075, L * .052, 0, 0, TAU, true); fillStroke(ctx, handle, lw);
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(-L * .33, -L * .065, L * .05, L * .016, -.2, 0, TAU); ctx.fill();
+    // blade
+    ctx.beginPath(); ctx.moveTo(-L * .03, -L * .035); ctx.quadraticCurveTo(L * .3, -L * .05, L * .62, -L * .004); ctx.quadraticCurveTo(L * .3, L * .02, -L * .03, L * .035); ctx.closePath();
+    fillStroke(ctx, '#e6ebf2', lw);
+    ctx.strokeStyle = 'rgba(90,100,125,.6)'; ctx.lineWidth = lw * .6; ctx.beginPath(); ctx.moveTo(L * .02, L * .004); ctx.lineTo(L * .55, -L * .002); ctx.stroke();
     ctx.restore();
   }
-  circle(ctx, 0, 0, L * .022); fillStroke(ctx, '#9aa6b8', lw * .8);
+  circle(ctx, 0, 0, L * .035); fillStroke(ctx, '#9aa6b8', lw * .8); circle(ctx, 0, 0, L * .012); ctx.fillStyle = INK; ctx.fill();
   ctx.restore();
 }
 // drawer junk seen from above, sizes in px for a scale of `pc` px per cm
@@ -34,7 +35,7 @@ function junk(ctx, kind, x, y, pc, rot) {
   ctx.restore();
 }
 // fixed contents of the drawer (u,v in 0..1 of the inner floor, kind, rot)
-const DRAWER_ITEMS = [[.18, .28, 0, .4], [.78, .22, 1, 0], [.12, .72, 2, 1.2], [.2, .8, 2, 1.3], [.62, .78, 3, 0], [.86, .62, 4, .2], [.36, .2, 5, -.15], [.9, .86, 6, .5], [.66, .44, 7, 2.2], [.42, .86, 3, 1]];
+const DRAWER_ITEMS = [[.18, .28, 0, .4], [.78, .22, 1, 0], [.12, .72, 2, 1.2], [.2, .8, 2, 1.3], [.62, .78, 3, 0], [.86, .62, 4, .2], [.36, .2, 5, -.15], [.9, .86, 6, .5], [.1, .5, 7, 2.2], [.42, .86, 3, 1]];
 const SCISSORS_UV = [.5, .5];
 // top-down close-up of the open drawer. cx,cy = centre, w = inner width in px (50 cm). Returns uv->xy.
 function drawerTop(ctx, cx, cy, w, t, o = {}) {

@@ -6,7 +6,7 @@ const wd = i => WORDS[i].s, we = i => WORDS[i].e;
 const B = [0, wd(4) - .1, wd(10) - .1, wd(23) - .1, wd(29) - .1, wd(37) - .1, wd(41) - .1, wd(54) - .1, wd(70) - .1, wd(77) - .1, VO_DUR + .6];
 const F = KITCHEN.floor, GS = 620; // floor, person size
 const DX = 540; // the drawer in use (idx 2)
-const handScissors = (c, k, p) => { if (k === 'R') scissors(c, p[0] + .01, p[1] - .04, .15, -1.25, .05); };
+const handScissors = (c, k, p) => { if (k === 'R') { const L = .2, a = -1.25; scissors(c, p[0] + Math.cos(a) * L * .3, p[1] + Math.sin(a) * L * .3, L, a, .25); } };
 function walkLegs(ph, amp = 1) {
   const a = Math.sin(ph), b = Math.sin(ph + Math.PI);
   return { L: [-.045 + a * .07 * amp, -Math.max(0, Math.cos(ph)) * .05 * amp, -1], R: [.045 + b * .07 * amp, -Math.max(0, Math.cos(ph + Math.PI)) * .05 * amp, -1] };
