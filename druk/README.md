@@ -1,6 +1,6 @@
 # Waarom heeft Nederland het altijd zo druk?
 
-YouTube Short (9:16, 33,3 s, eindigt op het laatste woord), stickman-stijl, hoofdpersoon Tim (het vaste blonde personage), vriend Kees.
+YouTube Short (9:16, 34,1 s, eindigt op het laatste woord), stickman-stijl, hoofdpersoon Tim (het vaste blonde personage), vriend Kees.
 Voice-over: ElevenLabs Liam, 1,2× versneld (~3,6 woorden/s). Licht per beat: ochtend → middag → blauwe avond → warm lamplicht (`grade()` in `web/env3.js`).
 
 - `script.json` + `tts_el.py`: tekst en voice-over met woordtiming.

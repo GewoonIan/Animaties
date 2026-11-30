@@ -2,7 +2,7 @@
 const SHOTS = [];
 window.LOOP = false;
 const wd = i => WORDS[i].s, we = i => WORDS[i].e;
-const B = [0, wd(16) - .1, wd(24) - .1, wd(34) - .1, wd(36) - .1, wd(48) - .1, wd(56) - .1, wd(78) - .1, wd(91) - .1, wd(100) - .1, wd(110) - .1, VO_DUR];
+const B = [0, wd(16) - .1, wd(24) - .1, wd(34) - .1, wd(36) - .1, wd(48) - .1, wd(56) - .1, wd(78) - .1, wd(91) - .1, wd(100) - .1, wd(110) - .1, VO_DUR + 0.8];
 function runLegs(ph) { return walkLegs(ph, 1.8); }
 function walkLegs(ph, amp = 1) {
   const a = Math.sin(ph), b = Math.sin(ph + Math.PI);

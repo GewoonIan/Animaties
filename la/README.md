@@ -1,6 +1,6 @@
 # Waarom vindt zij het altijd wél?
 
-YouTube Short (9:16, 26,2 s, eindigt op het laatste woord), stickman-stijl, Tim + Sanne en de schaar in de la.
+YouTube Short (9:16, 26,8 s, eindigt op het laatste woord), stickman-stijl, Tim + Sanne en de schaar in de la.
 Voice-over: ElevenLabs Liam, 1,22× versneld; extra pauze voor de punchline "Bij Sanne".
 `tts_el.py` bewaart de ElevenLabs-respons nu in `audio/el_*.json`, zodat opnieuw knippen of timen geen tegoed kost.
 

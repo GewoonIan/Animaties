@@ -1,58 +1,133 @@
-// ---------- props for "Waarom vindt zij het altijd wél?" ----------
-function scissors(ctx, x, y, s, rot = 0, open = .15, alpha = 1) {
-  if (alpha <= 0) return; ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
-  for (const sd of [-1, 1]) { ctx.save(); ctx.rotate(sd * open);
-    ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(150, -2 * sd); ctx.lineTo(0, 8); ctx.closePath(); fillStroke(ctx, '#d7dde6', 5);
-    ctx.beginPath(); ctx.ellipse(-55, sd * 26, 38, 24, sd * .3, 0, TAU); ctx.moveTo(-55 + 20, sd * 26); ctx.ellipse(-55, sd * 26, 20, 11, sd * .3, 0, TAU, true); fillStroke(ctx, '#ff7a1a', 5);
-    ctx.restore(); }
-  circle(ctx, 0, 0, 7); ctx.fillStyle = INK; ctx.fill(); ctx.restore();
-}
-function junk(ctx, kind, x, y, s, rot) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
-  if (kind === 0) { rrect(ctx, -70, -8, 140, 16, 8); fillStroke(ctx, '#c9ced8', 4); ellipse(ctx, 80, 0, 24, 16); fillStroke(ctx, '#c9ced8', 4); } // spoon
-  else if (kind === 1) { circle(ctx, 0, 0, 34); fillStroke(ctx, '#e8d9a8', 5); circle(ctx, 0, 0, 16); fillStroke(ctx, '#fff', 4); } // tape
-  else if (kind === 2) { rrect(ctx, -14, -38, 28, 76, 8); fillStroke(ctx, '#2a2530', 4); ctx.fillStyle = '#e8b830'; ctx.fillRect(-12, -36, 24, 22); } // battery
-  else if (kind === 3) { ctx.beginPath(); ctx.ellipse(0, 0, 34, 22, .3, 0, TAU); ctx.lineWidth = 7; ctx.strokeStyle = '#e24b4b'; ctx.stroke(); } // rubber band
-  else if (kind === 4) { rrect(ctx, -40, -26, 80, 52, 6); fillStroke(ctx, '#7cc8f5', 4); line(ctx, -28, -8, 28, -8, 4, '#fff'); line(ctx, -28, 8, 14, 8, 4, '#fff'); } // note
-  else if (kind === 5) { rrect(ctx, -6, -60, 12, 120, 5); fillStroke(ctx, '#ffd84a', 4); ctx.beginPath(); ctx.moveTo(-6, 60); ctx.lineTo(0, 78); ctx.lineTo(6, 60); fillStroke(ctx, '#f3d9a6', 3); } // pencil
-  else { rrect(ctx, -30, -18, 60, 36, 8); fillStroke(ctx, '#b48cff', 4); } // eraser
+// ---------- props for "Waarom vindt zij het altijd wél?" (realistic drawer + scissors) ----------
+// Scale: Tim s=620 px is 1.8 m, so 1 m = 344 px in the wide shots.
+// Scissors seen from above. Pivot at (x,y); blades point along rot. L = total length in px.
+function scissors(ctx, x, y, L, rot = 0, open = .1, alpha = 1, handle = '#ff7a1a') {
+  if (alpha <= 0) return; ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot);
+  const bl = L * .58, hl = L * .42, lw = L * .02;
+  for (const sd of [-1, 1]) {
+    ctx.save(); ctx.rotate(sd * open);
+    // blade: long tapered steel
+    ctx.beginPath(); ctx.moveTo(-L * .05, -sd * L * .012); ctx.quadraticCurveTo(bl * .5, -sd * L * .045, bl, -sd * L * .004); ctx.lineTo(bl * .98, sd * L * .006); ctx.quadraticCurveTo(bl * .5, sd * L * .01, -L * .05, sd * L * .02); ctx.closePath();
+    fillStroke(ctx, '#dfe5ee', lw); ctx.strokeStyle = 'rgba(80,90,110,.45)'; ctx.lineWidth = lw * .6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bl * .9, -sd * L * .006); ctx.stroke();
+    // handle: plastic loop
+    ctx.save(); ctx.translate(-hl * .62, sd * L * .07); ctx.rotate(sd * .25);
+    const rx = sd > 0 ? hl * .42 : hl * .36, ry = sd > 0 ? L * .075 : L * .062;
+    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, TAU); ctx.ellipse(0, 0, rx * .62, ry * .5, 0, 0, TAU, true); fillStroke(ctx, handle, lw);
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(-L * .04, sd * L * .02); ctx.lineTo(-hl * .35, sd * L * .05); ctx.lineWidth = L * .04; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineWidth = L * .026; ctx.strokeStyle = handle; ctx.stroke();
+    ctx.restore();
+  }
+  circle(ctx, 0, 0, L * .022); fillStroke(ctx, '#9aa6b8', lw * .8);
   ctx.restore();
 }
-// open drawer seen from the front/top. returns inner floor box [x0,y0,x1,y1]
-function drawer(ctx, x, y, w, s, t, o = {}) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  const d = 260; // depth shown
-  // inner floor
-  ctx.beginPath(); ctx.moveTo(-w / 2 + 30, -d); ctx.lineTo(w / 2 - 30, -d); ctx.lineTo(w / 2, 0); ctx.lineTo(-w / 2, 0); ctx.closePath(); fillStroke(ctx, '#e9d2ac', 7);
-  ctx.fillStyle = 'rgba(80,50,20,.18)'; ctx.fillRect(-w / 2 + 30, -d, w - 60, 40);
-  const R = rng(o.seed || 3);
-  const items = o.items == null ? 14 : o.items;
-  for (let i = 0; i < items; i++) { const u = R(), v = R(); const k = Math.floor(R() * 7); const ix = lerp(-w / 2 + 60, w / 2 - 60, u), iy = lerp(-d + 40, -30, v); const fly = o.fly ? o.fly(i) : [0, 0, 0]; junk(ctx, k, ix + fly[0], iy + fly[1], .9, R() * 6 + fly[2]); }
-  if (o.scissors !== false) { const sa = o.scissorsAlpha == null ? 1 : o.scissorsAlpha; const sp = o.scissorsPos || [0, -d * .48]; scissors(ctx, sp[0], sp[1], 1.1, -.3, .12, sa); }
-  // front panel
-  rrect(ctx, -w / 2 - 20, 0, w + 40, 150, 12); fillStroke(ctx, '#ffffff', 8);
-  rrect(ctx, -70, 55, 140, 26, 13); fillStroke(ctx, '#9aa6b8', 6);
+// drawer junk seen from above, sizes in px for a scale of `pc` px per cm
+function junk(ctx, kind, x, y, pc, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const lw = Math.max(1.5, pc * .25);
+  if (kind === 0) { rrect(ctx, -7 * pc, -.6 * pc, 10 * pc, 1.2 * pc, .6 * pc); fillStroke(ctx, '#d7dde6', lw); ellipse(ctx, 5.5 * pc, 0, 2.4 * pc, 1.7 * pc); fillStroke(ctx, '#d7dde6', lw); } // spoon 15cm
+  else if (kind === 1) { circle(ctx, 0, 0, 4 * pc); fillStroke(ctx, '#e8d9a8', lw); circle(ctx, 0, 0, 2.2 * pc); fillStroke(ctx, '#f4efe4', lw); } // tape roll
+  else if (kind === 2) { rrect(ctx, -.7 * pc, -2.5 * pc, 1.4 * pc, 5 * pc, .4 * pc); fillStroke(ctx, '#2a2530', lw); ctx.fillStyle = '#e8b830'; ctx.fillRect(-.6 * pc, -2.4 * pc, 1.2 * pc, 1.4 * pc); } // AA battery
+  else if (kind === 3) { ctx.beginPath(); ctx.ellipse(0, 0, 3 * pc, 2 * pc, .3, 0, TAU); ctx.lineWidth = .6 * pc; ctx.strokeStyle = '#e24b4b'; ctx.stroke(); } // rubber band
+  else if (kind === 4) { rrect(ctx, -3.8 * pc, -3.8 * pc, 7.6 * pc, 7.6 * pc, .4 * pc); fillStroke(ctx, '#ffe066', lw); } // sticky notes
+  else if (kind === 5) { rrect(ctx, -8 * pc, -.4 * pc, 16 * pc, .8 * pc, .3 * pc); fillStroke(ctx, '#ffd84a', lw); ctx.beginPath(); ctx.moveTo(8 * pc, -.4 * pc); ctx.lineTo(9.3 * pc, 0); ctx.lineTo(8 * pc, .4 * pc); fillStroke(ctx, '#f3d9a6', lw * .7); } // pencil
+  else if (kind === 6) { rrect(ctx, -2.5 * pc, -1.2 * pc, 5 * pc, 2.4 * pc, .5 * pc); fillStroke(ctx, '#b48cff', lw); } // eraser
+  else { ctx.beginPath(); ctx.arc(0, 0, 2.2 * pc, 0, TAU); fillStroke(ctx, '#9aa6b8', lw); circle(ctx, 0, 0, .9 * pc); ctx.fillStyle = '#5a6478'; ctx.fill(); rrect(ctx, 1.6 * pc, -.5 * pc, 4 * pc, 1 * pc, .3 * pc); fillStroke(ctx, '#9aa6b8', lw); } // key
   ctx.restore();
-  return [x - w / 2 * s, y - d * s, x + w / 2 * s, y];
 }
-function kitchen(ctx, t, o = {}) {
+// fixed contents of the drawer (u,v in 0..1 of the inner floor, kind, rot)
+const DRAWER_ITEMS = [[.18, .28, 0, .4], [.78, .22, 1, 0], [.12, .72, 2, 1.2], [.2, .8, 2, 1.3], [.62, .78, 3, 0], [.86, .62, 4, .2], [.36, .2, 5, -.15], [.9, .86, 6, .5], [.66, .44, 7, 2.2], [.42, .86, 3, 1]];
+const SCISSORS_UV = [.5, .5];
+// top-down close-up of the open drawer. cx,cy = centre, w = inner width in px (50 cm). Returns uv->xy.
+function drawerTop(ctx, cx, cy, w, t, o = {}) {
+  const h = w * .8, pc = w / 50; // 50 x 40 cm
+  const x0 = cx - w / 2, y0 = cy - h / 2;
+  ctx.save();
+  // counter top surface around the drawer (we look down past the counter edge)
+  ctx.fillStyle = '#e8e4da'; ctx.fillRect(-W, y0 - 70 - 2000, W * 3, 2000); line(ctx, -W, y0 - 70, W * 2, y0 - 70, 6);
+  ctx.fillStyle = '#9fc4a8'; ctx.fillRect(-W, y0 - 70, W * 3, H * 2); // cabinet front behind
+  // drawer box walls
+  rrect(ctx, x0 - 34, y0 - 34, w + 68, h + 68, 10); fillStroke(ctx, '#c98b5a', 7);
+  rrect(ctx, x0, y0, w, h, 6); fillStroke(ctx, '#ead2a8', 6);
+  ctx.fillStyle = 'rgba(90,50,20,.18)'; ctx.fillRect(x0, y0, w, 22); ctx.fillRect(x0, y0, 16, h);
+  const xy = (u, v) => [x0 + u * w, y0 + v * h];
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
+  if (o.organizer) { ctx.strokeStyle = '#a8784a'; ctx.lineWidth = 12; for (const u of [.34, .67]) { ctx.beginPath(); ctx.moveTo(x0 + u * w, y0); ctx.lineTo(x0 + u * w, y0 + h); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(x0, y0 + h * .5); ctx.lineTo(x0 + w, y0 + h * .5); ctx.stroke(); }
+  const jig = o.jiggle || 0;
+  DRAWER_ITEMS.forEach(([u, v, k, r], i) => { if (o.hide && o.hide.includes(i)) return; const p = o.itemPos ? o.itemPos(i, u, v) : [u, v]; const [px, py] = xy(p[0] + Math.sin(t * 13 + i * 2) * .02 * jig, p[1] + Math.cos(t * 11 + i) * .02 * jig); junk(ctx, k, px, py, pc, r + Math.sin(t * 9 + i) * .15 * jig); });
+  if (o.scissors !== false) { const sp = o.scissorsUV || SCISSORS_UV; const [sx, sy] = xy(sp[0] + Math.sin(t * 12) * .015 * jig, sp[1]); scissors(ctx, sx, sy, 20 * pc, o.scissorsRot == null ? -.35 : o.scissorsRot, .08, o.scissorsAlpha == null ? 1 : o.scissorsAlpha); }
+  ctx.restore();
+  // drawer front edge (near side, closest to the viewer)
+  rrect(ctx, x0 - 34, y0 + h + 4, w + 68, 40, 8); fillStroke(ctx, '#ffffff', 7);
+  ctx.restore();
+  return xy;
+}
+// a person's arm reaching into the top-down drawer from the bottom of the frame
+function reachArm(ctx, fromX, fromY, toX, toY, sleeve, s = 1) {
+  ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(fromX, fromY); ctx.quadraticCurveTo((fromX + toX) / 2 + 40, (fromY + toY) / 2 + 60, toX, toY);
+  ctx.lineWidth = 70 * s; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 52 * s; ctx.strokeStyle = sleeve; ctx.stroke();
+  circle(ctx, toX, toY, 34 * s); fillStroke(ctx, '#ffffff', 7 * s);
+}
+// the face of someone leaning over the far edge, looking down into the drawer
+function peekFace(ctx, x, y, s, extra) {
+  drawGuy(ctx, Object.assign({ x, y: y + .835 * s, s, shadow: false, halo: true, face: { eyes: 'normal', mouth: 'flat', look: [0, 1] } }, extra));
+}
+// wide kitchen: counter with a row of drawers; `pull` (0..1) slides drawer `idx` out towards us.
+const KITCHEN = { floor: 1440, top: 1440 - 310, x0: 40, x1: 1040 };
+function kitchen2(ctx, t, o = {}) {
+  const F = KITCHEN.floor, T = KITCHEN.top;
   ctx.fillStyle = '#eef0e6'; ctx.fillRect(-W, -H, W * 3, H * 3);
-  ctx.fillStyle = 'rgba(160,190,170,.25)'; for (let y = 0; y < 1100; y += 80) for (let x = (y / 80 % 2) * 40; x < W; x += 80) ctx.fillRect(x, y + 300, 76, 76);
-  for (let i = 0; i < 4; i++) { rrect(ctx, 40 + i * 255, 300, 240, 300, 10); fillStroke(ctx, '#9fc4a8', 7); rrect(ctx, 40 + i * 255 + 105, 520, 30, 50, 8); fillStroke(ctx, '#9aa6b8', 5); }
-  ctx.fillStyle = '#b8c4b0'; ctx.fillRect(-200, 1500, W + 400, 800); line(ctx, -200, 1500, W + 200, 1500, 6);
-  rrect(ctx, -40, 1000, W + 80, 40, 6); fillStroke(ctx, '#e8e4da', 7);
-  rrect(ctx, -40, 1040, W + 80, 460, 6); fillStroke(ctx, '#9fc4a8', 7);
+  ctx.fillStyle = 'rgba(160,190,170,.25)'; for (let y = T - 330; y < T; y += 60) for (let x = ((y / 60) % 2) * 30; x < W; x += 60) ctx.fillRect(x, y, 57, 57);
+  for (let i = 0; i < 4; i++) { rrect(ctx, 40 + i * 255, T - 700, 240, 300, 10); fillStroke(ctx, '#9fc4a8', 7); rrect(ctx, 40 + i * 255 + 105, T - 470, 30, 50, 8); fillStroke(ctx, '#9aa6b8', 5); }
+  if (o.fridge) fridge2(ctx, o.fridge, F, t, o.fridgeOpen);
+  ctx.fillStyle = '#b8c4b0'; ctx.fillRect(-200, F, W + 400, 800); line(ctx, -200, F, W + 200, F, 6);
+  // cabinet + counter top
+  rrect(ctx, KITCHEN.x0, T, KITCHEN.x1 - KITCHEN.x0, F - T, 4); fillStroke(ctx, '#9fc4a8', 7);
+  rrect(ctx, KITCHEN.x0 - 20, T - 22, KITCHEN.x1 - KITCHEN.x0 + 40, 28, 5); fillStroke(ctx, '#e8e4da', 7);
+  const dw = 172, dh = 52; // 50 x 15 cm drawer fronts
+  const xs = [140, 340, 540, 740, 940];
+  xs.forEach((dx, i) => {
+    rrect(ctx, dx - dw / 2 + 6, T + 150, dw - 12, F - T - 170, 6); fillStroke(ctx, '#b7d6be', 5); // door below
+    const pull = (o.open && o.open.idx === i) ? o.open.pull : 0;
+    if (pull <= 0) { rrect(ctx, dx - dw / 2 + 6, T + 22, dw - 12, dh, 6); fillStroke(ctx, '#b7d6be', 5); rrect(ctx, dx - 24, T + 42, 48, 10, 5); fillStroke(ctx, '#9aa6b8', 4); return; }
+    // open drawer: dark slot in the cabinet + the box sliding towards us (seen slightly from above)
+    rrect(ctx, dx - dw / 2 + 6, T + 22, dw - 12, dh, 4); ctx.fillStyle = '#3a3a3a'; ctx.fill();
+    const out = pull * 120, grow = 1 + pull * .14;
+    const fx0 = dx - dw / 2 * grow, fx1 = dx + dw / 2 * grow, fy = T + 22 + out * .55; // top edge of the front panel
+    ctx.beginPath(); ctx.moveTo(dx - dw / 2 + 10, T + 26); ctx.lineTo(dx + dw / 2 - 10, T + 26); ctx.lineTo(fx1 - 8, fy); ctx.lineTo(fx0 + 8, fy); ctx.closePath(); fillStroke(ctx, '#ead2a8', 5);
+    ctx.save(); ctx.clip(); const pc = 3.2; DRAWER_ITEMS.forEach(([u, v, k, r], j) => { if (j % 2) junk(ctx, k, lerp(dx - dw * .4, dx + dw * .4, u), lerp(T + 34, fy - 6, v), pc * .55, r); });
+    if (o.open.scissors !== false) scissors(ctx, dx, lerp(T + 34, fy - 6, .55), 20 * pc * .55, -.2, .06); ctx.restore();
+    rrect(ctx, fx0, fy, fx1 - fx0, dh * grow, 6); fillStroke(ctx, '#b7d6be', 6); rrect(ctx, dx - 26, fy + 20 * grow, 52, 11, 5); fillStroke(ctx, '#9aa6b8', 4);
+    o.openXY = [dx, (T + 26 + fy) / 2];
+  });
+  return o.openXY;
 }
-function fridge(ctx, x, y, s, t, open) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  rrect(ctx, -220, -900, 440, 900, 20); fillStroke(ctx, '#f4f6f8', 8);
-  if (open) { rrect(ctx, -190, -870, 380, 840, 12); fillStroke(ctx, '#fffbe0', 6); const g = ctx.createRadialGradient(0, -600, 20, 0, -500, 500); g.addColorStop(0, 'rgba(255,250,200,.8)'); g.addColorStop(1, 'rgba(255,250,200,0)'); ctx.fillStyle = g; ctx.fillRect(-190, -870, 380, 840);
-    for (let r = 0; r < 3; r++) { line(ctx, -190, -620 + r * 230, 190, -620 + r * 230, 6, '#c9ced8'); }
-    rrect(ctx, -150, -720, 70, 100, 10); fillStroke(ctx, '#e24b4b', 5); rrect(ctx, -50, -700, 110, 80, 10); fillStroke(ctx, '#ffd84a', 5); circle(ctx, 100, -660, 40); fillStroke(ctx, '#7cd67c', 5);
-    rrect(ctx, -140, -470, 80, 110, 10); fillStroke(ctx, '#fff', 5); rrect(ctx, 20, -480, 120, 120, 10); fillStroke(ctx, '#ff9a4a', 5);
-    ctx.beginPath(); ctx.moveTo(220, -900); ctx.lineTo(420, -960); ctx.lineTo(420, 40); ctx.lineTo(220, 0); ctx.closePath(); fillStroke(ctx, '#e6eaee', 8); }
-  else { line(ctx, -220, -560, 220, -560, 6); rrect(ctx, 150, -780, 24, 160, 10); fillStroke(ctx, '#9aa6b8', 5); }
+function fridge2(ctx, x, F, t, open) {
+  // 1.8 m tall fridge (620 px), 0.6 m wide (206 px)
+  const w = 206, h = 620; ctx.save(); ctx.translate(x, F);
+  rrect(ctx, -w / 2, -h, w, h, 14); fillStroke(ctx, '#f4f6f8', 7);
+  if (open) { rrect(ctx, -w / 2 + 14, -h + 14, w - 28, h - 28, 8); fillStroke(ctx, '#fffbe0', 5);
+    const g = ctx.createRadialGradient(0, -h * .7, 10, 0, -h * .6, h * .6); g.addColorStop(0, 'rgba(255,250,200,.85)'); g.addColorStop(1, 'rgba(255,250,200,0)'); ctx.fillStyle = g; ctx.fillRect(-w / 2 + 14, -h + 14, w - 28, h - 28);
+    for (let r = 0; r < 3; r++) line(ctx, -w / 2 + 14, -h * .72 + r * h * .2, w / 2 - 14, -h * .72 + r * h * .2, 5, '#c9ced8');
+    rrect(ctx, -70, -h * .72 - 70, 34, 70, 6); fillStroke(ctx, '#e24b4b', 4); rrect(ctx, -20, -h * .72 - 50, 60, 50, 6); fillStroke(ctx, '#ffd84a', 4); circle(ctx, 60, -h * .52 - 22, 22); fillStroke(ctx, '#7cd67c', 4); rrect(ctx, -60, -h * .32 - 60, 50, 60, 6); fillStroke(ctx, '#fff', 4);
+    ctx.beginPath(); ctx.moveTo(w / 2, -h); ctx.lineTo(w / 2 + 110, -h - 30); ctx.lineTo(w / 2 + 110, 25); ctx.lineTo(w / 2, 0); ctx.closePath(); fillStroke(ctx, '#e6eaee', 7); }
+  else { line(ctx, -w / 2, -h * .62, w / 2, -h * .62, 5); rrect(ctx, w / 2 - 30, -h * .85, 14, 100, 7); fillStroke(ctx, '#9aa6b8', 4); }
   ctx.restore();
+}
+// view from under the sofa: dark underside, dust, a sock; Tim's head peeks in sideways
+function underSofa(ctx, t, peek) {
+  ctx.fillStyle = '#f0e2c8'; ctx.fillRect(-W, -H, W * 3, H * 3); // the room outside, bright
+  ctx.fillStyle = '#a8784a'; ctx.fillRect(-W, 1120, W * 3, 1400); line(ctx, -W, 1120, W * 2, 1120, 6); // floor
+  // Tim lies on the floor, head tilted, peeking under the sofa
+  ctx.save(); ctx.translate(lerp(1300, 700, easeOut(peek)), 1040); ctx.rotate(-1.42);
+  drawGuy(ctx, { x: 0, y: .835 * 640, s: 640, shadow: false, arms: { L: [-.125, -.375], R: [.3, -.62, 1] }, face: { eyes: 'wide', mouth: 'flat', look: [-1, 0], browUp: 1 } });
+  ctx.restore();
+  // the sofa's underside framing the shot (dark), with legs
+  ctx.fillStyle = '#2e2420'; ctx.fillRect(-W, -H, W * 3, H + 760); ctx.beginPath(); ctx.moveTo(-200, 760); ctx.quadraticCurveTo(540, 800, 1280, 760); ctx.lineTo(1280, 700); ctx.lineTo(-200, 700); ctx.fill();
+  rrect(ctx, -200, 690, 1480, 90, 10); fillStroke(ctx, '#c0603d', 8);
+  for (const lx of [90, 990]) { ctx.beginPath(); ctx.moveTo(lx - 30, 780); ctx.lineTo(lx + 30, 780); ctx.lineTo(lx + 18, 1120); ctx.lineTo(lx - 18, 1120); ctx.closePath(); fillStroke(ctx, '#5a4632', 7); }
+  // vignette from the dark underside
+  const g = ctx.createRadialGradient(560, 1000, 200, 560, 1000, 900); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(20,10,10,.55)'); ctx.fillStyle = g; ctx.fillRect(-W, -H, W * 3, H * 3);
+  for (let i = 0; i < 3; i++) puff(ctx, 250 + i * 230, 1105, 26 + i * 6, t, '#d8d0c0', i + 5, .9);
+  rrect(ctx, 330, 1090, 120, 30, 14); fillStroke(ctx, '#e24b4b', 5); // a lost sock
 }
 function notHere(ctx, x, y, r, k) {
   if (k <= 0) return; ctx.save(); ctx.translate(x, y); const sc = backOut(clamp(k)); ctx.scale(sc, sc);
@@ -60,7 +135,6 @@ function notHere(ctx, x, y, r, k) {
   ctx.restore();
 }
 function barChart(ctx, x, y, h, kA, kB, t) {
-  // two bars: women slightly higher than men (small average difference)
   ctx.save(); ctx.translate(x, y);
   line(ctx, -330, 0, 330, 0, 8);
   const bars = [[-150, .62, '#2f63c9', 'mannen'], [150, .70, '#d65a8a', 'vrouwen']];

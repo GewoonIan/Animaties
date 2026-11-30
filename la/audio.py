@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(10) - .1, wd(23) - .1, wd(29) - .1, wd(37) - .1, wd(41) - .1, wd(54) - .1, wd(70) - .1, wd(77) - .1, VO_DUR]
+B = [0, wd(4) - .1, wd(10) - .1, wd(23) - .1, wd(29) - .1, wd(37) - .1, wd(41) - .1, wd(54) - .1, wd(70) - .1, wd(77) - .1, VO_DUR + .6]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -57,18 +57,18 @@ def rummage(dur):
 def ting(): return chime(2637, 1.0) + chime(3520, .8)[:int(1.0 * SR)] * 0 if False else chime(2637, 1.0)
 def hum(dur): t = T(int(dur * SR)); return (np.sin(2 * np.pi * 60 * t) + .5 * np.sin(2 * np.pi * 120 * t)) * .15
 # whips
-for i in (1, 2, 4, 6): place(sfx, whoosh(.36), B[i] - .22, .4)
+for i in (3, 4, 6, 8): place(sfx, whoosh(.36), B[i] - .22, .4)
 # 0 drawer slides open, hmm
 place(sfx, bp(rng.standard_normal(int(.4 * SR)), 300, 2000) * np.linspace(1, 0, int(.4 * SR)) * .6, 0.02, .5)
 place(sfx, chime(1046, .4), wd(5), .25)
 # 1 rummaging, sofa thud, fridge hum + door
-place(sfx, rummage(wd(16) - .1 - B[1]), B[1], .5)
+place(sfx, rummage(wd(16) - .1 - B[2]), B[2], .5)
 place(sfx, thud(90, .3, .8), wd(16) - .05, .5)
-place(sfx, env_in_out(hum(B[2] - wd(19)), .05, .1), wd(19) - .1, .5); place(sfx, pop(300), wd(19) - .1, .4)
+place(sfx, env_in_out(hum(B[3] - wd(19)), .05, .1), wd(19) - .1, .5); place(sfx, pop(300), wd(19) - .1, .4)
 # 2 shout echo
 place(sfx, boing(300, .4), wd(23), .3)
 # 3 footsteps, quick look, ting
-for k in np.arange(B[3], B[3] + .7, .2): place(sfx, thud(200, .06, .4), k, .4)
+for k in np.arange(B[4], B[4] + .8, .2): place(sfx, thud(200, .06, .4), k, .4)
 place(sfx, rummage(.3), wd(33), .4)
 place(sfx, ting(), wd(36) - .05, .6); place(sfx, sparkle_sfx(), wd(36), .45)
 # 4 superhero whoosh
@@ -114,8 +114,8 @@ DMAJ = [(38, (62, 66, 69)), (43, (62, 67, 71)), (45, (61, 64, 69)), (38, (62, 66
 
 
 BEAT = 60 / 140
-playful(0, B[5], DM, .55)
-playful(B[5], B[9], DMAJ, .6, mel=[(0, 74), (.5, 78), (1, 81), (2, 79), (3, 78)])
+playful(0, B[6], DM, .55)
+playful(B[6], B[10], DMAJ, .6, mel=[(0, 74), (.5, 78), (1, 81), (2, 79), (3, 78)])
 music = lp(music, 6000)
 
 # ---- VO + mix ----
