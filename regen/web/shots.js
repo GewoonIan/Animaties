@@ -165,8 +165,15 @@ SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
   // guy on ring
   const gx = 470 + Math.sin(t * 1.1) * 40, gy = sy + Math.sin(t * 3.2) * 7, gs = 600, rr = 170;
   swimRing(ctx, gx, gy, rr, true);
+  // like button floats in, he taps it
+  const tIn = wd(32) - .2, tTap = wd(34) - .05;
+  const bxT = gx + 165, byT = sy - 95;
+  const bIn = easeOut(clamp((t - tIn) / .8));
+  const lbx = lerp(W + 200, bxT, bIn), lby = byT + Math.sin(t * 3.2 + 1) * 6;
+  const reach = clamp((t - (tTap - .35)) / .3) * (1 - clamp((t - tTap - .45) / .3));
+  const armR = reach > 0 ? [lerp(.2, (lbx - gx) / gs - .03, reach), lerp(-.97, (lby - (gy + .36 * gs)) / gs, reach), -1] : [.2, -.97, -1];
   drawGuy(ctx, { x: gx, y: gy + .36 * gs, s: gs, shadow: false, headTilt: Math.sin(t * 1.6) * .06,
-    arms: { L: [-.2, -.97, -1], R: [.2, -.97, -1] }, face: { eyes: 'half', mouth: 'smile', look: [0, -.3] } });
+    arms: { L: [-.2, -.97, -1], R: armR }, face: t > tIn + .3 ? { eyes: t > tTap ? 'happy' : 'normal', mouth: t > tTap ? 'grin' : 'smile', look: [1, .2], turn: .4 } : { eyes: 'half', mouth: 'smile', look: [0, -.3] } });
   swimRing(ctx, gx, gy, rr, false);
   // water in front (see-through)
   ctx.save(); ctx.globalAlpha = .82;
@@ -176,6 +183,7 @@ SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
   ctx.beginPath(); for (let x = -200; x <= W + 200; x += 20) { const y = sy + Math.sin(x * .015 + t * 3) * 9; x === -200 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.lineWidth = 9; ctx.strokeStyle = '#bfe6ff'; ctx.stroke();
   // ripples around ring
   for (let k = 0; k < 2; k++) { const ph = (t * .7 + k * .5) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; ellipse(ctx, gx, gy + 20, rr * (1.1 + ph * .8), rr * .25 * (1.1 + ph * .8)); ctx.lineWidth = 5; ctx.strokeStyle = '#d8efff'; ctx.stroke(); ctx.restore(); }
+  if (t > tIn) likeButton(ctx, lbx, lby, 80, t > tTap ? 1 : 0, t - tTap);
   // 85 cm callout
   const lk = clamp((t - wd(31) + .05) / .3);
   if (lk > 0) { line(ctx, rx - 50, sy, rx - 150, sy - 120, 6); label(ctx, '85 cm', rx - 150, sy - 175, 64, lk, '#fff', '#d8443a'); }
@@ -275,11 +283,15 @@ SHOTS.push({ start: B[7], end: B[8], tr: 'whip', draw(ctx, lt, t) {
   const fy = (by - oy) / gs;
   const web = clamp((t - wd(55)) / (VO_DUR - wd(55)));
   const blink = (t % 1.7) < .12 ? 1 : 0;
-  drawGuy(ctx, { x: bx, y: oy, s: gs, shadow: false, legs: { L: [-.1, fy, 1], R: [.1, fy, -1] }, arms: { L: [-.16, -.4], R: [.16, -.4] }, headTilt: .12 + Math.sin(t * .8) * .02 - rainBack * .14,
+  const tBell = c0 + (c1 - c0) * .45, bellX = bx + 190, bellY = 925 + Math.sin(t * 2.5) * 6;
+  const rb = clamp((t - (tBell - .3)) / .25) * (1 - clamp((t - tBell - .35) / .3));
+  const armRb = [lerp(.16, (bellX - bx) / gs - .05, rb), lerp(-.4, (bellY - oy) / gs + .04, rb)];
+  drawGuy(ctx, { x: bx, y: oy, s: gs, shadow: false, legs: { L: [-.1, fy, 1], R: [.1, fy, -1] }, arms: { L: [-.16, -.4], R: armRb }, headTilt: .12 + Math.sin(t * .8) * .02 - rainBack * .14,
     face: rainBack > 0 ? { eyes: 'half', mouth: 'flat', look: [0, -1] } : { eyes: 'half', mouth: 'flat', blink, look: [-.2, .2] }, wet: rainBack * 1.2 });
   cobweb(ctx, bx - 150, oy - .99 * gs, 170, web, 0, Math.PI / 2);
   cobweb(ctx, bx + 300 * bs, by - 330 * bs, 150, web * 1.1, Math.PI / 2, Math.PI / 2);
   cobweb(ctx, bx - 300 * bs, by - 330 * bs, 140, web * .9, 0, Math.PI / 2);
+  if (t > tBell - 1.2) { ctx.save(); const bi = backOut(clamp((t - tBell + 1.2) / .35)); ctx.translate(bellX, bellY); ctx.scale(bi, bi); bellIcon(ctx, 0, 0, 52, t > tBell ? 1 : 0, t - tBell); ctx.restore(); }
   spider(ctx, bx + 160, oy - 1.05 * gs, lerp(oy - 1.05 * gs, oy - .9 * gs, web), 1);
   // the rain is back -> loops to the opening shot
   if (rainBack > 0) {

@@ -208,3 +208,38 @@ function sparkle(ctx, x, y, r, a = 1) {
   ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r); ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r);
   ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = r * .08; ctx.strokeStyle = 'rgba(255,230,120,.9)'; ctx.stroke(); ctx.restore();
 }
+// ---------- call-to-action icons (generic, no platform branding) ----------
+function thumbIcon(ctx, s, col) {
+  ctx.save(); ctx.scale(s, s); ctx.lineJoin = 'round';
+  rrect(ctx, -.48, -.05, .2, .5, .05); fillStroke(ctx, col, .07);
+  ctx.beginPath(); ctx.moveTo(-.22, -.02); ctx.lineTo(-.05, -.25); ctx.lineTo(-.02, -.5); ctx.quadraticCurveTo(.12, -.55, .14, -.38); ctx.lineTo(.1, -.12);
+  ctx.lineTo(.38, -.12); ctx.quadraticCurveTo(.5, -.1, .46, .02); ctx.lineTo(.38, .38); ctx.quadraticCurveTo(.35, .45, .26, .45); ctx.lineTo(-.22, .45); ctx.closePath(); fillStroke(ctx, col, .07);
+  ctx.restore();
+}
+// pill button with a thumbs up; k = 0 idle .. 1 liked
+function likeButton(ctx, x, y, s, k, tSince) {
+  ctx.save(); ctx.translate(x, y);
+  const pop = tSince > 0 ? 1 + .35 * Math.sin(clamp(tSince / .3) * Math.PI) : 1; ctx.scale(pop, pop);
+  rrect(ctx, -s * .9, -s * .55, s * 1.8, s * 1.1, s * .55); fillStroke(ctx, k > 0 ? '#2f63c9' : '#ffffff', s * .07);
+  thumbIcon(ctx, s * .75, k > 0 ? '#ffffff' : '#ffffff');
+  if (k <= 0) { ctx.save(); ctx.scale(s * .75, s * .75); ctx.restore(); }
+  ctx.restore();
+  if (tSince > 0 && tSince < .7) {
+    const p = easeOut(clamp(tSince / .6));
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .3; ctx.save(); ctx.globalAlpha = 1 - p; circle(ctx, x + Math.cos(a) * s * (.9 + p * 1.1), y + Math.sin(a) * s * (.7 + p * .9), s * .09); ctx.fillStyle = ['#ffd84a', '#ff7a59', '#7cc8f5'][i % 3]; ctx.fill(); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = 1 - clamp((tSince - .3) / .4); text(ctx, '+1', x + s * 1.1, y - s * (.8 + p * .6), s * .55, '#fff', INK, s * .1); ctx.restore();
+  }
+}
+function bellIcon(ctx, x, y, s, k, tSince) {
+  ctx.save(); ctx.translate(x, y);
+  circle(ctx, 0, 0, s); fillStroke(ctx, k > 0 ? '#2f63c9' : '#ffffff', s * .08);
+  const sw = tSince > 0 ? Math.sin(tSince * 28) * Math.exp(-tSince * 3.5) * .5 : 0;
+  ctx.translate(0, -s * .45); ctx.rotate(sw); ctx.translate(0, s * .45); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-.48, .35); ctx.quadraticCurveTo(-.36, .25, -.36, 0); ctx.quadraticCurveTo(-.36, -.42, 0, -.45); ctx.quadraticCurveTo(.36, -.42, .36, 0); ctx.quadraticCurveTo(.36, .25, .48, .35); ctx.closePath();
+  fillStroke(ctx, k > 0 ? '#ffd84a' : '#d9dee7', .07);
+  circle(ctx, 0, .45, .1); fillStroke(ctx, k > 0 ? '#ffd84a' : '#d9dee7', .06);
+  circle(ctx, 0, -.5, .07); ctx.fillStyle = INK; ctx.fill();
+  ctx.restore();
+  if (tSince > 0 && tSince < 1) { ctx.save(); ctx.globalAlpha = 1 - tSince; ctx.lineCap = 'round'; ctx.strokeStyle = '#fff'; ctx.lineWidth = s * .09;
+    for (const sd of [-1, 1]) for (let r = 0; r < 2; r++) { ctx.beginPath(); ctx.arc(x, y, s * (1.3 + r * .35 + tSince * .3), sd > 0 ? -.6 : Math.PI - .6 + 1.2 - 1.2, sd > 0 ? .6 : Math.PI + .6); ctx.stroke(); } ctx.restore(); }
+}

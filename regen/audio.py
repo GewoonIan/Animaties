@@ -73,6 +73,10 @@ place(sfx, env_in_out(pour, .2, .3), B[3], .4)
 for k in np.arange(B[3] + .3, B[4], .33): place(sfx, bloop(250 + 80 * np.sin(k * 7)), k, .25)
 # 4: boing on 85 cm
 place(sfx, boing(260, .5), wd(31), .45); place(sfx, pop(900), wd(31) + .05, .35)
+# like tap (shot 4) and bell tap (shot 7)
+place(sfx, pop(900), wd(34) - .05, .55); place(sfx, chime(2093, .4), wd(34), .2); place(sfx, sparkle_sfx(), wd(34) + .05, .3)
+tBell = (wd(55) + .55) + ((VO_DUR - .1) - (wd(55) + .55)) * .45
+place(sfx, tick(), tBell, .5); place(sfx, chime(1568, 1.2), tBell, .45); place(sfx, chime(1975, 1.0), tBell + .12, .3)
 # 5: big drops then the smash
 for k in np.arange(wd(43), wd(45), .14): place(sfx, splat(.7), k, .3)
 place(sfx, thud(55, .5, 1), wd(45) + .2, .7); place(sfx, splat(1.3), wd(45) + .22, .6)
