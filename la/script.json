@@ -1,0 +1,110 @@
+{
+  "el_voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.22,
+  "lines": [
+    {
+      "scene": 0,
+      "say": "Tim zoekt de schaar.",
+      "show": "Tim zoekt de schaar.",
+      "pause": 0.1
+    },
+    {
+      "scene": 0,
+      "say": "Hij ligt recht voor zijn neus.",
+      "show": "Hij ligt recht voor zijn neus.",
+      "pause": 0.15
+    },
+    {
+      "scene": 1,
+      "say": "Hij zoekt overal.",
+      "show": "Hij zoekt overal.",
+      "pause": 0.1
+    },
+    {
+      "scene": 1,
+      "say": "In de la, onder de bank, zelfs in de koelkast.",
+      "show": "In de la, onder de bank, zelfs in de koelkast.",
+      "pause": 0.15
+    },
+    {
+      "scene": 2,
+      "say": "Sanne! Hebben wíj nog een schaar?",
+      "show": "Sanne! Hebben wíj nog een schaar?",
+      "pause": 0.15
+    },
+    {
+      "scene": 3,
+      "say": "Sanne kijkt in dezelfde la.",
+      "show": "Sanne kijkt in dezelfde la.",
+      "pause": 0.1
+    },
+    {
+      "scene": 3,
+      "say": "Eén seconde.",
+      "show": "Eén seconde.",
+      "pause": 0.1
+    },
+    {
+      "scene": 3,
+      "say": "Gevonden.",
+      "show": "Gevonden.",
+      "pause": 0.15
+    },
+    {
+      "scene": 4,
+      "say": "Wacht.",
+      "show": "Wacht.",
+      "pause": 0.12
+    },
+    {
+      "scene": 4,
+      "say": "Heeft Sanne superkrachten?",
+      "show": "Heeft Sanne superkrachten?",
+      "pause": 0.15
+    },
+    {
+      "scene": 5,
+      "say": "Kijk, onderzoek laat zien dat vrouwen gemiddeld iets beter onthouden waar dingen liggen.",
+      "show": "Kijk, onderzoek laat zien dat vrouwen gemiddeld iets beter onthouden waar dingen liggen.",
+      "pause": 0.1
+    },
+    {
+      "scene": 6,
+      "say": "En als jij al denkt dat het er niet is, kijkt je brein er gewoon overheen.",
+      "show": "En als jij al denkt dat het er niet is, kijkt je brein er gewoon overheen.",
+      "pause": 0.1
+    },
+    {
+      "scene": 7,
+      "say": "Bovendien: wie opruimt, weet waar het ligt.",
+      "show": "Bovendien: wie opruimt, weet waar het ligt.",
+      "pause": 0.15
+    },
+    {
+      "scene": 8,
+      "say": "Tim heeft de schaar dus niet gevonden.",
+      "show": "Tim heeft de schaar dus niet gevonden.",
+      "pause": 0.1
+    },
+    {
+      "scene": 8,
+      "say": "Maar hij weet nu wel waar die ligt.",
+      "show": "Maar hij weet nu wel waar die ligt.",
+      "pause": 0.12
+    },
+    {
+      "scene": 8,
+      "say": "Bij Sanne.",
+      "show": "Bij Sanne.",
+      "pause": 0.0
+    }
+  ]
+}
