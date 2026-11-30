@@ -139,11 +139,15 @@ function guyRaw(ctx, o) {
     ctx.fillRect(hx - .07, hy - hr - .1, .14, .034); ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(hx + .04, top, .2, base - top); ctx.restore();
     mitre(); fillStroke(ctx, null, lw);
   } else if (o.hat === 'cap') {
-    const cap = () => { ctx.beginPath(); ctx.arc(hx, hy - .01, hr * 1.02, Math.PI * 1.03, -Math.PI * .03); ctx.closePath(); };
-    cap(); fillStroke(ctx, o.capCol || '#d8443a', lw);
-    ctx.save(); cap(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(hx - hr, hy - hr, hr * .6, hr); ctx.restore();
-    const d = (turn || 0) < 0 ? -1 : 1; ctx.beginPath(); ctx.moveTo(hx + d * hr * .2, hy - .015); ctx.quadraticCurveTo(hx + d * hr * 1.3, hy - .03, hx + d * hr * 1.55, hy + .01); ctx.lineTo(hx + d * hr * .2, hy + .015); ctx.closePath(); fillStroke(ctx, o.capCol || '#d8443a', lw);
-    circle(ctx, hx, hy - hr * 1.02, .014); ctx.fillStyle = INK; ctx.fill();
+    // baseball cap: rounded crown over the head, flat bill pointing the way he faces
+    const col = o.capCol || '#d8443a', d = (turn || 0) < 0 ? -1 : 1, base = hy - .045;
+    const crown = () => { ctx.beginPath(); ctx.moveTo(hx - hr * 1.02, base); ctx.bezierCurveTo(hx - hr * 1.05, hy - hr * 1.35, hx + hr * 1.05, hy - hr * 1.35, hx + hr * 1.02, base); ctx.quadraticCurveTo(hx, base + .012, hx - hr * 1.02, base); ctx.closePath(); };
+    crown(); fillStroke(ctx, col, lw);
+    ctx.save(); crown(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.beginPath(); ctx.ellipse(hx - d * hr * .35, hy - hr * .75, hr * .3, hr * .16, -.3 * d, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = .007; ctx.beginPath(); ctx.moveTo(hx + d * hr * .1, hy - hr * 1.0); ctx.quadraticCurveTo(hx + d * hr * .55, hy - hr * .6, hx + d * hr * .6, base); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.ellipse(hx + d * hr * .95, base + .004, hr * .62, .028, d * .06, 0, TAU); fillStroke(ctx, col, lw);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(hx + d * hr * .95, base + .012, hr * .5, .012, 0, 0, TAU); ctx.fill();
+    circle(ctx, hx, hy - hr * 1.0, .016); fillStroke(ctx, col, .007);
   } else if (o.hat === 'tophat') {
     const base = hy - hr * .72;
     rrect(ctx, hx - .1, base - .25, .2, .25, .012); fillStroke(ctx, '#2a2530', lw);

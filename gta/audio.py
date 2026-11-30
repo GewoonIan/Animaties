@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(17) - .1, wd(20) - .1, wd(33) - .1, wd(46) - .1, wd(54) - .1, wd(61) - .1, wd(75) - .1, wd(83) - .1, wd(94) - .1, wd(110) - .1, VO_DUR]
+B = [0, wd(17) - .1, wd(20) - .1, wd(33) - .1, wd(46) - .1, wd(54) - .1, wd(61) - .1, wd(75) - .1, wd(83) - .1, wd(94) - .1, wd(110) - .1, VO_DUR + 1.0]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR

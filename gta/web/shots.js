@@ -2,7 +2,7 @@
 const SHOTS = [];
 window.LOOP = false;
 const wd = i => WORDS[i].s, we = i => WORDS[i].e;
-const B = [0, wd(17) - .1, wd(20) - .1, wd(33) - .1, wd(46) - .1, wd(54) - .1, wd(61) - .1, wd(75) - .1, wd(83) - .1, wd(94) - .1, wd(110) - .1, VO_DUR];
+const B = [0, wd(17) - .1, wd(20) - .1, wd(33) - .1, wd(46) - .1, wd(54) - .1, wd(61) - .1, wd(75) - .1, wd(83) - .1, wd(94) - .1, wd(110) - .1, VO_DUR + 1.0];
 const SEAT = 1303, FLOOR = 1420;
 const crossed = { L: [.07, -.54, 1], R: [-.07, -.52, -1] };
 const ctrl = (c, k, p) => { if (k === 'L') PROPS4.controller(c, p); };
@@ -99,12 +99,12 @@ SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
   if (zin < 1) { ctx.save(); const z = lerp(1, 5, easeIn(zin)); ctx.translate(540, 700); ctx.scale(z, z); ctx.translate(-540, -700); drawGuy(ctx, { x: 540, y: 1300, s: 720, face: { eyes: 'half', mouth: 'flat' } }); ctx.restore(); }
   else {
     ctx.fillStyle = '#ffe9d0'; ctx.fillRect(-W, -H, W * 3, H * 3);
-    brain(ctx, 540, 640, 1.25, 87, t);
+    brain(ctx, 540, 560, 1.25, 87, t);
     const nod = t > wd(72) ? Math.sin((t - wd(72)) * 10) * .08 * Math.exp(-(t - wd(72)) * 2) : 0;
     const yes = t > wd(73);
     drawGuy(ctx, { x: 250, y: 1560, s: 540, hair: 'grey', glasses: true, mustache: true, noZip: true, cols: { jacket: '#6a6470', jacketDk: '#55505a' }, headTilt: nod + (yes ? Math.sin(t * 14) * .05 : 0),
       arms: yes ? { L: [-.125, -.375], R: [.22, -.8, 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'happy', mouth: 'smile', turn: .3 } });
-    label(ctx, 'Ovsiankina-effect', 620, 1045, 58, clamp((t - wd(72)) / .3), '#fff', '#c8408a');
+    label(ctx, 'Ovsiankina-effect', 690, 1090, 58, clamp((t - wd(72)) / .3), '#fff', '#c8408a');
     if (yes) label(ctx, 'echt!', 470, 1190, 48, clamp((t - wd(74)) / .2), INK, '#ffe066');
   }
   ctx.restore();
@@ -144,9 +144,9 @@ SHOTS.push({ start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
     const k = clamp((t - B[9]) / (rw - B[9]));
     ctx.save(); ctx.fillStyle = '#ffe9d0'; ctx.fillRect(0, 0, W, H);
     ctx.translate(Math.sin(t * 50) * 6 * k, 0);
-    brain(ctx, 540, 760, 1.25, lerp(87, 0, ease(k)), t, false);
+    brain(ctx, 540, 620, 1.25, lerp(87, 0, ease(k)), t, false);
     text(ctx, '◀◀', 540, 330, 120, '#fff', INK, 14);
-    text(ctx, String(Math.round(lerp(2026, 2013, ease(k)))), 540, 1120, 110, '#fff', INK, 14);
+    text(ctx, String(Math.round(lerp(2026, 2013, ease(k)))), 540, 1160, 110, '#fff', INK, 14);
     ctx.restore(); grade2(ctx, 'warm', t); vhs(ctx, t, null, k);
     return;
   }
