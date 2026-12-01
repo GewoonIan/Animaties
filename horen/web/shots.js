@@ -19,15 +19,24 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[1], 540, 1300, 3, 1);
   buildFloor(ctx, t);
   timBuilding(ctx, t, 420);
-  drawGuy(ctx, Object.assign({ x: 760, y: 1500, s: 600, arms: { L: [-.25, -.6, 1], R: [.125, -.375] }, face: { eyes: 'normal', mouth: talkS(t, lt < 2.3), turn: -.5, look: [-1, .4] } }, SANNE));
+  drawGuy(ctx, Object.assign({ x: 930, y: 1500, s: 600, arms: { L: [-.2, -.5, 1], R: [.125, -.375] }, face: { eyes: 'normal', mouth: talkS(t, lt < 2.4), turn: -.5, look: [-1, .4] } }, SANNE));
   const hx = 420, hy = 1500 + .25 * 600 - .835 * 600;
-  [['Tim?', .05], ['vuilnis?', .8], ['hallo?', 1.55]].forEach(([w, t0], i) => {
-    const k = (lt - t0) / .9; if (k <= 0 || k >= 1) return;
-    const fly = Math.min(1, k / .45), back = Math.max(0, (k - .45) / .55);
-    const x = k < .45 ? lerp(700, hx + 90, fly) : lerp(hx + 90, hx + 330 + i * 40, back);
-    const y = k < .45 ? lerp(hy - 20, hy - 60, fly) : hy - 60 - Math.sin(back * Math.PI) * 260 + back * 200;
-    ctx.save(); ctx.globalAlpha = 1 - clamp((back - .6) / .4); ctx.translate(x, y); ctx.rotate(back * 2.5 * (i % 2 ? -1 : 1)); speech(ctx, 0, 0, w, 40, clamp(k * 6), -1); ctx.restore();
-    if (Math.abs(k - .45) < .08) burst(ctx, hx + 70, hy - 50, 40, 8, '#ffffff', i + 2);
+  // Sanne's lines fly to Tim's head, bump against it and slide off
+  
+  let ripple = -1;
+  const lines_ = [['Tim?', .05], ['vuilnis?', .85], ['hallo?', 1.6]];
+  lines_.forEach(([w, t0]) => { const k = (lt - t0) / 1.05; if (k > .38 && k < .7) ripple = Math.max(ripple, (k - .38) / .32); });
+  // little impact star on his head when a line bumps into it
+  if (ripple >= 0 && ripple < .6) burst(ctx, hx + 80, hy - 30, 34 * (1 - ripple), 8, '#ffe066', 3);
+  lines_.forEach(([w, t0], i) => {
+    const k = (lt - t0) / 1.05; if (k <= 0 || k >= 1) return;
+    const ys = hy - 60 + i * 30;                        // start height next to Sanne's mouth
+    const hitX = hx + 80;                               // the side of his head
+    let x, y, a = 1, sc = backOut(clamp(k / .15));
+    if (k < .38) { x = lerp(830, hitX + 75, easeOut(k / .38)); y = ys; }
+    else { const u = (k - .38) / .62; x = hitX + 75 + Math.sin(u * Math.PI) * 40; y = ys + easeIn(u) * 380; a = 1 - clamp((u - .5) / .5); }
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(sc, sc); speech(ctx, 0, 0, w, 46, 1, 1); ctx.restore();
+    if (k < .38) { ctx.save(); ctx.globalAlpha = .5; for (let j = 1; j <= 3; j++) line(ctx, x + 80 + j * 18, ys - 10 + j * 6, x + 100 + j * 18, ys - 10 + j * 6, 4, '#fff'); ctx.restore(); }
   });
   label(ctx, '1 meter', 590, 820, 50, clamp((t - wd(3)) / .2), '#fff', '#d8443a');
   ctx.restore();
