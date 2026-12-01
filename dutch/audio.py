@@ -5,7 +5,9 @@ import numpy as np, soundfile as sf
 from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
-wd = lambda i: WD[i]['s']
+OFF = 7
+wd = lambda i: WD[i + OFF if i >= 13 else i]['s']
+wn = lambda i: WD[i]['s']
 B = [0, wd(13) - .1, wd(23) - .1, wd(38) - .1, wd(56) - .1, wd(63) - .1, wd(75) - .1, wd(86) - .1, wd(101) - .1, wd(116) - .1, VO_DUR + .5]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
@@ -67,8 +69,13 @@ for i in (1, 3, 5): place(sfx, whoosh(.36), B[i] - .22, .4)
 # restaurant murmur under the present-day scenes
 place(sfx, env_in_out(murmur(B[4] - 0 + .2), .05, .3), 0, .5); place(sfx, env_in_out(murmur(B[5] - B[4]), .05, .2), B[4], .4)
 # 0 snipping, laugh
-for k in np.arange(.35, 1.9, .2): place(sfx, snip(), k, .5)
-place(sfx, boing(320, .4), wd(10), .35)
+H1 = wn(8) - .1
+# punch hook: stamp slam at 0.14 s + laughter bursts, whip into the old hook
+place(sfx, thud(50, .6, 1.5), .12, .9); place(sfx, stamp(), .12, .8); place(sfx, chime(880, .3), .14, .2)
+for k in np.arange(.4, H1 - .2, .28): place(sfx, boing(260 + 60 * np.sin(k * 9), .25), k, .22)
+place(sfx, whoosh(.36), H1 - .22, .4)
+for k in np.arange(H1 + .35, H1 + 1.9, .2): place(sfx, snip(), k, .5)
+place(sfx, boing(320, .4), wn(9), .35)
 # 1 bill plof
 place(sfx, whoosh(.3, False), wd(19) - .3, .3); place(sfx, thud(110, .25, 1.0), wd(19), .7)
 # 2 ruler clack, calculator beeps, saw, sauce flies, ping

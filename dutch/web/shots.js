@@ -1,13 +1,34 @@
 // ---------- shot list: "Waarom heet de rekening delen 'going Dutch'?" (Tim + Sanne; generic payment pings, no logos) ----------
 const SHOTS = [];
 window.LOOP = false;
-const wd = i => WORDS[i].s, we = i => WORDS[i].e;
+// the hook was replaced by a new 20-word opening; old word indices >= 13 shift by 7
+const OFF = 7, wn = i => WORDS[i].s;
+const wd = i => WORDS[i >= 13 ? i + OFF : i].s, we = i => WORDS[i >= 13 ? i + OFF : i].e;
+const H1 = wn(8) - .1; // end of the new punch line
 const B = [0, wd(13) - .1, wd(23) - .1, wd(38) - .1, wd(56) - .1, wd(63) - .1, wd(75) - .1, wd(86) - .1, wd(101) - .1, wd(116) - .1, VO_DUR + .5];
 const TT = 1180; // table top in the pizzeria
 const atTable = (x, extra) => Object.assign({ x, y: 1520, s: 600, shadow: false }, extra);
 
+// ===== 00. Punch hook (frame 1): the Englishman laughs AT YOU, a DUTCH stamp slams onto the screen =====
+SHOTS.push({ start: 0, end: H1, tr: 'whip', draw(ctx, lt, t) {
+  const slam = clamp(lt / .14), hit = lt > .14 ? Math.max(0, 1 - (lt - .14) / .35) : 0;
+  ctx.save(); const [shx, shy] = shake(t, 26 * hit, 3); ctx.translate(shx, shy); cam(ctx, lt, 1.05, 1.15, H1, 540, 900, 3, 11);
+  pizzeria(ctx, t, { table: false });
+  const laugh = Math.sin(t * 15) * .05;
+  drawGuy(ctx, Object.assign({ x: 560, y: 2050, s: 1250, headTilt: laugh, arms: { L: [-.2, -.42 + Math.sin(t * 15) * .02, -1], R: [.33, -.6, 1] }, face: { eyes: 'happy', mouth: 'open', blush: true } }, BRIT));
+  // laugh lines beside the head
+  for (const [x, y, i] of [[150, 820, 0], [130, 1000, 1], [960, 760, 2]]) text(ctx, 'HA', x, y + Math.sin(t * 12 + i) * 18, 72, '#fff', INK, 12);
+  ctx.restore();
+  // title + stamp sit on top, steady
+  label(ctx, 'ZE LACHEN ONS UIT', 540, 270, 74, 1, '#fff', '#c8202f');
+  ctx.save(); ctx.translate(540, 560); ctx.rotate(-.12); const sc = lerp(2.4, 1, easeIn(slam)); ctx.scale(sc, sc); ctx.globalAlpha = clamp(slam * 2);
+  ctx.font = '700 150px Poppins'; const w = ctx.measureText('DUTCH').width + 80; rrect(ctx, -w / 2, -110, w, 220, 24); ctx.lineWidth = 18; ctx.strokeStyle = '#c8202f'; ctx.stroke(); text(ctx, 'DUTCH', 0, 8, 150, '#c8202f', '#c8202f', 0); ctx.restore();
+  if (hit > 0) { ctx.save(); ctx.globalAlpha = hit * .5; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  grade3(ctx, 'warm', t);
+} });
+
 // ===== 0. Hook: an Englishman laughs at Tim and Sanne cutting their bill in half =====
-SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
+SHOTS.push({ start: H1, end: B[1], tr: 'whip', draw(ctx, lt, t) {
   ctx.save(); cam(ctx, lt, 1.0, 1.06, B[1] - B[0], 540, 900, 4, 1);
   pizzeria(ctx, t, { table: false });
   drawGuy(ctx, atTable(300, { arms: { L: [-.125, -.375], R: [.4, -.65, 1] }, face: { eyes: 'normal', mouth: 'flat', look: [1, -.3], turn: .4 } }));
@@ -16,10 +37,10 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
   const ck = clamp((lt - .3) / 1.6);
   receipt(ctx, 540, 760, .85, 0, ck >= 1 ? 1 : 0);
   if (ck < 1) scissors(ctx, 540, lerp(540, 980, ck), 260, Math.PI / 2, .12 + Math.abs(Math.sin(t * 14)) * .25);
-  label(ctx, 'going Dutch', 540, 300, 72, clamp((t - wd(8)) / .25), '#fff', '#c8202f');
+  label(ctx, 'going Dutch', 540, 300, 72, clamp((t - wn(18)) / .25), '#fff', '#c8202f');
   const laugh = Math.sin(t * 14) * .04;
   drawGuy(ctx, Object.assign({ x: 930, y: 1960, s: 980, headTilt: -.1 + laugh, arms: { L: [-.35, -.85, 1], R: [.125, -.375] }, face: { eyes: 'happy', mouth: 'open', turn: -.4 } }, BRIT));
-  speech(ctx, 820, 560, 'ha ha!', 52, clamp((t - wd(10)) / .2), 1);
+  speech(ctx, 820, 560, 'ha ha!', 52, clamp((t - wn(9)) / .2), 1);
   ctx.restore(); grade3(ctx, 'warm', t);
 } });
 
