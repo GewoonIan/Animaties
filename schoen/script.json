@@ -1,0 +1,123 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.15,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Je schoen zetten begon niet met speelgoed, maar met een bruidsschat.",
+      "show": "Je schoen zetten begon niet met speelgoed, maar met een bruidsschat.",
+      "pause": 0.2
+    },
+    {
+      "scene": 1,
+      "voice": "narrator",
+      "say": "Tim zet zijn schoen bij de verwarming.",
+      "show": "Tim zet zijn schoen bij de verwarming.",
+      "pause": 0.12
+    },
+    {
+      "scene": 1,
+      "voice": "sanne",
+      "say": "Tim, je bent volwassen.",
+      "show": "Tim, je bent volwassen.",
+      "pause": 0.12
+    },
+    {
+      "scene": 1,
+      "voice": "tim",
+      "say": "Traditie.",
+      "show": "Traditie.",
+      "pause": 0.15
+    },
+    {
+      "scene": 2,
+      "voice": "narrator",
+      "say": "Hij zet er nog een schoen naast.",
+      "show": "Hij zet er nog een schoen naast.",
+      "pause": 0.1
+    },
+    {
+      "scene": 2,
+      "voice": "tim",
+      "say": "Dubbele kans.",
+      "show": "Dubbele kans.",
+      "pause": 0.15
+    },
+    {
+      "scene": 3,
+      "voice": "narrator",
+      "say": "Dan ruilt hij ze in voor zijn hoogste laars.",
+      "show": "Dan ruilt hij ze in voor zijn hoogste laars.",
+      "pause": 0.1
+    },
+    {
+      "scene": 3,
+      "voice": "tim",
+      "say": "Past meer in.",
+      "show": "Past meer in.",
+      "pause": 0.15
+    },
+    {
+      "scene": 4,
+      "voice": "narrator",
+      "say": "Wacht. Waarom zetten we eigenlijk een schoen?",
+      "show": "Wacht. Waarom zetten we eigenlijk een schoen?",
+      "pause": 0.15
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Kijk, volgens de legende hoorde Sint Nicolaas van een arme vader met drie dochters.",
+      "show": "Kijk, volgens de legende hoorde Sint Nicolaas van een arme vader met drie dochters.",
+      "pause": 0.1
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Hij had geen geld om ze te laten trouwen.",
+      "show": "Hij had geen geld om ze te laten trouwen.",
+      "pause": 0.1
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "Dus gooide Nicolaas 's nachts stiekem goud door het raam. En dat viel in hun schoenen.",
+      "show": "Dus gooide Nicolaas 's nachts stiekem goud door het raam. En dat viel in hun schoenen.",
+      "pause": 0.12
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Net als een envelop op een bruiloft, maar dan anoniem.",
+      "show": "Net als een envelop op een bruiloft, maar dan anoniem.",
+      "pause": 0.15
+    },
+    {
+      "scene": 8,
+      "voice": "narrator",
+      "say": "De volgende ochtend kijkt Tim in zijn laars. Gouden munten. Hij kijkt naar Sanne.",
+      "show": "De volgende ochtend kijkt Tim in zijn laars. Gouden munten. Hij kijkt naar Sanne.",
+      "pause": 0.2
+    },
+    {
+      "scene": 8,
+      "voice": "tim",
+      "say": "Sanne... gaan we trouwen?",
+      "show": "Sanne… gaan we trouwen?",
+      "pause": 0.0
+    }
+  ]
+}
