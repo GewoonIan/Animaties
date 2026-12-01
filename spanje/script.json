@@ -1,0 +1,102 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.2,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Sinterklaas komt uit Spanje. Maar vroeger ging hij daar alleen boodschappen doen.",
+      "show": "Sinterklaas komt uit Spanje. Maar vroeger ging hij daar alleen boodschappen doen.",
+      "pause": 0.2
+    },
+    {
+      "scene": 1,
+      "voice": "narrator",
+      "say": "Tim zet zijn schoen en zingt.",
+      "show": "Tim zet zijn schoen en zingt.",
+      "pause": 0.12
+    },
+    {
+      "scene": 1,
+      "voice": "sanne",
+      "say": "Hij was toch bisschop in Turkije?",
+      "show": "Hij was toch bisschop in Turkije?",
+      "pause": 0.15
+    },
+    {
+      "scene": 2,
+      "voice": "tim",
+      "say": "Dan is hij verhuisd. Voor het weer.",
+      "show": "Dan is hij verhuisd. Voor het weer.",
+      "pause": 0.15
+    },
+    {
+      "scene": 3,
+      "voice": "sanne",
+      "say": "Op zijn leeftijd? Met een paard?",
+      "show": "Op zijn leeftijd? Met een paard?",
+      "pause": 0.15
+    },
+    {
+      "scene": 4,
+      "voice": "narrator",
+      "say": "Wacht. Waarom dan Spanje?",
+      "show": "Wacht. Waarom dan Spanje?",
+      "pause": 0.15
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Kijk, in een heel oud sinterklaasliedje reist Sint van Amsterdam naar Spanje, voor appelen van Oranje.",
+      "show": "Kijk, in een heel oud sinterklaasliedje reist Sint van Amsterdam naar Spanje, voor 'appelen van Oranje'.",
+      "pause": 0.1
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Zo heetten sinaasappels toen.",
+      "show": "Zo heetten sinaasappels toen.",
+      "pause": 0.12
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "Spanje was gewoon zijn fruitwinkel. Pas veel later werd het ook zijn thuishaven.",
+      "show": "Spanje was gewoon zijn fruitwinkel. Pas veel later werd het ook zijn thuishaven.",
+      "pause": 0.12
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Net als een vriend die één nachtje komt logeren en nooit meer weggaat.",
+      "show": "Net als een vriend die één nachtje komt logeren en nooit meer weggaat.",
+      "pause": 0.2
+    },
+    {
+      "scene": 8,
+      "voice": "narrator",
+      "say": "De volgende ochtend ligt er iets in Tims schoen. Een mandarijn. Tim draait hem om.",
+      "show": "De volgende ochtend ligt er iets in Tims schoen. Een mandarijn. Tim draait hem om.",
+      "pause": 0.2
+    },
+    {
+      "scene": 8,
+      "voice": "tim",
+      "say": "Ah. Boodschappen gedaan.",
+      "show": "Ah. Boodschappen gedaan.",
+      "pause": 0.0
+    }
+  ]
+}

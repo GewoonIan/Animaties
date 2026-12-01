@@ -1,0 +1,751 @@
+{
+ "words": [
+  {
+   "w": "Sinterklaas",
+   "s": 0.0,
+   "e": 0.455,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "komt",
+   "s": 0.503,
+   "e": 0.638,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "uit",
+   "s": 0.668,
+   "e": 0.735,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "Spanje.",
+   "s": 0.774,
+   "e": 1.171,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "Maar",
+   "s": 1.451,
+   "e": 1.587,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "vroeger",
+   "s": 1.616,
+   "e": 1.838,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "ging",
+   "s": 1.877,
+   "e": 1.973,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "hij",
+   "s": 2.002,
+   "e": 2.061,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "daar",
+   "s": 2.099,
+   "e": 2.196,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "alleen",
+   "s": 2.225,
+   "e": 2.38,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "boodschappen",
+   "s": 2.418,
+   "e": 2.767,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "doen.",
+   "s": 2.787,
+   "e": 3.018,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "Tim",
+   "s": 3.378,
+   "e": 3.552,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "zet",
+   "s": 3.601,
+   "e": 3.707,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "zijn",
+   "s": 3.737,
+   "e": 3.842,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "schoen",
+   "s": 3.872,
+   "e": 4.056,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "en",
+   "s": 4.104,
+   "e": 4.152,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "zingt.",
+   "s": 4.191,
+   "e": 4.646,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "Hij",
+   "s": 4.775,
+   "e": 4.9,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "was",
+   "s": 4.93,
+   "e": 5.026,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "toch",
+   "s": 5.055,
+   "e": 5.161,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "bisschop",
+   "s": 5.2,
+   "e": 5.481,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "in",
+   "s": 5.53,
+   "e": 5.568,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "Turkije?",
+   "s": 5.606,
+   "e": 6.206,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "Dan",
+   "s": 6.366,
+   "e": 6.521,
+   "line": 3,
+   "spk": "tim"
+  },
+  {
+   "w": "is",
+   "s": 6.559,
+   "e": 6.617,
+   "line": 3,
+   "spk": "tim"
+  },
+  {
+   "w": "hij",
+   "s": 6.646,
+   "e": 6.714,
+   "line": 3,
+   "spk": "tim"
+  },
+  {
+   "w": "verhuisd.",
+   "s": 6.752,
+   "e": 7.188,
+   "line": 3,
+   "spk": "tim"
+  },
+  {
+   "w": "Voor",
+   "s": 7.42,
+   "e": 7.575,
+   "line": 3,
+   "spk": "tim"
+  },
+  {
+   "w": "het",
+   "s": 7.604,
+   "e": 7.662,
+   "line": 3,
+   "spk": "tim"
+  },
+  {
+   "w": "weer.",
+   "s": 7.691,
+   "e": 8.068,
+   "line": 3,
+   "spk": "tim"
+  },
+  {
+   "w": "Op",
+   "s": 8.219,
+   "e": 8.326,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "zijn",
+   "s": 8.364,
+   "e": 8.48,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "leeftijd?",
+   "s": 8.529,
+   "e": 8.993,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "Met",
+   "s": 9.312,
+   "e": 9.409,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "een",
+   "s": 9.438,
+   "e": 9.497,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "paard?",
+   "s": 9.525,
+   "e": 10.038,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "Wacht.",
+   "s": 10.195,
+   "e": 10.611,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "Waarom",
+   "s": 10.892,
+   "e": 11.115,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "dan",
+   "s": 11.153,
+   "e": 11.24,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "Spanje?",
+   "s": 11.289,
+   "e": 11.782,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "Kijk,",
+   "s": 12.092,
+   "e": 12.42,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "in",
+   "s": 12.546,
+   "e": 12.644,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "een",
+   "s": 12.672,
+   "e": 12.74,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "heel",
+   "s": 12.808,
+   "e": 12.991,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "oud",
+   "s": 13.06,
+   "e": 13.195,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "sinterklaasliedje",
+   "s": 13.224,
+   "e": 13.843,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "reist",
+   "s": 13.882,
+   "e": 14.056,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "Sint",
+   "s": 14.124,
+   "e": 14.327,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "van",
+   "s": 14.355,
+   "e": 14.443,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "Amsterdam",
+   "s": 14.491,
+   "e": 14.83,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "naar",
+   "s": 14.878,
+   "e": 15.004,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "Spanje,",
+   "s": 15.033,
+   "e": 15.44,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "voor",
+   "s": 15.546,
+   "e": 15.681,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "'appelen",
+   "s": 15.72,
+   "e": 15.962,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "van",
+   "s": 15.981,
+   "e": 16.068,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "Oranje'.",
+   "s": 16.107,
+   "e": 16.494,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "Zo",
+   "s": 16.754,
+   "e": 16.87,
+   "line": 7,
+   "spk": "narrator"
+  },
+  {
+   "w": "heetten",
+   "s": 16.918,
+   "e": 17.112,
+   "line": 7,
+   "spk": "narrator"
+  },
+  {
+   "w": "sinaasappels",
+   "s": 17.131,
+   "e": 17.605,
+   "line": 7,
+   "spk": "narrator"
+  },
+  {
+   "w": "toen.",
+   "s": 17.644,
+   "e": 17.934,
+   "line": 7,
+   "spk": "narrator"
+  },
+  {
+   "w": "Spanje",
+   "s": 18.214,
+   "e": 18.495,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "was",
+   "s": 18.524,
+   "e": 18.62,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "gewoon",
+   "s": 18.659,
+   "e": 18.843,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "zijn",
+   "s": 18.881,
+   "e": 18.988,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "fruitwinkel.",
+   "s": 19.026,
+   "e": 19.549,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "Pas",
+   "s": 20.052,
+   "e": 20.226,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "veel",
+   "s": 20.285,
+   "e": 20.41,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "later",
+   "s": 20.459,
+   "e": 20.671,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "werd",
+   "s": 20.7,
+   "e": 20.807,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "het",
+   "s": 20.826,
+   "e": 20.894,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "ook",
+   "s": 20.933,
+   "e": 21.01,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "zijn",
+   "s": 21.039,
+   "e": 21.145,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "thuishaven.",
+   "s": 21.184,
+   "e": 21.716,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "Net",
+   "s": 21.996,
+   "e": 22.122,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "als",
+   "s": 22.151,
+   "e": 22.229,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "een",
+   "s": 22.258,
+   "e": 22.315,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "vriend",
+   "s": 22.355,
+   "e": 22.538,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "die",
+   "s": 22.596,
+   "e": 22.683,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "één",
+   "s": 22.751,
+   "e": 22.886,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "nachtje",
+   "s": 22.925,
+   "e": 23.119,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "komt",
+   "s": 23.148,
+   "e": 23.274,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "logeren",
+   "s": 23.302,
+   "e": 23.66,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "en",
+   "s": 23.786,
+   "e": 23.893,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "nooit",
+   "s": 23.931,
+   "e": 24.067,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "meer",
+   "s": 24.095,
+   "e": 24.183,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "weggaat.",
+   "s": 24.212,
+   "e": 24.628,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "De",
+   "s": 24.988,
+   "e": 25.055,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "volgende",
+   "s": 25.085,
+   "e": 25.326,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "ochtend",
+   "s": 25.365,
+   "e": 25.588,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "ligt",
+   "s": 25.636,
+   "e": 25.752,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "er",
+   "s": 25.781,
+   "e": 25.82,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "iets",
+   "s": 25.859,
+   "e": 25.985,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "in",
+   "s": 26.023,
+   "e": 26.081,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "Tims",
+   "s": 26.13,
+   "e": 26.304,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "schoen.",
+   "s": 26.323,
+   "e": 26.661,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "Een",
+   "s": 26.816,
+   "e": 26.894,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "mandarijn.",
+   "s": 26.932,
+   "e": 27.425,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "Tim",
+   "s": 27.745,
+   "e": 27.89,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "draait",
+   "s": 27.929,
+   "e": 28.094,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "hem",
+   "s": 28.122,
+   "e": 28.2,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "om.",
+   "s": 28.229,
+   "e": 28.587,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "Ah.",
+   "s": 28.798,
+   "e": 29.002,
+   "line": 11,
+   "spk": "tim"
+  },
+  {
+   "w": "Boodschappen",
+   "s": 29.233,
+   "e": 29.63,
+   "line": 11,
+   "spk": "tim"
+  },
+  {
+   "w": "gedaan.",
+   "s": 29.65,
+   "e": 30.153,
+   "line": 11,
+   "spk": "tim"
+  }
+ ],
+ "scenes": {
+  "0": 0.0,
+  "1": 3.338,
+  "2": 6.366,
+  "3": 8.219,
+  "4": 10.195,
+  "5": 12.052,
+  "6": 18.174,
+  "7": 21.956,
+  "8": 24.948
+ },
+ "dur": 30.166
+}
