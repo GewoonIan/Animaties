@@ -59,7 +59,7 @@ function livingRoom(ctx, t) {
   // window with evening + garland
   rrect(ctx, 640, 360, 340, 400, 12); fillStroke(ctx, '#1f2a4a', 9); line(ctx, 810, 360, 810, 760, 7); line(ctx, 640, 560, 980, 560, 7);
   for (let i = 0; i < 9; i++) { circle(ctx, 660 + i * 38, 360 + Math.sin(i) * 10, 10); ctx.fillStyle = ['#ffd84a', '#ff7a59', '#7cd67c'][i % 3]; ctx.globalAlpha = .7 + .3 * Math.sin(t * 4 + i); ctx.fill(); ctx.globalAlpha = 1; }
-  ctx.fillStyle = '#5a3a2a'; ctx.fillRect(-200, 1500, W + 400, 800); line(ctx, -200, 1500, W + 200, 1500, 6);
+  ctx.fillStyle = '#5a3a2a'; ctx.fillRect(-200, 1500, W + 400, 2000); line(ctx, -200, 1500, W + 200, 1500, 6);
   // presents on the floor
   gift(ctx, 120, 1540, 140, 110, '#2f63c9'); gift(ctx, 960, 1560, 120, 140, '#3fa35b', '#fff'); gift(ctx, 860, 1545, 90, 80, '#ffd84a', '#e24b4b');
   // floor lamp glow

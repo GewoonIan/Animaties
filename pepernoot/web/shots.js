@@ -8,11 +8,15 @@ function sitFront(x, s, extra) { const oy = SEAT + .39 * s; return Object.assign
 function walkLegs(ph, amp = 1) { const a = Math.sin(ph), b = Math.sin(ph + Math.PI); return { L: [-.045 + a * .07 * amp, -Math.max(0, Math.cos(ph)) * .05 * amp, -1], R: [.045 + b * .07 * amp, -Math.max(0, Math.cos(ph + Math.PI)) * .05 * amp, -1] }; }
 // Tim on the sofa with the big bag on his lap; `cover` = his hand hides the label
 function timWithBag(t, s, o = {}) {
-  const x = o.x || 470, oy = SEAT + .39 * s;
-  drawGuy(ctx_(), sitFront(x, s, { arms: o.arms || { L: [-.16, -.42, 1], R: [.16, -.42, -1] }, face: o.face || { eyes: 'happy', mouth: 'grin', blush: true }, headTilt: o.tilt || 0 }));
-  const lift = o.lift || 0, by = oy - .33 * s - lift * .35 * s, bx = x;
-  bigBag(ctx_(), bx, by, s / 600 * .62, o.rot || 0, o.front != null ? o.front : true);
-  if (o.cover !== false) { const c = ctx_(); c.save(); c.lineCap = 'round'; c.beginPath(); c.moveTo(bx + .24 * s, by + .22 * s); c.quadraticCurveTo(bx + .16 * s, by + .06 * s, bx + .06 * s, by + .02 * s); c.lineWidth = .062 * s; c.strokeStyle = INK; c.stroke(); c.lineWidth = .038 * s; c.strokeStyle = GUY.jacket; c.stroke(); c.restore(); flatHand(c, bx + .01 * s, by + .01 * s, s / 600 * 1.45, -.35); }
+  // Tim sits on the sofa; the big bag simply stands in front of him (he does not hold it).
+  // Back side towards us (no label) until o.front; o.lift makes it hop.
+  const x = o.x || 470;
+  drawGuy(ctx_(), sitFront(x, s, { arms: o.arms || { L: [-.12, -.36], R: [.12, -.36] }, face: o.face || { eyes: 'happy', mouth: 'grin', blush: true }, headTilt: o.tilt || 0 }));
+  const k = s / 600 * .42, hop = (o.lift || 0) * 60;
+  const turn = o.turn == null ? 1 : o.turn; // 1 = facing us fully; used to squash during the flip
+  ctx_().save(); ctx_().translate(x, 1500 - 205 * k - hop); ctx_().scale(Math.max(.05, Math.abs(turn)), 1);
+  bigBag(ctx_(), 0, 0, k, 0, true, o.label || 'PEPERNOTEN');
+  ctx_().restore();
 }
 let _ctx = null; const ctx_ = () => _ctx;
 
@@ -31,20 +35,20 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
 
 // ===== 1. Pakjesavond: Tim on the sofa, big bag on his lap, beaming =====
 SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
-  _ctx = ctx; ctx.save(); cam(ctx, lt, 1.0, 1.06, B[2] - B[1], 520, 1100, 3, 2);
+  _ctx = ctx; ctx.save(); ctx.translate(0, -280); cam(ctx, lt, 1.0, 1.06, B[2] - B[1], 520, 1100, 3, 2);
   livingRoom(ctx, t); sofa(ctx, 540, 1500, .9);
   const cheer = t > wd(8) - .1;
   timWithBag(t, 560, { face: cheer ? { eyes: 'happy', mouth: 'open', blush: true } : { eyes: 'happy', mouth: 'smile' }, lift: cheer ? Math.abs(Math.sin((t - wd(8)) * 8)) * .15 : 0 });
-  label(ctx, 'pakjesavond', 540, 300, 66, clamp((t - wd(7)) / .25), '#fff', '#c8402f');
+  label(ctx, 'pakjesavond', 540, 580, 66, clamp((t - wd(7)) / .25), '#fff', '#c8402f');
   ctx.restore(); grade4(ctx, 'cozy', t);
 } });
 
 // ===== 2. Sanne comes in with a bakery bag: "Ik heb échte pepernoten." / "Die heb ik al." =====
 SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
-  _ctx = ctx; ctx.save(); cam(ctx, lt, 1.0, 1.04, B[3] - B[2], 560, 1100, 3, 3);
+  _ctx = ctx; ctx.save(); ctx.translate(0, -280); cam(ctx, lt, 1.0, 1.04, B[3] - B[2], 560, 1100, 3, 3);
   livingRoom(ctx, t); sofa(ctx, 470, 1500, .9);
   const proud = t > wd(25) - .1;
-  timWithBag(t, 560, { x: 400, lift: proud ? .5 : 0, face: proud ? { eyes: 'happy', mouth: 'grin', turn: .4, browOne: 1 } : { eyes: 'normal', mouth: 'smile', turn: .4, look: [1, 0] } });
+  timWithBag(t, 560, { x: 400, lift: proud ? Math.max(0, Math.sin(clamp((t - wd(25) + .05) / .45) * Math.PI)) * .8 : 0, face: proud ? { eyes: 'happy', mouth: 'grin', turn: .4, browOne: 1 } : { eyes: 'normal', mouth: 'smile', turn: .4, look: [1, 0] } });
   const walk = clamp((t - B[2]) / 1.1); const sx = lerp(1250, 860, easeOut(walk)); const up = t > wd(23) - .1;
   drawGuy(ctx, Object.assign({ x: sx, y: 1560, s: 560, legs: walk < 1 ? walkLegs(t * 12) : null, arms: { L: up ? [-.12, -.9, 1] : [-.2, -.5, 1], R: [.125, -.375] },
     prop: (c, k, p) => { if (k === 'L') paperBag(c, p[0], p[1] - .06, 1 / 560 * .8, .05, 0); }, face: up ? { eyes: 'happy', mouth: 'open', turn: -.4 } : { eyes: 'normal', mouth: 'smile', turn: -.4 } }, SANNE));
@@ -76,7 +80,7 @@ SHOTS.push({ start: B[4], end: B[5], tr: 'whip', draw(ctx, lt, t) {
   _ctx = ctx; ctx.save(); cam(ctx, lt, 1.0, 1.06, B[5] - B[4], 540, 900, 2, 5);
   livingRoom(ctx, t);
   const ph = t < wd(41) + .35 ? 0 : t < wd(42) ? 1 : 2;
-  paperBag(ctx, 170, 1300, 1.1, -.1, 1); bigBag(ctx, 900, 1300, .7, .08, false);
+  paperBag(ctx, 170, 1300, 1.1, -.1, 1); bigBag(ctx, 900, 1300, .7, .08, true, 'PEPERNOTEN');
   drawGuy(ctx, { x: 540, y: 2120, s: 1150, face: ph === 2 ? { eyes: 'normal', mouth: 'flat', look: [0, 0], browOne: 1 } : { eyes: 'wide', mouth: 'o', look: [ph === 0 ? -1 : 1, .4], browUp: 1 } });
   questionMark(ctx, 820, 380, 1, clamp((t - wd(42)) / .3), t);
   ctx.restore(); grade4(ctx, 'cozy', t);
@@ -129,10 +133,10 @@ SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
 // ===== 8. Payoff: Tim turns his bag around: KRUIDNOTEN. Reads it twice. Shrugs. =====
 SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
   _ctx = ctx; const flip = clamp((t - wd(99)) / .5); const zk = ease(clamp((t - wd(104) + .1) / .5)) * (1 - ease(clamp((t - wd(109) - .3) / .4)));
-  ctx.save(); const z = lerp(1, 1.7, zk); ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-lerp(520, 470, zk), -lerp(1100, 1060, zk));
+  ctx.save(); const z = lerp(1, 1.7, zk); ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-lerp(520, 470, zk), -lerp(1380, 1330, zk));
   livingRoom(ctx, t); sofa(ctx, 540, 1500, .9);
   const read = t > wd(108) ? Math.sin((t - wd(108)) * 9) : 0;
-  timWithBag(t, 560, { front: flip > .5, rot: 0, cover: false, lift: 0, face: t > wd(109) + .2 ? { eyes: 'half', mouth: 'flat', look: [0, 0] } : { eyes: 'wide', mouth: 'flat', look: [read, 1], browUp: flip > .5 ? 1 : 0 } });
+  timWithBag(t, 560, { label: flip > .5 ? 'KRUIDNOTEN' : 'PEPERNOTEN', turn: Math.cos(flip * Math.PI), lift: Math.sin(flip * Math.PI) * .3, face: t > wd(109) + .2 ? { eyes: 'half', mouth: 'flat', look: [0, 0] } : { eyes: 'wide', mouth: 'flat', look: [read, 1], browUp: flip > .5 ? 1 : 0 } });
   ctx.restore(); grade4(ctx, 'cozy', t);
 } });
 
