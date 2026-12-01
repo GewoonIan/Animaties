@@ -19,10 +19,16 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[1], 540, 1300, 3, 1);
   buildFloor(ctx, t);
   timBuilding(ctx, t, 420);
-  drawGuy(ctx, Object.assign({ x: 760, y: 1500, s: 600, arms: { L: [-.25, -.6, 1], R: [.125, -.375] }, face: { eyes: 'normal', mouth: talkS(t, true), turn: -.5, look: [-1, .4] } }, SANNE));
+  drawGuy(ctx, Object.assign({ x: 760, y: 1500, s: 600, arms: { L: [-.25, -.6, 1], R: [.125, -.375] }, face: { eyes: 'normal', mouth: talkS(t, lt < 2.3), turn: -.5, look: [-1, .4] } }, SANNE));
   const hx = 420, hy = 1500 + .25 * 600 - .835 * 600;
-  for (let i = 0; i < 4; i++) { const ph = ((lt * 1.6 + i / 4) % 1); const bx = lerp(700, hx + 70, Math.min(1, ph * 2)), by = ph < .5 ? lerp(hy - 30, hy - 40, ph * 2) : hy - 40 - Math.sin((ph - .5) * 2 * Math.PI) * 220; const fx = ph < .5 ? bx : lerp(hx + 70, hx + 400, (ph - .5) * 2);
-    bubble(ctx, fx, by, 36, ['?', '!', '…', '?'][i]); }
+  [['Tim?', .05], ['vuilnis?', .8], ['hallo?', 1.55]].forEach(([w, t0], i) => {
+    const k = (lt - t0) / .9; if (k <= 0 || k >= 1) return;
+    const fly = Math.min(1, k / .45), back = Math.max(0, (k - .45) / .55);
+    const x = k < .45 ? lerp(700, hx + 90, fly) : lerp(hx + 90, hx + 330 + i * 40, back);
+    const y = k < .45 ? lerp(hy - 20, hy - 60, fly) : hy - 60 - Math.sin(back * Math.PI) * 260 + back * 200;
+    ctx.save(); ctx.globalAlpha = 1 - clamp((back - .6) / .4); ctx.translate(x, y); ctx.rotate(back * 2.5 * (i % 2 ? -1 : 1)); speech(ctx, 0, 0, w, 40, clamp(k * 6), -1); ctx.restore();
+    if (Math.abs(k - .45) < .08) burst(ctx, hx + 70, hy - 50, 40, 8, '#ffffff', i + 2);
+  });
   label(ctx, '1 meter', 590, 820, 50, clamp((t - wd(3)) / .2), '#fff', '#d8443a');
   ctx.restore();
   label(ctx, 'HOOR JE ME?', 540, 260, 84, clamp(lt / .12), '#fff', '#d65a8a');
@@ -76,10 +82,10 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); cam(ctx, lt, 1.0, 1.04, B[6] - B[5], 540, 900, 2, 6);
   blueprintBg(ctx);
   const work = clamp((t - wd(55)) / 1.2);
-  brainBattery(ctx, 540, 800, 1.05, 1 - work * .75, work, work * .85, t);
-  label(ctx, '1 accu', 540, 1220 - 40, 60, clamp((t - wd(54)) / .25), '#1d4e89', '#ffffff');
-  label(ctx, 'ogen', 300, 320, 52, clamp((t - wd(49)) / .2), '#1d4e89', '#ffe066');
-  label(ctx, 'oren', 780, 320, 52, clamp((t - wd(51)) / .2), '#1d4e89', '#ffe066');
+  brainBattery(ctx, 540, 820, 1.1, 1 - work * .75, work, work * .85, t);
+  label(ctx, '1 accu', 540, 1160, 60, clamp((t - wd(54)) / .25), '#1d4e89', '#ffffff');
+  label(ctx, 'ogen', 540, 230, 52, clamp((t - wd(49)) / .2), '#1d4e89', '#ffe066');
+  label(ctx, 'oren', 880, 360, 52, clamp((t - wd(51)) / .2), '#1d4e89', '#ffe066');
   ctx.restore();
 } });
 
@@ -109,10 +115,12 @@ SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.04, B[9] - B[8], 540, 1300, 3, 9);
   room2(ctx, t, true); kitchenBg(ctx, 620);
   plank(ctx, 220, 1490, 300, 40, .05); screwBag(ctx, 150, 1450, .9, 'B');
-  const go = wd(95) - .15, arrived = t > go + .35;
-  drawGuy(ctx, Object.assign({ x: 900, y: 1500, s: 520, arms: { L: arrived ? [-.3, -.62, 1] : [-.26, -.5, 1], R: [.125, -.375] }, prop: (c, k, p) => { if (k === 'L') frietzak(c, p[0], p[1] - .08, 1 / 520 * 1.1, arrived ? -.3 : -.1); },
-    face: { eyes: arrived ? 'wide' : 'half', mouth: t > wd(94) && t < we(94) ? 'o' : 'smile', turn: -.4, browUp: arrived ? 1 : 0 } }, SANNE));
-  if (t > wd(94) - .05 && t < go) text(ctx, 'friet…', 860, 860, 34, '#ffb3d0', INK, 5);
+  const go = wd(98) - .15, arrived = t > go + .35;
+  const whisper = t > wd(94) - .2 && !arrived;
+  if (!arrived) frietzak(ctx, 1000, 1250, 1.0, 0);
+  drawGuy(ctx, Object.assign({ x: 900, y: 1500, s: 520, arms: { L: arrived ? [-.3, -.62, 1] : whisper ? [-.2, -.8, 1] : [-.125, -.375], R: [.125, -.375] }, prop: (c, k, p) => { if (k === 'L' && arrived) frietzak(c, p[0], p[1] - .08, 1 / 520 * 1.1, -.3); },
+    face: { eyes: arrived ? 'wide' : 'half', mouth: t > wd(94) && t < we(97) ? (Math.sin(t * 20) > 0 ? 'o' : 'smile') : 'smile', turn: -.4, browUp: arrived ? 1 : 0 } }, SANNE));
+  
   if (!arrived) { const k = clamp((t - go) / .35); const x = lerp(400, 540, easeIn(k)); if (k <= 0) timBuilding(ctx, t, 400); else { drawGuy(ctx, { x, y: 1500, s: 600, lean: .3, legs: { L: [-.25, -.05, -1], R: [.25, -.1, -1] }, face: { eyes: 'wide', mouth: 'o', turn: .6 } }); for (let i = 0; i < 4; i++) line(ctx, x - 160 - i * 40, 1200 + i * 60, x - 60 - i * 40, 1200 + i * 60, 8, 'rgba(255,255,255,.8)'); } }
   else { drawGuy(ctx, { x: 540, y: 1500, s: 600, arms: { L: [-.33, -.55, 1], R: [.32, -.6, 1] }, face: { eyes: 'happy', mouth: 'grin', turn: .5, blush: true } }); halfCabinet(ctx, 540 - .36 * 600, 1500 - .55 * 600, .9, -.3); puff(ctx, 600, 1460, 60, t, '#f3efe6', 3, clamp(1 - (t - go - .35) * 2)); }
   ctx.restore();

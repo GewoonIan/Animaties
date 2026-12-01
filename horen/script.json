@@ -80,9 +80,10 @@
     {
       "scene": 8,
       "voice": "sanne",
-      "say": "friet.",
-      "show": "friet.",
-      "pause": 0.2
+      "say": "Zullen we friet eten?",
+      "show": "Zullen we friet eten?",
+      "pause": 0.2,
+      "gain": 0.5
     },
     {
       "scene": 9,

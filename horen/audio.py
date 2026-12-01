@@ -83,8 +83,11 @@ def horn(dur=.9, f=180):
 def drill(dur): n = int(dur * SR); t = T(n); return (np.sign(np.sin(2 * np.pi * 160 * t)) * .25 + bp(rng.standard_normal(n), 800, 3000) * .2) * (np.sin(2 * np.pi * 3 * t) > -.3)
 def pingpong(): return chime(1800, .12) * .8 + thud(400, .05, .4)[:int(.12 * SR)] if False else chime(1800, .12)
 # 0 ping-pong bounces
-for k in np.arange(.15, B[1], .26): place(sfx, chime(1800 + 300 * np.sin(k * 7), .12), k, .45)
-place(sfx, pop(600), .02, .4)
+def babble(dur):
+    n = int(dur * SR); t = T(n); env_ = (np.sin(2 * np.pi * 4.3 * t) * .5 + .5) * (np.sin(2 * np.pi * 1.1 * t + 1) * .3 + .7)
+    return lp(rng.standard_normal(n), 700) * env_ * .5 + np.sin(2 * np.pi * (220 + 40 * np.sin(2 * np.pi * 3 * t)) * t) * env_ * .12
+place(sfx, env_in_out(babble(2.3), .05, .3), 0, .35)
+for k in (.05, .8, 1.55): place(sfx, pop(420), k, .2)
 # 1-3 building: screwdriver squeaks, confetti letters, paper plane
 for k in np.arange(B[1] + .4, B[4], .9): place(sfx, scribble(.3), k, .3)
 place(sfx, pop(500), wd(17), .3)
@@ -105,8 +108,8 @@ place(sfx, lp(mus, 3000) * vol, B[6], .5); place(sfx, env_in_out(lp(rng.standard
 # 7 wallpaper: chatter fading out
 place(sfx, env_in_out(murmur(B[8] - B[7]) * np.linspace(1, .2, int((B[8] - B[7]) * SR))[:len(murmur(B[8] - B[7]))], .05, .2), B[7], .45)
 # 8 whisper + zoom + ding
-place(sfx, bp(rng.standard_normal(int(.5 * SR)), 2500, 7000) * np.sin(np.pi * T(int(.5 * SR)) / .5) * .3, wd(94), .5)
-place(sfx, whoosh(.35), wd(95) - .15, .7); place(sfx, thud(120, .2, .8), wd(95) + .2, .5); place(sfx, sparkle_sfx(), wd(95) + .25, .35)
+place(sfx, bp(rng.standard_normal(int(.7 * SR)), 2500, 7000) * np.sin(np.pi * T(int(.7 * SR)) / .7) * .2, wd(94), .4)
+place(sfx, whoosh(.35), wd(98) - .15, .7); place(sfx, thud(120, .2, .8), wd(98) + .2, .5); place(sfx, sparkle_sfx(), wd(98) + .25, .35)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)

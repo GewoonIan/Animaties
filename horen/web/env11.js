@@ -19,21 +19,21 @@ function blueprintBg(ctx) {
 }
 // cross-section of a head in white blueprint lines: eyes + ears both hang on one battery
 function brainBattery(ctx, x, y, s, charge, eyeGlow, earDim, t) {
+  // simple face on top (eyes + ears), one battery underneath, wires from the battery to eyes and ears
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(0, 0, 300, 0, TAU); ctx.stroke();
-  ctx.setLineDash([14, 10]); ctx.beginPath(); ctx.arc(0, 0, 330, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
-  // eyes (front) and ears (sides)
-  for (const ex of [-90, 90]) { ctx.beginPath(); ctx.ellipse(ex, -60, 50, 34, 0, 0, TAU); ctx.fillStyle = `rgba(255,240,140,${.25 + eyeGlow * .7})`; ctx.fill(); ctx.stroke(); circle(ctx, ex, -60, 14); ctx.fillStyle = '#fff'; ctx.fill(); }
-  for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sx * 300, 10, 34, 60, 0, 0, TAU); ctx.fillStyle = '#1d4e89'; ctx.fill(); ctx.stroke(); circle(ctx, sx * 300, -100, 22); ctx.fillStyle = `rgba(255,220,120,${clamp(1 - earDim)})`; ctx.fill(); ctx.stroke(); }
-  // battery
-  rrect(ctx, -70, 90, 140, 200, 14); ctx.stroke(); rrect(ctx, -26, 72, 52, 18, 5); ctx.stroke();
-  const lvl = clamp(charge); ctx.fillStyle = lvl > .4 ? '#7cd67c' : '#ffb03a'; ctx.fillRect(-58, 278 - 176 * lvl, 116, 176 * lvl);
-  // wires from battery to eyes and ears
-  ctx.lineWidth = 4; ctx.globalAlpha = .9;
-  for (const ex of [-90, 90]) { ctx.beginPath(); ctx.moveTo(0, 90); ctx.quadraticCurveTo(ex * .5, 20, ex, -26); ctx.stroke(); }
-  for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * 70, 190); ctx.quadraticCurveTo(sx * 200, 190, sx * 280, 60); ctx.stroke(); }
-  // energy dots flowing to the eyes
-  for (let i = 0; i < 6; i++) { const ph = (t * 1.5 + i / 6) % 1; for (const ex of [-90, 90]) { const px = lerp(0, ex, ph), py = lerp(90, -26, ph) - Math.sin(ph * Math.PI) * 40; circle(ctx, px, py, 7); ctx.fillStyle = '#ffe066'; ctx.fill(); } }
+  const fy = -260;
+  ctx.beginPath(); ctx.arc(0, fy, 200, 0, TAU); ctx.stroke();
+  for (const ex of [-75, 75]) { ctx.beginPath(); ctx.ellipse(ex, fy - 20, 46, 32, 0, 0, TAU); ctx.fillStyle = `rgba(255,240,140,${.2 + eyeGlow * .75})`; ctx.fill(); ctx.stroke(); circle(ctx, ex, fy - 20, 13); ctx.fillStyle = '#fff'; ctx.fill(); }
+  ctx.beginPath(); ctx.arc(0, fy + 70, 40, .3, Math.PI - .3); ctx.stroke();
+  for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sx * 218, fy, 30, 56, 0, 0, TAU); ctx.fillStyle = '#1d4e89'; ctx.fill(); ctx.stroke();
+    circle(ctx, sx * 300, fy - 120, 26); ctx.fillStyle = `rgba(255,220,120,${clamp(1 - earDim)})`; ctx.fill(); ctx.stroke(); line(ctx, sx * 230, fy - 50, sx * 290, fy - 98, 4, '#fff'); }
+  // battery below the face
+  const by = 230; rrect(ctx, -90, by - 120, 180, 240, 16); ctx.stroke(); rrect(ctx, -32, by - 142, 64, 22, 6); ctx.stroke();
+  const lvl = clamp(charge); ctx.fillStyle = lvl > .4 ? '#7cd67c' : '#ffb03a'; ctx.fillRect(-76, by + 106 - 212 * lvl, 152, 212 * lvl);
+  ctx.lineWidth = 4;
+  const wires = [[-75, fy + 12, -40], [75, fy + 12, 40], [-218, fy + 56, -90], [218, fy + 56, 90]];
+  for (const [wx, wy, bx] of wires) { ctx.beginPath(); ctx.moveTo(bx, by - 120); ctx.bezierCurveTo(bx, by - 220, wx, wy + 140, wx, wy); ctx.stroke(); }
+  for (let i = 0; i < 6; i++) { const ph = (t * 1.5 + i / 6) % 1; for (const [wx, wy, bx] of wires.slice(0, 2)) { const u = ph; const px = (1 - u) ** 3 * bx + 3 * (1 - u) ** 2 * u * bx + 3 * (1 - u) * u * u * wx + u ** 3 * wx, py = (1 - u) ** 3 * (by - 120) + 3 * (1 - u) ** 2 * u * (by - 220) + 3 * (1 - u) * u * u * (wy + 140) + u ** 3 * wy; circle(ctx, px, py, 8); ctx.fillStyle = '#ffe066'; ctx.fill(); } }
   ctx.restore();
 }
 function carScene(ctx, t, vol) {

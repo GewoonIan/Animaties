@@ -48,6 +48,7 @@ for v, idx in groups:
         nxt = cs[spans[idx[j + 1]][0][0]] if j + 1 < len(idx) else len(a) / SR
         a0 = max(0, s0 - .04); a1 = min(e0 + .12, (e0 + nxt) / 2) if j + 1 < len(idx) else min(len(a) / SR, e0 + .2)
         seg = a[int(a0 * SR):int(a1 * SR)].copy(); f = int(.01 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+        seg *= ln.get('gain', 1.0)
         if i == 0 or ln['scene'] != lines[i - 1]['scene']: scenes[ln['scene']] = round(t, 3)
         for w, (c0, c1) in zip(ln['show'].split(), ws):
             words.append({'w': w, 's': round(t + cs[c0] - a0, 3), 'e': round(t + ce[c1 - 1] - a0, 3), 'line': i, 'spk': v, **({'nocap': True} if ln.get('nocap') else {})})

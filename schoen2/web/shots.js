@@ -1,0 +1,119 @@
+// ---------- shot list: "Waarom zetten we onze schoen?" v2 (Tim + Sanne; one voice, speaker-coloured captions) ----------
+const SHOTS = [];
+window.LOOP = false;
+const wd = i => WORDS[i].s, we = i => WORDS[i].e;
+const B = [0, wd(12) - .1, wd(21) - .1, wd(32) - .1, wd(34) - .1, wd(52) - .1, wd(66) - .1, wd(79) - .1, wd(93) - .1, VO_DUR + .15];
+const UP = -260;
+const talk = (t, i0, i1) => t > wd(i0) && t < we(i1) && Math.sin(t * 22) > 0;
+const moonTint = (ctx) => { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(170,190,240,.35)'; ctx.fillRect(0, 0, W, H); ctx.restore(); };
+
+// ===== 0. Hook: a shoe with a carrot by the radiator; a big question mark drops in =====
+SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
+  const hit = lt > .15 ? Math.max(0, 1 - (lt - .15) / .3) : 0;
+  ctx.save(); const [sx, sy] = shake(t, 18 * hit, 3); ctx.translate(sx, sy); ctx.translate(0, -420); cam(ctx, lt, 1.6, 1.7, B[1], 420, 1420, 2, 1);
+  room2(ctx, t); radiator(ctx, 420, 1500, 1.1); shoe(ctx, 420, 1500, 1.1, { carrot: true });
+  ctx.restore();
+  const qk = clamp(lt / .15); if (qk > 0) { ctx.save(); ctx.translate(540, lerp(-200, 420, easeIn(qk))); questionMark(ctx, 0, 0, 1.8, 1, t); ctx.restore(); }
+  label(ctx, 'SCHOEN ZETTEN?', 540, 180, 70, clamp((lt - .1) / .15), '#fff', '#d8443a');
+  grade4(ctx, 'cozy', t);
+} });
+
+// ===== 1. 4 December: Sanne sets her shoe and sings =====
+SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[2] - B[1], 540, 1300, 3, 2);
+  room2(ctx, t); radiator(ctx, 280, 1500, .9);
+  const placed = t > wd(17) - .2;
+  shoe(ctx, placed ? 300 : lerp(520, 300, clamp((t - wd(14)) / .5)), placed ? 1500 : 1500 - 140, .75, { col: '#d65a8a' });
+  const sing = t > wd(19) && Math.sin(t * 9) > 0;
+  drawGuy(ctx, Object.assign({ x: 560, y: 1500, s: 600, headTilt: Math.sin(t * 4) * .07, arms: placed ? { L: [-.2, -.7, 1], R: [.2, -.7, 1] } : { L: [-.2, -.3, -1], R: [.125, -.375] }, face: { eyes: 'happy', mouth: sing ? 'open' : 'smile', turn: -.2 } }, SANNE));
+  if (t > wd(19)) for (let i = 0; i < 4; i++) { const ph = ((t - wd(19)) * .6 + i / 4) % 1; note(ctx, 560 + Math.sin(ph * 6 + i) * 80, lerp(1000, 650, ph), .8, Math.sin(t * 3 + i) * .2, ['#ffd84a', '#ff7a59', '#7cc8f5'][i % 3]); }
+  label(ctx, '4 december', 540, 580, 62, clamp((t - wd(12)) / .25), '#fff', '#c8402f');
+  ctx.restore(); grade4(ctx, 'cozy', t);
+} });
+
+// ===== 2. Tim plonks a huge weekend bag next to it: "Past meer in." / "Nee. Het moet een schoen zijn." / "Waarom dan?" =====
+SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[3] - B[2], 540, 1300, 3, 3);
+  room2(ctx, t); radiator(ctx, 250, 1500, .9); shoe(ctx, 200, 1500, .7, { col: '#d65a8a' });
+  const push = clamp((t - wd(24)) / .5);
+  duffel(ctx, lerp(420, 620, easeOut(push)), 1500, .8);
+  drawGuy(ctx, { x: 820, y: 1500, s: 600, arms: t > wd(30) - .1 ? { L: [-.3, -.6, -1], R: [.3, -.6, 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: t < wd(24) ? 'happy' : 'normal', mouth: talk(t, 21, 23) || talk(t, 30, 31) ? 'open' : 'grin', browOne: t < wd(24) ? 1 : -1, turn: -.4 } });
+  drawGuy(ctx, Object.assign({ x: 420, y: 1500, s: 600, arms: push > 0 && push < 1 ? { L: [-.125, -.375], R: [.33, -.4, 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'half', mouth: talk(t, 24, 29) ? 'open' : 'flat', turn: .4, browAng: .25 } }, SANNE));
+  ctx.restore(); grade4(ctx, 'cozy', t);
+} });
+
+// ===== 3. Sanne opens her mouth... nothing comes out. "Goeie vraag." =====
+SHOTS.push({ start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
+  ctx.save(); cam(ctx, lt, 1.0, 1.06, B[4] - B[3], 540, 900, 2, 4);
+  room2(ctx, t);
+  const atCam = lt > .45;
+  drawGuy(ctx, Object.assign({ x: 540, y: 2120, s: 1150, face: atCam ? { eyes: 'half', mouth: 'flat', look: [0, 0], browOne: 1 } : { eyes: 'normal', mouth: 'o', mouthS: 1.6, look: [-1, 0] } }, SANNE));
+  questionMark(ctx, 830, 380, 1, clamp((lt - .3) / .3), t);
+  ctx.restore(); grade4(ctx, 'cozy', t);
+} });
+
+// ===== 4. Sepia, moonlight: a poor father with three daughters at an empty table; their shoes in a row by the window =====
+function legendRoom(ctx, t) {
+  poorHouse(ctx, t);
+  for (let i = 0; i < 3; i++) shoe(ctx, 690 + i * 110, 1500, .5, { col: '#8a6a4a' });
+  drawGuy(ctx, { x: 300, y: 1560, s: 520, shadow: false, hair: 'grey', mustache: true, noZip: true, cols: { jacket: '#6a5a4a', jacketDk: '#55483b' }, headTilt: .2, arms: { L: [-.06, -.75, 1], R: [.06, -.75, -1] }, face: { eyes: 'closed', mouth: 'frown' } });
+  [[410, '#7a4a2a'], [510, '#c8903a'], [610, '#3a2a22']].forEach(([x, hc], i) => drawGuy(ctx, { x, y: 1560, s: 380, shadow: false, longHair: true, noZip: true, cols: { hair: hc, hairDk: '#3a2a1a', jacket: ['#8a6a8a', '#6a8a6a', '#8a7a5a'][i], jacketDk: '#555' }, face: { eyes: 'half', mouth: 'frown' } }));
+  emptyTable(ctx, 460, 1380, .72);
+}
+SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
+  ctx.save(); ctx.translate(0, -120); cam(ctx, lt, 1.12, 1.18, B[5] - B[4], 560, 1150, 2, 5);
+  legendRoom(ctx, t);
+  label(ctx, '3 dochters', 510, 900, 52, clamp((t - wd(42)) / .25), '#fff', '#7a4a2a');
+  label(ctx, 'geen geld', 540, 520, 60, clamp((t - wd(45)) / .25), '#fff', '#7a4a2a');
+  ctx.restore(); grade3(ctx, 'sepia', t); moonTint(ctx);
+} });
+
+// ===== 5. The silhouette throws money through the window: plof, plof, plof, into the three shoes =====
+SHOTS.push({ start: B[5], end: B[6], tr: 'cut', draw(ctx, lt, t) {
+  ctx.save(); ctx.translate(0, -120); cam(ctx, lt, 1.12, 1.18, B[6] - B[5], 560, 1150, 2, 6);
+  legendRoom(ctx, t);
+  ctx.save(); ctx.beginPath(); ctx.rect(645, 305, 310, 350); ctx.clip(); nicolaasSil(ctx, 820, 760, .55, Math.sin(t * 8) > 0 ? 1 : 0); ctx.restore();
+  const times = [wd(58) - .2, wd(61) - .1, wd(65) - .1];
+  times.forEach((ts, i) => { const k = clamp((t - ts) / .5), tx = 690 + i * 110, ty = 1460; if (k > 0 && k < 1) pouch(ctx, lerp(800, tx, k), lerp(520, ty, k) - Math.sin(k * Math.PI) * 120, 1.2, k * 6); if (k >= 1) { pouch(ctx, tx, ty - 10, 1.0, .3); const gk = t - ts - .5; for (let j = 0; j < 5; j++) sparkle(ctx, tx + Math.cos(j * 1.3) * (30 + gk * 90), ty - 30 + Math.sin(j * 1.3) * (20 + gk * 50), 22, clamp(1.3 - gk)); } });
+  ctx.restore(); grade3(ctx, 'sepia', t); moonTint(ctx);
+} });
+
+// ===== 6. Ever since, children set their shoe, just in case =====
+SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[7] - B[6], 540, 1300, 3, 7);
+  room2(ctx, t); radiator(ctx, 540, 1500, 1.0);
+  const kids = [[300, '#e8c06a', '#3fa35b', 0], [760, '#7a5230', '#e24b4b', .25]];
+  kids.forEach(([x, hc, jc, d]) => { const k = clamp((t - wd(67) - d) / .5); shoe(ctx, lerp(x, x < 540 ? 440 : 640, k), 1500 - (1 - k) * 100, .5, { col: jc, carrot: true }); drawGuy(ctx, { x, y: 1500, s: 380, cols: { hair: hc, hairDk: '#5a3a20', jacket: jc, jacketDk: '#333' }, noZip: true, face: { eyes: 'wide', mouth: 'smile', look: [x < 540 ? 1 : -1, .8] } }); });
+  label(ctx, 'voor het geval dat…', 540, 640, 52, clamp((t - wd(71)) / .25), '#fff', '#c8402f');
+  ctx.restore(); grade4(ctx, 'cozy', t);
+} });
+
+// ===== 7. Evening: Tim sets his shoe on the sill of the wide-open window, carrot in, and nods =====
+SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[8] - B[7], 540, 1300, 3, 8);
+  room2(ctx, t);
+  const open = easeOut(clamp((t - wd(85) + .2) / .5));
+  bigWindow(ctx, 540, 1150, 520, 560, open, 'dusk', t);
+  const placed = t > wd(82) - .1;
+  shoe(ctx, placed ? 540 : 700, placed ? 1150 : 1150 + 120, .7, { carrot: true });
+  drawGuy(ctx, { x: 820, y: 1560, s: 620, headTilt: t > wd(88) ? Math.sin((t - wd(88)) * 8) * .08 : 0, arms: placed ? { L: [-.125, -.375], R: [.125, -.375] } : { L: [-.3, -.62, -1], R: [.125, -.375] }, face: { eyes: 'happy', mouth: 'grin', turn: -.4 } });
+  label(ctx, 'net als in de legende', 540, 520, 50, clamp((t - wd(88)) / .25), '#fff', '#7a4a2a');
+  ctx.restore(); grade4(ctx, 'cozy', t);
+} });
+
+// ===== 8. Next morning, rain. Sanne's shoe is full of gold coins; Tim's shoe is heavy... rainwater pours out over his socks =====
+SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[9] - B[8], 540, 1300, 3, 9);
+  room2(ctx, t, true);
+  bigWindow(ctx, 720, 1100, 420, 480, 1, 'rain', t);
+  radiator(ctx, 230, 1500, .85); shoe(ctx, 230, 1500, .65, { col: '#d65a8a' });
+  for (let i = 0; i < 6; i++) coin(ctx, 190 + (i % 3) * 36, 1440 - Math.floor(i / 3) * 22, 22, i, t);
+  const pick = t > wd(95) - .1, tip = clamp((t - wd(98)) / .3), pour = clamp((t - wd(98) - .2) / 1.4);
+  const tx = 560, s = 620;
+  const hx = tx + .3 * s, hy = 1500 - (pick ? .62 : .5) * s + (pick && tip === 0 ? 30 : 0);
+  drawGuy(ctx, { x: tx, y: 1500, s, arms: pick ? { L: [-.125, -.375], R: [.3, -.62 + (tip === 0 ? .06 : 0), 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: t > wd(100) - .1 ? { eyes: 'half', mouth: 'flat', look: [0, 0] } : pick ? { eyes: 'wide', mouth: 'o', look: [1, -.2] } : { eyes: 'normal', mouth: 'smile', look: [1, -.4] } });
+  if (!pick) shoe(ctx, 720, 1100, .6, { carrot: true });
+  else { ctx.save(); ctx.translate(hx + 20, hy - 20); ctx.rotate(lerp(0, Math.PI * .85, tip)); shoe(ctx, 0, 0, .6, { carrot: tip < .5 }); ctx.restore();
+    if (tip > 0) { waterStream(ctx, hx - 10, hy + 10, tx + 40, 1500, Math.min(1, pour * 3) * (1 - clamp((pour - .85) / .15)), t); puddle(ctx, tx + 30, 1505, 40 + pour * 220); carrot(ctx, lerp(hx, tx + 160, clamp(pour * 1.5)), lerp(hy, 1490, clamp(pour * 1.5)) - Math.sin(clamp(pour * 1.5) * Math.PI) * 60, .5, 1.6 + Math.sin(t * 4) * .1); } }
+  ctx.restore(); grade5(ctx, 'grey');
+} });
