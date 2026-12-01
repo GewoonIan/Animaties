@@ -1,0 +1,122 @@
+{
+  "el_voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.35,
+  "lines": [
+    {
+      "scene": 0,
+      "say": "In het Engels heet de rekening precies delen going Dutch.",
+      "show": "In het Engels heet de rekening precies delen 'going Dutch'.",
+      "pause": 0.1
+    },
+    {
+      "scene": 0,
+      "say": "Naar ons dus.",
+      "show": "Naar ons dus.",
+      "pause": 0.15
+    },
+    {
+      "scene": 1,
+      "say": "Vrijdagavond.",
+      "show": "Vrijdagavond.",
+      "pause": 0.1
+    },
+    {
+      "scene": 1,
+      "say": "Tim en Sanne eten pizza.",
+      "show": "Tim en Sanne eten pizza.",
+      "pause": 0.1
+    },
+    {
+      "scene": 1,
+      "say": "De rekening: zevenenveertig tachtig.",
+      "show": "De rekening: zevenenveertig tachtig.",
+      "pause": 0.15
+    },
+    {
+      "scene": 2,
+      "say": "Tim betaalt zijn pizza, Sanne de hare.",
+      "show": "Tim betaalt zijn pizza, Sanne de hare.",
+      "pause": 0.1
+    },
+    {
+      "scene": 2,
+      "say": "Cola: door twee.",
+      "show": "Cola: door twee.",
+      "pause": 0.1
+    },
+    {
+      "scene": 2,
+      "say": "Tims extra knoflooksaus: per Tikkie.",
+      "show": "Tims extra knoflooksaus: per Tikkie.",
+      "pause": 0.15
+    },
+    {
+      "scene": 3,
+      "say": "Zelfde avond, ergens anders: één man betaalt voor de hele tafel.",
+      "show": "Zelfde avond, ergens anders: één man betaalt voor de hele tafel.",
+      "pause": 0.1
+    },
+    {
+      "scene": 3,
+      "say": "En niemand hoeft een Tikkie te betalen.",
+      "show": "En niemand hoeft een Tikkie te betalen.",
+      "pause": 0.15
+    },
+    {
+      "scene": 4,
+      "say": "Wacht.",
+      "show": "Wacht.",
+      "pause": 0.12
+    },
+    {
+      "scene": 4,
+      "say": "Waarom heet dit eigenlijk naar ons?",
+      "show": "Waarom heet dit eigenlijk naar ons?",
+      "pause": 0.15
+    },
+    {
+      "scene": 5,
+      "say": "Kijk, in de zeventiende eeuw vochten Engeland en Nederland drie oorlogen uit.",
+      "show": "Kijk, in de zeventiende eeuw vochten Engeland en Nederland drie oorlogen uit.",
+      "pause": 0.1
+    },
+    {
+      "scene": 6,
+      "say": "Daarna plakten de Engelsen Dutch op alles wat ze niks vonden.",
+      "show": "Daarna plakten de Engelsen 'Dutch' op alles wat ze niks vonden.",
+      "pause": 0.1
+    },
+    {
+      "scene": 7,
+      "say": "Zelfs dronken moed heet bij hen Dutch courage.",
+      "show": "Zelfs dronken moed heet bij hen 'Dutch courage'.",
+      "pause": 0.1
+    },
+    {
+      "scene": 7,
+      "say": "Going Dutch was dus gewoon een belediging.",
+      "show": "'Going Dutch' was dus gewoon een belediging.",
+      "pause": 0.15
+    },
+    {
+      "scene": 8,
+      "say": "Alleen vatten wij het op als compliment: in tweeduizendvijfentwintig stuurden we ruim honderdzeventig miljoen Tikkies.",
+      "show": "Alleen vatten wij het op als compliment: in 2025 stuurden we ruim 170 miljoen Tikkies.",
+      "pause": 0.12
+    },
+    {
+      "scene": 9,
+      "say": "Wist jij dat dit typisch Nederlands is?",
+      "show": "Wist jij dat dit typisch Nederlands is?",
+      "pause": 0.0
+    }
+  ]
+}
