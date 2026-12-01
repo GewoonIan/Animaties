@@ -1,8 +1,8 @@
 // ---------- shot list: "Waarom heet de rekening delen 'going Dutch'?" (Tim + Sanne; generic payment pings, no logos) ----------
 const SHOTS = [];
 window.LOOP = false;
-// the hook was replaced by a new 20-word opening; old word indices >= 13 shift by 7
-const OFF = 7, wn = i => WORDS[i].s;
+// the hook was replaced by a new 19-word opening; old word indices >= 13 shift by 6
+const OFF = 6, wn = i => WORDS[i].s;
 const wd = i => WORDS[i >= 13 ? i + OFF : i].s, we = i => WORDS[i >= 13 ? i + OFF : i].e;
 const H1 = wn(8) - .1; // end of the new punch line
 const B = [0, wd(13) - .1, wd(23) - .1, wd(38) - .1, wd(56) - .1, wd(63) - .1, wd(75) - .1, wd(86) - .1, wd(101) - .1, wd(116) - .1, VO_DUR + .5];
@@ -37,10 +37,10 @@ SHOTS.push({ start: H1, end: B[1], tr: 'whip', draw(ctx, lt, t) {
   const ck = clamp((lt - .3) / 1.6);
   receipt(ctx, 540, 760, .85, 0, ck >= 1 ? 1 : 0);
   if (ck < 1) scissors(ctx, 540, lerp(540, 980, ck), 260, Math.PI / 2, .12 + Math.abs(Math.sin(t * 14)) * .25);
-  label(ctx, 'going Dutch', 540, 300, 72, clamp((t - wn(18)) / .25), '#fff', '#c8202f');
+  label(ctx, 'going Dutch', 540, 300, 72, clamp((t - wn(12)) / .25), '#fff', '#c8202f');
   const laugh = Math.sin(t * 14) * .04;
   drawGuy(ctx, Object.assign({ x: 930, y: 1960, s: 980, headTilt: -.1 + laugh, arms: { L: [-.35, -.85, 1], R: [.125, -.375] }, face: { eyes: 'happy', mouth: 'open', turn: -.4 } }, BRIT));
-  speech(ctx, 820, 560, 'ha ha!', 52, clamp((t - wn(9)) / .2), 1);
+  speech(ctx, 820, 560, 'ha ha!', 52, clamp((t - wn(14)) / .2), 1);
   ctx.restore(); grade3(ctx, 'warm', t);
 } });
 
