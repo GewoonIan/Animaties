@@ -80,7 +80,11 @@ def gush(dur): n = int(dur * SR); t = T(n); return (lp(rng.standard_normal(n), 1
 def rainbed(dur): return bp(rng.standard_normal(int(dur * SR)), 1500, 7000) * .3
 place(sfx, env_in_out(crackle(B[4]), .05, .3), 0, .3)
 # 0 question mark plop
-place(sfx, whoosh(.2, False), 0, .4); place(sfx, thud(70, .3, 1.0), .15, .7); place(sfx, boing(260, .5), .2, .35)
+place(sfx, whoosh(.25, False), 0, .45); place(sfx, thud(60, .35, 1.0), .16, .9)
+place(sfx, whoosh(.3), wd(5) - .2, .35); place(sfx, thud(180, .1, .6), wd(5) + .15, .5); place(sfx, boing(300, .35), wd(5) + .17, .3)
+place(sfx, whoosh(.2, False), wd(6) - .2, .4); place(sfx, thud(80, .2, .9), wd(6) - .05, .6)
+for i in (6, 8, 11): place(sfx, boing(360 + i * 20, .3), wd(i), .25)
+place(sfx, thud(120, .15, .8), wd(7), .45)
 # 1 shoe set, singing notes
 place(sfx, thud(160, .1, .6), wd(17) - .2, .5)
 for k in np.arange(wd(19), B[2], .4): place(sfx, chime(1046 + 200 * np.sin(k * 5), .3), k, .15)

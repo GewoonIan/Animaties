@@ -7,15 +7,65 @@ const UP = -260;
 const talk = (t, i0, i1) => t > wd(i0) && t < we(i1) && Math.sin(t * 22) > 0;
 const moonTint = (ctx) => { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(170,190,240,.35)'; ctx.fillRect(0, 0, W, H); ctx.restore(); };
 
-// ===== 0. Hook: a shoe with a carrot by the radiator; a big question mark drops in =====
-SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
-  const hit = lt > .15 ? Math.max(0, 1 - (lt - .15) / .3) : 0;
-  ctx.save(); const [sx, sy] = shake(t, 18 * hit, 3); ctx.translate(sx, sy); ctx.translate(0, -420); cam(ctx, lt, 1.6, 1.7, B[1], 420, 1420, 2, 1);
-  room2(ctx, t); radiator(ctx, 420, 1500, 1.1); shoe(ctx, 420, 1500, 1.1, { carrot: true });
+// ===== 0. Hook: a giant shoe slams down on a comic sunburst, a carrot flies in; on "waarom" the shoe gets
+//            googly eyes, question marks pop around it and "WAAROM EIGENLIJK?" stamps in =====
+function sunburstBg(ctx, t, c1, c2, cx, cy, spin) {
+  ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * spin); ctx.fillStyle = c2;
+  for (let i = 0; i < 18; i++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 2400, i * TAU / 18, (i + .5) * TAU / 18); ctx.closePath(); ctx.fill(); }
   ctx.restore();
-  const qk = clamp(lt / .15); if (qk > 0) { ctx.save(); ctx.translate(540, lerp(-200, 420, easeIn(qk))); questionMark(ctx, 0, 0, 1.8, 1, t); ctx.restore(); }
-  label(ctx, 'SCHOEN ZETTEN?', 540, 180, 70, clamp((lt - .1) / .15), '#fff', '#d8443a');
-  grade4(ctx, 'cozy', t);
+  const g = ctx.createRadialGradient(cx, cy, 100, cx, cy, 1300); g.addColorStop(0, 'rgba(255,255,255,.25)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function googly(ctx, x, y, r, lx, ly, blink) {
+  ctx.save(); ctx.translate(x, y); circle(ctx, 0, 0, r); fillStroke(ctx, '#fff', r * .16);
+  if (blink) { line(ctx, -r * .6, 0, r * .6, 0, r * .18); } else { circle(ctx, lx * r * .4, ly * r * .4, r * .45); ctx.fillStyle = INK; ctx.fill(); circle(ctx, lx * r * .4 - r * .15, ly * r * .4 - r * .15, r * .13); ctx.fillStyle = '#fff'; ctx.fill(); }
+  ctx.restore();
+}
+SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
+  const tw = wd(6) - .05;                 // "Maar waarom" turn
+  const why = lt > tw;
+  const land = .16, hit = lt > land ? Math.max(0, 1 - (lt - land) / .35) : 0;
+  const cHit = lt > wd(5) + .15 ? Math.max(0, 1 - (lt - wd(5) - .15) / .25) : 0;
+  const wHit = why ? Math.max(0, 1 - (lt - tw) / .3) : 0;
+  const cx = 540, cy = 860;
+  ctx.save(); const [sx, sy] = shake(t, 26 * hit + 12 * cHit + 18 * wHit, 3); ctx.translate(sx, sy);
+  const z = why ? 1.0 + .1 * wHit + (lt - tw) * .02 : 1 + lt * .03;
+  ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
+  if (!why) sunburstBg(ctx, t, '#ffb02e', '#ffcf4a', cx, cy, .25); else sunburstBg(ctx, t, '#5a2fb0', '#7a4bd8', cx, cy, -.4);
+  // floor shadow
+  const fall = clamp(lt / land);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ellipse(ctx, cx, 1110, 330 * (.4 + .6 * fall), 40 * (.4 + .6 * fall)); ctx.fill();
+  // shoe drop with squash
+  const sq = hit > 0 ? Math.sin((1 - hit) * Math.PI * 2.5) * hit * .18 : 0;
+  const hop = why ? Math.abs(Math.sin((lt - tw) * 9)) * 30 * Math.max(0, 1 - (lt - tw) / 1.2) : 0;
+  const shY = lerp(560, 1100, easeIn(fall)) - hop;
+  ctx.save(); ctx.translate(cx + 20, shY); ctx.scale(1 + sq, 1 - sq);
+  ctx.rotate(why ? Math.sin((lt - tw) * 14) * .04 * Math.max(0, 1 - (lt - tw)) : 0);
+  const cIn = lt > wd(5) + .15;
+  shoe(ctx, 0, 0, 2.6, { carrot: cIn });
+  if (fall < 1) for (let i = -2; i <= 2; i++) line(ctx, i * 90, -340, i * 90, -560, 10, 'rgba(255,255,255,.75)');
+  if (why) { // googly eyes on the toe, looking around at the question marks
+    const ph = lt - tw, lk = ph < .5 ? [-.8, -.6] : ph < 1 ? [.8, -.6] : [0, -.9];
+    googly(ctx, 130, -118, 48, lk[0], lk[1], Math.abs(ph - 1.15) < .06); googly(ctx, 232, -102, 41, lk[0], lk[1], Math.abs(ph - 1.15) < .06);
+    for (let i = 0; i < 2; i++) { const dk = ((ph * 1.4 + i * .5) % 1); ctx.save(); ctx.globalAlpha = 1 - dk; ctx.translate(-150 - i * 60, -200 + dk * 120); ctx.beginPath(); ctx.moveTo(0, -24); ctx.quadraticCurveTo(16, 0, 0, 10); ctx.quadraticCurveTo(-16, 0, 0, -24); fillStroke(ctx, '#8fd3ff', 4); ctx.restore(); }
+  }
+  ctx.restore();
+  // landing dust
+  if (lt > land && lt < land + .6) { const k = (lt - land) / .6; ctx.save(); ctx.globalAlpha = 1 - k; for (const d of [-1, 1]) for (let i = 0; i < 3; i++) puff(ctx, cx + d * (260 + k * 180 + i * 50), 1100 - i * 25 - k * 40, 40 + i * 10, t, '#fff3d6', i + 3); ctx.restore(); }
+  if (lt > land && lt < land + .25) burst(ctx, cx, 1080, 200 * (1 - (lt - land) / .25) + 60, 12, 'rgba(255,255,255,.7)', 4, .7);
+  // carrot flies in on "Sinterklaas"
+  const cf = clamp((lt - (wd(5) - .2)) / .35);
+  if (cf > 0 && !cIn) { const x = lerp(1150, cx - 130, easeIn(cf)), y = lerp(300, 820, easeIn(cf)) - Math.sin(cf * Math.PI) * 220; drawCarrot(ctx, x, y, 2.2, lerp(-2.5, .2, cf)); for (let i = 1; i < 4; i++) line(ctx, x + i * 40, y - i * 15, x + i * 40 + 50, y - i * 18, 8, 'rgba(255,255,255,.7)'); }
+  if (cIn && cHit > 0) burst(ctx, cx - 120, 760, 90 * cHit + 30, 8, '#ffffff', 6, .5);
+  // question marks pop around the shoe, one per word
+  if (why) [[6, 200, 500, -.25, 1.3], [8, 880, 500, .25, 1.5], [11, 170, 860, -.15, 1.0]].forEach(([wi, x, y, r, s_]) => {
+    const k = clamp((lt - wd(wi) + .05) / .18); if (k <= 0) return;
+    ctx.save(); ctx.translate(x, y + Math.sin(t * 5 + x) * 12); ctx.rotate(r + Math.sin(t * 4 + x) * .08); questionMark(ctx, 0, 0, s_ * backOut(k), 1, t); ctx.restore();
+  });
+  ctx.restore();
+  // title
+  if (!why) label(ctx, 'SCHOEN ZETTEN', 540, 200, 78, 1, '#fff', '#d8443a');
+  else { const k = clamp((lt - wd(7)) / .14); if (k > 0) { ctx.save(); ctx.translate(540, 200); ctx.rotate(-.04); ctx.scale(lerp(2.2, 1, easeOut(k)), lerp(2.2, 1, easeOut(k))); ctx.globalAlpha = k; label(ctx, 'WAAROM EIGENLIJK?', 0, 0, 84, 1, '#fff', '#d8443a'); ctx.restore(); } }
 } });
 
 // ===== 1. 4 December: Sanne sets her shoe and sings =====
