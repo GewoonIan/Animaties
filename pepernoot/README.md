@@ -6,3 +6,5 @@ Ondertitels kleuren per spreker: wit = verteller, geel = Tim, roze = Sanne (`mai
 Licht: warm pakjesavond → sepia bakkerij → koel fabriekslicht → warm pakjesavond (`grade4()` in `web/env7.js`).
 
 Bronnen (aangeleverd): MAX Vandaag, AH, Onze Taal via Welingelichte Kringen.
+
+Twee versies: `pepernoot_3stemmen.mp4` (Liam/Eric/Sarah, `script_3voices.json`, audio in `audio/v3voices/`) en `pepernoot_liam.mp4` (alles Liam, `script_liam.json` = huidige `script.json`). Ondertitelkleuren per spreker blijven in beide.

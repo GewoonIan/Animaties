@@ -1,0 +1,132 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "cjVigY5qzO86Huf0OWal",
+    "sanne": "EXAVITQu4vr4xnSDxMaL"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "voice_settings": {
+    "tim": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.35,
+      "use_speaker_boost": true,
+      "speed": 1.1
+    },
+    "sanne": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.35,
+      "use_speaker_boost": true,
+      "speed": 1.1
+    }
+  },
+  "el_tempo": 1.25,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Wat jij pepernoten noemt, zijn geen pepernoten.",
+      "show": "Wat jij pepernoten noemt, zijn geen pepernoten.",
+      "pause": 0.2
+    },
+    {
+      "scene": 1,
+      "voice": "narrator",
+      "say": "Pakjesavond.",
+      "show": "Pakjesavond.",
+      "pause": 0.1
+    },
+    {
+      "scene": 1,
+      "voice": "tim",
+      "say": "Pepernoten! Beste uitvinding ooit.",
+      "show": "Pepernoten! Beste uitvinding ooit.",
+      "pause": 0.15
+    },
+    {
+      "scene": 2,
+      "voice": "narrator",
+      "say": "Sanne komt binnen met een zakje van de bakker.",
+      "show": "Sanne komt binnen met een zakje van de bakker.",
+      "pause": 0.1
+    },
+    {
+      "scene": 2,
+      "voice": "sanne",
+      "say": "Ik heb échte pepernoten.",
+      "show": "Ik heb échte pepernoten.",
+      "pause": 0.1
+    },
+    {
+      "scene": 2,
+      "voice": "tim",
+      "say": "Die heb ik al.",
+      "show": "Die heb ik al.",
+      "pause": 0.15
+    },
+    {
+      "scene": 3,
+      "voice": "narrator",
+      "say": "Hij pakt er een. Zacht. Hoekig. Anijs.",
+      "show": "Hij pakt er een. Zacht. Hoekig. Anijs.",
+      "pause": 0.1
+    },
+    {
+      "scene": 3,
+      "voice": "tim",
+      "say": "Dit is een kapotte taaitaai.",
+      "show": "Dit is een kapotte taaitaai.",
+      "pause": 0.15
+    },
+    {
+      "scene": 4,
+      "voice": "narrator",
+      "say": "Wacht. Wat heeft Tim dan al die jaren gegeten?",
+      "show": "Wacht. Wat heeft Tim dan al die jaren gegeten?",
+      "pause": 0.15
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Kijk, een echte pepernoot is zacht: roggemeel, honing en anijs. Eigenlijk een brokje peperkoek.",
+      "show": "Kijk, een echte pepernoot is zacht: roggemeel, honing en anijs. Eigenlijk een brokje peperkoek.",
+      "pause": 0.1
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "Die ronde harde koekjes zijn kruidnoten: mini-speculaasjes. De kruidnoot uit de fabriek won het, maar de naam pepernoot bleef hangen.",
+      "show": "Die ronde harde koekjes zijn kruidnoten: mini-speculaasjes. De kruidnoot uit de fabriek won het, maar de naam pepernoot bleef hangen.",
+      "pause": 0.1
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Net als iedereen die een Spa bestelt, wat er ook in het glas zit.",
+      "show": "Net als iedereen die 'een Spa' bestelt, wat er ook in het glas zit.",
+      "pause": 0.15
+    },
+    {
+      "scene": 8,
+      "voice": "narrator",
+      "say": "Tim draait zijn eigen zak om. Hij leest het etiket. Twee keer.",
+      "show": "Tim draait zijn eigen zak om. Hij leest het etiket. Twee keer.",
+      "pause": 0.2
+    },
+    {
+      "scene": 8,
+      "voice": "tim",
+      "say": "Ik zeg gewoon lekker pepernoten.",
+      "show": "Ik zeg gewoon lekker pepernoten.",
+      "pause": 0.0
+    }
+  ]
+}

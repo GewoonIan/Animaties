@@ -98,3 +98,23 @@ function cafe(ctx, t) {
 // plain water bottle, no label
 function waterBottle(ctx, x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.beginPath(); ctx.moveTo(-14, -230); ctx.lineTo(14, -230); ctx.lineTo(14, -180); ctx.quadraticCurveTo(44, -150, 44, -100); ctx.lineTo(44, 0); ctx.quadraticCurveTo(0, 10, -44, 0); ctx.lineTo(-44, -100); ctx.quadraticCurveTo(-44, -150, -14, -180); ctx.closePath(); fillStroke(ctx, 'rgba(190,230,255,.75)', 6); rrect(ctx, -16, -246, 32, 20, 4); fillStroke(ctx, '#2f63c9', 4); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(-32, -120, 10, 100); ctx.restore(); }
 function cafeTable(ctx, x, y, w) { rrect(ctx, x - w / 2, y, w, 30, 8); fillStroke(ctx, '#8a5a3a', 6); line(ctx, x, y + 30, x, y + 300, 14); ellipse(ctx, x, y + 300, 80, 16); fillStroke(ctx, '#3d3a45', 5); }
+
+// a flat open hand (fingers spread) lying on something, e.g. covering a label
+function flatHand(ctx, x, y, s, rot = 0, col = '#ffffff') {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineJoin = 'round';
+  const fingers = [[-34, -62, 15, 40, -.18], [-12, -74, 15, 48, -.05], [12, -72, 15, 46, .06], [33, -60, 14, 38, .18]];
+  ctx.beginPath(); for (const [fx, fy, w, h, r] of fingers) { ctx.save(); ctx.translate(fx, fy); ctx.rotate(r); ctx.roundRect(-w / 2, -h / 2, w, h + 20, w / 2); ctx.restore(); }
+  ctx.save(); ctx.translate(-50, -6); ctx.rotate(-.9); ctx.roundRect(-8, -28, 16, 42, 8); ctx.restore();
+  ctx.roundRect(-46, -44, 92, 74, 26);
+  ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(-44, -42, 88, 70, 24); ctx.fillStyle = col; ctx.fill(); // hide inner seams
+  ctx.strokeStyle = 'rgba(34,28,34,.35)'; ctx.lineWidth = 3; for (const fx of [-23, 0, 22]) { ctx.beginPath(); ctx.moveTo(fx, -42); ctx.lineTo(fx, -30); ctx.stroke(); }
+  ctx.restore();
+}
+// a real pepernoot with a bite taken out of it (bite 0..1)
+function pepernootBitten(ctx, x, y, r, rot, bite) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  if (bite > 0) { ctx.beginPath(); ctx.rect(-3 * r, -3 * r, 6 * r, 6 * r); ctx.arc(-r * .95, -r * .05, r * .62 * clamp(bite * 1.5), 0, TAU, true); ctx.clip(); }
+  pepernoot(ctx, 0, 0, r, 0, 0);
+  ctx.restore();
+}

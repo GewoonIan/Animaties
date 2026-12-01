@@ -12,7 +12,7 @@ function timWithBag(t, s, o = {}) {
   drawGuy(ctx_(), sitFront(x, s, { arms: o.arms || { L: [-.16, -.42, 1], R: [.16, -.42, -1] }, face: o.face || { eyes: 'happy', mouth: 'grin', blush: true }, headTilt: o.tilt || 0 }));
   const lift = o.lift || 0, by = oy - .33 * s - lift * .35 * s, bx = x;
   bigBag(ctx_(), bx, by, s / 600 * .62, o.rot || 0, o.front != null ? o.front : true);
-  if (o.cover !== false) { const c = ctx_(); c.save(); c.lineCap = 'round'; c.beginPath(); c.moveTo(bx + .22 * s, by + .2 * s); c.lineTo(bx + .02 * s, by - .02 * s); c.lineWidth = .062 * s; c.strokeStyle = INK; c.stroke(); c.lineWidth = .038 * s; c.strokeStyle = GUY.jacket; c.stroke(); circle(c, bx + .02 * s, by - .02 * s, .05 * s); fillStroke(c, '#fff', .013 * s); c.restore(); }
+  if (o.cover !== false) { const c = ctx_(); c.save(); c.lineCap = 'round'; c.beginPath(); c.moveTo(bx + .24 * s, by + .22 * s); c.quadraticCurveTo(bx + .16 * s, by + .06 * s, bx + .06 * s, by + .02 * s); c.lineWidth = .062 * s; c.strokeStyle = INK; c.stroke(); c.lineWidth = .038 * s; c.strokeStyle = GUY.jacket; c.stroke(); c.restore(); flatHand(c, bx + .01 * s, by + .01 * s, s / 600 * 1.45, -.35); }
 }
 let _ctx = null; const ctx_ = () => _ctx;
 
@@ -58,8 +58,11 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
   const bite = t > wd(33) - .1, sour = t > wd(36) - .1;
   const st = bite ? Math.min(1, (t - wd(33) + .1) / .5) * (1 - clamp((t - wd(35)) / .4)) : 0;
   drawGuy(ctx, sitFront(400, 560, { arms: { L: [-.16, -.42, 1], R: bite ? [.06, -.78, 1] : [.3, -.55, 1] }, face: sour ? { eyes: 'squint', mouth: 'wavy', turn: .3 } : bite ? { eyes: 'closed', mouth: 'o', turn: .3 } : { eyes: 'normal', mouth: 'smile', turn: .3, look: [1, .3] } }));
-  const hx = 400 + (bite ? .06 : .3) * 560, hy = SEAT + .39 * 560 - (bite ? .78 : .55) * 560;
-  pepernoot(ctx, hx + (bite ? 10 : 0), hy - 30, 46, .3, st);
+  // the chunk: held up, bitten, then pulled away from the mouth with a stretchy strand (taaitaai)
+  const mx = 400 + .3 * .05 * 560, my = SEAT + .39 * 560 - .835 * 560 + .08 * 560; // mouth
+  const pull = st, early = t < wd(33) + .05, hx = bite ? (early ? mx + 40 : mx + 150 + pull * 70) : 400 + .3 * 560, hy = bite ? my - 6 - pull * 20 : SEAT + .39 * 560 - .55 * 560 - 30;
+  if (bite && pull > .05) { ctx.save(); ctx.lineCap = 'round'; const w = 22 * (1 - pull * .7); ctx.beginPath(); ctx.moveTo(mx + 6, my); ctx.quadraticCurveTo((mx + hx) / 2, my + 18 * pull, hx - 30, hy); ctx.lineWidth = w + 9; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = w; ctx.strokeStyle = '#c88a4a'; ctx.stroke(); ctx.restore(); }
+  pepernootBitten(ctx, hx, hy, 46, .3, bite ? 1 : 0);
   drawGuy(ctx, Object.assign({ x: 820, y: 1560, s: 560, arms: { L: [-.22, -.55, 1], R: [.125, -.375] }, prop: (c, k, p) => { if (k === 'L') paperBag(c, p[0], p[1] - .04, 1 / 560 * .8, .05, 1); }, face: sour ? { eyes: 'half', mouth: 'flat', turn: -.4 } : { eyes: 'happy', mouth: 'smile', turn: -.4 } }, SANNE));
   ctx.restore();
   label(ctx, 'zacht', 260, 380, 58, clamp((t - wd(33)) / .2), INK, '#ffe066');

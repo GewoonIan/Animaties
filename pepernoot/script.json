@@ -1,8 +1,8 @@
 {
   "voices": {
     "narrator": "TX3LPaxmHKxFdv7VOQHJ",
-    "tim": "cjVigY5qzO86Huf0OWal",
-    "sanne": "EXAVITQu4vr4xnSDxMaL"
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
   },
   "el_model": "eleven_multilingual_v2",
   "el_settings": {
@@ -12,22 +12,7 @@
     "use_speaker_boost": true,
     "speed": 1.15
   },
-  "voice_settings": {
-    "tim": {
-      "stability": 0.45,
-      "similarity_boost": 0.8,
-      "style": 0.35,
-      "use_speaker_boost": true,
-      "speed": 1.1
-    },
-    "sanne": {
-      "stability": 0.45,
-      "similarity_boost": 0.8,
-      "style": 0.35,
-      "use_speaker_boost": true,
-      "speed": 1.1
-    }
-  },
+  "voice_settings": {},
   "el_tempo": 1.25,
   "lines": [
     {
