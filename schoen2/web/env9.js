@@ -10,11 +10,21 @@ function radiator(ctx, x, y, s) {
 // side-view sneaker; o.carrot, o.coins
 function shoe(ctx, x, y, s, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  if (o.carrot) { ctx.save(); ctx.translate(-30, -70); ctx.rotate(-.5); ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(14, 0); ctx.lineTo(2, 120); ctx.closePath(); fillStroke(ctx, '#ff8a2a', 5); for (const a of [-.4, 0, .4]) { ctx.save(); ctx.rotate(a); ctx.beginPath(); ctx.ellipse(0, -28, 8, 26, 0, 0, TAU); fillStroke(ctx, '#4cc36b', 4); ctx.restore(); } ctx.restore(); }
   ctx.beginPath(); ctx.moveTo(-110, -70); ctx.quadraticCurveTo(-120, 0, -110, 0); ctx.lineTo(120, 0); ctx.quadraticCurveTo(140, -40, 60, -50); ctx.lineTo(10, -80); ctx.quadraticCurveTo(-50, -95, -110, -70); ctx.closePath(); fillStroke(ctx, o.col || '#2f63c9', 6);
   ellipse(ctx, -60, -76, 46, 12); ctx.fillStyle = '#1a1a22'; ctx.fill(); // opening
   rrect(ctx, -118, -12, 252, 20, 8); fillStroke(ctx, '#ffffff', 5);
   for (let i = 0; i < 3; i++) line(ctx, 0 + i * 18, -70 + i * 8, 30 + i * 18, -60 + i * 8, 4, '#fff');
+  if (o.carrot) { ctx.save(); ctx.beginPath(); ctx.rect(-200, -400, 400, 400 - 78); ctx.clip(); drawCarrot(ctx, -62, -128, 1, .18); ctx.restore(); }
+  ctx.restore();
+}
+// carrot with its top at (x,y), pointing down; leafy green top above
+function drawCarrot(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  const leaf = (a, l) => { ctx.save(); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(-5, 0); ctx.quadraticCurveTo(-16, -l * .55, 0, -l); ctx.quadraticCurveTo(16, -l * .55, 5, 0); ctx.closePath(); fillStroke(ctx, '#3fae5a', 4); line(ctx, 0, -4, 0, -l * .8, 3, '#2a8a44'); ctx.restore(); };
+  leaf(-.55, 62); leaf(.55, 62); leaf(-.2, 78); leaf(.2, 78);
+  ctx.beginPath(); ctx.moveTo(-24, 0); ctx.quadraticCurveTo(-26, -8, 0, -9); ctx.quadraticCurveTo(26, -8, 24, 0); ctx.quadraticCurveTo(20, 80, 2, 150); ctx.quadraticCurveTo(-2, 152, -4, 148); ctx.quadraticCurveTo(-20, 80, -24, 0); ctx.closePath(); fillStroke(ctx, '#ff8a1f', 5);
+  ctx.fillStyle = 'rgba(255,255,255,.3)'; ellipse(ctx, -11, 30, 5, 22); ctx.fill();
+  for (const [yy, ww] of [[26, 14], [52, 12], [80, 9], [106, 7]]) { ctx.beginPath(); ctx.moveTo(yy % 2 ? -ww : 4, yy); ctx.lineTo(yy % 2 ? 2 : ww, yy + 3); ctx.lineWidth = 3; ctx.strokeStyle = '#c85a10'; ctx.stroke(); }
   ctx.restore();
 }
 function boot(ctx, x, y, s, coins = 0, t = 0) {

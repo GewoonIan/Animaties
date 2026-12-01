@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(12) - .1, wd(21) - .1, wd(32) - .1, wd(34) - .1, wd(52) - .1, wd(66) - .1, wd(79) - .1, wd(93) - .1, VO_DUR + .15]
+B = [0, wd(12) - .1, wd(21) - .1, wd(39) - .1, wd(41) - .1, wd(59) - .1, wd(73) - .1, wd(86) - .1, wd(100) - .1, VO_DUR + .15]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -85,21 +85,21 @@ place(sfx, whoosh(.2, False), 0, .4); place(sfx, thud(70, .3, 1.0), .15, .7); pl
 place(sfx, thud(160, .1, .6), wd(17) - .2, .5)
 for k in np.arange(wd(19), B[2], .4): place(sfx, chime(1046 + 200 * np.sin(k * 5), .3), k, .15)
 # 2 bag thump, push, shrug
-place(sfx, thud(90, .25, 1.0), B[2] + .05, .6); place(sfx, chime(1760, .3), wd(21) + .2, .25); place(sfx, whoosh(.4), wd(24), .35); place(sfx, boing(240, .4), wd(30), .3)
+place(sfx, thud(90, .25, 1.0), wd(25), .6); place(sfx, chime(1760, .3), wd(21) + .2, .25); place(sfx, whoosh(.4), wd(31), .35); place(sfx, boing(240, .4), wd(37), .3)
 for i in (3, 6): place(sfx, whoosh(.36), B[i] - .22, .4)
 # 3 crickets of silence
 for k in np.arange(B[3] + .1, B[4], .25): place(sfx, chime(4200, .05) * .5, k, .15)
 # 4-5 night: fire, owl, plof plof plof
 place(sfx, env_in_out(crackle(B[6] - B[4]), .2, .2), B[4], .3); place(sfx, owl(), B[4] + .5, .35)
-for ts in (wd(58) - .2, wd(61) - .1, wd(65) - .1): place(sfx, whoosh(.3), ts, .3); place(sfx, thud(150, .15, .7), ts + .5, .55); place(sfx, jingle(), ts + .52, .35)
+for ts in (wd(65) - .2, wd(68) - .1, wd(72) - .1): place(sfx, whoosh(.3), ts, .3); place(sfx, thud(150, .15, .7), ts + .5, .55); place(sfx, jingle(), ts + .52, .35)
 # 6 kids
-place(sfx, sparkle_sfx(), wd(71), .3)
+place(sfx, sparkle_sfx(), wd(78), .3)
 # 7 window opens
-place(sfx, scribble(.3), wd(85) - .2, .4); place(sfx, thud(200, .1, .4), wd(82) - .1, .4)
+place(sfx, scribble(.3), wd(92) - .2, .4); place(sfx, thud(200, .1, .4), wd(89) - .1, .4)
 # 8 rain, heavy shoe, gush, drip
 place(sfx, env_in_out(rainbed(B[9] - B[8]), .2, .05), B[8], .5)
-place(sfx, jingle(), B[8] + .2, .3); place(sfx, thud(80, .3, .8), wd(95), .5)
-place(sfx, env_in_out(gush(1.4), .02, .2), wd(98) + .2, .8); place(sfx, bloop(400), wd(100) + .2, .4)
+place(sfx, jingle(), B[8] + .2, .3); place(sfx, thud(80, .3, .8), wd(102), .5)
+place(sfx, env_in_out(gush(1.4), .02, .2), wd(105) + .2, .8); place(sfx, bloop(400), wd(107) + .2, .4)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
