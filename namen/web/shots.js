@@ -81,11 +81,19 @@ SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
   drawGuy(ctx, stand(360, up1, { noZip: true, cols: { jacket: '#e24b4b', jacketDk: '#b83a3a', hair: '#7a5230', hairDk: '#5a3a20' } }));
   drawGuy(ctx, stand(520, up2, { longHair: true, noZip: true, cols: { jacket: '#b48cff', jacketDk: '#8a68d0', hair: '#c8903a', hairDk: '#8a6020' } }));
   // Tim: lips pressed together, shaking with suppressed laughter
-  const giggle = t > c1 + .3, shakeT = giggle ? Math.sin(t * 40) * .02 : 0;
-  drawGuy(ctx, seated(680, 520, { headTilt: shakeT, arms: giggle ? { L: [-.05, -.58, -1], R: [.08, -.42, 1] } : { L: [-.15, -.42, 1], R: [.15, -.42, -1] }, face: giggle ? { eyes: 'squint', mouth: 'wavy', blush: 1, look: [-1, 0] } : { eyes: 'normal', mouth: 'smile', look: [-1, 0] } }));
+  const giggle = t > c1 + .3, shakeT = giggle ? Math.sin(t * 38) * .025 : 0, bounce = giggle ? Math.abs(Math.sin(t * 19)) * -6 : 0;
+  const tim = seated(680, 520, { headTilt: shakeT, bob: bounce / 520, arms: giggle ? { L: [.02, -.775, -1], R: [.1, -.45, 1] } : { L: [-.15, -.42, 1], R: [.15, -.42, -1] }, face: giggle ? { eyes: 'happy', mouth: 'grin', blush: 1, look: [0, 0] } : { eyes: 'normal', mouth: 'smile', look: [-1, 0] } });
+  drawGuy(ctx, tim);
+  if (giggle) { // tears of laughter at the eye corners
+    const hx = 680, hy = tim.y - .835 * 520 + bounce;
+    // hand clamped over his mouth (drawn on top of the head)
+    ctx.save(); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(hx - 70, hy + 200); ctx.quadraticCurveTo(hx - 60, hy + 90, hx - 8, hy + 48); ctx.lineWidth = 44; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 32; ctx.strokeStyle = '#2f4f86'; ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.translate(hx + 4, hy + 40); ctx.rotate(-.15); ellipse(ctx, 0, 0, 36, 22); fillStroke(ctx, '#ffffff', 6); for (const fx of [-12, 2, 16]) line(ctx, fx, -16, fx + 2, -2, 3, 'rgba(0,0,0,.35)'); ctx.restore();
+    for (let i = 0; i < 2; i++) { const ph = (t * 1.6 + i * .5) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; text(ctx, 'pff', hx + 120 + i * 30, hy + 10 - ph * 60 - i * 40, 34, '#ffffff', INK, 6); ctx.restore(); }
+    for (const sd of [-1, 1]) { const ph = (t * 1.8 + (sd > 0 ? .5 : 0)) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; ctx.translate(hx + sd * 62, hy + 8 + ph * 40); ctx.beginPath(); ctx.moveTo(0, -12); ctx.quadraticCurveTo(9, 0, 0, 6); ctx.quadraticCurveTo(-9, 0, 0, -12); fillStroke(ctx, '#8fd3ff', 3); ctx.restore(); }
+  }
   drawGuy(ctx, seated(840, 520, { noZip: true, cols: { jacket: '#7a9a6a', jacketDk: '#5f7d52', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: { eyes: 'closed', mouth: 'flat' } }));
   drawGuy(ctx, seated(1000, 520, Object.assign({}, ZONDER, { arms: CROSS, face: { eyes: 'normal', mouth: 'flat' } })));
-  if (giggle) for (let i = 0; i < 2; i++) { const ph = (t * 1.6 + i * .5) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; text(ctx, 'pff', 680 + (i ? 90 : -90), 980 - ph * 60, 34, '#ffffff', INK, 6); ctx.restore(); }
   ctx.restore();
   if (t > c1 && t < c2) speech(ctx, 330, 380, 'Meneer Naaktgeboren?', 46, clamp((t - c1) / .15), -1);
   if (t > c2) speech(ctx, 330, 380, 'Mevrouw Vroegindewei?', 46, clamp((t - c2) / .15), -1);
