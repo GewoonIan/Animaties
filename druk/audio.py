@@ -57,13 +57,11 @@ def street(dur):
 def knock(): out = np.zeros(int(.6 * SR)); [place(out, thud(110, .12, 1.0), d) for d in (0, .17, .34)]; return out
 def tock(f=1800): t = T(int(.05 * SR)); return np.sin(2 * np.pi * f * t) * np.exp(-t * 90)
 def squeak(): t = T(int(.25 * SR)); return np.sin(2 * np.pi * np.cumsum(900 + 400 * np.sin(2 * np.pi * 6 * t)) / SR) * np.exp(-t * 6) * .3
-# 0 bars whoosh in, NL bump; then chaos: whooshing orbit + three DRUK! stamps
-place(sfx, whoosh(.3, False), 0, .4)
-for i in range(5): place(sfx, pop(500 + i * 80), i * .06 + .1, .15)
-place(sfx, boing(200, .4), wd(3) - .05, .4)
-place(sfx, thud(70, .3, 1.0), wd(9) - .12, .7)
-place(sfx, env_in_out(bp(rng.standard_normal(int((B[1] - wd(9)) * SR)), 400, 3000) * .25, .05, .1), wd(9) - .1, .5)
-for k in (13, 14, 15): place(sfx, thud(110, .25, 1.0), wd(k), .7); place(sfx, pop(260), wd(k), .35)
+# 0 hook: agenda drops (whoosh + thud + puff), stamp; "en toch": swap whoosh, blocks rain in, three DRUK! stamps
+place(sfx, whoosh(.2, False), 0, .4); place(sfx, thud(70, .35, 1.1), .14, .85); place(sfx, thud(110, .25, 1.0), wd(3) - .05, .5)
+place(sfx, whoosh(.3), wd(9) - .3, .5); place(sfx, thud(90, .2, .9), wd(9) - .15, .5)
+for j in range(16): place(sfx, thud(220 + 30 * (j % 4), .06, .4), wd(9) - .1 + j * .05, .22)
+for k in (13, 14, 15): place(sfx, thud(110, .25, 1.0), wd(k), .7); place(sfx, pop(260), wd(k), .3)
 # 1 tiles click in, work stamps, VRIJ sparkle + cheer confetti
 for i in range(5): place(sfx, tick(), B[1] + i * .07 + .2, .5)
 for i in range(4): place(sfx, thud(200, .08, .5), wd(18) + i * .1, .4)

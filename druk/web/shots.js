@@ -49,43 +49,52 @@ function whiteboard(ctx, x, y, s, k, t) {
   ctx.restore();
 }
 
-// ===== 0. Hook: EU hours race (NL shortest, Tim chilling on it)... smash cut: "druk, druk, druk" stamps around a frazzled Tim =====
+// ===== 0. Hook (schoen-zetten recipe): a googly-eyed AGENDA slams down, lounges relaxed (least hours in the EU)...
+//            "en toch": blocks rain in until it's stuffed, eyes wide, sweating — DRUK! DRUK! DRUK! stamps squash it =====
+function googlyEye(ctx, x, y, r, lx, ly, lid = 0) { circle(ctx, x, y, r); fillStroke(ctx, '#fff', r * .16); circle(ctx, x + lx * r * .4, y + ly * r * .4, r * .45); ctx.fillStyle = INK; ctx.fill(); circle(ctx, x + lx * r * .4 - r * .15, y + ly * r * .4 - r * .15, r * .13); ctx.fillStyle = '#fff'; ctx.fill(); if (lid > 0) { ctx.save(); circle(ctx, x, y, r); ctx.clip(); ctx.fillStyle = '#d8443a'; ctx.fillRect(x - r, y - r, r * 2, r * 2 * lid); ctx.restore(); line(ctx, x - r * .95, y - r + r * 2 * lid, x + r * .95, y - r + r * 2 * lid, r * .16); circle(ctx, x, y, r); ctx.lineWidth = r * .16; ctx.strokeStyle = INK; ctx.stroke(); } }
+function agendaGuy(ctx, x, y, s, t, o) {
+  // o: fill 0..1 (how full the week is), mood 'chill'|'panic', squash, arms
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (1 + (o.squash || 0)), s * (1 - (o.squash || 0)));
+  const panic = o.mood === 'panic';
+  // legs
+  for (const sd of [-1, 1]) { const kick = panic ? Math.sin(t * 30 + sd) * 10 : 0; line(ctx, sd * 90, 0, sd * 110 + kick, 120, 14); ellipse(ctx, sd * 125 + kick, 128, 36, 16); fillStroke(ctx, '#2a2530', 6); }
+  // arms
+  const arms = panic ? [[-330, -500 + Math.sin(t * 25) * 30], [330, -500 + Math.cos(t * 25) * 30]] : [[-300, -120], [300, -380]];
+  arms.forEach(([ax, ay], i) => { const sx = i ? 250 : -250, sy = -300; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo((sx + ax) / 2, (sy + ay) / 2 - 40, ax, ay); ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.stroke(); circle(ctx, ax, ay, 26); fillStroke(ctx, '#ffffff', 6); });
+  if (!panic) { ctx.save(); ctx.translate(300, -380); line(ctx, 0, 0, 0, -130, 6, '#8a8f99'); rrect(ctx, 0, -130, 110, 72, 4); ctx.save(); ctx.clip(); ['#ae1c28', '#ffffff', '#21468b'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, -130 + i * 24, 110, 25); }); ctx.restore(); rrect(ctx, 0, -130, 110, 72, 4); fillStroke(ctx, null, 5); ctx.restore(); }
+  // the book
+  rrect(ctx, -260, -620, 520, 620, 30); fillStroke(ctx, '#d8443a', 10);
+  rrect(ctx, -225, -440, 450, 405, 14); fillStroke(ctx, '#fffaf0', 7);
+  for (let i = 0; i < 6; i++) { circle(ctx, -200 + i * 80, -440, 16); fillStroke(ctx, '#c9ced8', 5); }
+  const days = ['ma', 'di', 'wo', 'do', 'vr'];
+  days.forEach((d, i) => { const cx = -180 + i * 90; text(ctx, d, cx, -405, 28, '#6a7488', INK, 0); line(ctx, cx + 45, -420, cx + 45, -45, 3, 'rgba(0,0,0,.12)'); });
+  const cols = ['#ff7a59', '#7cc8f5', '#ffd84a', '#7cd67c', '#b48cff', '#ff9ac0'];
+  const total = 20, n = Math.round(total * (o.fill || 0));
+  for (let i = 0; i < n; i++) { const c = i % 5, r = Math.floor(i / 5); const k = o.fill >= 1 ? 1 : clamp((o.fill * total - i) * 1.5); const yy = -95 - r * 78 - (1 - easeIn(k)) * 400; rrect(ctx, -218 + c * 90, yy - 30, 76, 64, 8); ctx.fillStyle = cols[(i * 7) % 6]; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
+  // face on the cover
+  const lid = panic ? 0 : .45, look = panic ? [Math.sin(t * 12) * .6, -.3] : [.2, .2];
+  googlyEye(ctx, -90, -530, 54, ...look, lid); googlyEye(ctx, 90, -530, 54, ...look, lid);
+  if (panic) { ellipse(ctx, 0, -470, 34, 22); fillStroke(ctx, '#3a1a20', 6); } else { ctx.beginPath(); ctx.arc(0, -500, 44, .35, Math.PI - .35); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); }
+  if (panic) for (let i = 0; i < 3; i++) { const ph = (t * 1.8 + i / 3) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; ctx.translate(-260 + i * 260, -640 + ph * 80); ctx.beginPath(); ctx.moveTo(0, -26); ctx.quadraticCurveTo(18, 0, 0, 12); ctx.quadraticCurveTo(-18, 0, 0, -26); fillStroke(ctx, '#8fd3ff', 5); ctx.restore(); }
+  ctx.restore();
+}
 SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
-  const tD = wd(9) - .12;
-  if (t < tD) {
-    const nk = hitK(t, wd(3) - .05, .35);
-    ctx.save(); const [sx, sy] = shake(t, 14 * nk, 3); ctx.translate(sx, sy);
-    burstBg(ctx, t, '#2f63c9', '#4778e0', 540, 760, .25);
-    const rows = [['GR', ['#0d5eaf', '#ffffff', '#0d5eaf', '#ffffff', '#0d5eaf'], 39.8], ['PL', ['#ffffff', '#dc143c'], 39.5], ['EU', null, 36.1], ['DE', ['#111111', '#dd0000', '#ffce00'], 34.4], ['NL', ['#ae1c28', '#ffffff', '#21468b'], 32.2]];
-    rows.forEach(([c, cols, h], i) => {
-      const y = 430 + i * 150, nl = c === 'NL';
-      const g = .35 + .65 * easeOut(clamp((t - i * .06) / .5)), len = (150 + 560 * (h - 31) / 9) * g;
-      if (cols) flag(ctx, 150, y, 120, 80, cols); else euFlag(ctx, 150, y, 120, 80);
-      rrect(ctx, 240, y - 44, Math.max(10, len), 88, 16); fillStroke(ctx, nl ? '#ff9a2a' : '#ffffff', 7);
-      text(ctx, c, 240 + Math.max(10, len) - 50, y + 2, 40, nl ? '#fff' : INK, INK, nl ? 6 : 0);
-      if (nl) { // relaxed Tim lying back on the shortest bar
-        drawGuy(ctx, { x: 240 + len + 90, y: y + 44, s: 300, shadow: false, arms: { L: [-.12, -.95, 1], R: [.12, -.95, -1] }, face: { eyes: 'happy', mouth: 'smile', turn: -.2 } });
-        if (nk > 0) burst(ctx, 240 + len / 2, y, 120 * nk + 40, 10, '#ffe066', 3, .6);
-      }
-    });
-    ctx.restore();
-    label(ctx, 'MINSTE UREN VAN DE EU', 540, 210, 62, 1, '#fff', '#d8443a');
-    label(ctx, 'gem. uren werk per week', 540, 1180, 38, clamp(lt / .2), '#fff', '#2a3a6a');
-  } else {
-    const hk = Math.max(hitK(t, wd(13)), hitK(t, wd(14)), hitK(t, wd(15)));
-    ctx.save(); const [sx, sy] = shake(t, 24 * hk + 4, 4); ctx.translate(sx, sy);
-    const z = 1 + .05 * hk; ctx.translate(540, 760); ctx.scale(z, z); ctx.translate(-540, -760);
-    burstBg(ctx, t, '#e8443a', '#ff6a4a', 540, 760, .9);
-    // everything orbits around him, faster and faster
-    const sp = 2 + (t - tD) * 2.5;
-    for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + (t - tD) * sp; juggleItem(ctx, i, 540 + Math.cos(a) * 400, 760 + Math.sin(a) * 300, 1.5, a * 2); }
-    drawGuy(ctx, { x: 540, y: 760 + .835 * 820, s: 820, shadow: false, headTilt: Math.sin(t * 25) * .05, arms: { L: [-.3, -.85, 1], R: [.3, -.85, -1] }, face: { eyes: 'wide', mouth: 'o', mouthS: 1.4, look: [Math.sin(t * 9), -.3] } });
-    for (let i = 0; i < 3; i++) { const ph = (t * 1.6 + i / 3) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; ctx.translate(540 + (i - 1) * 150, 520 - ph * 80); ctx.beginPath(); ctx.moveTo(0, -24); ctx.quadraticCurveTo(16, 0, 0, 10); ctx.quadraticCurveTo(-16, 0, 0, -24); fillStroke(ctx, '#8fd3ff', 4); ctx.restore(); }
-    ctx.restore();
-    slam(ctx, 'DRUK!', 250, 330, 92, t, wd(13), '#2a2530', -.18);
-    slam(ctx, 'DRUK!', 830, 470, 92, t, wd(14), '#2a2530', .14);
-    slam(ctx, 'DRUK!', 540, 1100, 110, t, wd(15), '#2a2530', -.04);
-  }
+  const land = .14, toch = wd(9) - .15, stamps = [wd(13), wd(14), wd(15)];
+  const hk = hitK(t, land, .35), sk = Math.max(...stamps.map(x => hitK(t, x, .3))), tk = hitK(t, toch, .3);
+  ctx.save(); const [sx, sy] = shake(t, 22 * hk + 22 * sk + 12 * tk + (t > toch ? 3 : 0), 3); ctx.translate(sx, sy);
+  const z = 1 + lt * .04 + .05 * sk; ctx.translate(540, 820); ctx.scale(z, z); ctx.translate(-540, -820);
+  if (t < toch) burstBg(ctx, t, '#2f8acb', '#4aa0dc', 540, 700, .25); else burstBg(ctx, t, '#d8443a', '#ee5a48', 540, 700, .8);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ellipse(ctx, 540, 1100, 330 * (.4 + .6 * clamp(t / land)), 40); ctx.fill();
+  const fall = clamp(t / land), squashLand = hk > 0 ? Math.sin((1 - hk) * Math.PI * 2.5) * hk * .16 : 0;
+  const fill = t < toch ? .15 : Math.min(1, .15 + (t - toch) / .8);
+  agendaGuy(ctx, 540, lerp(680, 1080, easeIn(fall)), 1.12, t, { fill, mood: t < toch ? 'chill' : 'panic', squash: squashLand + sk * .18 });
+  if (t > land && t < land + .6) { const k = (t - land) / .6; ctx.save(); ctx.globalAlpha = 1 - k; for (const d of [-1, 1]) for (let i = 0; i < 3; i++) puff(ctx, 540 + d * (300 + k * 170 + i * 50), 1080 - i * 25 - k * 40, 40 + i * 10, t, '#ffffff', i + 3); ctx.restore(); }
+  if (fall < 1) for (let i = -2; i <= 2; i++) line(ctx, 540 + i * 120, lerp(680, 1080, easeIn(fall)) - 740, 540 + i * 120, lerp(680, 1080, easeIn(fall)) - 940, 10, 'rgba(255,255,255,.8)');
+  ctx.restore();
+  if (t < toch) slam(ctx, 'MINSTE UREN VAN DE EU', 540, 220, 64, t, wd(3) - .05, '#2a2530', -.04);
+  slam(ctx, 'DRUK!', 230, 420, 100, t, stamps[0], '#2a2530', -.18);
+  slam(ctx, 'DRUK!', 850, 560, 100, t, stamps[1], '#2a2530', .14);
+  slam(ctx, 'DRUK!', 540, 230, 120, t, stamps[2], '#2a2530', -.04);
 } });
 
 // ===== 1. Week tiles slam in: ma-do flip to WORK, vrijdag glows gold: VRIJ! Tim cheers =====
