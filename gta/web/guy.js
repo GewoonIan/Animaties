@@ -83,6 +83,9 @@ function guyRaw(ctx, o) {
     shadeShape(ctx, robe, 1, .14, .3, [-.19, -.66, .38, .62]);
     robe(); fillStroke(ctx, null, lw);
   }
+  // long hair hangs BEHIND the torso and arms (drawn first, with the same head tilt)
+  if (o.longHair) { const hr = .158, hx = 0, hy = -.835; ctx.save(); ctx.translate(hx, hy - .1); ctx.rotate(o.headTilt || 0); ctx.translate(-hx, -hy + .1);
+    ctx.beginPath(); ctx.moveTo(hx - hr * 1.08, hy - .02); ctx.quadraticCurveTo(hx - hr * 1.25, hy + hr * 1.1, hx - hr * .95, hy + hr * 1.55); ctx.lineTo(hx + hr * .95, hy + hr * 1.55); ctx.quadraticCurveTo(hx + hr * 1.25, hy + hr * 1.1, hx + hr * 1.08, hy - .02); ctx.arc(hx, hy - .02, hr * 1.08, 0, Math.PI, true); ctx.closePath(); fillStroke(ctx, C.hair, lw); ctx.restore(); }
   // torso (jacket)
   const tT = -.685, tB = -.375, wT = .1, wB = .115;
   const torso = () => { ctx.beginPath(); ctx.moveTo(-wT, tT + .03); ctx.quadraticCurveTo(-wT, tT, -wT + .04, tT); ctx.lineTo(wT - .04, tT); ctx.quadraticCurveTo(wT, tT, wT, tT + .03); ctx.lineTo(wB, tB - .015); ctx.quadraticCurveTo(wB, tB, wB - .02, tB); ctx.lineTo(-wB + .02, tB); ctx.quadraticCurveTo(-wB, tB, -wB, tB - .015); ctx.closePath(); };
@@ -111,7 +114,6 @@ function guyRaw(ctx, o) {
   // head
   const hr = .158, hx = 0, hy = -.835;
   ctx.save(); ctx.translate(hx, hy - .1); ctx.rotate(o.headTilt || 0); ctx.translate(-hx, -hy + .1);
-  if (o.longHair) { ctx.beginPath(); ctx.moveTo(hx - hr * 1.08, hy - .02); ctx.quadraticCurveTo(hx - hr * 1.25, hy + hr * 1.1, hx - hr * .95, hy + hr * 1.55); ctx.lineTo(hx + hr * .95, hy + hr * 1.55); ctx.quadraticCurveTo(hx + hr * 1.25, hy + hr * 1.1, hx + hr * 1.08, hy - .02); ctx.arc(hx, hy - .02, hr * 1.08, 0, Math.PI, true); ctx.closePath(); fillStroke(ctx, C.hair, lw); }
   circle(ctx, hx, hy, hr); ctx.fillStyle = C.head; ctx.fill();
   ctx.save(); circle(ctx, hx, hy, hr); ctx.clip(); ctx.beginPath(); ctx.arc(hx, hy, hr + .01, 0, TAU); ctx.arc(hx - .03, hy - .035, hr, 0, TAU, true); ctx.fillStyle = C.headSh; ctx.fill(); ctx.restore();
   if (o.face && o.face.blush) { ellipse(ctx, hx - .095, hy + .045, .03, .016); ellipse(ctx, hx + .095, hy + .045, .03, .016); ctx.fillStyle = 'rgba(240,120,120,.35)'; ctx.fill(); }
