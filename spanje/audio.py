@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(4) - .1, wd(12) - .1, wd(24) - .1, wd(31) - .1, wd(37) - .1, wd(41) - .1, wd(53) - .1, wd(61) - .1, wd(74) - .1, wd(87) - .1, VO_DUR + .2]
+B = [0, wd(4) - .1, wd(12) - .1, wd(24) - .1, wd(31) - .1, wd(37) - .1, wd(41) - .1, wd(53) - .1, wd(61) - .1, wd(74) - .1, wd(87) - .1, VO_DUR + .8]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -79,29 +79,40 @@ def horn(dur=.9, f=180):
     t = T(int(dur * SR)); x = sum(np.sin(2 * np.pi * f * k * t) / k for k in (1, 2, 3, 4))
     return lp(x, 1800) * np.minimum(1, t / .05) * np.minimum(1, (dur - t) / .15) * .35
 
-# 0 steamboat horn + whip to the market
-place(sfx, horn(.8), .05, .5); place(sfx, pop(600), .05, .3)
-for i in (1, 5, 7, 9): place(sfx, whoosh(.36), B[i] - .22, .4)
-place(sfx, env_in_out(murmur(B[2] - B[1]), .05, .1), B[1], .4)
-# 1-3 living room: crackle, singing notes, sun pop, thought cloud
-place(sfx, env_in_out(crackle(B[6] - B[2]), .05, .2), B[2], .3)
-for k in np.arange(B[2] + .1, B[3], .45): place(sfx, chime(1046 + 200 * np.sin(k * 5), .3), k, .15)
-place(sfx, sparkle_sfx(), wd(28), .4); place(sfx, pop(500), wd(31) - .1, .35)
-n = int(.5 * SR); place(sfx, np.sin(2 * np.pi * np.cumsum(700 - 500 * T(n)) / SR) * np.exp(-T(n) * 3) * .3, wd(34), .5)  # horse-ish whinny
-# 4 question
-place(sfx, boing(260, .4), wd(38), .35)
-# 5 paper rustle, 6 market + rolling oranges
-place(sfx, scribble(.5), B[6] + .1, .4)
-place(sfx, env_in_out(murmur(B[8] - B[7]), .05, .1), B[7], .4)
-for k in np.arange(B[7] + .4, B[8], .18): place(sfx, thud(260, .05, .4), k, .35)
-# 7 harbour + anchor splash
-place(sfx, env_in_out(bp(rng.standard_normal(int((B[9] - B[8]) * SR)), 200, 1200) * .3, .1, .1), B[8], .45); place(sfx, horn(.6, 160), B[8] + .2, .35)
-place(sfx, whoosh(.4, False), wd(73) - .1, .4); place(sfx, thud(60, .5, 1.2), wd(73) + .4, .6)
-# 8 calendar flips + door plate
-for k in np.arange(wd(80), wd(86), .2): place(sfx, scribble(.06), k, .4)
-place(sfx, chime(1568, .5), wd(86), .35)
-# 9 morning: mandarin in the shoe, turn, ding
-place(sfx, pop(700), wd(96) - .2, .4); place(sfx, scribble(.2), wd(100), .4); place(sfx, chime(1760, .6), wd(102), .3)
+# 0 hook: horn + waves + slam; 0b whoosh, oranges plop into the basket, list unroll, slam
+place(sfx, horn(.8), .02, .55); place(sfx, thud(80, .3, 1.0), .05, .6)
+place(sfx, env_in_out(bp(rng.standard_normal(int(B[1] * SR)), 200, 1500) * .35, .02, .1), 0, .5)
+for i in (1, 5, 6, 8, 9): place(sfx, whoosh(.36), B[i] - .22, .4)
+for i in range(4): place(sfx, pop(500 + i * 90), wd(6) + i * .2 + .45, .35)
+place(sfx, whoosh(.6, False), wd(9), .35); place(sfx, thud(110, .25, 1.0), wd(10), .6)
+# 1-3 living room: crackle, singing notes, map card pop, moving box, weather cards, comic panel slam
+place(sfx, env_in_out(crackle(B[5] - B[2]), .05, .2), B[2], .25)
+for k in np.arange(B[2] + .1, wd(18), .4): place(sfx, chime(1046 + 200 * np.sin(k * 5), .3), k, .15)
+place(sfx, pop(600), wd(21), .4)
+place(sfx, thud(150, .12, .6), wd(27) - .1, .45)
+place(sfx, env_in_out(rainbed(.9), .05, .2), wd(28), .3); place(sfx, pop(500), wd(28), .35); place(sfx, sparkle_sfx(), wd(30) - .05, .4)
+place(sfx, thud(110, .25, 1.0), wd(33) - .1, .5); place(sfx, thud(90, .25, 1.0), wd(34) - .15, .6); place(sfx, boing(260, .4), wd(36), .35)
+# 4 WACHT stamp, globe pop, question boings
+place(sfx, thud(80, .3, 1.0), wd(37), .8); place(sfx, pop(450), wd(38) - .1, .4)
+for wi in (39, 40): place(sfx, boing(240 + wi * 4, .35), wd(wi), .3)
+# 5 paper rustle, map pop, route scribble, pin pop
+place(sfx, scribble(.5), B[6] + .1, .4); place(sfx, pop(520), wd(48), .35)
+place(sfx, scribble(1.0), wd(50), .3); place(sfx, pop(700), wd(52), .4)
+# 6 brush strokes, stamp, oranges raining
+for k in np.arange(wd(55), wd(55) + .7, .12): place(sfx, scribble(.1), k, .4)
+place(sfx, thud(100, .25, 1.0), wd(59), .7); place(sfx, sparkle_sfx(), wd(59) + .05, .35)
+for k in np.arange(wd(59) + .2, B[8], .17): place(sfx, thud(260, .05, .4), k, .25)
+# 7 market murmur + stamp, then harbour + anchor splash + stamp
+place(sfx, env_in_out(murmur(wd(73) - B[8]), .05, .1), B[8], .35); place(sfx, thud(110, .2, .8), wd(65), .5)
+place(sfx, whoosh(.4, False), wd(73) - .35, .45); place(sfx, splat(1.2), wd(73) + .1, .6); place(sfx, thud(60, .5, 1.2), wd(73) + .1, .6); place(sfx, horn(.6, 160), wd(73) + .4, .3)
+# 8 stamp, calendar flips speeding up, door plate, stamp
+place(sfx, thud(130, .15, .7), wd(79), .45)
+for j in range(40):
+    u = j / 40; k = wd(83) + (wd(86) + .2 - wd(83)) * u ** .6
+    place(sfx, scribble(.05), k, .35)
+place(sfx, chime(1568, .5), wd(86), .35); place(sfx, thud(110, .2, .9), wd(84) - .1, .5)
+# 9 morning: sparkle in the shoe, stamp, turn, ding, final stamp
+place(sfx, sparkle_sfx(), wd(96) - .2, .4); place(sfx, thud(120, .15, .7), wd(97) - .05, .45); place(sfx, scribble(.2), wd(100), .4); place(sfx, chime(1760, .6), wd(100) + .4, .35); place(sfx, thud(110, .2, .8), wd(103), .5)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
