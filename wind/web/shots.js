@@ -2,7 +2,7 @@
 const SHOTS = [];
 window.LOOP = false;
 const wd = i => WORDS[i].s, we = i => WORDS[i].e;
-const B = [0, wd(8) - .1, wd(15) - .1, wd(23) - .1, wd(30) - .1, wd(34) - .1, wd(53) - .1, wd(68) - .1, wd(82) - .1, wd(87) - .1, VO_DUR + .8];
+const B = [0, wd(8) - .1, wd(15) - .1, wd(23) - .1, wd(30) - .1, wd(34) - .1, wd(54) - .1, wd(69) - .1, wd(83) - .1, wd(88) - .1, VO_DUR + .8];
 const UP = -260, ROAD = 1180;
 const hitK = (t, t0, d = .3) => t > t0 ? Math.max(0, 1 - (t - t0) / d) : 0;
 
@@ -209,7 +209,7 @@ SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
 
 // ===== 5. Story-style explanation: the rooster on a map points south-west... then a balance: HEADWIND (heavy block) vs TAILWIND (a feather) =====
 SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
-  const bal = wd(42) - .12;
+  const bal = wd(43) - .12;
   if (t < bal) {
     burstBg(ctx, t, '#5fa8d8', '#76b8e2', 540, 760, .1);
     const mk = clamp((t - B[5]) / .25);
@@ -217,15 +217,15 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
     ctx.beginPath(); [[-90, -170], [40, -190], [120, -150], [150, -40], [120, 80], [40, 150], [-60, 160], [-110, 90], [-80, 0], [-150, -60]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#ffd9a0', 5);
     text(ctx, 'NL', 30, 40, 48, '#d8443a', INK, 0); ctx.restore();
     // the rooster stands on the map, faces south-west and blows north-east
-    const blowing = t > wd(38);
+    const blowing = t > wd(39);
     windhaan(ctx, 330, 560, 1.1, t, { scaleX: -1, mood: blowing ? 'happy' : 'mean', pole: false });
-    if (t > wd(39)) { const ak = clamp((t - wd(39)) / .5); ctx.save(); ctx.translate(lerp(120, 430, easeOut(ak)), lerp(1300, 1000, easeOut(ak))); ctx.rotate(-Math.PI / 4); rrect(ctx, -200, -36, 200, 72, 12); fillStroke(ctx, '#3d7ad8', 7); ctx.beginPath(); ctx.moveTo(0, -76); ctx.lineTo(90, 0); ctx.lineTo(0, 76); ctx.closePath(); fillStroke(ctx, '#3d7ad8', 7); ctx.restore(); }
-    slam(ctx, 'MEESTAL ZUIDWEST', 540, 220, 70, t, wd(41) - .08, '#3d7ad8', -.04);
+    if (t > wd(40)) { const ak = clamp((t - wd(40)) / .5); ctx.save(); ctx.translate(lerp(120, 430, easeOut(ak)), lerp(1300, 1000, easeOut(ak))); ctx.rotate(-Math.PI / 4); rrect(ctx, -200, -36, 200, 72, 12); fillStroke(ctx, '#3d7ad8', 7); ctx.beginPath(); ctx.moveTo(0, -76); ctx.lineTo(90, 0); ctx.lineTo(0, 76); ctx.closePath(); fillStroke(ctx, '#3d7ad8', 7); ctx.restore(); }
+    slam(ctx, 'MEESTAL ZUIDWEST', 540, 220, 70, t, wd(42) - .08, '#3d7ad8', -.04);
     return;
   }
   // balance scale
   burstBg(ctx, t, '#1e3a7a', '#274a92', 540, 760, .12);
-  const hv = clamp((t - wd(43) + .05) / .3), ft = clamp((t - wd(49)) / .3), tilt = .32 * easeOut(hv);
+  const hv = clamp((t - wd(44) + .05) / .3), ft = clamp((t - wd(50)) / .3), tilt = .32 * easeOut(hv);
   ctx.save(); ctx.translate(540, 1150); line(ctx, 0, 0, 0, -560, 22, '#8a8f99'); rrect(ctx, -160, -10, 320, 40, 12); fillStroke(ctx, '#8a8f99', 7);
   ctx.save(); ctx.translate(0, -560); ctx.rotate(-tilt); line(ctx, -380, 0, 380, 0, 18, '#c9a868');
   for (const sd of [-1, 1]) { ctx.save(); ctx.translate(sd * 360, 0); ctx.rotate(tilt); line(ctx, -100, 160, 0, 0, 5); line(ctx, 100, 160, 0, 0, 5); ellipse(ctx, 0, 165, 130, 26); fillStroke(ctx, '#e8d8a8', 7);
@@ -233,23 +233,26 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
     if (sd > 0 && ft > 0) { ctx.save(); ctx.translate(0, lerp(-500, 130, ft) + Math.sin(t * 4) * 10 * (1 - ft)); ctx.rotate(.4 + Math.sin(t * 3) * .2 * (1 - ft)); ctx.beginPath(); ctx.moveTo(-70, 0); ctx.quadraticCurveTo(0, -40, 70, 0); ctx.quadraticCurveTo(0, 26, -70, 0); fillStroke(ctx, '#7cd67c', 6); line(ctx, -80, 4, 70, 0, 4); ctx.restore(); text(ctx, 'mee', 0, 230, 40, '#fff', INK, 7); }
     ctx.restore(); }
   ctx.restore(); circle(ctx, 0, -560, 26); fillStroke(ctx, '#ffd84a', 6); ctx.restore();
-  slam(ctx, 'REMT HARDER', 300, 300, 58, t, wd(44), '#d8443a', -.05);
-  slam(ctx, 'HELPT MINDER', 790, 300, 58, t, wd(51) - .05, '#2f8048', .05);
+  slam(ctx, 'REMT HARDER', 300, 300, 58, t, wd(45), '#d8443a', -.05);
+  slam(ctx, 'HELPT MINDER', 790, 300, 58, t, wd(52) - .05, '#2f8048', .05);
 } });
 
 // ===== 6. Wind as hard as you cycle (rooster vs Tim, equal arrows) -> a trip clock: 40 min + a red 8-minute wedge = +20% =====
 SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
-  const clk = wd(60) - .1;
+  const clk = wd(61) - .1;
   burstBg(ctx, t, '#1e3a7a', '#274a92', 540, 760, .12);
   if (t < clk) {
-    const k = clamp((t - B[6]) / .25);
-    ctx.save(); ctx.translate(0, -200); rider(ctx, 330, BY, .85, t, { eyes: 'normal', mouth: 'flat' }, { dir: 1, spd: 7 }); ctx.restore();
-    windhaan(ctx, 820, 760, 1.0, t, { scaleX: -1, mood: 'blow', blow: 1, pole: false });
-    for (const [x, d, c] of [[330, 1, '#ffffff'], [800, -1, '#ffffff']]) { const ak = clamp((t - wd(55)) / .3); if (ak > 0) { ctx.save(); ctx.translate(x + d * 130, 1050); ctx.scale(d * ak, 1); rrect(ctx, 0, -24, 150, 48, 10); fillStroke(ctx, c, 6); ctx.beginPath(); ctx.moveTo(150, -50); ctx.lineTo(210, 0); ctx.lineTo(150, 50); ctx.closePath(); fillStroke(ctx, c, 6); ctx.restore(); } }
-    slam(ctx, 'EVEN HARD', 540, 220, 80, t, wd(55) - .05, '#e8a020', -.04);
+    // clean "even hard": Tim (left) and the rooster (right), each with a 20 km/u sign, a big "=" between them
+    const k1 = clamp((t - B[6]) / .25), k2 = clamp((t - B[6] - .15) / .25), ke = clamp((t - wd(57) + .05) / .2);
+    ctx.save(); ctx.translate(0, -330); rider(ctx, 290, BY, .7, t, { eyes: 'normal', mouth: 'smile' }, { dir: 1, spd: 7 }); ctx.restore();
+    windhaan(ctx, 850, 700, .85, t, { scaleX: -1, mood: 'happy', pole: false });
+    const sign = (x, k, txt, col) => { if (k <= 0) return; ctx.save(); ctx.translate(x, 960); ctx.scale(backOut(k), backOut(k)); rrect(ctx, -170, -70, 340, 140, 22); fillStroke(ctx, '#ffffff', 8); text(ctx, txt, 0, -18, 34, '#6a7488', INK, 0); text(ctx, '20 km/u', 0, 30, 56, col, INK, 0); ctx.restore(); };
+    sign(270, k1, 'jij', '#2f63c9'); sign(810, k2, 'wind', '#d8443a');
+    if (ke > 0) { ctx.save(); ctx.translate(540, 960); ctx.scale(backOut(ke), backOut(ke)); text(ctx, '=', 0, 0, 170, '#ffe066', INK, 14); ctx.restore(); }
+    slam(ctx, 'EVEN HARD', 540, 220, 86, t, wd(57) - .05, '#e8a020', -.04);
     return;
   }
-  const c40 = easeOut(clamp((t - clk) / .6)), c8 = easeOut(clamp((t - wd(64)) / .4)), hk = hitK(t, wd(65), .35);
+  const c40 = easeOut(clamp((t - clk) / .6)), c8 = easeOut(clamp((t - wd(65)) / .4)), hk = hitK(t, wd(66), .35);
   ctx.save(); const [sx, sy] = shake(t, 12 * hk, 3); ctx.translate(540 + sx, 720 + sy); const r = 320;
   circle(ctx, 0, 0, r + 26); fillStroke(ctx, '#2a2530', 10); circle(ctx, 0, 0, r); fillStroke(ctx, '#ffffff', 6);
   const a0 = -Math.PI / 2, a40 = a0 + TAU * (40 / 60) * c40, a48 = a40 + TAU * (8 / 60) * c8;
@@ -258,7 +261,7 @@ SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
   for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; line(ctx, Math.cos(a) * r * .86, Math.sin(a) * r * .86, Math.cos(a) * r * .96, Math.sin(a) * r * .96, 8); }
   text(ctx, '40 min', -60, 80, 60, '#ffffff', INK, 9); if (c8 > .5) text(ctx, '+8', Math.cos((a40 + a48) / 2) * r * .62, Math.sin((a40 + a48) / 2) * r * .62, 56, '#ffffff', INK, 9);
   ctx.restore();
-  slam(ctx, '+20%', 540, 1150, 130, t, wd(65) - .05, '#e8443a', -.04);
+  slam(ctx, '+20%', 540, 1150, 130, t, wd(66) - .05, '#e8443a', -.04);
 } });
 
 // ===== 7. Tailwind: you move WITH the air — a bubble of air (and the leaves in it) travels along with Tim; he hardly feels a thing =====
@@ -266,14 +269,14 @@ SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
   const scroll = (t - B[7]) * 520;
   ctx.save(); cam(ctx, lt, 1.0, 1.05, B[8] - B[7], 540, 700, 3, 8);
   polder(ctx, t, scroll, ['#7fc0f0', '#dff0ff']); grassTufts(ctx, t, 0);
-  const show = clamp((t - wd(75) + .2) / .4);
+  const show = clamp((t - wd(76) + .2) / .4);
   if (show > 0) { ctx.save(); ctx.globalAlpha = .25 * show; ellipse(ctx, 560, 720, 440, 380); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore(); ctx.save(); ctx.globalAlpha = show; ctx.setLineDash([20, 16]); ellipse(ctx, 560, 720, 440, 380); ctx.lineWidth = 7; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore(); }
   for (let i = 0; i < 18; i++) { const a = i * 2.4, r = 120 + (i * 53) % 280; circle(ctx, 560 + Math.cos(a + t * .3) * r, 720 + Math.sin(a + t * .3) * r * .8, 7); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill(); }
   for (let i = 0; i < 3; i++) leaf(ctx, 380 + i * 170 + Math.sin(t * 1.5 + i) * 12, 470 + (i % 2) * 120, 1.2, Math.sin(t + i) * .5, i % 2 ? '#9ac84a' : '#e8a030');
   rider(ctx, 560, BY, BS, t, { eyes: 'happy', mouth: 'smile', look: [1, 0], turn: .6 }, { dir: 1, spd: 11 });
   ctx.restore();
-  slam(ctx, 'VOEL JE BIJNA NIET', 540, 200, 66, t, wd(71) - .05, '#3d7ad8', -.04);
-  if (show > 0) slam(ctx, 'JE FIETST MEE MET DE LUCHT', 540, 1150, 50, t, wd(75) - .1, '#2f8048', .03);
+  slam(ctx, 'VOEL JE BIJNA NIET', 540, 200, 66, t, wd(72) - .05, '#3d7ad8', -.04);
+  if (show > 0) slam(ctx, 'JE FIETST MEE MET DE LUCHT', 540, 1150, 50, t, wd(76) - .1, '#2f8048', .03);
   grade5(ctx, 'morning');
 } });
 
@@ -288,21 +291,21 @@ SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
   for (let i = 0; i < 6; i++) sparkle(ctx, 640 + Math.cos(t * 3 + i) * 330, 1200 + Math.sin(t * 4 + i * 2) * 150, 24, .5 + .5 * Math.sin(t * 6 + i));
   drawGuy(ctx, { x: 250, y: 1500, s: 600, arms: { L: [-.125, -.375], R: [.38, -.75, 1] }, face: { eyes: 'happy', mouth: 'grin', turn: .3 } });
   ctx.restore();
-  slam(ctx, 'DE OPLOSSING', 540, 220, 84, t, wd(85) - .05, '#2f8048', -.04);
+  slam(ctx, 'DE OPLOSSING', 540, 220, 84, t, wd(86) - .05, '#2f8048', -.04);
 } });
 
 // ===== 9. Punchline: on the tandem, Sanne in front takes all the wind; Tim relaxes behind her. "En terug?" "Dan ook." =====
 SHOTS.push({ start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
-  const scroll = (t - B[9]) * 200, q = t > wd(91) - .1, end = t > wd(93) - .1;
+  const scroll = (t - B[9]) * 200, q = t > wd(92) - .1, end = t > wd(94) - .1;
   ctx.save(); cam(ctx, lt, 1.0, 1.08, B[10] - B[9], 560, 700, 3, 10);
   polder(ctx, t, scroll, ['#9fc4e4', '#e6eef4']); grassTufts(ctx, t, -1.4);
   const bx = 560, crank = t * 4, kp = tandem(ctx, bx, BY, .95, crank * 2.2, crank);
-  seatRider(ctx, bx, BY, .95, kp.rear, { eyes: end ? 'happy' : 'half', mouth: sanTalk(t, 87, 90) || sanTalk(t, 93, 94) ? 'open' : 'smile', turn: end ? .2 : .7, look: end ? [0, 0] : [1, 0] }, {}, { arms: { L: [-.3, -.78, 1], R: [.3, -.78, -1] }, tilt: -.08 });
-  seatRider(ctx, bx, BY, .95, kp.front, { eyes: end ? 'half' : q ? 'normal' : 'squint', mouth: sanTalk(t, 91, 92) ? 'open' : end ? 'flat' : 'wavy', turn: q ? (end ? 0 : -.5) : .7, look: q ? (end ? [0, 0] : [-1, 0]) : [1, 0], browAng: q ? 0 : .35, browOne: end ? 1 : 0 }, SAN, { tilt: q ? 0 : .15 });
+  seatRider(ctx, bx, BY, .95, kp.rear, { eyes: end ? 'happy' : 'half', mouth: sanTalk(t, 88, 91) || sanTalk(t, 94, 95) ? 'open' : 'smile', turn: end ? .2 : .7, look: end ? [0, 0] : [1, 0] }, {}, { arms: { L: [-.3, -.78, 1], R: [.3, -.78, -1] }, tilt: -.08 });
+  seatRider(ctx, bx, BY, .95, kp.front, { eyes: end ? 'half' : q ? 'normal' : 'squint', mouth: sanTalk(t, 92, 93) ? 'open' : end ? 'flat' : 'wavy', turn: q ? (end ? 0 : -.5) : .7, look: q ? (end ? [0, 0] : [-1, 0]) : [1, 0], browAng: q ? 0 : .35, browOne: end ? 1 : 0 }, SAN, { tilt: q ? 0 : .15 });
   gust(ctx, t, 200, 1000, -1, 2.2, 9, .75);
   ctx.restore();
-  if (!q) slam(ctx, 'SANNE VOOROP', 540, 200, 74, t, wd(88) - .05, '#d65a8a', -.04);
-  else if (!end) slam(ctx, 'EN TERUG?', 540, 200, 74, t, wd(91) - .05, '#d65a8a', .04);
-  else slam(ctx, 'DAN OOK.', 540, 200, 80, t, wd(93) - .05, '#2a2530', -.04);
+  if (!q) slam(ctx, 'SANNE VOOROP', 540, 200, 74, t, wd(89) - .05, '#d65a8a', -.04);
+  else if (!end) slam(ctx, 'EN TERUG?', 540, 200, 74, t, wd(92) - .05, '#d65a8a', .04);
+  else slam(ctx, 'DAN OOK.', 540, 200, 80, t, wd(94) - .05, '#2a2530', -.04);
   grade5(ctx, 'morning');
 } });

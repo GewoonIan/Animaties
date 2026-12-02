@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(8) - .1, wd(15) - .1, wd(23) - .1, wd(30) - .1, wd(34) - .1, wd(53) - .1, wd(68) - .1, wd(82) - .1, wd(87) - .1, VO_DUR + .8]
+B = [0, wd(8) - .1, wd(15) - .1, wd(23) - .1, wd(30) - .1, wd(34) - .1, wd(54) - .1, wd(69) - .1, wd(83) - .1, wd(88) - .1, VO_DUR + .8]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -94,19 +94,19 @@ place(sfx, env_in_out(lp(rng.standard_normal(int((B[4] - B[3]) * SR)), 400) * .4
 # 4 deadpan: silence + a tiny tick
 place(sfx, tick(), B[4] + .3, .2)
 # 5 map pop + arrow whoosh + stamp; balance: heavy thud, feather swish, stamps
-place(sfx, pop(520), B[5] + .05, .35); place(sfx, whoosh(.5, False), wd(39), .35); place(sfx, thud(110, .2, .9), wd(41) - .08, .45)
-place(sfx, whoosh(.25, False), wd(43) - .1, .4); place(sfx, thud(70, .35, 1.2), wd(43) + .2, .8); place(sfx, thud(110, .15, .7), wd(44), .35)
-place(sfx, bp(rng.standard_normal(int(.4 * SR)), 2500, 7000) * np.sin(np.pi * T(int(.4 * SR)) / .4) * .3, wd(49), .3); place(sfx, thud(110, .15, .7), wd(51) - .05, .35)
+place(sfx, pop(520), B[5] + .05, .35); place(sfx, whoosh(.5, False), wd(40), .35); place(sfx, thud(110, .2, .9), wd(42) - .08, .45)
+place(sfx, whoosh(.25, False), wd(44) - .1, .4); place(sfx, thud(70, .35, 1.2), wd(44) + .2, .8); place(sfx, thud(110, .15, .7), wd(45), .35)
+place(sfx, bp(rng.standard_normal(int(.4 * SR)), 2500, 7000) * np.sin(np.pi * T(int(.4 * SR)) / .4) * .3, wd(50), .3); place(sfx, thud(110, .15, .7), wd(52) - .05, .35)
 # 6 EVEN HARD stamp, arrows pop; clock fills, red wedge, +20% stamp
-place(sfx, thud(110, .2, .9), wd(55) - .05, .45); place(sfx, pop(600), wd(55), .3)
-for j in range(8): place(sfx, tick(), wd(60) - .1 + j * .08, .3)
-place(sfx, thud(150, .12, .7), wd(64), .4); place(sfx, thud(100, .25, 1.0), wd(65) - .05, .6)
+place(sfx, thud(110, .2, .9), wd(56) - .05, .45); place(sfx, pop(600), wd(56), .3)
+for j in range(8): place(sfx, tick(), wd(61) - .1 + j * .08, .3)
+place(sfx, thud(150, .12, .7), wd(65), .4); place(sfx, thud(100, .25, 1.0), wd(66) - .05, .6)
 # 7 tailwind calm: stamp, soft swell, stamp
-place(sfx, thud(110, .2, .9), wd(71) - .05, .4); place(sfx, sparkle_sfx(), wd(75), .25); place(sfx, thud(110, .15, .7), wd(75) - .1, .35)
+place(sfx, thud(110, .2, .9), wd(72) - .05, .4); place(sfx, sparkle_sfx(), wd(76), .25); place(sfx, thud(110, .15, .7), wd(76) - .1, .35)
 # 8 the solution: sparkle + stamp
-place(sfx, sparkle_sfx(), B[8] + .1, .35); place(sfx, thud(110, .2, .9), wd(85) - .05, .45)
+place(sfx, sparkle_sfx(), B[8] + .1, .35); place(sfx, thud(110, .2, .9), wd(86) - .05, .45)
 # 9 tandem: bell, stamps, final sting
-place(sfx, chime(2637, .4) * .6, B[9] + .1, .3); place(sfx, thud(110, .2, .9), wd(88) - .05, .4); place(sfx, thud(110, .2, .9), wd(91) - .05, .4); place(sfx, thud(90, .25, 1.0), wd(93) - .05, .5); place(sfx, boing(200, .5), wd(94) + .1, .3)
+place(sfx, chime(2637, .4) * .6, B[9] + .1, .3); place(sfx, thud(110, .2, .9), wd(89) - .05, .4); place(sfx, thud(110, .2, .9), wd(92) - .05, .4); place(sfx, thud(90, .25, 1.0), wd(94) - .05, .5); place(sfx, boing(200, .5), wd(95) + .1, .3)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)

@@ -81,8 +81,8 @@
     {
       "scene": 5,
       "voice": "narrator",
-      "say": "Kijk, hier waait het meestal uit het zuidwesten. En tegenwind remt je harder af dan wind mee je helpt.",
-      "show": "Kijk, hier waait het meestal uit het zuidwesten. En tegenwind remt je harder af dan wind mee je helpt.",
+      "say": "Kijk, in Nederland waait het meestal uit het zuidwesten. En tegenwind remt je harder af dan wind mee je helpt.",
+      "show": "Kijk, in Nederland waait het meestal uit het zuidwesten. En tegenwind remt je harder af dan wind mee je helpt.",
       "pause": 0.25,
       "solo": true
     },
