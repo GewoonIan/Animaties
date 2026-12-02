@@ -1,16 +1,13 @@
-// ---------- shot list: "Waarom komt Sinterklaas uit Spanje?" (Tim + Sanne; one voice, speaker-coloured captions) ----------
+// ---------- shot list: "Waarom is de kaasschaaf eigenlijk niet Nederlands?" ----------
 const SHOTS = [];
 window.LOOP = false;
 const wd = i => WORDS[i].s, we = i => WORDS[i].e;
-const B = [0, wd(4) - .1, wd(12) - .1, wd(24) - .1, wd(31) - .1, wd(37) - .1, wd(41) - .1, wd(53) - .1, wd(61) - .1, wd(74) - .1, wd(87) - .1, VO_DUR + .8];
+const B = [0, wd(7) - .1, wd(19) - .1, wd(34) - .1, wd(48) - .1, wd(59) - .1, wd(70) - .1, wd(84) - .1, wd(98) - .1, VO_DUR + .25];
 const UP = -260;
-const SEAT = 1500 - 150 * .9;
-function sitFront(x, s, extra) { const oy = SEAT + .39 * s; return Object.assign({ x, y: oy, s, shadow: false, legs: { L: [-.1, (1500 - oy) / s, 1], R: [.1, (1500 - oy) / s, -1] } }, extra); }
-const talk = (t, i0, i1) => t > wd(i0) && t < we(i1) && Math.sin(t * 22) > 0;
-const sepiaWarm = (ctx, t) => grade3(ctx, 'sepia', t);
-
-// ---------- v2 helpers ----------
 const hitK = (t, t0, d = .3) => t > t0 ? Math.max(0, 1 - (t - t0) / d) : 0;
+const THOR = { beard: true, hat: 'cap', noZip: true, cols: { hair: '#c8903a', hairDk: '#9a6a2a', jacket: '#8a5a3a', jacketDk: '#6a4428' } };
+
+// ---------- helpers ----------
 function burstBg(ctx, t, c1, c2, cx, cy, spin) {
   ctx.fillStyle = c1; ctx.fillRect(-300, -300, W + 600, H + 600);
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * spin); ctx.fillStyle = c2;
@@ -22,187 +19,256 @@ function slam(ctx, str, x, y, size, t, t0, bg = '#d8443a', rot = -.06) {
   const k = clamp((t - t0) / .13); if (k <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const sc = lerp(2.3, 1, easeIn(k)); ctx.scale(sc, sc); ctx.globalAlpha = Math.min(1, k * 2); label(ctx, str, 0, 0, size, 1, '#fff', bg); ctx.restore();
 }
-function esFlag(ctx, x, y, w, h, t, wave = 1) { ctx.save(); ctx.translate(x, y); line(ctx, -w / 2, -h / 2, -w / 2, h * 1.6, 8, INK); ctx.beginPath(); for (let i = 0; i <= 10; i++) { const xx = -w / 2 + i * w / 10; ctx.lineTo(xx, -h / 2 + Math.sin(t * 8 + i * .7) * 6 * wave * i / 10); } for (let i = 10; i >= 0; i--) { const xx = -w / 2 + i * w / 10; ctx.lineTo(xx, h / 2 + Math.sin(t * 8 + i * .7) * 6 * wave * i / 10); } ctx.closePath(); ctx.save(); ctx.clip(); ctx.fillStyle = '#c8202f'; ctx.fillRect(-w, -h, w * 2, h * 2); ctx.fillStyle = '#ffc400'; ctx.fillRect(-w, -h / 4, w * 2, h / 2); ctx.restore(); fillStroke(ctx, null, 5); ctx.restore(); }
-function card(ctx, x, y, w, h, k, rot, fill, drawIn) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const sc = backOut(clamp(k)); ctx.scale(sc, sc); rrect(ctx, -w / 2, -h / 2, w, h, 22); fillStroke(ctx, fill, 8); drawIn(ctx); ctx.restore(); }
-function globe(ctx, x, y, r, t) { ctx.save(); ctx.translate(x, y); circle(ctx, 0, 0, r); fillStroke(ctx, '#5fb3f0', 9); ctx.save(); circle(ctx, 0, 0, r); ctx.clip(); const o = (t * 120) % (r * 4); ctx.fillStyle = '#5cc874'; for (const [bx, by, bw, bh] of [[-.5, -.4, .5, .35], [.3, -.1, .45, .55], [-.2, .35, .35, .3], [1.1, -.3, .4, .5]]) for (const k of [0, -4, 4]) { ellipse(ctx, bx * r + o + k * r, by * r, bw * r, bh * r, .3); ctx.fill(); } ctx.restore(); ctx.fillStyle = 'rgba(255,255,255,.3)'; ellipse(ctx, -r * .4, -r * .45, r * .25, r * .12, -.6); ctx.fill(); ctx.restore(); }
-function apple(ctx, x, y, r, col) { ctx.save(); ctx.translate(x, y); ctx.beginPath(); ctx.moveTo(0, -r * .7); ctx.bezierCurveTo(r * .9, -r * 1.2, r * 1.3, r * .2, r * .45, r * .95); ctx.quadraticCurveTo(0, r * .8, -r * .45, r * .95); ctx.bezierCurveTo(-r * 1.3, r * .2, -r * .9, -r * 1.2, 0, -r * .7); fillStroke(ctx, col, r * .08); line(ctx, 0, -r * .7, r * .08, -r * 1.05, r * .08, '#6a4a2a'); ctx.beginPath(); ctx.ellipse(r * .3, -r * 1.0, r * .25, r * .11, -.5, 0, TAU); fillStroke(ctx, '#4cc36b', r * .05); ctx.fillStyle = 'rgba(255,255,255,.35)'; ellipse(ctx, -r * .4, -r * .25, r * .14, r * .26, .3); ctx.fill(); ctx.restore(); }
-function mixHex(a, b, k) { const p = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)); const A = p(a), Bc = p(b); return '#' + A.map((v, i) => Math.round(lerp(v, Bc[i], k)).toString(16).padStart(2, '0')).join(''); }
+// Gouda block, 3/4 view: front face w x h, top depth d; `cut` 0..1 shaves the top away
+function cheese(ctx, x, y, w, h, d = 60, col = '#ffd23a') {
+  ctx.save(); ctx.translate(x, y);
+  ctx.beginPath(); ctx.moveTo(-w / 2, -h); ctx.lineTo(-w / 2 + d, -h - d * .6); ctx.lineTo(w / 2 + d, -h - d * .6); ctx.lineTo(w / 2, -h); ctx.closePath(); fillStroke(ctx, '#ffe27a', 6);
+  ctx.beginPath(); ctx.moveTo(w / 2, -h); ctx.lineTo(w / 2 + d, -h - d * .6); ctx.lineTo(w / 2 + d, -d * .6); ctx.lineTo(w / 2, 0); ctx.closePath(); fillStroke(ctx, '#e8b830', 6);
+  rrect(ctx, -w / 2, -h, w, h, 4); fillStroke(ctx, col, 6);
+  ctx.fillStyle = 'rgba(200,140,20,.35)'; for (const [u, v, r] of [[.25, .35, .06], [.7, .6, .05], [.45, .75, .04]]) { if (h > 60) { circle(ctx, -w / 2 + u * w, -h + v * h, r * Math.min(w, 300)); ctx.fill(); } }
+  line(ctx, -w / 2, -10, w / 2, -10, 8, '#e8b830');
+  ctx.restore();
+}
+// cheese slicer (top-ish view): handle + flat blade with a slot. s = scale, rot
+function kaasschaaf(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rrect(ctx, -22, 20, 44, 190, 20); fillStroke(ctx, '#8a5a3a', 7); line(ctx, -8, 60, -8, 180, 5, 'rgba(255,255,255,.25)');
+  rrect(ctx, -14, -10, 28, 40, 6); fillStroke(ctx, '#b8c0cc', 6);
+  ctx.beginPath(); ctx.moveTo(-70, -20); ctx.lineTo(70, -20); ctx.lineTo(80, -150); ctx.quadraticCurveTo(0, -175, -80, -150); ctx.closePath(); fillStroke(ctx, '#d6dce6', 7);
+  rrect(ctx, -52, -108, 104, 18, 9); fillStroke(ctx, '#3d4660', 4);
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(-60, -40); ctx.lineTo(-40, -40); ctx.lineTo(-50, -140); ctx.lineTo(-68, -140); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function cheeseSlice(ctx, x, y, w, rot = 0, curl = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.quadraticCurveTo(0, -curl * w * .4, w / 2, 0); ctx.lineTo(w / 2, 10); ctx.quadraticCurveTo(0, 10 - curl * w * .4, -w / 2, 10); ctx.closePath(); fillStroke(ctx, '#ffe27a', 5); ctx.restore(); }
+function flagNL(ctx, x, y, w, h) { flagStripes(ctx, x, y, w, h, ['#ae1c28', '#ffffff', '#21468b']); }
+function flagStripes(ctx, x, y, w, h, cols) { ctx.save(); ctx.translate(x, y); rrect(ctx, 0, 0, w, h, 4); ctx.save(); ctx.clip(); cols.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, i * h / cols.length, w, h / cols.length + 1); }); ctx.restore(); rrect(ctx, 0, 0, w, h, 4); fillStroke(ctx, null, 5); ctx.restore(); }
+function flagNO(ctx, x, y, w, h) { ctx.save(); ctx.translate(x, y); rrect(ctx, 0, 0, w, h, 4); ctx.save(); ctx.clip(); ctx.fillStyle = '#ba0c2f'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#fff'; ctx.fillRect(w * .28, 0, w * .2, h); ctx.fillRect(0, h * .38, w, h * .24); ctx.fillStyle = '#00205b'; ctx.fillRect(w * .32, 0, w * .12, h); ctx.fillRect(0, h * .44, w, h * .12); ctx.restore(); rrect(ctx, 0, 0, w, h, 4); fillStroke(ctx, null, 5); ctx.restore(); }
+function toothpickFlag(ctx, x, y, s, which, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); line(ctx, 0, 0, 0, -170, 7, '#e8c89a'); if (which === 'NO') flagNO(ctx, 0, -170, 120, 84); else flagNL(ctx, 0, -170, 120, 84); ctx.restore(); }
+function woodPlane(ctx, x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.beginPath(); ctx.moveTo(-150, 0); ctx.lineTo(150, 0); ctx.lineTo(140, -60); ctx.lineTo(-130, -60); ctx.closePath(); fillStroke(ctx, '#b8804a', 7); ctx.beginPath(); ctx.moveTo(-30, -60); ctx.lineTo(10, -130); ctx.lineTo(30, -60); ctx.closePath(); fillStroke(ctx, '#8a8f99', 6); circle(ctx, -100, -80, 26); fillStroke(ctx, '#8a5a3a', 6); ctx.beginPath(); ctx.moveTo(60, -60); ctx.quadraticCurveTo(110, -150, 140, -60); fillStroke(ctx, '#8a5a3a', 6); ctx.restore(); }
+function shaving(ctx, x, y, r, rot, col = '#f2d4a0') { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); for (let a = 0; a < 9; a += .25) { const rr = r * (1 - a / 12); ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr * .7); } ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 5; ctx.strokeStyle = col; ctx.stroke(); ctx.restore(); }
+function bulb(ctx, x, y, s, k, t) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const sc = backOut(clamp(k)) * s; ctx.scale(sc, sc); ctx.save(); ctx.globalAlpha = .5 + .3 * Math.sin(t * 10); for (let i = 0; i < 10; i++) { const a = i * TAU / 10; line(ctx, Math.cos(a) * 80, Math.sin(a) * 80 - 10, Math.cos(a) * 120, Math.sin(a) * 120 - 10, 8, '#fff3a0'); } ctx.restore(); circle(ctx, 0, -10, 55); fillStroke(ctx, '#ffe066', 7); rrect(ctx, -24, 40, 48, 36, 6); fillStroke(ctx, '#b8c0cc', 6); line(ctx, -14, 10, 0, -20, 5, '#e8a020'); line(ctx, 14, 10, 0, -20, 5, '#e8a020'); ctx.restore(); }
+function workshop(ctx, t) {
+  ctx.fillStyle = '#c89a62'; ctx.fillRect(-300, -300, W + 600, 2000);
+  for (let x = -300; x < W + 300; x += 110) line(ctx, x, -300, x, 1500, 5, 'rgba(90,50,20,.35)');
+  // window with snowy mountains
+  rrect(ctx, 620, 300, 380, 360, 10); fillStroke(ctx, '#bfe6ff', 9);
+  ctx.save(); rrect(ctx, 620, 300, 380, 360, 10); ctx.clip();
+  for (const [mx, mh] of [[660, 220], [800, 290], [950, 200]]) { ctx.beginPath(); ctx.moveTo(mx - 150, 660); ctx.lineTo(mx, 660 - mh); ctx.lineTo(mx + 150, 660); ctx.closePath(); fillStroke(ctx, '#8a9aaa', 5); ctx.beginPath(); ctx.moveTo(mx - 50, 660 - mh * .67); ctx.lineTo(mx, 660 - mh); ctx.lineTo(mx + 50, 660 - mh * .67); ctx.closePath(); fillStroke(ctx, '#ffffff', 4); }
+  for (let i = 0; i < 14; i++) { const ph = (t * .2 + i * .13) % 1; circle(ctx, 640 + (i * 97) % 360, 300 + ph * 360, 5); ctx.fillStyle = '#fff'; ctx.fill(); }
+  ctx.restore(); line(ctx, 810, 300, 810, 660, 7); line(ctx, 620, 480, 1000, 480, 7);
+  // tools on the wall
+  for (let i = 0; i < 4; i++) { line(ctx, 120 + i * 90, 380, 120 + i * 90, 560, 10, '#6a4428'); rrect(ctx, 100 + i * 90, 340, 40, 50, 6); fillStroke(ctx, '#8a8f99', 5); }
+  ctx.fillStyle = '#8a6a4a'; ctx.fillRect(-300, 1500, W + 600, 900); line(ctx, -300, 1500, W + 300, 1500, 7);
+}
+function bench(ctx, x, y, w) { rrect(ctx, x - w / 2, y - 30, w, 40, 6); fillStroke(ctx, '#a8784a', 7); line(ctx, x - w / 2 + 40, y + 10, x - w / 2 + 40, 1500, 16); line(ctx, x + w / 2 - 40, y + 10, x + w / 2 - 40, 1500, 16); }
+function morningKitchen(ctx, t) {
+  ctx.fillStyle = '#f4e8cc'; ctx.fillRect(-300, -300, W + 600, 2400);
+  rrect(ctx, 640, 330, 320, 360, 12); fillStroke(ctx, '#bfe6ff', 9); line(ctx, 800, 330, 800, 690, 7); line(ctx, 640, 510, 960, 510, 7);
+  const g = ctx.createRadialGradient(800, 510, 30, 800, 510, 800); g.addColorStop(0, 'rgba(255,240,180,.6)'); g.addColorStop(1, 'rgba(255,240,180,0)'); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, 2400);
+  ctx.fillStyle = '#c9a878'; ctx.fillRect(-300, 1500, W + 600, 900); line(ctx, -300, 1500, W + 300, 1500, 7);
+}
+function table(ctx, x, y, w) { rrect(ctx, x - w / 2, y - 24, w, 36, 8); fillStroke(ctx, '#c98b4a', 7); line(ctx, x - w / 2 + 40, y + 12, x - w / 2 + 40, 1500, 14); line(ctx, x + w / 2 - 40, y + 12, x + w / 2 - 40, 1500, 14); }
 
-// ===== 0a. Hook: the steamboat ploughs straight at the camera through big waves (Spanish flag): UIT SPANJE? =====
+// ===== 0. Hook: a cheese slicer SLAMS onto a Gouda with a Dutch flag... it rips the flag off: a Norwegian flag underneath =====
 SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
-  const hk = hitK(t, .05, .35);
-  ctx.save(); const [sx, sy] = shake(t, 10 * hk + 3, 2); ctx.translate(sx, sy);
-  burstBg(ctx, t, '#e8443a', '#ffb02e', 540, 820, .35);
-  const s = lerp(.95, 1.35, easeOut(clamp(lt / 1.4))), by = 1060 + Math.sin(t * 5) * 10;
-  ctx.save(); ctx.translate(540, by); ctx.rotate(Math.sin(t * 4) * .03); steamboat(ctx, 0, 0, s, t, { dir: -1 }); nicolaasSil(ctx, -70 * s, -150 * s, .32 * s, 0); esFlag(ctx, 210 * s, -330 * s, 130, 80, t); ctx.restore();
-  // waves + spray
-  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-50, 1120 + i * 60); for (let x = -50; x <= W + 50; x += 30) ctx.lineTo(x, 1120 + i * 60 + Math.sin(x * .02 + t * (5 + i) + i) * 18); ctx.lineTo(W + 50, H); ctx.lineTo(-50, H); ctx.closePath(); fillStroke(ctx, ['#4a9ae0', '#3a84cc', '#2a6aa8'][i], 6); }
-  for (let i = 0; i < 10; i++) { const ph = (t * 1.6 + i / 10) % 1, side = i % 2 ? 1 : -1; circle(ctx, 540 + side * (200 + ph * 300) * s, 1110 - Math.sin(ph * Math.PI) * 160, 14 * (1 - ph) + 4); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill(); }
+  const land = .14, hk = hitK(t, land, .35), rip = wd(3) + .05, rk = clamp((t - rip) / .3), rh = hitK(t, rip + .1, .3);
+  ctx.save(); const [sx, sy] = shake(t, 22 * hk + 10 * rh, 3); ctx.translate(sx, sy);
+  const z = 1 + lt * .06 + .05 * hk; ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900);
+  burstBg(ctx, t, t > rip + .1 ? '#ba0c2f' : '#21468b', t > rip + .1 ? '#d62a48' : '#2f5aa8', 540, 800, .3);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ellipse(ctx, 560, 1170, 380, 40); ctx.fill();
+  cheese(ctx, 520, 1160, 560, 330, 90);
+  // flags on a toothpick: Norwegian underneath, Dutch on top until ripped away
+  toothpickFlag(ctx, 380, 840, 1.0, 'NO');
+  if (rk < 1) { if (t < rip) toothpickFlag(ctx, 380, 840, 1.0, 'NL'); else { ctx.save(); ctx.translate(lerp(380, 1150, easeIn(rk)), 670 - Math.sin(rk * Math.PI) * 220); ctx.rotate(rk * 6); flagNL(ctx, -60, -42, 120, 84); ctx.restore(); } }
+  // the slicer: slams down, then rips sideways across the top
+  const fall = clamp(t / land);
+  let kx = 640, ky = lerp(250, 820, easeIn(fall)), kr = -.35;
+  if (t > rip - .1) { const u = clamp((t - rip + .1) / .35); kx = lerp(640, 160, ease(u)); ky = 820 - Math.sin(u * Math.PI) * 30; kr = lerp(-.35, -1.4, u); if (u > 0 && u < 1) cheeseSlice(ctx, kx + 60, 820, 260 * u, -.05, .4 * u); }
+  if (fall < 1) for (let i = -2; i <= 2; i++) line(ctx, kx + i * 60, ky - 260, kx + i * 60, ky - 460, 9, 'rgba(255,255,255,.8)');
+  kaasschaaf(ctx, kx, ky, 1.6, kr);
+  if (hk > 0) { burst(ctx, 640, 840, 200 * hk + 60, 12, '#ffe066', 4, .6); text(ctx, 'KLAP!', 820, 640, 110 * (.7 + .3 * hk), '#ffe066', INK, 12); }
+  if (rh > 0) text(ctx, 'RRRITS!', 300, 560, 90 * (.7 + .3 * rh), '#ffffff', INK, 12);
   ctx.restore();
-  slam(ctx, 'UIT SPANJE?', 540, 260, 96, t, 0, '#c8202f', -.05);
+  slam(ctx, 'NIET NEDERLANDS?!', 540, 230, 80, t, wd(5) - .05, '#2a2530', -.04);
 } });
 
-// ===== 0b. ...but he only went shopping there: the silhouette marches with a basket of oranges; a long shopping list unrolls =====
-SHOTS.push({ start: B[1], end: B[2], tr: 'whip', draw(ctx, lt, t) {
-  ctx.save(); burstBg(ctx, t, '#ffb02e', '#ffcf4a', 540, 900, -.3);
-  // shopping list unrolls on the right
-  const lk = easeOut(clamp((t - wd(9)) / .6));
-  if (lk > 0) { ctx.save(); ctx.translate(770, 330); ctx.rotate(.06); rrect(ctx, -170, 0, 340, 80 + 620 * lk, 10); fillStroke(ctx, '#fffaf0', 7); ctx.save(); ctx.beginPath(); ctx.rect(-170, 0, 340, 80 + 620 * lk); ctx.clip(); text(ctx, 'BOODSCHAPPEN', 0, 50, 36, '#c8202f', INK, 0); ['sinaasappels', 'sinaasappels', 'sinaasappels', 'mandarijnen', 'sinaasappels'].forEach((s_, i) => { ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = '700 34px Poppins, sans-serif'; ctx.fillStyle = INK; ctx.fillText('☐ ' + s_, -140, 130 + i * 110); ctx.restore(); }); ctx.restore(); ctx.restore(); }
-  // the silhouette marching left-to-right with a basket that fills up
-  const x = lerp(-60, 360, clamp(lt / 1.2)); silhouetteWalk(ctx, x, 1200, 1.15, t, clamp(lt / 1.6));
-  for (let i = 0; i < 4; i++) { const ph = clamp((t - wd(6) - i * .2) / .5); if (ph > 0 && ph < 1) orange(ctx, lerp(900, x + 100, ph), lerp(-50, 700, ph) - Math.sin(ph * Math.PI) * 150, 30, ph * 8); }
+// ===== 1. Morning: Tim at the breakfast table, slicer in one hand, sandwich in the other; offended, he points at it =====
+SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
+  const point = t > wd(12) - .1, typ = t > wd(16) - .1;
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[2] - B[1], 540, 1300, 3, 2);
+  morningKitchen(ctx, t); table(ctx, 540, 1330, 860); cheese(ctx, 850, 1306, 200, 120, 40); plate(ctx, 300, 1300, .8);
+  drawGuy(ctx, { x: 520, y: 1500, s: 640, arms: { L: [-.28, -.62, 1], R: point ? [.3, -.85, 1] : [.25, -.55, 1] }, headTilt: typ ? Math.sin(t * 10) * .04 : 0,
+    prop: (c, k, p) => { c.save(); c.translate(p[0], p[1]); c.scale(1 / 640, 1 / 640); if (k === 'R') kaasschaaf(c, 0, -10, .9, point ? -.2 : .3); if (k === 'L') breadSlice(c, -20, 20, .55, 'choc', 0); cheeseSlice(c, -20, -30, 120, 0, .05); c.restore(); },
+    face: { eyes: 'normal', mouth: typ ? 'open' : 'flat', look: [0, 0], browAng: .35, turn: 0 } });
+  // indignant puffs
+  for (let i = 0; i < 2; i++) { const ph = (t * 1.5 + i * .5) % 1; puff(ctx, 380 - ph * 60 + i * 280, 700 - ph * 80, 22 + ph * 14, t, '#ffffff', i + 2, (1 - ph) * .9); }
   ctx.restore();
-  slam(ctx, 'ALLEEN BOODSCHAPPEN?!', 540, 200, 60, t, wd(10), '#2a2530', -.04);
-  grade3(ctx, 'warm', t);
+  if (typ) { slam(ctx, 'TYPISCH NL!', 540, 250, 80, t, wd(16) - .05, '#21468b', -.05); flagNL(ctx, 880, 330, 120, 84); }
+  grade5(ctx, 'morning');
 } });
 
-// ===== 1. Tim sets his shoe and sings (notes everywhere); Sanne: "Hij was toch bisschop in Turkije?" — a map card with a pin pops up =====
+// ===== 2. VHS rewind -> 1925, a pin in Norway; a snowy workshop: carpenter Thor cuts thick crooked chunks with a knife =====
 SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
-  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[3] - B[2], 540, 1300, 3, 3);
-  room2(ctx, t); radiator(ctx, 200, 1500, .9);
-  const placed = t > wd(15) - .1; shoe(ctx, placed ? 220 : 380, placed ? 1500 : 1380, .8, { carrot: true });
-  const sing = t > wd(17) - .1 && t < wd(18) && Math.sin(t * 9) > 0;
-  drawGuy(ctx, { x: 420, y: 1500, s: 600, headTilt: Math.sin(t * 4) * .08, arms: placed ? { L: [-.2, -.75, 1], R: [.2, -.75, 1] } : { L: [-.15, -.25, -1], R: [.125, -.375] }, face: { eyes: 'happy', mouth: sing ? 'open' : 'o' } });
-  for (let i = 0; i < 5; i++) { const ph = ((t - B[2]) * .7 + i / 5) % 1; note(ctx, 420 + Math.sin(ph * 6 + i) * 120, lerp(1000, 560, ph), 1.1, Math.sin(t * 3 + i) * .2, ['#ffd84a', '#ff7a59', '#7cc8f5'][i % 3]); }
-  const q = t > wd(18) - .15;
-  drawGuy(ctx, Object.assign({ x: 830, y: 1500, s: 600, arms: q ? { L: [-.2, -.95, 1], R: [.125, -.375] } : { L: [-.06, -.62, -1], R: [.06, -.62, 1] }, prop: (c, k, p) => { if (!q && k === 'R') P.phone(c, p); }, face: q ? { eyes: 'normal', mouth: talk(t, 18, 23) ? 'open' : 'flat', turn: -.5, look: [-1, 0], browOne: 1 } : { eyes: 'half', mouth: 'flat', look: [0, 1] } }, SANNE));
+  const rew = .7, map = wd(23) - .15;
+  if (lt < rew) { // rewind blur over the breakfast scene
+    ctx.save(); ctx.translate(0, UP); morningKitchen(ctx, t); table(ctx, 540, 1330, 860); drawGuy(ctx, { x: 520 + Math.sin(lt * 40) * 20, y: 1500, s: 640, face: { eyes: 'wide', mouth: 'o' } }); ctx.restore();
+    grade3(ctx, 'sepia', t); vhs(ctx, t, '◀◀ 1925', 1.6);
+    return;
+  }
+  if (t < map) { // map card with a pin in Norway
+    burstBg(ctx, t, '#c89a5a', '#d8ae70', 540, 800, .15);
+    const k = clamp((lt - rew) / .25); ctx.save(); ctx.translate(540, 780); ctx.scale(backOut(k), backOut(k)); rrect(ctx, -380, -360, 760, 720, 22); fillStroke(ctx, '#8fd0f0', 9);
+    ctx.beginPath(); [[-60, -330], [120, -340], [200, -200], [120, -40], [40, 40], [-40, 60], [-90, 0], [-20, -120], [-90, -250]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 6);
+    ctx.beginPath(); [[-380, 200], [-200, 160], [-120, 230], [-160, 360], [-380, 360]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 6);
+    pin(ctx, 20, -60, 1.1, clamp((lt - rew - .2) / .3)); flagNO(ctx, 90, -200, 120, 84);
+    ctx.restore();
+    label(ctx, 'NOORWEGEN · 1925', 540, 230, 70, clamp((lt - rew) / .15), '#fff', '#ba0c2f');
+    grade3(ctx, 'sepia', t); return;
+  }
+  const cutT = [wd(27), wd(31), wd(32)];
+  ctx.save(); ctx.translate(0, UP); cam(ctx, t - map, 1.0, 1.06, B[3] - map, 540, 1300, 3, 3);
+  workshop(ctx, t); bench(ctx, 560, 1300, 760);
+  cheese(ctx, 700, 1270, 260, 150, 50);
+  // thick crooked chunks pile up
+  cutT.forEach((c0, i) => { const k = clamp((t - c0) / .35); if (k <= 0) return; ctx.save(); ctx.translate(lerp(560, 330 + i * 70, k), lerp(1150, 1250 - i * 10, easeIn(k))); ctx.rotate(lerp(0, [.5, -.6, .9][i], k)); ctx.beginPath(); ctx.moveTo(-50, -30); ctx.lineTo(55, -45); ctx.lineTo(40, 35); ctx.lineTo(-60, 25); ctx.closePath(); fillStroke(ctx, '#ffd23a', 6); ctx.restore(); });
+  const saw = cutT.some(c0 => t > c0 - .3 && t < c0 + .1);
+  drawGuy(ctx, Object.assign({ x: 430, y: 1500, s: 620, arms: { L: [.25, -.45, 1], R: [.3, -.5 + (saw ? Math.sin(t * 30) * .05 : 0), 1] }, prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0], p[1]); c.rotate(.3); rrect(c, -.015, -.02, .03, .07, .01); fillStroke(c, '#5a3a20', .008); c.beginPath(); c.moveTo(-.012, -.02); c.lineTo(.012, -.02); c.lineTo(.004, -.16); c.closePath(); fillStroke(c, '#d6dce6', .008); c.restore(); } },
+    face: { eyes: t > wd(31) ? 'squint' : 'normal', mouth: t > wd(31) ? 'wavy' : 'flat', look: [1, .8], browAng: t > wd(31) ? .35 : 0, turn: .3 } }, THOR));
   ctx.restore();
-  card(ctx, 760, 360, 420, 300, clamp((t - wd(21)) / .25), .06, '#f4e3bc', (c) => { c.save(); c.globalAlpha = .9; ellipse(c, -40, 30, 150, 70, -.1); c.fillStyle = '#d8b878'; c.fill(); ellipse(c, 120, -10, 60, 40, .4); c.fill(); c.restore(); pin(c, 30, 30, .9, 1); text(c, 'Turkije', 0, -100, 46, INK, INK, 0); text(c, 'bisschop van Myra', 0, 110, 28, '#7a4a2a', INK, 0); });
-  grade4(ctx, 'cozy', t);
+  label(ctx, 'Thor Bjørklund', 540, 230, 64, clamp((t - wd(24)) / .2), '#fff', '#8a5a3a');
+  if (t > wd(31)) slam(ctx, 'DIK & SCHEEF', 540, 360, 64, t, wd(31), '#2a2530', .04);
+  grade3(ctx, 'sepia', t);
 } });
 
-// ===== 2. Tim: "Dan is hij verhuisd. Voor het weer." — weather cards: NL rain vs. ES sun =====
+// ===== 3. He planes a board: thin curls float down... a light bulb: houtschaaf + kaas = kaasschaaf =====
 SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
-  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.04, 1.1, B[4] - B[3], 540, 1300, 3, 4);
-  room2(ctx, t); radiator(ctx, 200, 1500, .9); shoe(ctx, 220, 1500, .8, { carrot: true });
-  drawGuy(ctx, { x: 540, y: 1500, s: 640, arms: t > wd(28) - .1 ? { L: [-.3, -.55, -1], R: [.32, -.85, 1] } : { L: [-.3, -.55, -1], R: [.2, -.95, 1] }, face: { eyes: 'happy', mouth: talk(t, 24, 30) ? 'open' : 'grin', browOne: 1 } });
-  ctx.restore();
-  const vk = clamp((t - wd(27) + .1) / .25);
-  if (vk > 0 && t < wd(28) - .1) { ctx.save(); ctx.translate(540, 330); ctx.scale(backOut(vk), backOut(vk)); rrect(ctx, -170, -110, 340, 220, 14); fillStroke(ctx, '#c98b4a', 8); line(ctx, -170, -30, 170, -30, 5); text(ctx, 'VERHUISD', 0, 40, 50, '#fff', INK, 8); ctx.restore(); }
-  card(ctx, 290, 340, 400, 400, clamp((t - wd(28)) / .2), -.06, '#9aa6b8', (c) => { text(c, 'NL', 0, -150, 60, '#fff', INK, 9); c.beginPath(); for (const [cx, cy, r] of [[-70, 0, 55], [-10, -35, 70], [65, -5, 55], [0, 15, 60]]) { c.moveTo(cx + r, cy); c.arc(cx, cy, r, 0, TAU); } c.fillStyle = '#e6e9ef'; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke(); c.beginPath(); for (const [cx, cy, r] of [[-70, 0, 55], [-10, -35, 70], [65, -5, 55], [0, 15, 60]]) { c.moveTo(cx + r, cy); c.arc(cx, cy, r, 0, TAU); } c.fill(); for (let i = 0; i < 9; i++) { const ph = (t * 2 + i / 9) % 1; line(c, -110 + i * 28, 40 + ph * 120, -118 + i * 28, 70 + ph * 120, 6, '#5fa8e8'); } text(c, '7°', 0, 150, 52, '#fff', INK, 8); });
-  card(ctx, 790, 340, 400, 400, clamp((t - wd(30) + .05) / .2), .06, '#ffcf4a', (c) => { text(c, 'SPANJE', 0, -150, 56, '#fff', INK, 9); sunDisc(c, 0, 0, 95, t, true); text(c, '18°', 0, 150, 52, '#fff', INK, 8); });
-  grade4(ctx, 'cozy', t);
-} });
-
-// ===== 3. Sanne: "Op zijn leeftijd? Met een paard?" — a comic panel slams in: an old man pushes a horse into a moving van =====
-SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
-  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[5] - B[4], 540, 1300, 3, 5);
-  room2(ctx, t);
-  drawGuy(ctx, Object.assign({ x: 540, y: 1500, s: 680, arms: { L: [.08, -.5, -1], R: [-.08, -.5, 1] }, face: { eyes: 'half', mouth: talk(t, 31, 36) ? 'open' : 'flat', browOne: 1, turn: -.1 } }, SANNE));
-  ctx.restore();
-  const pk = clamp((t - wd(34) + .15) / .2), hk = hitK(t, wd(34) + .05, .3);
-  if (pk > 0) {
-    ctx.save(); const [sx, sy] = shake(t, 12 * hk, 3); ctx.translate(540 + sx, 470 + sy); ctx.rotate(-.04); const sc = lerp(1.8, 1, easeIn(pk)); ctx.scale(sc, sc);
-    rrect(ctx, -430, -300, 860, 560, 18); fillStroke(ctx, '#fff6e0', 10);
-    ctx.save(); ctx.beginPath(); ctx.rect(-430, -300, 860, 560); ctx.clip(); ctx.translate(0, 200);
-    movingVan(ctx, 180, 0, .8); const push = Math.sin(t * 7) * 12; horse(ctx, -10 + push, -10, .8, -.05);
-    drawGuy(ctx, { x: -280 + push, y: 40, s: 340, hair: 'grey', mustache: true, noZip: true, cols: { jacket: '#6a5a4a', jacketDk: '#55483b' }, lean: .28, arms: { L: [.2, -.55, 1], R: [.25, -.5, 1] }, face: { eyes: 'squint', mouth: 'wavy' } }); sweat(ctx, -230, -260, 18, 1);
-    ctx.restore(); ctx.restore();
-    questionMark(ctx, 900, 160, .8, clamp((t - wd(36)) / .25), t);
-  }
-  if (t < wd(34) + .2) slam(ctx, 'OP ZIJN LEEFTIJD?', 540, 300, 64, t, wd(33) - .1, '#d65a8a', -.04);
-  grade4(ctx, 'cozy', t);
-} });
-
-// ===== 4. "WACHT." — Tim stares at a spinning globe: waarom dan Spanje? =====
-SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
-  const hk = hitK(t, wd(37), .35);
-  ctx.save(); const [sx, sy] = shake(t, 20 * hk, 3); ctx.translate(sx, sy);
-  burstBg(ctx, t, '#5a2fb0', '#7a4bd8', 540, 800, -.3);
-  drawGuy(ctx, { x: 360, y: 820 + .835 * 880, s: 880, shadow: false, face: t > wd(38) - .1 ? { eyes: 'normal', mouth: 'flat', look: [1, -.4], browOne: 1, turn: .3 } : { eyes: 'wide', mouth: 'o', look: [0, 0] } });
-  const gk = clamp((t - wd(38) + .1) / .25); if (gk > 0) { ctx.save(); ctx.translate(820, 720); ctx.scale(backOut(gk), backOut(gk)); globe(ctx, 0, 0, 170, t); pin(ctx, -20, 20, 1.1, clamp((t - wd(40)) / .2)); ctx.restore(); }
-  [[39, 200, 420, 1.0], [40, 900, 420, 1.2]].forEach(([wi, x, y, s]) => questionMark(ctx, x, y, s, clamp((t - wd(wi)) / .25), t + x));
-  ctx.restore();
-  slam(ctx, 'WACHT.', 540, 230, 100, t, wd(37), '#2a2530', -.04);
-} });
-
-// ===== 5. The old song (1810) on parchment; a dotted route Amsterdam -> Spanje with a little boat sailing along =====
-SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
-  ctx.save(); cam(ctx, lt, 1.0, 1.05, B[7] - B[6], 540, 900, 2, 7);
-  burstBg(ctx, t, '#c89a5a', '#d8ae70', 540, 800, .12);
-  oldPaper(ctx, 540, 560, 960, 560, clamp((t - wd(42)) / 1.2), ['Reis daarmee naar Amsterdam,', 'van Amsterdam naar Spanje,', 'daar komen appelen van Oranje']);
-  // the route map
-  const mk = clamp((t - wd(48)) / .3);
-  if (mk > 0) {
-    ctx.save(); ctx.translate(540, 1030); ctx.scale(backOut(mk), backOut(mk)); rrect(ctx, -380, -170, 760, 340, 20); fillStroke(ctx, '#f4e3bc', 8);
-    const A = [190, -110], Sp = [-230, 100]; const rk = clamp((t - wd(50)) / (wd(52) + .3 - wd(50)));
-    ctx.setLineDash([18, 14]); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.quadraticCurveTo(250, 120, lerp(A[0], Sp[0], 1), Sp[1]); ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(122,74,42,.35)'; ctx.stroke(); ctx.setLineDash([]);
-    const qx = (u) => (1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * 250 + u * u * Sp[0], qy = (u) => (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * 120 + u * u * Sp[1];
-    ctx.beginPath(); for (let u = 0; u <= rk; u += .02) u ? ctx.lineTo(qx(u), qy(u)) : ctx.moveTo(qx(u), qy(u)); ctx.lineWidth = 9; ctx.strokeStyle = '#c8202f'; ctx.stroke();
-    pin(ctx, A[0], A[1], .8, 1); text(ctx, 'Amsterdam', A[0], A[1] - 90, 34, INK, INK, 0);
-    pin(ctx, Sp[0], Sp[1], .8, clamp((t - wd(52)) / .2)); if (t > wd(52)) text(ctx, 'Spanje', Sp[0], Sp[1] - 90, 38, '#c8202f', INK, 0);
-    if (rk > 0) { ctx.save(); ctx.translate(qx(rk), qy(rk)); ctx.scale(.22, .22); steamboat(ctx, 0, 0, 1, t, { dir: -1 }); ctx.restore(); }
-    ctx.restore();
-  }
-  label(ctx, 'oud liedje (1810)', 540, 200, 56, clamp((t - wd(44)) / .2), '#fff', '#7a4a2a');
-  ctx.restore(); grade3(ctx, 'sepia', t);
-} });
-
-// ===== 6. "appelen van Oranje": a big apple gets painted orange -> stamp "= SINAASAPPEL", oranges rain down =====
-SHOTS.push({ start: B[7], end: B[8], tr: 'whip', draw(ctx, lt, t) {
-  const pk = clamp((t - wd(55)) / .7), hk = hitK(t, wd(59), .35);
-  ctx.save(); const [sx, sy] = shake(t, 16 * hk, 3); ctx.translate(sx, sy);
-  burstBg(ctx, t, '#ff8a1a', '#ffa64a', 540, 760, .4);
-  const col = mixHex('#e24b4b', '#ff8a1a', pk);
-  ctx.save(); ctx.translate(540, 740); const sc = 1 + .1 * hk; ctx.scale(sc, sc);
-  if (t < wd(59)) apple(ctx, 0, 0, 260, col); else orange(ctx, 0, 0, 260, 0);
-  // the paint brush sweeping over it
-  if (pk > 0 && pk < 1) { const bx = lerp(-260, 260, pk), by = Math.sin(pk * 20) * 120; ctx.save(); ctx.translate(bx, by); ctx.rotate(.5); rrect(ctx, -20, -200, 40, 160, 10); fillStroke(ctx, '#c98b4a', 6); rrect(ctx, -30, -60, 60, 40, 6); fillStroke(ctx, '#8a8f99', 6); ctx.beginPath(); ctx.moveTo(-30, -20); ctx.lineTo(30, -20); ctx.lineTo(18, 40); ctx.lineTo(-18, 40); ctx.closePath(); fillStroke(ctx, '#ff8a1a', 6); ctx.restore(); }
-  ctx.restore();
-  if (t > wd(59)) for (let i = 0; i < 14; i++) { const ph = ((t - wd(59)) * .8 + i * .37) % 1; orange(ctx, 60 + (i * 157) % 980, lerp(-80, 1250, ph), 34 + (i % 3) * 8, ph * 6 + i); }
-  ctx.restore();
-  label(ctx, 'appelen van Oranje', 540, 230, 66, clamp((t - wd(54)) / .15), '#fff', '#2a2530');
-  if (t > wd(59)) slam(ctx, '= SINAASAPPEL', 540, 1150, 80, t, wd(59), '#c8202f', -.05);
-} });
-
-// ===== 7. Spain was just his fruit shop (silhouette at the stall)... much later his home port: an anchor splashes down =====
-SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
-  const port = t > wd(73) - .35;
-  if (!port) {
-    ctx.save(); cam(ctx, lt, 1.0, 1.06, B[9] - B[8], 540, 1000, 3, 9);
-    marketStreet(ctx, t); fruitStall(ctx, 680, 1200, 1.25, t);
-    silhouetteWalk(ctx, 280, 1300, 1.0, t * .3, clamp((t - B[8]) / 1.5));
-    ctx.restore();
-    slam(ctx, 'FRUITWINKEL', 540, 250, 80, t, wd(65), '#ff8a1a', -.05);
-    grade3(ctx, 'warm', t);
+  const idea = wd(42) - .1, eq = wd(45) - .1;
+  if (t < eq) {
+    ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, eq - B[3], 540, 1300, 3, 4);
+    workshop(ctx, t); bench(ctx, 560, 1300, 760);
+    rrect(ctx, 320, 1240, 520, 36, 4); fillStroke(ctx, '#e8c89a', 6);
+    const planing = t < idea + .2, px = planing ? 540 + Math.sin(t * 7) * 130 : 540;
+    woodPlane(ctx, px, 1240, .8);
+    for (let i = 0; i < 7; i++) { const ph = ((t - B[3]) * .55 + i / 7) % 1; shaving(ctx, 420 + (i * 83) % 360 + Math.sin(ph * 6 + i) * 30, lerp(1180, 1490, ph), 30 + (i % 3) * 6, ph * 6 + i); }
+    const lookAt = t > idea + .3 ? (Math.sin((t - idea) * 6) > 0 ? 1 : -1) : 0;
+    drawGuy(ctx, Object.assign({ x: 300, y: 1500, s: 620, arms: planing ? { L: [.3, -.42, 1], R: [.36, -.4, 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: t > idea ? 'wide' : 'half', mouth: t > idea ? 'o' : 'smile', look: [lookAt || 1, .6], browUp: t > idea ? 1 : 0, turn: .3 } }, THOR));
+    if (t > idea) cheese(ctx, 900, 1270, 180, 110, 40);
+    bulb(ctx, 300, 640, 1.1, clamp((t - idea) / .25), t);
+    ctx.restore(); grade3(ctx, 'sepia', t);
   } else {
-    const ak = clamp((t - wd(73) + .35) / .45), hk = hitK(t, wd(73) + .1, .4);
-    ctx.save(); const [sx, sy] = shake(t, 16 * hk, 3); ctx.translate(sx, sy); cam(ctx, t - wd(73), 1.05, 1.0, 1.5, 540, 1000, 2, 10);
-    sky(ctx, ['#5fb3f0', '#ffe6b8']); houses(ctx, 400, 1050, 1.0, '#f6d8a8', '#7cc8f5', 4); sea(ctx, 1050, t, '#4a8ac0', '#2a5a88');
-    steamboat(ctx, 380, 1220, .6, t, { dir: -1 }); esFlag(ctx, 470, 860, 90, 56, t);
-    if (ak < 1) anchor(ctx, 800, lerp(150, 1150, easeIn(ak)), 1.1); else { const k = clamp((t - wd(73) - .1) / .8); for (let i = 0; i < 12; i++) { const a = -Math.PI * (i / 11), r = k * 260; circle(ctx, 800 + Math.cos(a) * r, 1110 + Math.sin(a) * r * 1.3 + k * k * 300, 20 * (1 - k) + 4); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); } }
-    ctx.restore();
-    slam(ctx, 'THUISHAVEN', 540, 250, 84, t, wd(73) + .1, '#2f63c9', .04);
+    const hk = hitK(t, wd(47) - .05, .35);
+    ctx.save(); const [sx, sy] = shake(t, 14 * hk, 3); ctx.translate(sx, sy);
+    burstBg(ctx, t, '#c89a5a', '#ddb070', 540, 800, .3);
+    const k1 = clamp((t - eq) / .18), k2 = clamp((t - wd(46)) / .18), k3 = clamp((t - wd(47) + .05) / .2);
+    if (k1 > 0) { ctx.save(); ctx.translate(250, 560); ctx.scale(backOut(k1), backOut(k1)); woodPlane(ctx, 0, 60, .9); ctx.restore(); }
+    if (k2 > 0) { text(ctx, '+', 540, 560, 140, '#fff', INK, 12); ctx.save(); ctx.translate(830, 560); ctx.scale(backOut(k2), backOut(k2)); cheese(ctx, -20, 90, 200, 130, 45); ctx.restore(); }
+    if (k3 > 0) { text(ctx, '=', 540, 860, 140, '#fff', INK, 12); ctx.save(); ctx.translate(540, 1130); ctx.scale(backOut(k3), backOut(k3)); kaasschaaf(ctx, 0, 60, 1.3, -1.57); ctx.restore(); }
+    ctx.restore(); grade3(ctx, 'sepia', t);
   }
 } });
 
-// ===== 8. Like a friend who stays "one night": the sleeping bag on the sofa, calendar pages fly off, his name lands on the door =====
-SHOTS.push({ start: B[9], end: B[10], tr: 'whip', draw(ctx, lt, t) {
-  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[10] - B[9], 540, 1300, 3, 11);
-  room2(ctx, t); sofa(ctx, 380, 1500, .85);
-  const wk = clamp((t - wd(83)) / (wd(86) + .2 - wd(83)));
-  drawGuy(ctx, Object.assign(sitFront(380, 540, { arms: wk > .3 ? { L: [-.15, -.55, 1], R: [.125, -.375] } : { L: [-.125, -.375], R: [.125, -.375] }, prop: (c, k, p) => { if (wk > .3 && k === 'L') P.coffee(c, p); }, face: { eyes: 'happy', mouth: 'smile', turn: .2 } }), KEES));
-  sleepingBag(ctx, 380, 1400, .9);
-  frontDoor(ctx, 880, 1500, .75, t > wd(86) - .05 ? 'TIM & KEES' : 'TIM');
+// ===== 4. Thor proudly holds up the first slicer; a patent stamped 1925; OSTEHØVEL flips into KAASSCHAAF =====
+SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
+  const sk = hitK(t, wd(52), .35);
+  ctx.save(); const [sx, sy] = shake(t, 14 * sk, 3); ctx.translate(sx, sy);
+  burstBg(ctx, t, '#c89a5a', '#ddb070', 300, 700, .4);
+  // Thor triumphant on the left
+  drawGuy(ctx, Object.assign({ x: 290, y: 600 + .835 * 760, s: 760, shadow: false, arms: { L: [-.125, -.375], R: [.22, -1.05, 1] }, prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0], p[1]); c.scale(1 / 760, 1 / 760); kaasschaaf(c, 0, -40, .9, .1); c.restore(); } }, face: { eyes: 'happy', mouth: 'grin', turn: .2 } }, THOR));
+  for (let i = 0; i < 6; i++) sparkle(ctx, 360 + Math.cos(t * 3 + i) * 120, 250 + Math.sin(t * 4 + i * 2) * 90, 26, .5 + .5 * Math.sin(t * 6 + i));
+  // patent document on the right
+  const pk = clamp((t - wd(50) + .1) / .3);
+  if (pk > 0) { ctx.save(); ctx.translate(790, 640 + (1 - easeOut(pk)) * 900); ctx.rotate(.05); rrect(ctx, -220, -300, 440, 600, 12); fillStroke(ctx, '#fbf3df', 8); text(ctx, 'PATENT', 0, -230, 56, INK, INK, 0); for (let i = 0; i < 7; i++) line(ctx, -170, -150 + i * 45, i % 3 === 2 ? 60 : 170, -150 + i * 45, 6, 'rgba(0,0,0,.2)'); kaasschaaf(ctx, -90, 230, .45, -1.2);
+    const st = clamp((t - wd(52)) / .13); if (st > 0) { ctx.save(); ctx.translate(70, 180); ctx.rotate(-.2); const sc = lerp(2.2, 1, easeIn(st)); ctx.scale(sc, sc); circle(ctx, 0, 0, 90); ctx.lineWidth = 10; ctx.strokeStyle = '#c8202f'; ctx.stroke(); text(ctx, '1925', 0, 4, 54, '#c8202f', INK, 0); ctx.restore(); }
+    ctx.restore(); }
   ctx.restore();
-  // calendar flipping faster and faster
-  if (t > wd(80) - .1) { const n = 1 + Math.floor(Math.pow(wk, 1.6) * 51); ctx.save(); ctx.translate(760, 430); ctx.rotate(.05); calendarPage(ctx, 0, 0, 1.0, n === 1 ? 'nacht 1' : 'week ' + n); const fk = (t * 8) % 1; if (wk > 0 && wk < 1) { ctx.save(); ctx.globalAlpha = 1 - fk; ctx.translate(fk * 300, -fk * 200); ctx.rotate(fk * 2); rrect(ctx, -150, -170, 300, 300, 16); fillStroke(ctx, '#ffffff', 6); ctx.restore(); } ctx.restore(); }
-  slam(ctx, 'één nachtje', 300, 250, 64, t, wd(79), '#3fa35b', -.06);
-  if (t > wd(84) - .1) slam(ctx, 'NOOIT MEER WEG', 540, 600, 64, t, wd(84) - .1, '#c8202f', .04);
-  grade4(ctx, 'cozy', t);
+  // the word flips
+  const wk = clamp((t - wd(56) + .05) / .15), fl = clamp((t - wd(58) + .05) / .25);
+  if (wk > 0) { ctx.save(); ctx.translate(540, 1110); ctx.scale(backOut(wk), Math.abs(Math.cos(fl * Math.PI)) * backOut(wk)); label(ctx, fl < .5 ? 'OSTEHØVEL' : 'KAASSCHAAF', 0, 0, 92, 1, '#fff', fl < .5 ? '#ba0c2f' : '#e8a020'); ctx.restore(); }
+  grade3(ctx, 'sepia', t);
 } });
 
-// ===== 9. Payoff (bright morning): a mandarin in Tim's shoe; he turns it: sticker SPANJE. "Ah. Boodschappen gedaan." =====
-SHOTS.push({ start: B[10], end: B[11], tr: 'cut', draw(ctx, lt, t) {
-  const zk = ease(clamp((t - wd(98)) / .5)), sk = hitK(t, wd(100) + .4, .35);
-  ctx.save(); ctx.translate(0, UP); const z = lerp(1, 1.5, zk) * (1 + .04 * sk); ctx.translate(540, 1200); ctx.scale(z, z); ctx.translate(-lerp(540, 640, zk), -lerp(1200, 1080, zk));
-  room2(ctx, t, true); radiator(ctx, 260, 1500, .9); shoe(ctx, 280, 1500, .8);
-  const has = t > wd(96) - .2, hold = t > wd(98) - .1, flip = clamp((t - wd(100)) / .4);
-  if (has && !hold) { mandarin(ctx, 250, 1420, 40, .2); if (t < wd(97) + .5) for (let i = 0; i < 5; i++) sparkle(ctx, 250 + Math.cos(i * 1.3 + t * 3) * 70, 1400 + Math.sin(i * 1.7 + t * 3) * 50, 18, .8); }
-  drawGuy(ctx, { x: 520, y: 1500, s: 620, arms: hold ? { L: [-.125, -.375], R: [.24, -.56, 1] } : { L: [-.125, -.375], R: [.125, -.375] }, headTilt: t > wd(102) ? Math.sin((t - wd(102)) * 6) * .08 : 0,
-    face: t > wd(102) - .1 ? { eyes: 'half', mouth: talk(t, 102, 104) ? 'open' : 'smile', look: [0, 0] } : hold ? { eyes: 'normal', mouth: 'flat', look: [.6, -.6] } : { eyes: 'wide', mouth: 'o', look: [-1, 1] } });
-  if (hold) { const hx = 520 + .24 * 620 + 20, hy = 1500 - .56 * 620 - 20; mandarin(ctx, hx, hy, 70, 0, flip > .5 ? (flip - .5) * 2 : 0); if (sk > 0) burst(ctx, hx, hy, 120 * sk + 40, 10, 'rgba(255,255,255,.8)', 4, .6); }
-  ctx.restore(); grade5(ctx, 'morning');
-  if (t > wd(97) - .05 && t < wd(98) + .3) slam(ctx, 'een mandarijn!', 540, 260, 70, t, wd(97) - .05, '#ff8a1a', -.04);
-  if (t > wd(103)) slam(ctx, 'boodschappen gedaan', 540, 260, 62, t, wd(103), '#2f8048', -.04);
+// ===== 5. Back to Tim (morning): "Wacht." — a slicer flies across a map from Norway to the Netherlands =====
+SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
+  const hk = hitK(t, wd(59), .35);
+  ctx.save(); const [sx, sy] = shake(t, 16 * hk, 3); ctx.translate(sx, sy);
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[6] - B[5], 540, 1300, 3, 6);
+  morningKitchen(ctx, t); table(ctx, 540, 1330, 860); plate(ctx, 820, 1300, .7);
+  const look = t > wd(61) ? [0, 0] : [.8, -.2];
+  drawGuy(ctx, { x: 380, y: 1500, s: 620, arms: { L: [-.125, -.375], R: [.28, -.6, 1] }, prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0], p[1]); c.scale(1 / 620, 1 / 620); kaasschaaf(c, 0, -10, .9, .2); c.restore(); } }, face: { eyes: 'wide', mouth: 'o', look, browUp: 1, turn: t > wd(61) ? 0 : .3 } });
+  ctx.restore();
+  // the map
+  const mk = clamp((t - wd(60)) / .25);
+  if (mk > 0) {
+    ctx.save(); ctx.translate(560, 470); ctx.rotate(-.03); ctx.scale(backOut(mk), backOut(mk));
+    rrect(ctx, -400, -270, 800, 540, 22); fillStroke(ctx, '#8fd0f0', 9);
+    ctx.beginPath(); [[60, -260], [260, -270], [330, -150], [250, -20], [170, 40], [100, 50], [60, 0], [120, -100], [50, -200]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 6);
+    ctx.beginPath(); [[-400, 120], [-230, 90], [-150, 140], [-170, 270], [-400, 270]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 6);
+    flagNO(ctx, 170, -230, 100, 70); flagNL(ctx, -300, 150, 100, 70);
+    const fk = clamp((t - wd(63)) / (wd(69) - wd(63))), A = [160, -60], Z = [-230, 170], C = [60, -200];
+    const qx = u => (1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * C[0] + u * u * Z[0], qy = u => (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * C[1] + u * u * Z[1];
+    ctx.setLineDash([16, 12]); ctx.beginPath(); for (let u = 0; u <= fk; u += .02) u ? ctx.lineTo(qx(u), qy(u)) : ctx.moveTo(qx(u), qy(u)); ctx.lineWidth = 7; ctx.strokeStyle = '#c8202f'; ctx.stroke(); ctx.setLineDash([]);
+    if (fk > 0) kaasschaaf(ctx, qx(fk), qy(fk), .45, -1.57 - .8 + fk);
+    if (fk >= 1) for (let i = 0; i < 5; i++) sparkle(ctx, Z[0] + Math.cos(i * 1.3 + t * 3) * 60, Z[1] + Math.sin(i * 1.7 + t * 3) * 40, 18, .8);
+    ctx.restore();
+  }
+  ctx.restore();
+  slam(ctx, 'WACHT.', 540, 1080, 90, t, wd(59), '#2a2530', -.04);
+  grade5(ctx, 'morning');
+} });
+
+// ===== 6. Split: KNIFE (thick slices, block shrinks fast) vs SCHAAF (thin slices, block barely shrinks) =====
+SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
+  const D = 620, inK = easeOut(clamp(lt / .25));
+  const panel = (y0, y1, fromLeft, thick) => {
+    ctx.save(); ctx.beginPath(); ctx.rect(0, y0, W, y1 - y0); ctx.clip(); ctx.translate((1 - inK) * (fromLeft ? -W : W), 0);
+    burstBg(ctx, t, thick ? '#8a8f99' : '#ffb02e', thick ? '#9aa0aa' : '#ffcf4a', 540, (y0 + y1) / 2, .2);
+    const n = Math.floor(clamp((t - B[6] - .2) / (B[7] - B[6] - .4)) * (thick ? 5 : 12)), w = thick ? 480 - n * 82 : 480 - n * 6;
+    const by = y1 - 90; cheese(ctx, 600 - (480 - w) / 2, by, Math.max(40, w), 220, 60);
+    for (let i = 0; i < n; i++) { if (thick) { ctx.save(); ctx.translate(150 + (i % 3) * 30, by - 20 - i * 34); ctx.rotate((i % 2 ? .1 : -.12)); rrect(ctx, -60, -15, 120, 30, 4); fillStroke(ctx, '#ffd23a', 5); ctx.restore(); } else cheeseSlice(ctx, 160 + (i % 2) * 20, by - 10 - i * 14, 160, (i % 2 ? .05 : -.05), .1); }
+    const tool = Math.sin(t * (thick ? 9 : 14));
+    if (thick) { ctx.save(); ctx.translate(600 + (480 - Math.max(40, w)) / 2 - Math.max(40, w) / 2 + 40, by - 260 + tool * 40); ctx.rotate(.15); rrect(ctx, -16, -120, 32, 110, 10); fillStroke(ctx, '#5a3a20', 6); ctx.beginPath(); ctx.moveTo(-14, -10); ctx.lineTo(14, -10); ctx.lineTo(4, 170); ctx.closePath(); fillStroke(ctx, '#d6dce6', 6); ctx.restore(); }
+    else kaasschaaf(ctx, 600 + tool * 120, by - 250, .9, -1.57);
+    label(ctx, thick ? 'MES' : 'SCHAAF', 540, y0 + 70, 64, 1, '#fff', thick ? '#3d4660' : '#e8a020');
+    ctx.restore();
+  };
+  panel(0, D, true, true); panel(D, 1240, false, false);
+  line(ctx, 0, D, W, D, 18, INK); line(ctx, 0, D, W, D, 10, '#ffffff');
+  if (t > wd(77) - .05) slam(ctx, 'dun = langer doen', 540, 1140, 60, t, wd(77) - .05, '#2f8048', .03);
+} });
+
+// ===== 7. A tower of cheese blocks drops in next to Tim: ± 22 kg per persoon per jaar =====
+SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
+  const n = Math.round(22 * easeOut(clamp((t - wd(88)) / (wd(97) - wd(88))))), hk = hitK(t, wd(90), .35);
+  ctx.save(); const [sx, sy] = shake(t, 10 * hk, 3); ctx.translate(sx, sy);
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[8] - B[7], 540, 1300, 3, 8);
+  morningKitchen(ctx, t);
+  // blocks stack up (each block = 2 kg)
+  for (let i = 0; i < Math.ceil(n / 2); i++) { const row = Math.floor(i / 3), col = i % 3; const k = clamp((t - wd(88) - i * .1) / .2); if (k <= 0) continue; cheese(ctx, 560 + col * 150 + (row % 2) * 20, 1500 - row * 120 - (1 - easeIn(k)) * 700, 140, 110, 30); }
+  drawGuy(ctx, { x: 260, y: 1500, s: 620, arms: { L: [-.125, -.375], R: [.3, -.85, 1] }, face: { eyes: t > wd(90) ? 'wide' : 'normal', mouth: t > wd(90) ? 'grin' : 'smile', look: [1, -.6], turn: .3 } });
+  ctx.restore();
+  ctx.save(); ctx.translate(540, 330); const sc = 1 + .12 * hk; ctx.scale(sc, sc); text(ctx, '± ' + n + ' KG', 0, 0, 140, '#ffd23a', INK, 14); ctx.restore();
+  ctx.restore();
+  label(ctx, 'kaas per persoon per jaar', 540, 470, 52, clamp((t - wd(92)) / .15), '#fff', '#2a3a6a');
+  grade5(ctx, 'morning');
+} });
+
+// ===== 8. The budget as a block of cheese; a man in a suit shaves a thin slice off every column. KAASSCHAAFMETHODE. Tim shrugs =====
+SHOTS.push({ start: B[8], end: B[9], tr: 'whip', draw(ctx, lt, t) {
+  const cols = [['zorg', '#7cc8f5'], ['onderwijs', '#7cd67c'], ['wegen', '#ff9a6a']];
+  const times = [wd(110), wd(111) + .1, wd(113)];
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[9] - B[8], 540, 1300, 3, 9);
+  morningKitchen(ctx, t); table(ctx, 560, 1330, 900);
+  // the budget block
+  rrect(ctx, 180, 830, 760, 80, [16, 16, 0, 0]); fillStroke(ctx, '#ffffff', 7); text(ctx, 'BEGROTING', 560, 872, 50, INK, INK, 0);
+  cols.forEach(([name, c], i) => { const shaved = clamp((t - times[i]) / .3); const h = 380 - shaved * 30; rrect(ctx, 190 + i * 250, 1306 - h, 230, h, 6); fillStroke(ctx, c, 6); text(ctx, name, 305 + i * 250, 1260, name.length > 6 ? 32 : 40, '#fff', INK, 7); if (shaved > 0 && shaved < 1) cheeseSlice(ctx, 305 + i * 250 + shaved * 60, 1306 - h - 14 - shaved * 30, 200, .1, .5); });
+  // man in a suit with a giant slicer
+  const which = times.filter(x => t > x - .25).length - 1, ux = which < 0 ? 200 : 305 + which * 250;
+  drawGuy(ctx, { x: lerp(150, ux, clamp((t - B[8]) / .5)) - 40, y: 1500, s: 560, glasses: true, noZip: true, cols: { jacket: '#2a2a3a', jacketDk: '#1a1a24', hair: '#3a2a1a', hairDk: '#1a1008' }, arms: { L: [.3, -.95, 1], R: [.35, -.9, 1] }, face: { eyes: 'half', mouth: 'smile', turn: .3 } });
+  kaasschaaf(ctx, lerp(150, ux, clamp((t - B[8]) / .5)) + 140, 820 + Math.sin(t * 9) * 10, 1.1, -1.57 + .3);
+  // Tim shrugs at the camera
+  const shrug = t > wd(110) - .2;
+  drawGuy(ctx, { x: 940, y: 1500, s: 520, arms: shrug ? { L: [-.3, -.55, -1], R: [.3, -.55, 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: shrug ? 'half' : 'normal', mouth: shrug ? 'flat' : 'smile', look: [0, 0], browOne: shrug ? 1 : 0 } });
+  ctx.restore();
+  slam(ctx, 'KAASSCHAAFMETHODE', 540, 240, 70, t, wd(109) - .05, '#e8a020', -.04);
+  grade5(ctx, 'morning');
 } });
