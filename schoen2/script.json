@@ -73,26 +73,33 @@
     {
       "scene": 6,
       "voice": "narrator",
+      "say": "Dat geld werd hun bruidsschat. Zo konden alle drie de dochters toch trouwen.",
+      "show": "Dat geld werd hun bruidsschat. Zo konden alle drie de dochters toch trouwen.",
+      "pause": 0.2
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
       "say": "Sindsdien zetten kinderen hun schoen, voor het geval er weer iets in valt.",
       "show": "Sindsdien zetten kinderen hun schoen, voor het geval er weer iets in valt.",
       "pause": 0.2
     },
     {
-      "scene": 7,
+      "scene": 8,
       "voice": "narrator",
       "say": "Tim zet zijn schoen dus bij het open raam. Net als in de legende.",
       "show": "Tim zet zijn schoen dus bij het open raam. Net als in de legende.",
       "pause": 0.2
     },
     {
-      "scene": 8,
+      "scene": 9,
       "voice": "narrator",
       "say": "De volgende ochtend zit er iets in.",
       "show": "De volgende ochtend zit er iets in.",
       "pause": 0.45
     },
     {
-      "scene": 8,
+      "scene": 9,
       "voice": "narrator",
       "say": "Regenwater.",
       "show": "Regenwater.",

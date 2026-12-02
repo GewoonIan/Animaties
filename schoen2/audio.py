@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(12) - .1, wd(21) - .1, wd(39) - .1, wd(41) - .1, wd(59) - .1, wd(73) - .1, wd(86) - .1, wd(100) - .1, VO_DUR + .15]
+B = [0, wd(12) - .1, wd(21) - .1, wd(39) - .1, wd(41) - .1, wd(59) - .1, wd(73) - .1, wd(86) - .1, wd(99) - .1, wd(113) - .1, VO_DUR + .15]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -90,20 +90,24 @@ place(sfx, thud(160, .1, .6), wd(17) - .2, .5)
 for k in np.arange(wd(19), B[2], .4): place(sfx, chime(1046 + 200 * np.sin(k * 5), .3), k, .15)
 # 2 bag thump, push, shrug
 place(sfx, thud(90, .25, 1.0), wd(25), .6); place(sfx, chime(1760, .3), wd(21) + .2, .25); place(sfx, whoosh(.4), wd(31), .35); place(sfx, boing(240, .4), wd(37), .3)
-for i in (3, 6): place(sfx, whoosh(.36), B[i] - .22, .4)
+for i in (3, 7): place(sfx, whoosh(.36), B[i] - .22, .4)
 # 3 crickets of silence
 for k in np.arange(B[3] + .1, B[4], .25): place(sfx, chime(4200, .05) * .5, k, .15)
 # 4-5 night: fire, owl, plof plof plof
 place(sfx, env_in_out(crackle(B[6] - B[4]), .2, .2), B[4], .3); place(sfx, owl(), B[4] + .5, .35)
 for ts in (wd(65) - .2, wd(68) - .1, wd(72) - .1): place(sfx, whoosh(.3), ts, .3); place(sfx, thud(150, .15, .7), ts + .5, .55); place(sfx, jingle(), ts + .52, .35)
-# 6 kids
-place(sfx, sparkle_sfx(), wd(78), .3)
+# 6 dowry jingle, wedding bells + confetti pop
+place(sfx, jingle(), wd(77), .45); place(sfx, sparkle_sfx(), wd(77) + .1, .3)
+place(sfx, whoosh(.3), wd(78) - .3, .35)
+for k in range(6): place(sfx, chime([1568, 1319, 1175, 1568, 1319, 1047][k], .6) * .8, wd(78) - .1 + k * .22, .3)
+# 7 kids
+place(sfx, sparkle_sfx(), wd(91), .3)
 # 7 window opens
-place(sfx, scribble(.3), wd(92) - .2, .4); place(sfx, thud(200, .1, .4), wd(89) - .1, .4)
+place(sfx, scribble(.3), wd(105) - .2, .4); place(sfx, thud(200, .1, .4), wd(102) - .1, .4)
 # 8 rain, heavy shoe, gush, drip
-place(sfx, env_in_out(rainbed(B[9] - B[8]), .2, .05), B[8], .5)
-place(sfx, jingle(), B[8] + .2, .3); place(sfx, thud(80, .3, .8), wd(102), .5)
-place(sfx, env_in_out(gush(1.4), .02, .2), wd(105) + .2, .8); place(sfx, bloop(400), wd(107) + .2, .4)
+place(sfx, env_in_out(rainbed(B[10] - B[9]), .2, .05), B[9], .5)
+place(sfx, jingle(), B[9] + .2, .3); place(sfx, thud(80, .3, .8), wd(115), .5)
+place(sfx, env_in_out(gush(1.4), .02, .2), wd(118) + .2, .8); place(sfx, bloop(400), wd(120) + .2, .4)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
@@ -148,8 +152,8 @@ DMAJ = [(38, (62, 66, 69)), (43, (62, 67, 71)), (45, (61, 64, 69)), (38, (62, 66
 BEAT = 60 / 140
 playful(0, B[4], DMAJ, .55, mel=[(0, 74), (.5, 78), (1, 81), (2, 79), (3, 78)])
 place(music, strings((50, 57, 62, 65), B[6] - B[4], .3), B[4])
-playful(B[6], B[8], DMAJ, .5)
-place(music, strings((50, 56, 62), B[9] - B[8], .25), B[8])
+playful(B[6], B[9], DMAJ, .5)
+place(music, strings((50, 56, 62), B[10] - B[9], .25), B[9])
 music = lp(music, 6000)
 
 # ---- VO + mix ----

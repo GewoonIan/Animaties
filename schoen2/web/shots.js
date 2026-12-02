@@ -2,7 +2,7 @@
 const SHOTS = [];
 window.LOOP = false;
 const wd = i => WORDS[i].s, we = i => WORDS[i].e;
-const B = [0, wd(12) - .1, wd(21) - .1, wd(39) - .1, wd(41) - .1, wd(59) - .1, wd(73) - .1, wd(86) - .1, wd(100) - .1, VO_DUR + .15];
+const B = [0, wd(12) - .1, wd(21) - .1, wd(39) - .1, wd(41) - .1, wd(59) - .1, wd(73) - .1, wd(86) - .1, wd(99) - .1, wd(113) - .1, VO_DUR + .15];
 const UP = -260;
 const talk = (t, i0, i1) => t > wd(i0) && t < we(i1) && Math.sin(t * 22) > 0;
 const moonTint = (ctx) => { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(170,190,240,.35)'; ctx.fillRect(0, 0, W, H); ctx.restore(); };
@@ -103,11 +103,11 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
 } });
 
 // ===== 4. Sepia, moonlight: a poor father with three daughters at an empty table; their shoes in a row by the window =====
-function legendRoom(ctx, t) {
+function legendRoom(ctx, t, happy = false) {
   poorHouse(ctx, t);
   for (let i = 0; i < 3; i++) shoe(ctx, 690 + i * 110, 1500, .5, { col: '#8a6a4a' });
-  drawGuy(ctx, { x: 300, y: 1560, s: 520, shadow: false, hair: 'grey', mustache: true, noZip: true, cols: { jacket: '#6a5a4a', jacketDk: '#55483b' }, headTilt: .2, arms: { L: [-.06, -.75, 1], R: [.06, -.75, -1] }, face: { eyes: 'closed', mouth: 'frown' } });
-  [[410, '#7a4a2a'], [510, '#c8903a'], [610, '#3a2a22']].forEach(([x, hc], i) => drawGuy(ctx, { x, y: 1560, s: 380, shadow: false, longHair: true, noZip: true, cols: { hair: hc, hairDk: '#3a2a1a', jacket: ['#8a6a8a', '#6a8a6a', '#8a7a5a'][i], jacketDk: '#555' }, face: { eyes: 'half', mouth: 'frown' } }));
+  drawGuy(ctx, { x: 300, y: 1560, s: 520, shadow: false, hair: 'grey', mustache: true, noZip: true, cols: { jacket: '#6a5a4a', jacketDk: '#55483b' }, headTilt: happy ? 0 : .2, arms: happy ? { L: [-.3, -.85, 1], R: [.3, -.85, -1] } : { L: [-.06, -.75, 1], R: [.06, -.75, -1] }, face: happy ? { eyes: 'happy', mouth: 'grin' } : { eyes: 'closed', mouth: 'frown' } });
+  [[410, '#7a4a2a'], [510, '#c8903a'], [610, '#3a2a22']].forEach(([x, hc], i) => drawGuy(ctx, { x, y: 1560, s: 380, shadow: false, longHair: true, noZip: true, cols: { hair: hc, hairDk: '#3a2a1a', jacket: ['#8a6a8a', '#6a8a6a', '#8a7a5a'][i], jacketDk: '#555' }, face: happy ? { eyes: 'happy', mouth: 'smile', look: [1, .5] } : { eyes: 'half', mouth: 'frown' } }));
   emptyTable(ctx, 460, 1380, .72);
 }
 SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
@@ -128,40 +128,77 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'cut', draw(ctx, lt, t) {
   ctx.restore(); grade3(ctx, 'sepia', t); moonTint(ctx);
 } });
 
-// ===== 6. Ever since, children set their shoe, just in case =====
-SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
-  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[7] - B[6], 540, 1300, 3, 7);
+// ===== 6. The money became their dowry: the family rejoices over the coins, then all three daughters marry =====
+SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
+  const tw = wd(78) - .12;
+  if (t < tw) {
+    ctx.save(); ctx.translate(0, -120); cam(ctx, lt, 1.12, 1.2, tw - B[6], 600, 1200, 2, 8);
+    legendRoom(ctx, t, true);
+    for (let i = 0; i < 3; i++) { const tx = 690 + i * 110, ty = 1450; for (let j = 0; j < 4; j++) coin(ctx, tx - 24 + j * 16, ty - 40 - (j % 2) * 12, 16, j + i, t); pouch(ctx, tx + 20, ty - 6, .8, .4); for (let j = 0; j < 3; j++) sparkle(ctx, tx + Math.cos(t * 3 + j * 2 + i) * 50, ty - 70 + Math.sin(t * 4 + j * 2) * 30, 16, .6 + .4 * Math.sin(t * 6 + j + i)); }
+    ctx.restore();
+    const k = clamp((t - wd(77) + .05) / .16);
+    if (k > 0) { ctx.save(); ctx.translate(540, 420); ctx.rotate(-.05); const sc = lerp(2, 1, easeOut(k)); ctx.scale(sc, sc); ctx.globalAlpha = k; label(ctx, 'BRUIDSSCHAT', 0, 0, 80, 1, '#fff', '#b8862a'); ctx.restore(); }
+    grade3(ctx, 'sepia', t);
+  } else {
+    const l2 = t - tw;
+    ctx.save(); ctx.translate(0, UP); cam(ctx, l2, 1.1, 1.0, B[7] - tw, 540, 1300, 2, 9);
+    sky(ctx, ['#9fd4ff', '#fff0d0']); ctx.fillStyle = '#8fcf6a'; ctx.fillRect(-200, 1480, W + 400, 900); line(ctx, -200, 1480, W + 200, 1480, 6);
+    // flower arch behind the middle couple
+    line(ctx, 330, 1490, 330, 980, 18, '#a87a4a'); line(ctx, 750, 1490, 750, 980, 18, '#a87a4a');
+    ctx.beginPath(); ctx.arc(540, 980, 210, Math.PI, 0); ctx.lineWidth = 22; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 14; ctx.strokeStyle = '#a87a4a'; ctx.stroke();
+    for (let i = 0; i <= 12; i++) { const a = Math.PI + i * Math.PI / 12; circle(ctx, 540 + Math.cos(a) * 210, 980 + Math.sin(a) * 210, 20); fillStroke(ctx, ['#ff7aa8', '#ffffff', '#ffd84a'][i % 3], 4); }
+    // three couples: bride (white dress, veil) next to groom (top hat)
+    [[160, '#7a4a2a'], [540, '#c8903a'], [920, '#3a2a22']].forEach(([cx, hc], i) => {
+      const hop = Math.abs(Math.sin(l2 * 7 + i)) * 18 * Math.min(1, l2 * 3);
+      const bx = cx - 70, gx = cx + 70;
+      drawGuy(ctx, { x: gx, y: 1500 - hop * .6, s: 400, hat: 'tophat', noZip: true, cols: { hair: ['#3a2a1a', '#6a4a2a', '#d8b060'][i], hairDk: '#2a1a10', jacket: '#2a2a3a', jacketDk: '#1a1a24' }, arms: { L: [-.25, -.45, 1], R: [.2, -.85, 1] }, face: { eyes: 'happy', mouth: 'grin', turn: -.3 } });
+      veil(ctx, bx, 1500 - hop, 380);
+      drawGuy(ctx, { x: bx, y: 1500 - hop, s: 380, longHair: true, noZip: true, cols: { hair: hc, hairDk: '#3a2a1a', jacket: '#ffffff', jacketDk: '#e8e4da', leg: '#ffffff' }, arms: { L: [-.2, -.85, 1], R: [.25, -.45, -1] }, face: { eyes: 'happy', mouth: 'smile', turn: .3, blush: 1 } });
+      // bouquet in the bride's raised hand
+      for (let j = 0; j < 5; j++) { circle(ctx, bx - 92 + Math.cos(j * 1.3) * 14, 1500 - hop - 330 + Math.sin(j * 1.3) * 10, 11); fillStroke(ctx, ['#ff7aa8', '#ffd84a', '#ffffff'][j % 3], 3); }
+    });
+    // floating hearts
+    for (let i = 0; i < 6; i++) { const ph = (l2 * .5 + i / 6) % 1; const hx = 100 + i * 170 + Math.sin(ph * 6 + i) * 30, hy = lerp(1000, 600, ph); ctx.save(); ctx.globalAlpha = 1 - ph; ctx.translate(hx, hy); ctx.scale(1.4, 1.4); ctx.beginPath(); ctx.moveTo(0, 10); ctx.bezierCurveTo(-22, -6, -12, -24, 0, -12); ctx.bezierCurveTo(12, -24, 22, -6, 0, 10); fillStroke(ctx, '#ff5a8a', 3); ctx.restore(); }
+    confetti(ctx, 540, 700, tw + .05, t, 60);
+    label(ctx, 'alle 3 getrouwd!', 540, 620, 60, clamp((t - wd(80)) / .2), '#fff', '#d8443a');
+    ctx.restore(); grade3(ctx, 'warm', t);
+  }
+} });
+
+// ===== 7. Ever since, children set their shoe, just in case =====
+SHOTS.push({ start: B[7], end: B[8], tr: 'whip', draw(ctx, lt, t) {
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[8] - B[7], 540, 1300, 3, 7);
   room2(ctx, t); radiator(ctx, 540, 1500, 1.0);
   const kids = [[300, '#e8c06a', '#3fa35b', 0], [760, '#7a5230', '#e24b4b', .25]];
-  kids.forEach(([x, hc, jc, d]) => { const k = clamp((t - wd(74) - d) / .5); shoe(ctx, lerp(x, x < 540 ? 440 : 640, k), 1500 - (1 - k) * 100, .5, { col: jc, carrot: true }); drawGuy(ctx, { x, y: 1500, s: 380, cols: { hair: hc, hairDk: '#5a3a20', jacket: jc, jacketDk: '#333' }, noZip: true, face: { eyes: 'wide', mouth: 'smile', look: [x < 540 ? 1 : -1, .8] } }); });
-  label(ctx, 'voor het geval dat…', 540, 640, 52, clamp((t - wd(78)) / .25), '#fff', '#c8402f');
+  kids.forEach(([x, hc, jc, d]) => { const k = clamp((t - wd(87) - d) / .5); shoe(ctx, lerp(x, x < 540 ? 440 : 640, k), 1500 - (1 - k) * 100, .5, { col: jc, carrot: true }); drawGuy(ctx, { x, y: 1500, s: 380, cols: { hair: hc, hairDk: '#5a3a20', jacket: jc, jacketDk: '#333' }, noZip: true, face: { eyes: 'wide', mouth: 'smile', look: [x < 540 ? 1 : -1, .8] } }); });
+  label(ctx, 'voor het geval dat…', 540, 640, 52, clamp((t - wd(91)) / .25), '#fff', '#c8402f');
   ctx.restore(); grade4(ctx, 'cozy', t);
 } });
 
-// ===== 7. Evening: Tim sets his shoe on the sill of the wide-open window, carrot in, and nods =====
-SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
-  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[8] - B[7], 540, 1300, 3, 8);
-  room2(ctx, t);
-  const open = easeOut(clamp((t - wd(92) + .2) / .5));
-  bigWindow(ctx, 540, 1150, 520, 560, open, 'dusk', t);
-  const placed = t > wd(89) - .1;
-  shoe(ctx, placed ? 540 : 700, placed ? 1150 : 1150 + 120, .7, { carrot: true });
-  drawGuy(ctx, { x: 820, y: 1560, s: 620, headTilt: t > wd(95) ? Math.sin((t - wd(95)) * 8) * .08 : 0, arms: placed ? { L: [-.125, -.375], R: [.125, -.375] } : { L: [-.3, -.62, -1], R: [.125, -.375] }, face: { eyes: 'happy', mouth: 'grin', turn: -.4 } });
-  label(ctx, 'net als in de legende', 540, 520, 50, clamp((t - wd(95)) / .25), '#fff', '#7a4a2a');
-  ctx.restore(); grade4(ctx, 'cozy', t);
-} });
-
-// ===== 8. Next morning, rain. Sanne's shoe is full of gold coins; Tim's shoe is heavy... rainwater pours out over his socks =====
+// ===== 8. Evening: Tim sets his shoe on the sill of the wide-open window, carrot in, and nods =====
 SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
-  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[9] - B[8], 540, 1300, 3, 9);
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[9] - B[8], 540, 1300, 3, 8);
+  room2(ctx, t);
+  const open = easeOut(clamp((t - wd(105) + .2) / .5));
+  bigWindow(ctx, 540, 1150, 520, 560, open, 'dusk', t);
+  const placed = t > wd(102) - .1;
+  shoe(ctx, placed ? 540 : 700, placed ? 1150 : 1150 + 120, .7, { carrot: true });
+  drawGuy(ctx, { x: 820, y: 1560, s: 620, headTilt: t > wd(108) ? Math.sin((t - wd(108)) * 8) * .08 : 0, arms: placed ? { L: [-.125, -.375], R: [.125, -.375] } : { L: [-.3, -.62, -1], R: [.125, -.375] }, face: { eyes: 'happy', mouth: 'grin', turn: -.4 } });
+  label(ctx, 'net als in de legende', 540, 520, 50, clamp((t - wd(108)) / .25), '#fff', '#7a4a2a');
+  ctx.restore(); grade4(ctx, 'cozy', t);
+} });
+
+// ===== 9. Next morning, rain. Sanne's shoe is full of gold coins; Tim's shoe is heavy... rainwater pours out over his socks =====
+SHOTS.push({ start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[10] - B[9], 540, 1300, 3, 9);
   room2(ctx, t, true);
   bigWindow(ctx, 720, 1100, 420, 480, 1, 'rain', t);
   radiator(ctx, 230, 1500, .85); shoe(ctx, 230, 1500, .65, { col: '#d65a8a' });
   for (let i = 0; i < 6; i++) coin(ctx, 190 + (i % 3) * 36, 1440 - Math.floor(i / 3) * 22, 22, i, t);
-  const pick = t > wd(102) - .1, tip = clamp((t - wd(105)) / .3), pour = clamp((t - wd(105) - .2) / 1.4);
+  const pick = t > wd(115) - .1, tip = clamp((t - wd(118)) / .3), pour = clamp((t - wd(118) - .2) / 1.4);
   const tx = 560, s = 620;
   const hx = tx + .3 * s, hy = 1500 - (pick ? .62 : .5) * s + (pick && tip === 0 ? 30 : 0);
-  drawGuy(ctx, { x: tx, y: 1500, s, arms: pick ? { L: [-.125, -.375], R: [.3, -.62 + (tip === 0 ? .06 : 0), 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: t > wd(107) - .1 ? { eyes: 'half', mouth: 'flat', look: [0, 0] } : pick ? { eyes: 'wide', mouth: 'o', look: [1, -.2] } : { eyes: 'normal', mouth: 'smile', look: [1, -.4] } });
+  drawGuy(ctx, { x: tx, y: 1500, s, arms: pick ? { L: [-.125, -.375], R: [.3, -.62 + (tip === 0 ? .06 : 0), 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: t > wd(120) - .1 ? { eyes: 'half', mouth: 'flat', look: [0, 0] } : pick ? { eyes: 'wide', mouth: 'o', look: [1, -.2] } : { eyes: 'normal', mouth: 'smile', look: [1, -.4] } });
   if (!pick) shoe(ctx, 720, 1100, .6, { carrot: true });
   else { ctx.save(); ctx.translate(hx + 20, hy - 20); ctx.rotate(lerp(0, Math.PI * .85, tip)); shoe(ctx, 0, 0, .6, { carrot: tip < .5 }); ctx.restore();
     if (tip > 0) { waterStream(ctx, hx - 10, hy + 10, tx + 40, 1500, Math.min(1, pour * 3) * (1 - clamp((pour - .85) / .15)), t); puddle(ctx, tx + 30, 1505, 40 + pour * 220); carrot(ctx, lerp(hx, tx + 160, clamp(pour * 1.5)), lerp(hy, 1490, clamp(pour * 1.5)) - Math.sin(clamp(pour * 1.5) * Math.PI) * 60, .5, 1.6 + Math.sin(t * 4) * .1); } }
