@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(16) - .1, wd(24) - .1, wd(34) - .1, wd(36) - .1, wd(48) - .1, wd(56) - .1, wd(78) - .1, wd(91) - .1, wd(100) - .1, wd(110) - .1, VO_DUR + 0.8]
+B = [0, wd(16) - .1, wd(24) - .1, wd(36) - .1, wd(48) - .1, wd(56) - .1, wd(78) - .1, wd(91) - .1, wd(100) - .1, wd(110) - .1, VO_DUR + 0.8]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -57,39 +57,47 @@ def street(dur):
 def knock(): out = np.zeros(int(.6 * SR)); [place(out, thud(110, .12, 1.0), d) for d in (0, .17, .34)]; return out
 def tock(f=1800): t = T(int(.05 * SR)); return np.sin(2 * np.pi * f * t) * np.exp(-t * 90)
 def squeak(): t = T(int(.25 * SR)); return np.sin(2 * np.pi * np.cumsum(900 + 400 * np.sin(2 * np.pi * 6 * t)) / SR) * np.exp(-t * 6) * .3
-# whips
-for i in (1, 4, 6, 8): place(sfx, whoosh(.36), B[i] - .22, .4)
-# 0 busy street + "druk" pops
-place(sfx, env_in_out(street(B[1] + .2), .02, .15), 0, .6)
-for k in (13, 14, 15): place(sfx, pop(500 + 150 * (k - 13)), wd(k), .4)
-# 1 friday sparkle
-place(sfx, sparkle_sfx(), wd(20), .45)
-# 2 tetris drops: whistle down + thud + dust
-for wi in (25, 26, 27, 29, 34):
-    t0 = wd(wi) - .1; n = int(.4 * SR); tt = T(n); place(sfx, np.sin(2 * np.pi * np.cumsum(1400 - 2200 * tt) / SR) * .2, t0)
-    place(sfx, thud(80, .3, 1.0), wd(wi) + .3, .6)
-# 2b hamster wheel squeak + running
-for k in np.arange(B[3], B[4], .25): place(sfx, squeak(), k, .25)
-for k in np.arange(B[3], B[4], .13): place(sfx, thud(200, .05, .3), k, .3)
-# 3 knock, scroll unroll
-place(sfx, knock(), B[4] + .05, .7); place(sfx, whoosh(.9, False), wd(40), .4)
-place(sfx, boing(300, .4), wd(47), .35)
-# 4 magnifier
-place(sfx, whoosh(.5), wd(49), .3); place(sfx, chime(1320, .5), wd(53), .2)
-# 5 clock ticks + green segments
-for k in np.arange(B[6], B[7], .5): place(sfx, tock(1800 if int(k * 2) % 2 else 1400), k, .35)
-for j in range(12): place(sfx, pop(600 + j * 60), wd(69) + j * (wd(73) - wd(69)) / 12, .18)
-place(sfx, chime(1046, 1.0), wd(72), .35)
-# 6 juggling pops, office "ding"
-for k in np.arange(B[7] + .1, B[8], .24): place(sfx, pop(300 + 200 * np.sin(k * 7)), k, .25)
-place(sfx, chime(880, .8), wd(88), .3)
-# 7 party -> meeting
-place(sfx, sparkle_sfx(), B[8] + .05, .25); place(sfx, whoosh(.5, False), wd(96) - .15, .4); place(sfx, thud(70, .3, .8), wd(96) + .35, .4); place(sfx, pop(700), wd(97), .35)
-# 8 meter jumps to red
-place(sfx, boing(180, .6), wd(107) - .1, .5)
-# 9 page flips + tick
-for j in range(3): place(sfx, scribble(.12), wd(117) - .1 + j * .15, .5)
-place(sfx, scribble(.25), wd(119), .55); place(sfx, chime(1568, .8), wd(119) + .2, .3)
+# 0 bars whoosh in, NL bump; then chaos: whooshing orbit + three DRUK! stamps
+place(sfx, whoosh(.3, False), 0, .4)
+for i in range(5): place(sfx, pop(500 + i * 80), i * .06 + .1, .15)
+place(sfx, boing(200, .4), wd(3) - .05, .4)
+place(sfx, thud(70, .3, 1.0), wd(9) - .12, .7)
+place(sfx, env_in_out(bp(rng.standard_normal(int((B[1] - wd(9)) * SR)), 400, 3000) * .25, .05, .1), wd(9) - .1, .5)
+for k in (13, 14, 15): place(sfx, thud(110, .25, 1.0), wd(k), .7); place(sfx, pop(260), wd(k), .35)
+# 1 tiles click in, work stamps, VRIJ sparkle + cheer confetti
+for i in range(5): place(sfx, tick(), B[1] + i * .07 + .2, .5)
+for i in range(4): place(sfx, thud(200, .08, .5), wd(18) + i * .1, .4)
+place(sfx, sparkle_sfx(), wd(20), .5); place(sfx, chime(1568, .6), wd(23), .3)
+# 2 blocks slam
+for wi in (25, 26, 27, 29): place(sfx, whoosh(.2, False), wd(wi) - .02, .35); place(sfx, thud(90, .2, .9), wd(wi) + .22, .65)
+place(sfx, whoosh(.2, False), wd(33) - .12, .35); place(sfx, thud(90, .2, .9), wd(33) + .12, .65)
+# 3 ding dong, door, scroll unroll, magnifier
+place(sfx, chime(1319, .6), wd(36), .45); place(sfx, chime(1047, .8), wd(36) + .3, .45)
+place(sfx, thud(140, .1, .6), wd(40) - .25, .4); place(sfx, whoosh(.9, False), wd(41), .4); place(sfx, thud(120, .15, .8), wd(42), .5)
+place(sfx, pop(700), wd(46), .35)
+# 4 WACHT stamp, magnifier sweep, question boings
+place(sfx, thud(80, .3, 1.0), wd(48), .8); place(sfx, whoosh(.6), wd(49), .35)
+for wi in (52, 54, 55): place(sfx, boing(260 + wi * 3, .35), wd(wi), .3)
+# 5 piles drop, '=' stamp, counter ticks up to 44, ding
+for j in range(10): place(sfx, thud(220, .06, .4), wd(61) + (j % 5) * .07 + (j // 5) * .25 + .2, .3)
+place(sfx, thud(100, .2, .9), wd(64), .6)
+for j in range(16): place(sfx, tick(), wd(69) - .1 + j * (wd(73) - wd(69)) / 16, .35)
+place(sfx, chime(1046, 1.0), wd(72) + .1, .4); place(sfx, sparkle_sfx(), wd(73), .3)
+# 6 juggling pops, then WERK stamps
+place(sfx, whoosh(.36), B[6] - .22, .4)
+for k in np.arange(B[6] + .1, wd(84) - .1, .2): place(sfx, pop(300 + 200 * np.sin(k * 7)), k, .22)
+place(sfx, whoosh(.3), wd(84) - .15, .4)
+for i in range(6): place(sfx, thud(130, .1, .8), wd(88) - .1 + i * .09 + .1, .45)
+# 7 party pop, meeting: whiteboard whoosh, pie chart pop
+place(sfx, sparkle_sfx(), B[7] + .05, .3); place(sfx, pop(800), B[7] + .1, .3)
+place(sfx, whoosh(.5, False), wd(94) - .1, .45); place(sfx, thud(90, .2, .7), wd(94) + .3, .45); place(sfx, thud(110, .25, .9), wd(96) - .05, .5); place(sfx, pop(700), wd(99), .35)
+# 8 split whoosh, meter slams into red, steam
+place(sfx, whoosh(.3), B[8], .45); place(sfx, boing(160, .6), wd(107), .5); place(sfx, thud(90, .25, .9), wd(107) + .2, .55)
+place(sfx, env_in_out(bp(rng.standard_normal(int(1.2 * SR)), 2000, 8000) * .3, .1, .3), wd(107) + .2, .35)
+# 9 planner whoosh, scribble, three page flips, tick
+place(sfx, whoosh(.3), wd(111) - .2, .35); place(sfx, scribble(.5), wd(115), .5)
+for k in (117, 118): place(sfx, scribble(.12), wd(k), .55)
+place(sfx, scribble(.12), wd(119) - .05, .55); place(sfx, scribble(.25), wd(119) + .1, .5); place(sfx, chime(1568, .8), wd(119) + .3, .35)
 
 # ---- music: light pizzicato underscore, Dm-ish while it rains, D major in the sun ----
 def midi(m): return 440 * 2 ** ((m - 69) / 12)
@@ -119,10 +127,10 @@ DMAJ = [(38, (62, 66, 69)), (43, (62, 67, 71)), (45, (61, 64, 69)), (38, (62, 66
 
 
 BEAT = 60 / 140
-playful(0, B[6], DMAJ, .8, mel=[(0, 74), (.5, 78), (1, 81), (2, 79), (3, 78)])
-place(music, pizz(50, .8, .8), B[6]); place(music, pizz(57, .8, .6), B[6] + .4)
-playful(B[7], B[9], DM, .6)
-for k, m in enumerate([62, 66, 69, 74]): place(music, glock(m, 1.2, .3), B[9] + .2 + k * .6)
+playful(0, B[5], DMAJ, .8, mel=[(0, 74), (.5, 78), (1, 81), (2, 79), (3, 78)])
+place(music, pizz(50, .8, .8), B[5]); place(music, pizz(57, .8, .6), B[5] + .4)
+playful(B[6], B[8], DM, .6)
+for k, m in enumerate([62, 66, 69, 74]): place(music, glock(m, 1.2, .3), B[8] + .2 + k * .6)
 music = lp(music, 6000)
 
 # ---- VO + mix ----

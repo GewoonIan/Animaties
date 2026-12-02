@@ -83,6 +83,9 @@ function guyRaw(ctx, o) {
     shadeShape(ctx, robe, 1, .14, .3, [-.19, -.66, .38, .62]);
     robe(); fillStroke(ctx, null, lw);
   }
+  // long hair hangs BEHIND the torso and arms (drawn first, with the same head tilt)
+  if (o.longHair) { const hr = .158, hx = 0, hy = -.835; ctx.save(); ctx.translate(hx, hy - .1); ctx.rotate(o.headTilt || 0); ctx.translate(-hx, -hy + .1);
+    ctx.beginPath(); ctx.moveTo(hx - hr * 1.08, hy - .02); ctx.quadraticCurveTo(hx - hr * 1.25, hy + hr * 1.1, hx - hr * .95, hy + hr * 1.55); ctx.lineTo(hx + hr * .95, hy + hr * 1.55); ctx.quadraticCurveTo(hx + hr * 1.25, hy + hr * 1.1, hx + hr * 1.08, hy - .02); ctx.arc(hx, hy - .02, hr * 1.08, 0, Math.PI, true); ctx.closePath(); fillStroke(ctx, C.hair, lw); ctx.restore(); }
   // torso (jacket)
   const tT = -.685, tB = -.375, wT = .1, wB = .115;
   const torso = () => { ctx.beginPath(); ctx.moveTo(-wT, tT + .03); ctx.quadraticCurveTo(-wT, tT, -wT + .04, tT); ctx.lineTo(wT - .04, tT); ctx.quadraticCurveTo(wT, tT, wT, tT + .03); ctx.lineTo(wB, tB - .015); ctx.quadraticCurveTo(wB, tB, wB - .02, tB); ctx.lineTo(-wB + .02, tB); ctx.quadraticCurveTo(-wB, tB, -wB, tB - .015); ctx.closePath(); };
@@ -137,6 +140,22 @@ function guyRaw(ctx, o) {
     ctx.save(); mitre(); ctx.clip(); ctx.fillStyle = '#f2c94c'; ctx.fillRect(hx - .3, base - .05, .6, .05); ctx.fillRect(hx - .018 + tilt * .5, top, .036, base - top);
     ctx.fillRect(hx - .07, hy - hr - .1, .14, .034); ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(hx + .04, top, .2, base - top); ctx.restore();
     mitre(); fillStroke(ctx, null, lw);
+  } else if (o.hat === 'cap') {
+    const cap = () => { ctx.beginPath(); ctx.arc(hx, hy - .01, hr * 1.02, Math.PI * 1.03, -Math.PI * .03); ctx.closePath(); };
+    cap(); fillStroke(ctx, o.capCol || '#d8443a', lw);
+    ctx.save(); cap(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(hx - hr, hy - hr, hr * .6, hr); ctx.restore();
+    const d = (turn || 0) < 0 ? -1 : 1; ctx.beginPath(); ctx.moveTo(hx + d * hr * .2, hy - .015); ctx.quadraticCurveTo(hx + d * hr * 1.3, hy - .03, hx + d * hr * 1.55, hy + .01); ctx.lineTo(hx + d * hr * .2, hy + .015); ctx.closePath(); fillStroke(ctx, o.capCol || '#d8443a', lw);
+    circle(ctx, hx, hy - hr * 1.02, .014); ctx.fillStyle = INK; ctx.fill();
+  } else if (o.hat === 'bowler') {
+    const base = hy - hr * .62;
+    ctx.beginPath(); ctx.ellipse(hx, base, hr * 1.25, .03, 0, 0, TAU); fillStroke(ctx, '#2a2530', lw);
+    ctx.beginPath(); ctx.moveTo(hx - hr * .82, base); ctx.bezierCurveTo(hx - hr * .85, base - .2, hx + hr * .85, base - .2, hx + hr * .82, base); ctx.closePath(); fillStroke(ctx, '#2a2530', lw);
+    ctx.fillStyle = '#7a2630'; ctx.fillRect(hx - hr * .8, base - .04, hr * 1.6, .025);
+  } else if (o.hat === 'cavalier') {
+    const base = hy - hr * .6;
+    ctx.beginPath(); ctx.ellipse(hx, base, hr * 1.5, .05, -.08, 0, TAU); fillStroke(ctx, '#3a2c2a', lw);
+    ctx.beginPath(); ctx.moveTo(hx - hr * .75, base); ctx.quadraticCurveTo(hx - hr * .7, base - .18, hx, base - .19); ctx.quadraticCurveTo(hx + hr * .7, base - .18, hx + hr * .75, base); ctx.closePath(); fillStroke(ctx, '#3a2c2a', lw);
+    ctx.beginPath(); ctx.moveTo(hx - hr * .4, base - .12); ctx.quadraticCurveTo(hx - hr * 1.4, base - .35, hx - hr * 1.6, base - .05); ctx.quadraticCurveTo(hx - hr * 1.2, base - .22, hx - hr * .4, base - .06); fillStroke(ctx, '#f4f1ea', lw * .8);
   } else if (o.hat === 'tophat') {
     const base = hy - hr * .72;
     rrect(ctx, hx - .1, base - .25, .2, .25, .012); fillStroke(ctx, '#2a2530', lw);

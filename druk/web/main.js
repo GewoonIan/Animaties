@@ -19,7 +19,7 @@ const CHUNKS = (() => {
   WORDS.filter(w => !w.nocap).forEach((w, i, WS) => {
     const prev = WS[i - 1];
     const brk = !cur || cur.words.length >= 2 || (cur.text + ' ' + w.w).length > 13 || /[.,?!]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
-    if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; }
+    if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e, spk: w.spk }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; }
   });
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .25; });
   return ch;
@@ -31,8 +31,9 @@ function drawCaption(ctx, t) {
   const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1345); ctx.scale(sc, sc);
   ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
-  text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 13, 'Poppins', 700);
-  ctx.shadowColor = 'transparent'; text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 0, 'Poppins', 700);
+  const capCol = ({ tim: '#ffe066', sanne: '#ffb3d0' })[c.spk] || '#fff';
+  text(ctx, capText(c.text), 0, 0, 70, capCol, '#111', 13, 'Poppins', 700);
+  ctx.shadowColor = 'transparent'; text(ctx, capText(c.text), 0, 0, 70, capCol, '#111', 0, 'Poppins', 700);
   ctx.restore();
 }
 function renderShot(ctx, i, t) {
