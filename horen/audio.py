@@ -6,6 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
+we = lambda i: WD[i]['e']
 B = [0, wd(12) - .1, wd(24) - .1, wd(36) - .1, wd(41) - .1, wd(47) - .1, wd(65) - .1, wd(76) - .1, wd(89) - .1, VO_DUR + .2]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
@@ -86,14 +87,24 @@ def pingpong(): return chime(1800, .12) * .8 + thud(400, .05, .4)[:int(.12 * SR)
 def babble(dur):
     n = int(dur * SR); t = T(n); env_ = (np.sin(2 * np.pi * 4.3 * t) * .5 + .5) * (np.sin(2 * np.pi * 1.1 * t + 1) * .3 + .7)
     return lp(rng.standard_normal(n), 700) * env_ * .5 + np.sin(2 * np.pi * (220 + 40 * np.sin(2 * np.pi * 3 * t)) * t) * env_ * .12
-place(sfx, env_in_out(babble(2.3), .05, .3), 0, .35)
-for k in (.05, .8, 1.55): place(sfx, pop(420), k, .2)
-# 1-3 building: screwdriver squeaks, confetti letters, paper plane
-for k in np.arange(B[1] + .4, B[4], .9): place(sfx, scribble(.3), k, .3)
-place(sfx, pop(500), wd(17), .3)
-for k in np.arange(wd(24), wd(24) + 1.4, .12): place(sfx, chime(2400 + 400 * np.sin(k * 11), .1), k, .15)
-place(sfx, whoosh(.55), wd(38), .45); place(sfx, thud(300, .1, .7), wd(38) + .55, .5)
-place(sfx, boing(180, .5), wd(40), .3)
+# 0 hook: tape zip, question whoosh, door slam, BONK
+place(sfx, whoosh(.25, False), 0, .35)
+place(sfx, scribble(.3), wd(2) - .05, .5); place(sfx, tick(), wd(2) + .25, .5); place(sfx, whoosh(.15), 1.3, .3); place(sfx, tick(), 1.45, .4)
+place(sfx, pop(520), wd(6) - .05, .35); place(sfx, whoosh(.35), wd(7), .35)
+place(sfx, thud(160, .12, .8), wd(9) + .02, .6); place(sfx, tick(), wd(9) + .05, .5)
+place(sfx, thud(90, .25, 1.0), wd(10) + .02, .8); place(sfx, boing(150, .5), wd(10) + .04, .5)
+# 1 calendar slam, cabinet clicks, bag
+place(sfx, thud(70, .3, 1.0), B[1] + .14, .8); place(sfx, whoosh(.3), wd(13) - .18, .4)
+for i in range(6): place(sfx, tick(), wd(13) + .27 + i * .13, .5); place(sfx, pop(700 + i * 60), wd(13) + .27 + i * .13, .15)
+place(sfx, whoosh(.35), wd(17) - .35, .4); place(sfx, rustle(.5), wd(17), .3); place(sfx, pop(500), wd(18), .3)
+# 2 split whoosh, louder ask, screwdriver
+place(sfx, whoosh(.3), B[2], .45); place(sfx, pop(380), wd(24), .4)
+for k in np.arange(wd(30), we(35) + .2, .16): place(sfx, scribble(.12), k, .3)
+place(sfx, tick(), we(35) + .2, .6)
+# 3 shout blast, then crickets + tumbleweed
+place(sfx, thud(110, .3, 1.0), wd(37), .7); place(sfx, whoosh(.5, False), wd(37) + .05, .5)
+for k in np.arange(wd(40) - .1, B[4], .28): place(sfx, chime(4300, .05) * .5, k, .2)
+place(sfx, rustle(1.1), wd(40) - .1, .3)
 for i in (4, 6): place(sfx, whoosh(.36), B[i] - .22, .4)
 # 4 question
 place(sfx, boing(260, .4), wd(42), .35)
@@ -107,9 +118,12 @@ vol = np.ones(n6); i0 = int((wd(70) - B[6]) * SR); i1 = int((wd(70) - B[6] + .5)
 place(sfx, lp(mus, 3000) * vol, B[6], .5); place(sfx, env_in_out(lp(rng.standard_normal(n6), 300) * .3, .1, .1), B[6], .35)
 # 7 wallpaper: chatter fading out
 place(sfx, env_in_out(murmur(B[8] - B[7]) * np.linspace(1, .2, int((B[8] - B[7]) * SR))[:len(murmur(B[8] - B[7]))], .05, .2), B[7], .45)
-# 8 whisper + zoom + ding
+# 8 whisper, door bursts open (ding), zoom, stopwatch, scientist + stamp
 place(sfx, bp(rng.standard_normal(int(.7 * SR)), 2500, 7000) * np.sin(np.pi * T(int(.7 * SR)) / .7) * .2, wd(94), .4)
-place(sfx, whoosh(.35), wd(98) - .15, .7); place(sfx, thud(120, .2, .8), wd(98) + .2, .5); place(sfx, sparkle_sfx(), wd(98) + .25, .35)
+place(sfx, thud(150, .12, .7), wd(97) + .15, .5); place(sfx, chime(1760, .8), wd(97) + .17, .4); place(sfx, sparkle_sfx(), wd(97) + .2, .35)
+place(sfx, whoosh(.35), wd(98) - .15, .7); place(sfx, thud(120, .2, .8), wd(98) + .2, .5)
+for k in range(4): place(sfx, tick(), wd(101) + k * .2, .4)
+place(sfx, boing(240, .4), wd(104), .35); place(sfx, stamp(), wd(107), .6)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
