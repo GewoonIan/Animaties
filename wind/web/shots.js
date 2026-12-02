@@ -2,7 +2,7 @@
 const SHOTS = [];
 window.LOOP = false;
 const wd = i => WORDS[i].s, we = i => WORDS[i].e;
-const B = [0, wd(8) - .1, wd(24) - .1, wd(41) - .1, wd(49) - .1, wd(77) - .1, wd(91) - .1, VO_DUR + .25];
+const B = [0, wd(8) - .1, wd(24) - .1, wd(41) - .1, wd(49) - .1, wd(77) - .1, wd(91) - .1, VO_DUR + .7];
 const UP = -260, ROAD = 1180;
 const hitK = (t, t0, d = .3) => t > t0 ? Math.max(0, 1 - (t - t0) / d) : 0;
 
@@ -230,7 +230,7 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'cut', draw(ctx, lt, t) {
 
 // ===== 6. Warm living room, Dutch circle birthday: Tim shows off his PR; the circle yawns. Flashback: the cloud pushed him. His smile drops =====
 SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
-  const fb0 = wd(103) - .1, fb1 = wd(104) + .05, back = t > fb1;
+  const fb0 = we(102) + .1, fb1 = wd(103) - .15, back = t > fb1;
   if (t > fb0 && t < fb1) {
     const scroll = (t - fb0) * 1000;
     ctx.save(); polder(ctx, t, scroll, ['#7fc0f0', '#dff0ff']);
@@ -258,6 +258,6 @@ SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
   ctx.restore();
   if (!back) phoneBig(ctx, 790, 480, .85, clamp((t - wd(92)) / .25), t);
   if (!back) slam(ctx, 'SNELSTE RIT OOIT!', 420, 200, 62, t, wd(93) - .05, '#e8443a', -.05);
-  else slam(ctx, 'GEWOON WIND MEE', 540, 200, 70, t, fb1, '#3d7ad8', -.04);
+  else slam(ctx, 'GEWOON WIND MEE', 540, 200, 70, t, wd(104), '#3d7ad8', -.04);
   grade4(ctx, 'cozy', t);
 } });

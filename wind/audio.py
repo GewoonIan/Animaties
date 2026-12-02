@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(8) - .1, wd(24) - .1, wd(41) - .1, wd(49) - .1, wd(77) - .1, wd(91) - .1, VO_DUR + .25]
+B = [0, wd(8) - .1, wd(24) - .1, wd(41) - .1, wd(49) - .1, wd(77) - .1, wd(91) - .1, VO_DUR + .7]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -99,7 +99,8 @@ place(sfx, whoosh(.5, False), wd(63) - .1, .3); place(sfx, thud(100, .25, 1.0), 
 place(sfx, thud(110, .2, .9), wd(79) - .05, .4); place(sfx, pop(520), wd(84) - .1, .35); place(sfx, sparkle_sfx(), wd(84), .3); place(sfx, thud(110, .2, .9), wd(88), .4)
 # 6 birthday: chatter, stamp; flashback whoosh; stamp
 place(sfx, env_in_out(murmur(B[7] - B[6]), .1, .2), B[6], .22); place(sfx, pop(600), wd(92), .3); place(sfx, thud(110, .2, .9), wd(93) - .05, .45)
-place(sfx, whoosh(.3), wd(103) - .15, .45); place(sfx, whoosh(.2), wd(104) + .05, .35); place(sfx, thud(110, .2, .9), wd(104) + .07, .45)
+place(sfx, whoosh(.3), WD[102]['e'] - .1, .45); place(sfx, env_in_out(softwind(1.4, 900), .1, .2), WD[102]['e'] + .15, .4); place(sfx, sparkle_sfx(), WD[102]['e'] + .5, .25)
+place(sfx, whoosh(.2), wd(103) - .3, .35); place(sfx, thud(110, .2, .9), wd(104), .45)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)

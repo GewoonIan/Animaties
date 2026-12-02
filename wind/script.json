@@ -68,7 +68,11 @@
       "say": "Dus Tims snelste rit ooit, waar hij op elke verjaardag over opschept? Gewoon wind mee.",
       "show": "Dus Tims snelste rit ooit, waar hij op elke verjaardag over opschept? Gewoon wind mee.",
       "pause": 0.0,
-      "solo": true
+      "solo": true,
+      "gap": [
+        12,
+        1.3
+      ]
     }
   ]
 }

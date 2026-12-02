@@ -60,6 +60,9 @@ for i, ln in enumerate(lines):
     seg, ws, v, peak = segs[i]
     if ln.get('solo'): seg = seg * (ref / peak) * .92   # match loudness of a solo take to the rest
     seg = seg * ln.get('gain', 1.0)
+    if ln.get('gap'): # insert silence before the n-th word of this line (no new synthesis needed)
+        k, dur = ln['gap']; cut = max(0, int((ws[k][1] - .03) * SR)); seg = np.concatenate([seg[:cut], np.zeros(int(dur * SR), np.float32), seg[cut:]])
+        ws = [(w, s_ + (dur if j >= k else 0), e_ + (dur if j >= k else 0)) for j, (w, s_, e_) in enumerate(ws)]
     if i == 0 or ln['scene'] != lines[i - 1]['scene']: scenes[ln['scene']] = round(t, 3)
     for w, s_, e_ in ws: words.append({'w': w, 's': round(t + s_, 3), 'e': round(t + e_, 3), 'line': i, 'spk': v, **({'nocap': True} if ln.get('nocap') else {})})
     out.append(seg); t += len(seg) / SR
