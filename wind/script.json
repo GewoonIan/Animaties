@@ -1,0 +1,74 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.12,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Waarom heb je altijd tegenwind, heen én terug?",
+      "show": "Waarom heb je altijd tegenwind, heen én terug?",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "narrator",
+      "say": "Tim fietst naar zijn werk. Zuidwestenwind, pal tegen: de windrichting die je hier het vaakst hebt.",
+      "show": "Tim fietst naar zijn werk. Zuidwestenwind, pal tegen: de windrichting die je hier het vaakst hebt.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 2,
+      "voice": "narrator",
+      "say": "'s Middags fietst hij terug. Nu moet de wind mee zijn. Maar het voelt wéér als tegenwind.",
+      "show": "'s Middags fietst hij terug. Nu moet de wind mee zijn. Maar het voelt wéér als tegenwind.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 3,
+      "voice": "narrator",
+      "say": "Wacht. Is dat gewoon zeuren, of klopt het?",
+      "show": "Wacht. Is dat gewoon zeuren, of klopt het?",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 4,
+      "voice": "narrator",
+      "say": "Kijk, het klopt half. Tegenwind remt je harder af dan wind mee je helpt. Waait het even hard als jij fietst, dan duurt je rondje twintig procent langer.",
+      "show": "Kijk, het klopt half. Tegenwind remt je harder af dan wind mee je helpt. Waait het even hard als jij fietst, dan duurt je rondje 20 procent langer.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "En wind mee voel je nauwelijks, dus denk je dat het je benen zijn.",
+      "show": "En wind mee voel je nauwelijks, dus denk je dat het je benen zijn.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "Dus Tims snelste rit ooit, waar hij op elke verjaardag over opschept? Gewoon wind mee.",
+      "show": "Dus Tims snelste rit ooit, waar hij op elke verjaardag over opschept? Gewoon wind mee.",
+      "pause": 0.0,
+      "solo": true
+    }
+  ]
+}
