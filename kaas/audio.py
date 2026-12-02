@@ -79,32 +79,37 @@ def horn(dur=.9, f=180):
     t = T(int(dur * SR)); x = sum(np.sin(2 * np.pi * f * k * t) / k for k in (1, 2, 3, 4))
     return lp(x, 1800) * np.minimum(1, t / .05) * np.minimum(1, (dur - t) / .15) * .35
 
-# 0 hook: KLAP, rrrits (flag ripped), NIET NEDERLANDS stamp
-place(sfx, whoosh(.2, False), 0, .4); place(sfx, thud(70, .35, 1.2), .14, .9); place(sfx, splat(.8), .14, .4)
-place(sfx, bp(rng.standard_normal(int(.35 * SR)), 1500, 7000) * np.linspace(1, .2, int(.35 * SR)) * .6, wd(3) - .05, .6)
-place(sfx, thud(110, .25, 1.0), wd(5) - .05, .6)
-for i in (2, 3, 5, 6, 8): place(sfx, whoosh(.36), B[i] - .22, .4)
-# 1 breakfast: indignant huff, TYPISCH NL stamp
-place(sfx, pop(400), wd(12) - .1, .3); place(sfx, thud(110, .2, .9), wd(16) - .05, .5)
-# 2 VHS rewind, map pin, knife chops
-place(sfx, env_in_out(bp(rng.standard_normal(int(.7 * SR)), 300, 4000) * .4, .02, .1), B[2], .5)
-for k in np.arange(B[2], B[2] + .7, .09): place(sfx, tick(), k, .3)
-place(sfx, pop(700), B[2] + .9, .4)
-for c in (27, 31, 32): place(sfx, thud(180, .1, .8), wd(c), .55); place(sfx, thud(260, .06, .4), wd(c) + .3, .35)
-place(sfx, thud(110, .2, .9), wd(31), .45)
-# 3 planing swishes, light bulb ding, equation pops
-for k in np.arange(B[3], wd(42) + .2, .45): place(sfx, bp(rng.standard_normal(int(.3 * SR)), 2000, 8000) * np.sin(np.pi * T(int(.3 * SR)) / .3) * .4, k, .4)
-place(sfx, chime(1568, .8), wd(42), .45); place(sfx, sparkle_sfx(), wd(42) + .05, .3)
-place(sfx, pop(500), wd(45) - .1, .4); place(sfx, pop(650), wd(46), .4); place(sfx, thud(100, .25, 1.0), wd(47) - .05, .6); place(sfx, sparkle_sfx(), wd(47), .35)
-# 4 fanfare-ish sparkle, patent slide, stamp, word flip
-place(sfx, sparkle_sfx(), B[4] + .05, .4); place(sfx, whoosh(.4), wd(50) - .1, .4); place(sfx, stamp(), wd(52), .7); place(sfx, pop(600), wd(56) - .05, .35); place(sfx, whoosh(.2), wd(58) - .05, .4)
-# 5 WACHT, map pop, slicer flies
-place(sfx, thud(80, .3, 1.0), wd(59), .7); place(sfx, pop(500), wd(60), .35); place(sfx, whoosh(.9, False), wd(63), .35); place(sfx, sparkle_sfx(), wd(69), .3)
-# 6 knife thuds vs slicer swishes
-n6 = B[7] - B[6]
-for j in range(5): place(sfx, thud(170, .1, .7), B[6] + .2 + j * (n6 - .4) / 5, .45)
-for j in range(12): place(sfx, bp(rng.standard_normal(int(.12 * SR)), 3000, 9000) * np.sin(np.pi * T(int(.12 * SR)) / .12) * .35, B[6] + .2 + j * (n6 - .4) / 12, .4)
-place(sfx, thud(110, .2, .9), wd(77) - .05, .5)
+# 0 hook: proud hop, passport slap + flip, NIET NEDERLANDS stamp, flag droops
+place(sfx, whoosh(.2, False), 0, .35)
+for k in (.05, .5, .95): place(sfx, boing(300, .3), k, .2)
+place(sfx, thud(140, .15, .9), wd(3) - .1, .6); place(sfx, scribble(.15), wd(3) + .15, .5)
+place(sfx, thud(110, .25, 1.0), wd(5) - .05, .6); place(sfx, boing(160, .5), wd(3) + .3, .3)
+for i in (2, 5, 6, 7): place(sfx, whoosh(.36), B[i] - .22, .4)
+# 1 breakfast: puzzled boing, shaving swishes, slices plop, TYPISCH NL stamp
+place(sfx, boing(260, .35), B[1] + .1, .3)
+for k in np.arange(wd(12) - .1, wd(15) + .1, .22): place(sfx, bp(rng.standard_normal(int(.15 * SR)), 2500, 9000) * np.sin(np.pi * T(int(.15 * SR)) / .15) * .45, k, .45)
+for i in range(2): place(sfx, pop(500 + i * 120), wd(12) + .35 + i * .5, .3)
+place(sfx, thud(110, .2, .9), wd(16) - .05, .5)
+# 2 rewind (tape squeal + ticking counter), knife chops, stamp, cloud rumble
+place(sfx, env_in_out(np.sin(2 * np.pi * np.cumsum(np.linspace(1400, 300, int((wd(23) - .15 - B[2]) * SR))) / SR) * .25, .02, .05), B[2], .45)
+for k in np.arange(B[2], wd(23) - .15, .06): place(sfx, tick(), k, .25)
+for c in (wd(26) + .1, wd(31), wd(32)): place(sfx, thud(180, .1, .8), c, .55); place(sfx, thud(240, .08, .5), c + .3, .4)
+place(sfx, thud(110, .2, .9), wd(31), .45); place(sfx, lp(rng.standard_normal(int(.8 * SR)), 200) * np.exp(-T(int(.8 * SR)) * 3) * .8, wd(31) + .1, .35); place(sfx, pop(700), wd(33), .35)
+# 3 planing swishes, light bulb ding, plane over cheese, sparkle, stamp
+for k in np.arange(B[3], wd(42) - .1, .48): place(sfx, bp(rng.standard_normal(int(.3 * SR)), 2000, 8000) * np.sin(np.pi * T(int(.3 * SR)) / .3) * .45, k, .45)
+place(sfx, chime(1568, .8), wd(42), .45)
+place(sfx, bp(rng.standard_normal(int(.6 * SR)), 2500, 9000) * np.sin(np.pi * T(int(.6 * SR)) / .6) * .5, wd(44), .5); place(sfx, sparkle_sfx(), wd(44) + .5, .35); place(sfx, thud(110, .2, .9), wd(45) - .05, .5)
+# 4 slap on the counter, magnifier hum, STAMP, word flip
+place(sfx, thud(150, .12, .9), wd(48) + .25, .6); place(sfx, stamp(), wd(52) + .05, .9); place(sfx, chime(1046, .6), wd(52) + .25, .3); place(sfx, pop(600), wd(56) - .05, .35); place(sfx, whoosh(.2), wd(58) - .05, .4)
+# 5 WACHT, drawer slide, avalanche of slicers
+place(sfx, thud(80, .3, 1.0), wd(59), .7); place(sfx, bp(rng.standard_normal(int(.3 * SR)), 300, 1500) * .5, wd(62), .5)
+for j in range(18): place(sfx, chime(2600 + 300 * np.sin(j * 3), .15) * .6, wd(64) + j * .07 + .1, .25); place(sfx, thud(300, .05, .3), wd(64) + j * .07 + .4, .25)
+place(sfx, thud(120, .2, .9), wd(67), .45)
+# 6 thick knife chops vs light slicer swishes, day ticks, OP! and nog genoeg
+for k in np.arange(B[6] + .2, B[7], .3): place(sfx, thud(190, .07, .5), k, .3); place(sfx, bp(rng.standard_normal(int(.1 * SR)), 3000, 9000) * np.sin(np.pi * T(int(.1 * SR)) / .1) * .3, k + .15, .3)
+d0 = wd(77) - .1; dd = (B[7] - .2 - d0) / 7
+for j in range(7): place(sfx, tick(), d0 + j * dd, .5)
+place(sfx, boing(170, .5), d0 + 2 * dd, .4); place(sfx, chime(1319, .5), d0 + 6 * dd, .35)
 # 7 cheese blocks drop, counter ticks
 for i in range(11): place(sfx, thud(200, .08, .6), wd(88) + i * .1 + .2, .4)
 for j in range(14): place(sfx, tick(), wd(88) + j * (wd(97) - wd(88)) / 14, .3)

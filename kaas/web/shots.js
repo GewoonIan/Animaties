@@ -69,171 +69,207 @@ function morningKitchen(ctx, t) {
 }
 function table(ctx, x, y, w) { rrect(ctx, x - w / 2, y - 24, w, 36, 8); fillStroke(ctx, '#c98b4a', 7); line(ctx, x - w / 2 + 40, y + 12, x - w / 2 + 40, 1500, 14); line(ctx, x + w / 2 - 40, y + 12, x + w / 2 - 40, 1500, 14); }
 
-// ===== 0. Hook: a cheese slicer SLAMS onto a Gouda with a Dutch flag... it rips the flag off: a Norwegian flag underneath =====
+// ---------- v2 helpers ----------
+function googly(ctx, x, y, r, lx, ly) { circle(ctx, x, y, r); fillStroke(ctx, '#fff', r * .16); circle(ctx, x + lx * r * .4, y + ly * r * .4, r * .45); ctx.fillStyle = INK; ctx.fill(); circle(ctx, x + lx * r * .4 - r * .15, y + ly * r * .4 - r * .15, r * .13); ctx.fillStyle = '#fff'; ctx.fill(); }
+function sweatDrop(ctx, x, y, r) { ctx.save(); ctx.translate(x, y); ctx.beginPath(); ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * .7, 0, 0, r * .45); ctx.quadraticCurveTo(-r * .7, 0, 0, -r); fillStroke(ctx, '#8fd3ff', 4); ctx.restore(); }
+function passport(ctx, x, y, s, open, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  const w = 260, h = 360;
+  if (open > 0) { // right page with the details
+    rrect(ctx, 0, -h / 2, w, h, 12); fillStroke(ctx, '#fbf3df', 7);
+    rrect(ctx, 24, -h / 2 + 30, 100, 120, 8); fillStroke(ctx, '#dfe8f5', 5); kaasschaaf(ctx, 74, -h / 2 + 150, .34, 0);
+    ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#6a7488'; ctx.font = '700 22px Poppins, sans-serif'; ctx.fillText('naam:', 140, -h / 2 + 60); ctx.fillText('nationaliteit:', 24, 20); ctx.fillStyle = INK; ctx.font = '800 20px Poppins, sans-serif'; ctx.fillText('kaasschaaf', 136, -h / 2 + 95); ctx.restore();
+    text(ctx, 'NOORS', w / 2, 80, 64, '#ba0c2f', INK, 0); flagNO(ctx, w / 2 - 50, 120, 100, 70);
+  }
+  // cover swings open around the spine (x = 0)
+  const c = Math.cos(open * Math.PI);
+  ctx.save(); ctx.scale(c, 1); rrect(ctx, 0, -h / 2, w, h, 12); fillStroke(ctx, c > 0 ? '#8a1c2a' : '#f2ead8', 7);
+  if (c > 0) { text(ctx, 'PASPOORT', w / 2, -40, 36, '#e8c060', INK, 0); circle(ctx, w / 2, 50, 40); ctx.lineWidth = 6; ctx.strokeStyle = '#e8c060'; ctx.stroke(); }
+  ctx.restore(); ctx.restore();
+}
+function thickChunk(ctx, x, y, s, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.beginPath(); ctx.moveTo(-70, -40); ctx.lineTo(75, -60); ctx.lineTo(60, 45); ctx.lineTo(-80, 30); ctx.closePath(); fillStroke(ctx, '#ffd23a', 6); ctx.fillStyle = 'rgba(200,140,20,.35)'; circle(ctx, -10, -5, 12); ctx.fill(); ctx.restore(); }
+function ruler(ctx, x, y, h, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(1, backOut(clamp(k))); rrect(ctx, -22, -h, 44, h, 6); fillStroke(ctx, '#ffe066', 5); for (let i = 1; i < h / 18; i++) line(ctx, -22, -i * 18, i % 5 ? -10 : 0, -i * 18, 3); ctx.restore(); }
+function stormCloud(ctx, x, y, s, t) { ctx.save(); ctx.translate(x, y + Math.sin(t * 5) * 6); ctx.scale(s, s); ctx.beginPath(); for (const [cx, cy, r] of [[-50, 0, 40], [0, -25, 52], [50, 0, 40], [0, 15, 45]]) { ctx.moveTo(cx + r, cy); ctx.arc(cx, cy, r, 0, TAU); } ctx.fillStyle = '#5a6070'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.fill(); ctx.beginPath(); ctx.moveTo(5, 40); ctx.lineTo(-15, 80); ctx.lineTo(5, 80); ctx.lineTo(-10, 120); ctx.lineWidth = 7; ctx.strokeStyle = '#ffe066'; ctx.stroke(); ctx.restore(); }
+function counter_(ctx, x, y, w) { rrect(ctx, x - w / 2, y - 30, w, 46, 8); fillStroke(ctx, '#a8784a', 7); ctx.fillStyle = '#8a5a3a'; ctx.fillRect(x - w / 2 + 10, y + 16, w - 20, 1500 - y); line(ctx, x - w / 2 + 10, y + 16, x - w / 2 + 10, 1500, 6); line(ctx, x + w / 2 - 10, y + 16, x + w / 2 - 10, 1500, 6); }
+function dayTag(ctx, x, y, d, k, done) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(1.5 * backOut(clamp(k)), 1.5 * backOut(clamp(k))); rrect(ctx, -90, -55, 180, 110, 14); fillStroke(ctx, done ? '#c9ced8' : '#ffffff', 6); rrect(ctx, -90, -55, 180, 36, [14, 14, 0, 0]); fillStroke(ctx, '#2f63c9', 6); text(ctx, d, 0, 18, 50, INK, INK, 0); ctx.restore(); }
+
+// ===== 0. Hook: a proud googly-eyed cheese slicer waves a Dutch flag... a passport flips open: nationaliteit NOORS. NIET NEDERLANDS?! =====
 SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
-  const land = .14, hk = hitK(t, land, .35), rip = wd(3) + .05, rk = clamp((t - rip) / .3), rh = hitK(t, rip + .1, .3);
-  ctx.save(); const [sx, sy] = shake(t, 22 * hk + 10 * rh, 3); ctx.translate(sx, sy);
-  const z = 1 + lt * .06 + .05 * hk; ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900);
-  burstBg(ctx, t, t > rip + .1 ? '#ba0c2f' : '#21468b', t > rip + .1 ? '#d62a48' : '#2f5aa8', 540, 800, .3);
-  ctx.fillStyle = 'rgba(0,0,0,.25)'; ellipse(ctx, 560, 1170, 380, 40); ctx.fill();
-  cheese(ctx, 520, 1160, 560, 330, 90);
-  // flags on a toothpick: Norwegian underneath, Dutch on top until ripped away
-  toothpickFlag(ctx, 380, 840, 1.0, 'NO');
-  if (rk < 1) { if (t < rip) toothpickFlag(ctx, 380, 840, 1.0, 'NL'); else { ctx.save(); ctx.translate(lerp(380, 1150, easeIn(rk)), 670 - Math.sin(rk * Math.PI) * 220); ctx.rotate(rk * 6); flagNL(ctx, -60, -42, 120, 84); ctx.restore(); } }
-  // the slicer: slams down, then rips sideways across the top
-  const fall = clamp(t / land);
-  let kx = 640, ky = lerp(250, 820, easeIn(fall)), kr = -.35;
-  if (t > rip - .1) { const u = clamp((t - rip + .1) / .35); kx = lerp(640, 160, ease(u)); ky = 820 - Math.sin(u * Math.PI) * 30; kr = lerp(-.35, -1.4, u); if (u > 0 && u < 1) cheeseSlice(ctx, kx + 60, 820, 260 * u, -.05, .4 * u); }
-  if (fall < 1) for (let i = -2; i <= 2; i++) line(ctx, kx + i * 60, ky - 260, kx + i * 60, ky - 460, 9, 'rgba(255,255,255,.8)');
-  kaasschaaf(ctx, kx, ky, 1.6, kr);
-  if (hk > 0) { burst(ctx, 640, 840, 200 * hk + 60, 12, '#ffe066', 4, .6); text(ctx, 'KLAP!', 820, 640, 110 * (.7 + .3 * hk), '#ffe066', INK, 12); }
-  if (rh > 0) text(ctx, 'RRRITS!', 300, 560, 90 * (.7 + .3 * rh), '#ffffff', INK, 12);
+  const pp = wd(3) - .1, caught = t > pp + .25, hk = hitK(t, pp + .1, .35), nk = hitK(t, wd(5) - .05, .35);
+  ctx.save(); const [sx, sy] = shake(t, 20 * hk + 16 * nk, 3); ctx.translate(sx, sy);
+  const z = 1 + lt * .05 + .05 * nk; ctx.translate(540, 800); ctx.scale(z, z); ctx.translate(-540, -800);
+  if (t < wd(5) - .05) burstBg(ctx, t, '#ff8a1a', '#ffa64a', 540, 760, .3); else burstBg(ctx, t, '#ba0c2f', '#d62a48', 540, 760, .5);
+  // the slicer character
+  const bob = caught ? 0 : Math.abs(Math.sin(t * 7)) * -26, sc = 2.6;
+  ctx.save(); ctx.translate(250, 1080 + bob); ctx.rotate(caught ? Math.sin(t * 40) * .02 : -.08 + Math.sin(t * 7) * .05); ctx.scale(sc, sc);
+  // little arm with the Dutch flag
+  const fl = caught ? clamp((t - pp - .25) / .4) : 0;
+  line(ctx, 70, -90, 120, -130 + fl * 60, 6); ctx.save(); ctx.translate(120, -130 + fl * 60); ctx.rotate(fl * 1.9); line(ctx, 0, 0, 0, -70, 4, '#e8c89a'); flagNL(ctx, 0, -70, 56, 38); ctx.restore();
+  line(ctx, -70, -90, -110, -40, 6);
+  kaasschaaf(ctx, 0, 0, 1, 0);
+  const look = caught ? [1, -.2] : [.3, -.3];
+  googly(ctx, -30, -62, 19, ...look); googly(ctx, 28, -62, 19, ...look);
+  if (caught) { ctx.beginPath(); ctx.ellipse(0, -32, 9, 7, 0, 0, TAU); fillStroke(ctx, '#3a1a20', 3); } else { ctx.beginPath(); ctx.arc(0, -40, 14, .2, Math.PI - .2); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); }
+  if (caught) for (let i = 0; i < 2; i++) { const ph = (t * 1.6 + i * .5) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; sweatDrop(ctx, -90 + i * 175, -150 + ph * 40, 12); ctx.restore(); }
+  ctx.restore();
+  // the passport slams in and opens
+  const pk = clamp((t - pp) / .15);
+  if (pk > 0) passport(ctx, 720, 560, lerp(2, 1.0, easeIn(pk)), clamp((t - pp - .2) / .3), .08);
   ctx.restore();
   slam(ctx, 'NIET NEDERLANDS?!', 540, 230, 80, t, wd(5) - .05, '#2a2530', -.04);
 } });
 
-// ===== 1. Morning: Tim at the breakfast table, slicer in one hand, sandwich in the other; offended, he points at it =====
+// ===== 1. Tim (puzzled ?) shaves a slice onto his sandwich, then holds the slicer up, offended: TYPISCH NL! =====
 SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
-  const point = t > wd(12) - .1, typ = t > wd(16) - .1;
+  const shaveA = wd(12) - .1, shaveB = wd(15) + .1, typ = t > wd(16) - .1;
   ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[2] - B[1], 540, 1300, 3, 2);
-  morningKitchen(ctx, t); table(ctx, 540, 1330, 860); cheese(ctx, 850, 1306, 200, 120, 40); plate(ctx, 300, 1300, .8);
-  drawGuy(ctx, { x: 520, y: 1500, s: 640, arms: { L: [-.28, -.62, 1], R: point ? [.3, -.85, 1] : [.25, -.55, 1] }, headTilt: typ ? Math.sin(t * 10) * .04 : 0,
-    prop: (c, k, p) => { c.save(); c.translate(p[0], p[1]); c.scale(1 / 640, 1 / 640); if (k === 'R') kaasschaaf(c, 0, -10, .9, point ? -.2 : .3); if (k === 'L') breadSlice(c, -20, 20, .55, 'choc', 0); cheeseSlice(c, -20, -30, 120, 0, .05); c.restore(); },
-    face: { eyes: 'normal', mouth: typ ? 'open' : 'flat', look: [0, 0], browAng: .35, turn: 0 } });
-  // indignant puffs
-  for (let i = 0; i < 2; i++) { const ph = (t * 1.5 + i * .5) % 1; puff(ctx, 380 - ph * 60 + i * 280, 700 - ph * 80, 22 + ph * 14, t, '#ffffff', i + 2, (1 - ph) * .9); }
+  morningKitchen(ctx, t);
+  const shaving_ = t > shaveA && t < shaveB, u = clamp((t - shaveA) / (shaveB - shaveA));
+  const rArm = typ ? [.3, -.98, 1] : shaving_ ? [.24 + Math.sin(u * Math.PI * 2) * .07, -.42, 1] : [.25, -.55, 1];
+  drawGuy(ctx, { x: 540, y: 1500, s: 720, headTilt: t < shaveA ? .18 : typ ? Math.sin(t * 12) * .04 : 0, arms: { L: typ ? [-.3, -.6, 1] : [-.2, -.42, 1], R: rArm },
+    prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0], p[1]); c.scale(1 / 720, 1 / 720); kaasschaaf(c, 0, -10, .85, typ ? -.15 : shaving_ ? 1.3 : .3); c.restore(); } },
+    face: t < shaveA ? { eyes: 'normal', mouth: 'flat', look: [0, 0], browOne: 1 } : typ ? { eyes: 'normal', mouth: 'open', look: [0, 0], browAng: .38 } : { eyes: 'half', mouth: 'smile', look: [.8, 1] } });
+  table(ctx, 540, 1330, 900); cheese(ctx, 760, 1306, 220, 130, 45); plate(ctx, 310, 1306, .8); breadSlice(ctx, 310, 1270, .55, 'choc', 0);
+  // slices fly from the block onto the bread
+  for (let i = 0; i < 2; i++) { const k = clamp((t - shaveA - .3 - i * .5) / .45); if (k <= 0) continue; const x = lerp(760, 310, easeOut(k)), y = lerp(1170, 1236 - i * 8, k) - Math.sin(k * Math.PI) * 150; cheeseSlice(ctx, x, y, 150, lerp(.8, 0, k), lerp(.6, .05, k)); }
+  if (t < shaveA) questionMark(ctx, 820, 640, 1.2, clamp((t - B[1]) / .25), t);
   ctx.restore();
-  if (typ) { slam(ctx, 'TYPISCH NL!', 540, 250, 80, t, wd(16) - .05, '#21468b', -.05); flagNL(ctx, 880, 330, 120, 84); }
+  if (typ) slam(ctx, 'TYPISCH NL!', 540, 250, 84, t, wd(16) - .05, '#21468b', -.05);
   grade5(ctx, 'morning');
 } });
 
-// ===== 2. VHS rewind -> 1925, a pin in Norway; a snowy workshop: carpenter Thor cuts thick crooked chunks with a knife =====
+// ===== 2. Rewind (everything runs backwards, year counter 2025 -> 1925) ... Norway: Thor hacks thick crooked chunks with a knife =====
 SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
-  const rew = .7, map = wd(23) - .15;
-  if (lt < rew) { // rewind blur over the breakfast scene
-    ctx.save(); ctx.translate(0, UP); morningKitchen(ctx, t); table(ctx, 540, 1330, 860); drawGuy(ctx, { x: 520 + Math.sin(lt * 40) * 20, y: 1500, s: 640, face: { eyes: 'wide', mouth: 'o' } }); ctx.restore();
-    grade3(ctx, 'sepia', t); vhs(ctx, t, '◀◀ 1925', 1.6);
+  const rw = wd(23) - .15;
+  if (t < rw) {
+    const u = clamp((t - B[2]) / (rw - B[2]));
+    ctx.save(); ctx.translate(0, UP); morningKitchen(ctx, t);
+    drawGuy(ctx, { x: 540 + Math.sin(t * 50) * 14, y: 1500, s: 720, arms: { L: [-.2, -.42, 1], R: [.24 + Math.sin(t * 40) * .1, -.42, 1] }, face: { eyes: 'wide', mouth: 'o' } });
+    table(ctx, 540, 1330, 900); cheese(ctx, 760, 1306, 220, 130, 45); plate(ctx, 310, 1306, .8);
+    for (let i = 0; i < 3; i++) { const k = (u * 3 + i / 3) % 1; cheeseSlice(ctx, lerp(310, 760, k), lerp(1236, 1170, k) - Math.sin(k * Math.PI) * 150, 150, lerp(0, .8, k), .3); }
+    ctx.restore();
+    grade3(ctx, 'sepia', t); vhs(ctx, t, '◀◀', 1.8);
+    const yr = Math.round(lerp(2025, 1925, easeIn(u)));
+    ctx.save(); ctx.translate(540, 820 + Math.sin(t * 60) * 4); text(ctx, String(yr), 0, 0, 230, '#ffffff', INK, 16); ctx.restore();
+    if (u > .85) label(ctx, 'NOORWEGEN', 540, 1010, 70, clamp((u - .85) / .15), '#fff', '#ba0c2f');
     return;
   }
-  if (t < map) { // map card with a pin in Norway
-    burstBg(ctx, t, '#c89a5a', '#d8ae70', 540, 800, .15);
-    const k = clamp((lt - rew) / .25); ctx.save(); ctx.translate(540, 780); ctx.scale(backOut(k), backOut(k)); rrect(ctx, -380, -360, 760, 720, 22); fillStroke(ctx, '#8fd0f0', 9);
-    ctx.beginPath(); [[-60, -330], [120, -340], [200, -200], [120, -40], [40, 40], [-40, 60], [-90, 0], [-20, -120], [-90, -250]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 6);
-    ctx.beginPath(); [[-380, 200], [-200, 160], [-120, 230], [-160, 360], [-380, 360]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 6);
-    pin(ctx, 20, -60, 1.1, clamp((lt - rew - .2) / .3)); flagNO(ctx, 90, -200, 120, 84);
-    ctx.restore();
-    label(ctx, 'NOORWEGEN · 1925', 540, 230, 70, clamp((lt - rew) / .15), '#fff', '#ba0c2f');
-    grade3(ctx, 'sepia', t); return;
-  }
-  const cutT = [wd(27), wd(31), wd(32)];
-  ctx.save(); ctx.translate(0, UP); cam(ctx, t - map, 1.0, 1.06, B[3] - map, 540, 1300, 3, 3);
-  workshop(ctx, t); bench(ctx, 560, 1300, 760);
-  cheese(ctx, 700, 1270, 260, 150, 50);
-  // thick crooked chunks pile up
-  cutT.forEach((c0, i) => { const k = clamp((t - c0) / .35); if (k <= 0) return; ctx.save(); ctx.translate(lerp(560, 330 + i * 70, k), lerp(1150, 1250 - i * 10, easeIn(k))); ctx.rotate(lerp(0, [.5, -.6, .9][i], k)); ctx.beginPath(); ctx.moveTo(-50, -30); ctx.lineTo(55, -45); ctx.lineTo(40, 35); ctx.lineTo(-60, 25); ctx.closePath(); fillStroke(ctx, '#ffd23a', 6); ctx.restore(); });
-  const saw = cutT.some(c0 => t > c0 - .3 && t < c0 + .1);
-  drawGuy(ctx, Object.assign({ x: 430, y: 1500, s: 620, arms: { L: [.25, -.45, 1], R: [.3, -.5 + (saw ? Math.sin(t * 30) * .05 : 0), 1] }, prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0], p[1]); c.rotate(.3); rrect(c, -.015, -.02, .03, .07, .01); fillStroke(c, '#5a3a20', .008); c.beginPath(); c.moveTo(-.012, -.02); c.lineTo(.012, -.02); c.lineTo(.004, -.16); c.closePath(); fillStroke(c, '#d6dce6', .008); c.restore(); } },
-    face: { eyes: t > wd(31) ? 'squint' : 'normal', mouth: t > wd(31) ? 'wavy' : 'flat', look: [1, .8], browAng: t > wd(31) ? .35 : 0, turn: .3 } }, THOR));
-  ctx.restore();
-  label(ctx, 'Thor Bjørklund', 540, 230, 64, clamp((t - wd(24)) / .2), '#fff', '#8a5a3a');
-  if (t > wd(31)) slam(ctx, 'DIK & SCHEEF', 540, 360, 64, t, wd(31), '#2a2530', .04);
+  const cuts = [[wd(26) + .1, -.5], [wd(31), .55], [wd(32), -.9]];
+  const mad = t > wd(31) - .1, ck = Math.max(...cuts.map(c => hitK(t, c[0] + .25, .25)));
+  ctx.save(); const [sx, sy] = shake(t, 8 * ck, 3); ctx.translate(sx, sy);
+  ctx.save(); ctx.translate(0, UP); cam(ctx, t - rw, 1.0, 1.08, B[3] - rw, 560, 1300, 3, 3);
+  workshop(ctx, t);
+  const chop = cuts.some(c => t > c[0] - .25 && t < c[0] + .05);
+  drawGuy(ctx, Object.assign({ x: 400, y: 1500, s: 720, arms: { L: [.3, -.5, 1], R: [.34, chop ? -.7 + Math.abs(Math.sin(t * 20)) * .25 : -.62, 1] },
+    prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0], p[1]); c.rotate(2.6); rrect(c, -.016, -.02, .032, .08, .01); fillStroke(c, '#5a3a20', .008); c.beginPath(); c.moveTo(-.013, -.02); c.lineTo(.013, -.02); c.lineTo(.004, -.18); c.closePath(); fillStroke(c, '#d6dce6', .008); c.restore(); } },
+    face: { eyes: mad ? 'squint' : 'normal', mouth: mad ? 'wavy' : 'flat', look: [1, .8], browAng: mad ? .4 : .1, turn: .3 } }, THOR));
+  bench(ctx, 560, 1300, 820); cheese(ctx, 720, 1276, 230, 150, 50);
+  cuts.forEach(([c0, rot], i) => { const k = clamp((t - c0) / .3); if (k <= 0) return; thickChunk(ctx, lerp(650, 520 + i * 120, k), lerp(1150, 1225 - (i === 2 ? 40 : 0), easeIn(k)), 1.0, lerp(0, rot, k)); });
+  ruler(ctx, 900, 1270, 160, clamp((t - wd(33)) / .25));
+  if (mad) stormCloud(ctx, 400, 600, 1, t);
+  ctx.restore(); ctx.restore();
+  label(ctx, 'Thor Bjørklund', 540, 230, 64, clamp((t - wd(24)) / .15), '#fff', '#8a5a3a');
+  if (t > wd(31)) slam(ctx, 'DIK & SCHEEF', 540, 370, 66, t, wd(31), '#2a2530', .04);
+  if (t > wd(33)) slam(ctx, '3 cm!', 860, 760, 56, t, wd(33), '#d8443a', .1);
   grade3(ctx, 'sepia', t);
 } });
 
-// ===== 3. He planes a board: thin curls float down... a light bulb: houtschaaf + kaas = kaasschaaf =====
+// ===== 3. Thor planes wood (thin curls fly up)... light bulb! He pushes the wood plane over the cheese: a perfect thin cheese curl =====
 SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
-  const idea = wd(42) - .1, eq = wd(45) - .1;
-  if (t < eq) {
-    ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, eq - B[3], 540, 1300, 3, 4);
-    workshop(ctx, t); bench(ctx, 560, 1300, 760);
-    rrect(ctx, 320, 1240, 520, 36, 4); fillStroke(ctx, '#e8c89a', 6);
-    const planing = t < idea + .2, px = planing ? 540 + Math.sin(t * 7) * 130 : 540;
-    woodPlane(ctx, px, 1240, .8);
-    for (let i = 0; i < 7; i++) { const ph = ((t - B[3]) * .55 + i / 7) % 1; shaving(ctx, 420 + (i * 83) % 360 + Math.sin(ph * 6 + i) * 30, lerp(1180, 1490, ph), 30 + (i % 3) * 6, ph * 6 + i); }
-    const lookAt = t > idea + .3 ? (Math.sin((t - idea) * 6) > 0 ? 1 : -1) : 0;
-    drawGuy(ctx, Object.assign({ x: 300, y: 1500, s: 620, arms: planing ? { L: [.3, -.42, 1], R: [.36, -.4, 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: t > idea ? 'wide' : 'half', mouth: t > idea ? 'o' : 'smile', look: [lookAt || 1, .6], browUp: t > idea ? 1 : 0, turn: .3 } }, THOR));
-    if (t > idea) cheese(ctx, 900, 1270, 180, 110, 40);
-    bulb(ctx, 300, 640, 1.1, clamp((t - idea) / .25), t);
-    ctx.restore(); grade3(ctx, 'sepia', t);
-  } else {
-    const hk = hitK(t, wd(47) - .05, .35);
-    ctx.save(); const [sx, sy] = shake(t, 14 * hk, 3); ctx.translate(sx, sy);
-    burstBg(ctx, t, '#c89a5a', '#ddb070', 540, 800, .3);
-    const k1 = clamp((t - eq) / .18), k2 = clamp((t - wd(46)) / .18), k3 = clamp((t - wd(47) + .05) / .2);
-    if (k1 > 0) { ctx.save(); ctx.translate(260, 560); ctx.scale(backOut(k1), backOut(k1)); woodPlane(ctx, 0, 70, 1.35); ctx.restore(); }
-    if (k2 > 0) { text(ctx, '+', 560, 540, 160, '#fff', INK, 12); ctx.save(); ctx.translate(840, 560); ctx.scale(backOut(k2), backOut(k2)); cheese(ctx, -30, 120, 280, 190, 55); ctx.restore(); }
-    if (k3 > 0) { text(ctx, '=', 540, 800, 160, '#fff', INK, 12); ctx.save(); ctx.translate(560, 1050); ctx.scale(backOut(k3), backOut(k3)); kaasschaaf(ctx, 0, 40, 1.9, -1.57); ctx.restore(); }
-    ctx.restore(); grade3(ctx, 'sepia', t);
-  }
-} });
-
-// ===== 4. Thor proudly holds up the first slicer; a patent stamped 1925; OSTEHØVEL flips into KAASSCHAAF =====
-SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
-  const sk = hitK(t, wd(52), .35);
-  ctx.save(); const [sx, sy] = shake(t, 14 * sk, 3); ctx.translate(sx, sy);
-  burstBg(ctx, t, '#c89a5a', '#ddb070', 300, 700, .4);
-  // Thor triumphant on the left
-  drawGuy(ctx, Object.assign({ x: 290, y: 600 + .835 * 760, s: 760, shadow: false, arms: { L: [-.125, -.375], R: [.22, -1.05, 1] }, prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0], p[1]); c.scale(1 / 760, 1 / 760); kaasschaaf(c, 0, -40, .9, .1); c.restore(); } }, face: { eyes: 'happy', mouth: 'grin', turn: .2 } }, THOR));
-  for (let i = 0; i < 6; i++) sparkle(ctx, 360 + Math.cos(t * 3 + i) * 120, 250 + Math.sin(t * 4 + i * 2) * 90, 26, .5 + .5 * Math.sin(t * 6 + i));
-  // patent document on the right
-  const pk = clamp((t - wd(50) + .1) / .3);
-  if (pk > 0) { ctx.save(); ctx.translate(790, 640 + (1 - easeOut(pk)) * 900); ctx.rotate(.05); rrect(ctx, -220, -300, 440, 600, 12); fillStroke(ctx, '#fbf3df', 8); text(ctx, 'PATENT', 0, -230, 56, INK, INK, 0); for (let i = 0; i < 7; i++) line(ctx, -170, -150 + i * 45, i % 3 === 2 ? 60 : 170, -150 + i * 45, 6, 'rgba(0,0,0,.2)'); kaasschaaf(ctx, -90, 230, .45, -1.2);
-    const st = clamp((t - wd(52)) / .13); if (st > 0) { ctx.save(); ctx.translate(70, 180); ctx.rotate(-.2); const sc = lerp(2.2, 1, easeIn(st)); ctx.scale(sc, sc); circle(ctx, 0, 0, 90); ctx.lineWidth = 10; ctx.strokeStyle = '#c8202f'; ctx.stroke(); text(ctx, '1925', 0, 4, 54, '#c8202f', INK, 0); ctx.restore(); }
-    ctx.restore(); }
+  const idea = wd(42) - .1, go = wd(44) - .1, gk = clamp((t - go) / (B[4] - go - .3));
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.08, B[4] - B[3], 560, 1300, 3, 4);
+  workshop(ctx, t);
+  // plane position: on the plank, then over to the cheese
+  let px, py = 1238;
+  if (t < idea) px = 470 + Math.sin((t - B[3]) * 6.5) * 120; else if (t < go) px = 470; else px = lerp(600, 880, gk);
+  if (t > go) py = 1238 - 150 + 60 * 0;
+  drawGuy(ctx, Object.assign({ x: 260, y: 1500, s: 720, arms: { L: [(px - 80 - 260) / 720, (py - 70 - 1500) / 720, 1], R: [(px + 40 - 260) / 720, (py - 90 - 1500) / 720, 1] },
+    face: { eyes: t > idea ? 'wide' : 'half', mouth: t > idea ? (t > go + .3 ? 'grin' : 'o') : 'smile', look: t > idea && t < go ? [Math.sin((t - idea) * 9) > 0 ? 1 : .3, .6] : [1, .6], browUp: t > idea ? 1 : 0, turn: .3 } }, THOR));
+  bench(ctx, 560, 1300, 820);
+  rrect(ctx, 300, 1244, 380, 36, 4); fillStroke(ctx, '#e8c89a', 6);
+  cheese(ctx, 880, 1276, 230, 150, 50);
+  // wood curls spring up while planing
+  if (t < idea + .6) for (let i = 0; i < 6; i++) { const ph = ((t - B[3]) * .9 + i / 6) % 1; const x = 470 + Math.sin(i * 2.1) * 140 + ph * 40, y = 1220 - Math.sin(ph * Math.PI) * 260 + ph * 200; ctx.save(); ctx.globalAlpha = 1 - clamp((t - idea) / .6); shaving(ctx, x, y, 34, ph * 5 + i); ctx.restore(); }
+  woodPlane(ctx, px, py, .75);
+  // the cheese curl
+  if (t > go) { const ck = clamp((t - go - .2) / .8); if (ck > 0) { ctx.save(); ctx.translate(lerp(820, 600, ck), 1110 - ck * 140); ctx.rotate(-.3 + ck * .2); cheeseSlice(ctx, 0, 0, 220, 0, .25 + ck * .3); ctx.restore(); for (let i = 0; i < 5; i++) sparkle(ctx, 640 + Math.cos(i * 1.3 + t * 3) * 120, 960 + Math.sin(i * 1.7 + t * 3) * 70, 22, ck); } }
+  bulb(ctx, 260, 640, 1.1, clamp((t - idea) / .25), t);
   ctx.restore();
-  // the word flips
-  const wk = clamp((t - wd(56) + .05) / .15), fl = clamp((t - wd(58) + .05) / .25);
-  if (wk > 0) { ctx.save(); ctx.translate(540, 1110); ctx.scale(backOut(wk), Math.abs(Math.cos(fl * Math.PI)) * backOut(wk)); label(ctx, fl < .5 ? 'OSTEHØVEL' : 'KAASSCHAAF', 0, 0, 92, 1, '#fff', fl < .5 ? '#ba0c2f' : '#e8a020'); ctx.restore(); }
+  if (t < idea) label(ctx, 'dunne, gladde krullen', 540, 260, 58, clamp((t - wd(39)) / .15), '#fff', '#8a5a3a');
+  if (t > wd(45) - .05) slam(ctx, 'EEN SCHAAF VOOR KAAS!', 540, 260, 64, t, wd(45) - .05, '#e8a020', -.04);
   grade3(ctx, 'sepia', t);
 } });
 
-// ===== 5. Back to Tim (morning): "Wacht." — a slicer flies across a map from Norway to the Netherlands =====
+// ===== 4. Patent office: Thor slaps his slicer on the counter; the clerk inspects it with a magnifier and STAMPS 1925. OSTEHØVEL -> KAASSCHAAF =====
+SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
+  const slap = wd(48) + .25, st = wd(52) + .05, press = t < st - .15 ? 0 : t < st ? (t - st + .15) / .15 : 1 - clamp((t - st - .2) / .3), hk = hitK(t, st, .35), sk = hitK(t, slap, .25);
+  ctx.save(); const [sx, sy] = shake(t, 16 * hk + 8 * sk, 3); ctx.translate(sx, sy);
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[5] - B[4], 540, 1300, 3, 5);
+  ctx.fillStyle = '#d8c09a'; ctx.fillRect(-300, -300, W + 600, 2400); rrect(ctx, 320, 420, 440, 150, 10); fillStroke(ctx, '#ffffff', 7); text(ctx, 'OCTROOIBUREAU', 540, 496, 40, INK, INK, 0);
+  ctx.fillStyle = '#8a6a4a'; ctx.fillRect(-300, 1500, W + 600, 900); line(ctx, -300, 1500, W + 300, 1500, 7);
+  // clerk behind the counter, Thor in front-left
+  drawGuy(ctx, { x: 790, y: 1500, s: 640, glasses: true, hair: 'grey', noZip: true, cols: { jacket: '#3d4660', jacketDk: '#2a3048', hair: '#c8c8d0', hairDk: '#9a9aa6' }, arms: t > wd(50) && t < st - .3 ? { L: [-.3, -.62, 1], R: [-.1, -.45, 1] } : { L: [-.2, -.45, 1], R: [-.05, -.42, 1] }, prop: (c, k, p) => { if (k === 'L' && t > wd(50) && t < st - .3) P.magnifier(c, p); }, face: { eyes: t > st ? 'happy' : 'normal', mouth: t > st ? 'smile' : 'flat', look: [-1, .7], turn: -.3 } });
+  counter_(ctx, 600, 1240, 700);
+  const placed = t > slap;
+  drawGuy(ctx, Object.assign({ x: 230, y: 1500, s: 700, arms: placed ? { L: [-.125, -.375], R: [.3, -.45, 1] } : { L: [-.125, -.375], R: [.3, -.9, 1] }, prop: (c, k, p) => { if (k === 'R' && !placed) { c.save(); c.translate(p[0], p[1]); c.scale(1 / 700, 1 / 700); kaasschaaf(c, 0, -10, .8, .1); c.restore(); } }, face: { eyes: t > st ? 'happy' : 'normal', mouth: 'grin', turn: .3, look: [1, .4] } }, THOR));
+  if (placed) kaasschaaf(ctx, 520, 1205, .55, -1.57);
+  // patent sheet + stamp
+  rrect(ctx, 650, 1150, 200, 70, 6); fillStroke(ctx, '#fbf3df', 5);
+  if (t > st) { ctx.save(); ctx.translate(750, 1185); ctx.rotate(-.15); circle(ctx, 0, 0, 30); ctx.lineWidth = 6; ctx.strokeStyle = '#c8202f'; ctx.stroke(); ctx.restore(); }
+  if (t > st - .5 && t < st + .6) bigStamp(ctx, 750, 1150, .55, clamp(press));
+  ctx.restore();
+  if (t > st) { const k = clamp((t - st) / .13); ctx.save(); ctx.translate(540, 700); ctx.rotate(-.12); ctx.scale(lerp(2.2, 1, easeIn(k)), lerp(2.2, 1, easeIn(k))); circle(ctx, 0, 0, 150); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fill(); ctx.lineWidth = 16; ctx.strokeStyle = '#c8202f'; ctx.stroke(); text(ctx, 'PATENT', 0, -40, 44, '#c8202f', INK, 0); text(ctx, '1925', 0, 30, 84, '#c8202f', INK, 0); ctx.restore(); }
+  ctx.restore();
+  const wk = clamp((t - wd(56) + .05) / .15), fl = clamp((t - wd(58) + .05) / .25);
+  if (wk > 0) { ctx.save(); ctx.translate(540, 230); ctx.scale(backOut(wk), Math.abs(Math.cos(fl * Math.PI)) * backOut(wk)); label(ctx, fl < .5 ? 'OSTEHØVEL' : 'KAASSCHAAF', 0, 0, 92, 1, '#fff', fl < .5 ? '#ba0c2f' : '#e8a020'); ctx.restore(); }
+  grade3(ctx, 'sepia', t);
+} });
+
+// ===== 5. "Wacht." Tim pulls open a kitchen drawer: an avalanche of cheese slicers pours out =====
 SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
-  const hk = hitK(t, wd(59), .35);
-  ctx.save(); const [sx, sy] = shake(t, 16 * hk, 3); ctx.translate(sx, sy);
-  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[6] - B[5], 540, 1300, 3, 6);
-  morningKitchen(ctx, t); table(ctx, 540, 1330, 860); plate(ctx, 820, 1300, .7);
-  const look = t > wd(61) ? [0, 0] : [.8, -.2];
-  drawGuy(ctx, { x: 380, y: 1500, s: 620, arms: { L: [-.125, -.375], R: [.28, -.6, 1] }, prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0], p[1]); c.scale(1 / 620, 1 / 620); kaasschaaf(c, 0, -10, .9, .2); c.restore(); } }, face: { eyes: 'wide', mouth: 'o', look, browUp: 1, turn: t > wd(61) ? 0 : .3 } });
-  ctx.restore();
-  // the map
-  const mk = clamp((t - wd(60)) / .25);
-  if (mk > 0) {
-    ctx.save(); ctx.translate(560, 390); ctx.rotate(-.03); ctx.scale(backOut(mk) * .8, backOut(mk) * .8);
-    rrect(ctx, -400, -270, 800, 540, 22); fillStroke(ctx, '#8fd0f0', 9);
-    ctx.beginPath(); [[60, -260], [260, -270], [330, -150], [250, -20], [170, 40], [100, 50], [60, 0], [120, -100], [50, -200]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 6);
-    ctx.beginPath(); [[-400, 120], [-230, 90], [-150, 140], [-170, 270], [-400, 270]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 6);
-    flagNO(ctx, 170, -230, 100, 70); flagNL(ctx, -300, 150, 100, 70);
-    const fk = clamp((t - wd(63)) / (wd(69) - wd(63))), A = [160, -60], Z = [-230, 170], C = [60, -200];
-    const qx = u => (1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * C[0] + u * u * Z[0], qy = u => (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * C[1] + u * u * Z[1];
-    ctx.setLineDash([16, 12]); ctx.beginPath(); for (let u = 0; u <= fk; u += .02) u ? ctx.lineTo(qx(u), qy(u)) : ctx.moveTo(qx(u), qy(u)); ctx.lineWidth = 7; ctx.strokeStyle = '#c8202f'; ctx.stroke(); ctx.setLineDash([]);
-    if (fk > 0) kaasschaaf(ctx, qx(fk), qy(fk), .45, -1.57 - .8 + fk);
-    if (fk >= 1) for (let i = 0; i < 5; i++) sparkle(ctx, Z[0] + Math.cos(i * 1.3 + t * 3) * 60, Z[1] + Math.sin(i * 1.7 + t * 3) * 40, 18, .8);
-    ctx.restore();
-  }
-  ctx.restore();
-  slam(ctx, 'WACHT.', 800, 860, 90, t, wd(59), '#2a2530', -.04);
+  const hk = hitK(t, wd(59), .35), open = easeOut(clamp((t - wd(62)) / .3)), pour = clamp((t - wd(64) + .1) / 1.6);
+  ctx.save(); const [sx, sy] = shake(t, 16 * hk + 6 * (pour > 0 && pour < 1 ? 1 : 0), 3); ctx.translate(sx, sy);
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.08, B[6] - B[5], 640, 1300, 3, 6);
+  morningKitchen(ctx, t);
+  // cabinet with drawers
+  rrect(ctx, 560, 900, 460, 600, 8); fillStroke(ctx, '#e8d8b8', 7);
+  for (let i = 1; i < 3; i++) { rrect(ctx, 580, 900 + i * 195 + 10, 420, 175, 8); fillStroke(ctx, '#f4ead4', 6); rrect(ctx, 750, 900 + i * 195 + 85, 80, 18, 9); fillStroke(ctx, '#8a8f99', 4); }
+  const dx = -open * 200;
+  if (open > 0) { rrect(ctx, 580 + dx, 920, 420, 60, 4); fillStroke(ctx, '#c9b898', 6); }
+  // slicers spilling out of the open drawer
+  for (let i = 0; i < 18; i++) { const k = clamp(pour * 1.6 - i * .05); if (k <= 0) continue; const x = lerp(560 + dx + (i % 5) * 60, 160 + (i * 73) % 420, k), y = lerp(930, 1440 - Math.floor(i / 6) * 50, easeIn(k)) - Math.sin(k * Math.PI) * 180; kaasschaaf(ctx, x, y, .42, k * 7 + i); }
+  rrect(ctx, 580 + dx, 910, 420, 175, 8); fillStroke(ctx, '#f4ead4', 6); rrect(ctx, 750 + dx, 985, 80, 18, 9); fillStroke(ctx, '#8a8f99', 4);
+  const pull = t > wd(61) && t < wd(63) + .2;
+  drawGuy(ctx, { x: 330, y: 1500, s: 680, arms: pull ? { L: [-.125, -.375], R: [(750 + dx - 330) / 680, (995 - 1500) / 680, 1] } : { L: [-.125, -.375], R: [.25, -.6, 1] }, prop: (c, k, p) => { if (k === 'R' && !pull) { c.save(); c.translate(p[0], p[1]); c.scale(1 / 680, 1 / 680); kaasschaaf(c, 0, -10, .8, .2); c.restore(); } }, face: pour > 0 ? { eyes: 'wide', mouth: 'o', mouthS: 1.4, look: [1, .5], browUp: 1 } : t > wd(60) ? { eyes: 'normal', mouth: 'flat', look: [.6, -.3], browOne: 1, turn: .3 } : { eyes: 'wide', mouth: 'flat', look: [0, 0] } });
+  ctx.restore(); ctx.restore();
+  slam(ctx, 'WACHT.', 540, 240, 96, t, wd(59), '#2a2530', -.04);
+  if (pour > .2) slam(ctx, 'IN ELKE LA?!', 540, 380, 70, t, wd(67), '#21468b', .04);
   grade5(ctx, 'morning');
 } });
 
-// ===== 6. Split: KNIFE (thick slices, block shrinks fast) vs SCHAAF (thin slices, block barely shrinks) =====
+// ===== 6. Kees (knife) vs Tim (slicer), same block of cheese; the days tick by: Kees is out by Wednesday, Tim still has plenty on Sunday =====
 SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
-  const D = 620, inK = easeOut(clamp(lt / .25));
-  const panel = (y0, y1, fromLeft, thick, yb = y1) => {
-    ctx.save(); ctx.beginPath(); ctx.rect(0, y0, W, y1 - y0); ctx.clip(); ctx.translate((1 - inK) * (fromLeft ? -W : W), 0);
-    burstBg(ctx, t, thick ? '#8a8f99' : '#ffb02e', thick ? '#9aa0aa' : '#ffcf4a', 540, (y0 + y1) / 2, .2);
-    const n = Math.floor(clamp((t - B[6] - .2) / (B[7] - B[6] - .4)) * (thick ? 5 : 12)), w = thick ? 480 - n * 82 : 480 - n * 6;
-    const by = yb - 90; cheese(ctx, 600 - (480 - w) / 2, by, Math.max(40, w), 220, 60);
-    for (let i = 0; i < n; i++) { if (thick) { ctx.save(); ctx.translate(150 + (i % 3) * 30, by - 20 - i * 34); ctx.rotate((i % 2 ? .1 : -.12)); rrect(ctx, -60, -15, 120, 30, 4); fillStroke(ctx, '#ffd23a', 5); ctx.restore(); } else cheeseSlice(ctx, 160 + (i % 2) * 20, by - 10 - i * 14, 160, (i % 2 ? .05 : -.05), .1); }
-    const tool = Math.sin(t * (thick ? 9 : 14));
-    if (thick) { ctx.save(); ctx.translate(600 + (480 - Math.max(40, w)) / 2 - Math.max(40, w) / 2 + 40, by - 260 + tool * 40); ctx.rotate(.15); rrect(ctx, -16, -120, 32, 110, 10); fillStroke(ctx, '#5a3a20', 6); ctx.beginPath(); ctx.moveTo(-14, -10); ctx.lineTo(14, -10); ctx.lineTo(4, 170); ctx.closePath(); fillStroke(ctx, '#d6dce6', 6); ctx.restore(); }
-    else kaasschaaf(ctx, 600 + tool * 120, by - 250, .9, -1.57);
-    label(ctx, thick ? 'MES' : 'SCHAAF', 540, y0 + 70, 64, 1, '#fff', thick ? '#3d4660' : '#e8a020');
-    ctx.restore();
-  };
-  panel(0, D, true, true); panel(D, H, false, false, 1240);
-  line(ctx, 0, D, W, D, 18, INK); line(ctx, 0, D, W, D, 10, '#ffffff');
-  if (t > wd(77) - .05) slam(ctx, 'dun = langer doen', 540, 1140, 60, t, wd(77) - .05, '#2f8048', .03);
+  const days = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'], d0 = wd(77) - .1, dd = (B[7] - .2 - d0) / 7;
+  const day = t < d0 ? 0 : Math.min(6, Math.floor((t - d0) / dd));
+  const kLeft = t < d0 ? 1 : Math.max(0, 1 - (day + 1) / 3), tLeft = t < d0 ? 1 : 1 - (day + 1) * .06;
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.04, B[7] - B[6], 540, 1300, 3, 7);
+  morningKitchen(ctx, t);
+  line(ctx, 540, 380, 540, 1500, 10, 'rgba(0,0,0,.25)');
+  // Kees (knife) left
+  const cutK = Math.sin(t * 14) > 0;
+  drawGuy(ctx, Object.assign({ x: 200, y: 1500, s: 560, arms: { L: [-.125, -.375], R: [.32, cutK && kLeft > 0 ? -.55 : -.45, 1] }, face: kLeft <= 0 ? { eyes: 'wide', mouth: 'frown', look: [1, .8] } : { eyes: 'normal', mouth: 'smile', look: [1, .8] } }, KEES));
+  table(ctx, 330, 1330, 380);
+  if (kLeft > 0) cheese(ctx, 380, 1306, 170 * kLeft + 10, 120, 40); else { plate(ctx, 380, 1306, .45); }
+  if (t < d0 + 1 && t > wd(71)) thickChunk(ctx, 270, 1270, .6, .3);
+  // Tim (slicer) right
+  drawGuy(ctx, { x: 740, y: 1500, s: 560, arms: { L: [-.125, -.375], R: [.3 + (Math.sin(t * 14) * .05), -.45, 1] }, prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0], p[1]); c.scale(1 / 560, 1 / 560); kaasschaaf(c, 0, -10, .7, 1.3); c.restore(); } }, face: { eyes: 'happy', mouth: 'smile', look: [1, .8] } });
+  table(ctx, 870, 1330, 380); cheese(ctx, 920, 1306, 170 * tLeft + 10, 120, 40);
+  if (t > wd(73)) cheeseSlice(ctx, 820, 1290, 110, 0, .1);
+  ctx.restore();
+  label(ctx, 'MES', 270, 200, 60, 1, '#fff', '#3d4660'); label(ctx, 'SCHAAF', 810, 200, 60, 1, '#fff', '#e8a020');
+  if (t < d0) { slam(ctx, 'DIK', 270, 420, 80, t, wd(71), '#3d4660', -.05); slam(ctx, 'DUN', 810, 420, 80, t, wd(74), '#e8a020', .05); }
+  else { dayTag(ctx, 270, 420, days[day], 1, kLeft <= 0); dayTag(ctx, 810, 420, days[day], 1, false); if (kLeft <= 0) slam(ctx, 'OP!', 270, 620, 80, t, d0 + 2 * dd, '#d8443a', -.08); if (day >= 6) slam(ctx, 'nog genoeg!', 735, 620, 42, t, d0 + 6 * dd, '#2f8048', .06); }
+  grade5(ctx, 'morning');
 } });
 
 // ===== 7. A tower of cheese blocks drops in next to Tim: ± 22 kg per persoon per jaar =====
