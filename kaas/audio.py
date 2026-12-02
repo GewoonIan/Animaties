@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(7) - .1, wd(19) - .1, wd(34) - .1, wd(48) - .1, wd(59) - .1, wd(70) - .1, wd(84) - .1, wd(98) - .1, VO_DUR + .25]
+B = [0, wd(7) - .1, wd(26) - .1, wd(41) - .1, wd(55) - .1, wd(66) - .1, wd(77) - .1, wd(91) - .1, wd(105) - .1, VO_DUR + .25]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -87,36 +87,36 @@ place(sfx, thud(110, .25, 1.0), wd(5) - .05, .6); place(sfx, boing(160, .5), wd(
 for i in (2, 5, 6, 7): place(sfx, whoosh(.36), B[i] - .22, .4)
 # 1 breakfast: puzzled boing, shaving swishes, slices plop, TYPISCH NL stamp
 place(sfx, boing(260, .35), B[1] + .1, .3)
-for k in np.arange(wd(12) - .1, wd(15) + .1, .22): place(sfx, bp(rng.standard_normal(int(.15 * SR)), 2500, 9000) * np.sin(np.pi * T(int(.15 * SR)) / .15) * .45, k, .45)
-for i in range(2): place(sfx, pop(500 + i * 120), wd(12) + .35 + i * .5, .3)
-place(sfx, thud(110, .2, .9), wd(16) - .05, .5)
+for k in np.arange(wd(14) - .1, wd(19) + .1, .22): place(sfx, bp(rng.standard_normal(int(.15 * SR)), 2500, 9000) * np.sin(np.pi * T(int(.15 * SR)) / .15) * .45, k, .45)
+for i in range(2): place(sfx, pop(500 + i * 120), wd(14) + .35 + i * .5, .3)
+place(sfx, thud(110, .2, .9), wd(21) - .05, .5)
 # 2 rewind (tape squeal + ticking counter), knife chops, stamp, cloud rumble
-place(sfx, env_in_out(np.sin(2 * np.pi * np.cumsum(np.linspace(1400, 300, int((wd(23) - .15 - B[2]) * SR))) / SR) * .25, .02, .05), B[2], .45)
-for k in np.arange(B[2], wd(23) - .15, .06): place(sfx, tick(), k, .25)
-for c in (wd(26) + .1, wd(31), wd(32)): place(sfx, thud(180, .1, .8), c, .55); place(sfx, thud(240, .08, .5), c + .3, .4)
-place(sfx, thud(110, .2, .9), wd(31), .45); place(sfx, lp(rng.standard_normal(int(.8 * SR)), 200) * np.exp(-T(int(.8 * SR)) * 3) * .8, wd(31) + .1, .35); place(sfx, pop(700), wd(33), .35)
+place(sfx, env_in_out(np.sin(2 * np.pi * np.cumsum(np.linspace(1400, 300, int((wd(30) - .15 - B[2]) * SR))) / SR) * .25, .02, .05), B[2], .45)
+for k in np.arange(B[2], wd(30) - .15, .06): place(sfx, tick(), k, .25)
+for c in (wd(33) + .1, wd(38), wd(39)): place(sfx, thud(180, .1, .8), c, .55); place(sfx, thud(240, .08, .5), c + .3, .4)
+place(sfx, thud(110, .2, .9), wd(38), .45); place(sfx, lp(rng.standard_normal(int(.8 * SR)), 200) * np.exp(-T(int(.8 * SR)) * 3) * .8, wd(38) + .1, .35); place(sfx, pop(700), wd(40), .35)
 # 3 planing swishes, light bulb ding, plane over cheese, sparkle, stamp
-for k in np.arange(B[3], wd(42) - .1, .48): place(sfx, bp(rng.standard_normal(int(.3 * SR)), 2000, 8000) * np.sin(np.pi * T(int(.3 * SR)) / .3) * .45, k, .45)
-place(sfx, chime(1568, .8), wd(42), .45)
-place(sfx, bp(rng.standard_normal(int(.6 * SR)), 2500, 9000) * np.sin(np.pi * T(int(.6 * SR)) / .6) * .5, wd(44), .5); place(sfx, sparkle_sfx(), wd(44) + .5, .35); place(sfx, thud(110, .2, .9), wd(45) - .05, .5)
+for k in np.arange(B[3], wd(49) - .1, .48): place(sfx, bp(rng.standard_normal(int(.3 * SR)), 2000, 8000) * np.sin(np.pi * T(int(.3 * SR)) / .3) * .45, k, .45)
+place(sfx, chime(1568, .8), wd(49), .45)
+place(sfx, bp(rng.standard_normal(int(.6 * SR)), 2500, 9000) * np.sin(np.pi * T(int(.6 * SR)) / .6) * .5, wd(51), .5); place(sfx, sparkle_sfx(), wd(51) + .5, .35); place(sfx, thud(110, .2, .9), wd(52) - .05, .5)
 # 4 slap on the counter, magnifier hum, STAMP, word flip
-place(sfx, thud(150, .12, .9), wd(48) + .25, .6); place(sfx, stamp(), wd(52) + .05, .9); place(sfx, chime(1046, .6), wd(52) + .25, .3); place(sfx, pop(600), wd(56) - .05, .35); place(sfx, whoosh(.2), wd(58) - .05, .4)
+place(sfx, thud(150, .12, .9), wd(55) + .25, .6); place(sfx, stamp(), wd(59) + .05, .9); place(sfx, chime(1046, .6), wd(59) + .25, .3); place(sfx, pop(600), wd(63) - .05, .35); place(sfx, whoosh(.2), wd(65) - .05, .4)
 # 5 WACHT, drawer slide, avalanche of slicers
-place(sfx, thud(80, .3, 1.0), wd(59), .7); place(sfx, bp(rng.standard_normal(int(.3 * SR)), 300, 1500) * .5, wd(62), .5)
-for j in range(18): place(sfx, chime(2600 + 300 * np.sin(j * 3), .15) * .6, wd(64) + j * .07 + .1, .25); place(sfx, thud(300, .05, .3), wd(64) + j * .07 + .4, .25)
-place(sfx, thud(120, .2, .9), wd(67), .45)
+place(sfx, thud(80, .3, 1.0), wd(66), .7); place(sfx, bp(rng.standard_normal(int(.3 * SR)), 300, 1500) * .5, wd(69), .5)
+for j in range(10): place(sfx, thud(260 + 40 * np.sin(j * 3), .06, .3), wd(71) + j * .12 + .35, .12)
+place(sfx, thud(120, .2, .9), wd(74), .3)
 # 6 thick knife chops vs light slicer swishes, day ticks, OP! and nog genoeg
 for k in np.arange(B[6] + .2, B[7], .3): place(sfx, thud(190, .07, .5), k, .3); place(sfx, bp(rng.standard_normal(int(.1 * SR)), 3000, 9000) * np.sin(np.pi * T(int(.1 * SR)) / .1) * .3, k + .15, .3)
-d0 = wd(77) - .1; dd = (B[7] - .2 - d0) / 7
+d0 = wd(84) - .1; dd = (B[7] - .2 - d0) / 7
 for j in range(7): place(sfx, tick(), d0 + j * dd, .5)
 place(sfx, boing(170, .5), d0 + 2 * dd, .4); place(sfx, chime(1319, .5), d0 + 6 * dd, .35)
 # 7 cheese blocks drop, counter ticks
-for i in range(11): place(sfx, thud(200, .08, .6), wd(88) + i * .1 + .2, .4)
-for j in range(14): place(sfx, tick(), wd(88) + j * (wd(97) - wd(88)) / 14, .3)
-place(sfx, chime(1046, .8), wd(90), .3)
+for i in range(11): place(sfx, thud(200, .08, .6), wd(95) + i * .1 + .2, .4)
+for j in range(14): place(sfx, tick(), wd(95) + j * (wd(104) - wd(95)) / 14, .3)
+place(sfx, chime(1046, .8), wd(97), .3)
 # 8 slicer shaves the budget, stamp, shrug boing
-for c in (110, 111, 113): place(sfx, bp(rng.standard_normal(int(.3 * SR)), 2500, 9000) * np.sin(np.pi * T(int(.3 * SR)) / .3) * .5, wd(c), .5)
-place(sfx, stamp(), wd(109) - .05, .6); place(sfx, boing(200, .4), wd(110) - .2, .3)
+for c in (117, 118, 120): place(sfx, bp(rng.standard_normal(int(.3 * SR)), 2500, 9000) * np.sin(np.pi * T(int(.3 * SR)) / .3) * .5, wd(c), .5)
+place(sfx, stamp(), wd(116) - .05, .6); place(sfx, pop(500), wd(116) + .05, .3)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)

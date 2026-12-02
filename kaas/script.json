@@ -25,8 +25,8 @@
     {
       "scene": 1,
       "voice": "narrator",
-      "say": "Tim snapt de vraag niet. Kaasschaaf op z'n boterham: typisch Nederlands toch?",
-      "show": "Tim snapt de vraag niet. Kaasschaaf op z'n boterham: typisch Nederlands toch?",
+      "say": "Tim snapt de vraag niet. Elke ochtend schaaft hij kaas op zijn brood. Hoe Nederlands wil je het hebben?",
+      "show": "Tim snapt de vraag niet. Elke ochtend schaaft hij kaas op zijn brood. Hoe Nederlands wil je het hebben?",
       "pause": 0.15,
       "solo": true
     },

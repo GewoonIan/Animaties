@@ -127,11 +127,16 @@ function guyRaw(ctx, o) {
     const pts = [[-.17, .08], [-.15, .17], [-.1, .25], [-.04, .3], [.04, .3], [.1, .25], [.15, .17], [.17, .08], [.15, -.01]];
     for (const [px, py] of pts) ctx.quadraticCurveTo(bx + px * 1.08, hy + py + .02, bx + px, hy + py);
     ctx.quadraticCurveTo(bx + .1, hy + .06, bx, hy + .05); ctx.quadraticCurveTo(bx - .1, hy + .06, bx - .15, hy - .01);
-    fillStroke(ctx, '#ffffff', lw);
-    ctx.lineWidth = .006; ctx.strokeStyle = '#c9ced8';
+    fillStroke(ctx, o.beardCol || '#ffffff', lw);
+    ctx.lineWidth = .006; ctx.strokeStyle = o.beardCol ? 'rgba(0,0,0,.18)' : '#c9ced8';
     for (const [x0, y0] of [[-.08, .12], [.0, .16], [.08, .12], [-.04, .22], [.05, .22]]) { ctx.beginPath(); ctx.moveTo(bx + x0, hy + y0); ctx.quadraticCurveTo(bx + x0 + .015, hy + y0 + .03, bx + x0, hy + y0 + .06); ctx.stroke(); }
+    if (o.beardMouth) { // mouth stays visible: a smaller moustache sits higher, the mouth is drawn on top
+      ctx.beginPath(); ctx.ellipse(bx - .034, hy + .036, .038, .015, .25, 0, TAU); ctx.ellipse(bx + .034, hy + .036, .038, .015, -.25, 0, TAU); fillStroke(ctx, o.beardCol || '#ffffff', .009);
+      ctx.save(); ctx.translate(0, .018); ellipse(ctx, hx + turn * .05, hy + .072, .05, .034); ctx.fillStyle = '#ffffff'; ctx.fill(); guyFace(ctx, hx + turn * .05, hy, Object.assign({}, o.face || {}, { mouthOnly: true }), o); ctx.restore();
+    } else {
     guyFace(ctx, hx + turn * .05, hy, Object.assign({}, o.face || {}, { mouthOnly: true }), o);
-    ctx.beginPath(); ctx.ellipse(bx - .038, hy + .052, .045, .02, .25, 0, TAU); ctx.ellipse(bx + .038, hy + .052, .045, .02, -.25, 0, TAU); fillStroke(ctx, '#ffffff', .009);
+    ctx.beginPath(); ctx.ellipse(bx - .038, hy + .052, .045, .02, .25, 0, TAU); ctx.ellipse(bx + .038, hy + .052, .045, .02, -.25, 0, TAU); fillStroke(ctx, o.beardCol || '#ffffff', .009);
+    }
   }
   if (o.hat === 'mitre') {
     const tilt = turn * .03, top = hy - hr - .25, base = hy - hr * .5;
@@ -141,11 +146,13 @@ function guyRaw(ctx, o) {
     ctx.fillRect(hx - .07, hy - hr - .1, .14, .034); ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(hx + .04, top, .2, base - top); ctx.restore();
     mitre(); fillStroke(ctx, null, lw);
   } else if (o.hat === 'cap') {
+    ctx.save(); ctx.translate(0, -(o.capLift || 0));
     const cap = () => { ctx.beginPath(); ctx.arc(hx, hy - .01, hr * 1.02, Math.PI * 1.03, -Math.PI * .03); ctx.closePath(); };
     cap(); fillStroke(ctx, o.capCol || '#d8443a', lw);
     ctx.save(); cap(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(hx - hr, hy - hr, hr * .6, hr); ctx.restore();
     const d = (turn || 0) < 0 ? -1 : 1; ctx.beginPath(); ctx.moveTo(hx + d * hr * .2, hy - .015); ctx.quadraticCurveTo(hx + d * hr * 1.3, hy - .03, hx + d * hr * 1.55, hy + .01); ctx.lineTo(hx + d * hr * .2, hy + .015); ctx.closePath(); fillStroke(ctx, o.capCol || '#d8443a', lw);
     circle(ctx, hx, hy - hr * 1.02, .014); ctx.fillStyle = INK; ctx.fill();
+    ctx.restore();
   } else if (o.hat === 'bowler') {
     const base = hy - hr * .62;
     ctx.beginPath(); ctx.ellipse(hx, base, hr * 1.25, .03, 0, 0, TAU); fillStroke(ctx, '#2a2530', lw);
