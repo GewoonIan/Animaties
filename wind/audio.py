@@ -80,27 +80,38 @@ def horn(dur=.9, f=180):
     return lp(x, 1800) * np.minimum(1, t / .05) * np.minimum(1, (dur - t) / .15) * .35
 
 def softwind(dur, cut=500): n = int(dur * SR); x = lp(rng.standard_normal(n), cut); return x * (.7 + .3 * np.sin(2 * np.pi * .4 * T(n))) * .6
-# 0 hook: soft wind, two WHAM gusts, spin whoosh, stamp
-place(sfx, env_in_out(softwind(B[1]), .05, .1), 0, .35)
-for w in (wd(2) + .05, wd(6) + .02): place(sfx, whoosh(.3), w - .22, .5); place(sfx, thud(90, .25, 1.1), w, .75)
-place(sfx, whoosh(.15), wd(5) - .12, .35); place(sfx, thud(110, .25, 1.0), wd(5) - .05, .5)
+def blow(dur=.5): n = int(dur * SR); return lp(rng.standard_normal(n), 700) * np.sin(np.pi * T(n) / dur) ** .5 * .9
+# 0 hook: inhale, BLOW + WHAM, spin, tiptoe plucks, BLOW + WHAM, stamp
+place(sfx, blow(.45), wd(2) - .3, .55); place(sfx, thud(90, .25, 1.1), wd(2) + .02, .75)
+place(sfx, whoosh(.15), wd(4) + .12, .35)
+for k in np.arange(wd(4) + .2, wd(6) - .1, .09): place(sfx, pluck(1046 + 260 * ((int(k * 11)) % 3), .12) * .5, k, .18)
+place(sfx, blow(.45), wd(6) - .25, .55); place(sfx, thud(90, .25, 1.1), wd(6) + .02, .75); place(sfx, thud(110, .25, 1.0), wd(5) - .05, .45)
 for i in (1, 2, 4, 5): place(sfx, whoosh(.36), B[i] - .22, .3)
-# 1 headwind: steady soft wind; map pop; arrow whoosh; stamp
-place(sfx, env_in_out(softwind(wd(13) - B[1], 600), .2, .2), B[1], .45); place(sfx, pop(500), wd(13) - .1, .3); place(sfx, whoosh(.5, False), wd(13), .3); place(sfx, thud(110, .2, .9), wd(22) - .1, .45)
-# 2 tailwind back: stamp, sigh, stamp
-place(sfx, thud(110, .2, .9), wd(32) - .05, .4); place(sfx, env_in_out(lp(rng.standard_normal(int(.7 * SR)), 900) * .5, .1, .4), wd(35), .3); place(sfx, thud(110, .2, .9), wd(38) - .05, .45)
-# 3 WACHT stamp, question boing, two tag pops
-place(sfx, thud(80, .3, 1.0), wd(41), .7); place(sfx, boing(260, .35), wd(42), .25); place(sfx, pop(450), wd(45) - .05, .3); place(sfx, pop(650), wd(47) - .05, .3)
-# 4 check pop, stamp, panels slide, zip, bars grow, +20% stamp
-place(sfx, pop(600), B[4] + .05, .35); place(sfx, thud(110, .2, .9), wd(50) - .1, .45)
-place(sfx, whoosh(.3), wd(53) - .15, .35); place(sfx, thud(110, .15, .7), wd(55) - .05, .35); place(sfx, whoosh(.3), wd(59) - .15, .35); place(sfx, whoosh(.4), wd(59) + .1, .3); place(sfx, thud(110, .15, .7), wd(60), .35)
-place(sfx, whoosh(.5, False), wd(63) - .1, .3); place(sfx, thud(100, .25, 1.0), wd(75) - .05, .6)
-# 5 tailwind calm: proud stamp, thought pop, stamp
-place(sfx, thud(110, .2, .9), wd(79) - .05, .4); place(sfx, pop(520), wd(84) - .1, .35); place(sfx, sparkle_sfx(), wd(84), .3); place(sfx, thud(110, .2, .9), wd(88), .4)
-# 6 birthday: chatter, stamp; flashback whoosh; stamp
+# 1 headwind shove: soft wind, intro stamp, PAL TEGEN shove; calendar stamps x12, stamp
+place(sfx, env_in_out(softwind(wd(16) - B[1], 600), .2, .2), B[1], .35)
+place(sfx, thud(110, .2, .9), wd(13) - .05, .45); place(sfx, thud(80, .25, 1.0), wd(14), .55)
+s0 = wd(17) - .05; s1 = wd(23) + .1
+for i in range(12): place(sfx, thud(160, .08, .7), s0 + i * (s1 - s0) / 12, .4)
+place(sfx, thud(110, .2, .9), wd(22) - .05, .45)
+# 2 the lazy passenger: phone taps, one "tik", yawn, stamps
+for k in np.arange(B[2] + .3, wd(32) - .2, .45): place(sfx, tick(), k, .12)
+place(sfx, pop(700), wd(32) + .1, .35); place(sfx, thud(110, .2, .9), wd(29) - .05, .4)
+place(sfx, env_in_out(lp(rng.standard_normal(int(.6 * SR)), 600) * .4, .1, .3), wd(35), .25); place(sfx, thud(110, .2, .9), wd(38) - .05, .45)
+# 3 WACHT stamp; innocent whistle (soft glock notes); tags
+place(sfx, thud(80, .3, 1.0), wd(41), .7)
+for i, m in enumerate([79, 83, 86, 83, 79]): place(sfx, chime(440 * 2 ** ((m - 69) / 12), .5) * .5, wd(41) + .3 + i * .28, .3)
+place(sfx, boing(260, .35), wd(42), .2); place(sfx, pop(450), wd(45) - .05, .3); place(sfx, pop(650), wd(47) - .05, .3)
+# 4 race: stamp, start whoosh, wind blowing on lane B, finish bell A, +20% stamp
+place(sfx, thud(110, .2, .9), wd(50) - .05, .45); place(sfx, whoosh(.4, False), wd(53) - .1, .35)
+place(sfx, env_in_out(softwind(wd(76) - wd(53), 700), .2, .2), wd(53), .3)
+dB = wd(76) + .05 - (wd(53) - .1); place(sfx, chime(1568, .8), wd(53) - .1 + dB / 1.2, .35); place(sfx, chime(1046, .8), wd(76) + .05, .3)
+place(sfx, thud(100, .25, 1.0), wd(75) - .05, .6)
+# 5 shh, thought pop, sparkle, stamp
+place(sfx, thud(110, .2, .9), wd(80) - .05, .4); place(sfx, pop(520), wd(84) - .1, .35); place(sfx, sparkle_sfx(), wd(84), .3); place(sfx, thud(110, .2, .9), wd(89) - .05, .4)
+# 6 birthday: chatter, PR pop, stamp; the wink (ping) in the pause; realisation; stamp
 place(sfx, env_in_out(murmur(B[7] - B[6]), .1, .2), B[6], .22); place(sfx, pop(600), wd(92), .3); place(sfx, thud(110, .2, .9), wd(93) - .05, .45)
-place(sfx, whoosh(.3), WD[102]['e'] - .1, .45); place(sfx, env_in_out(softwind(1.4, 900), .1, .2), WD[102]['e'] + .15, .4); place(sfx, sparkle_sfx(), WD[102]['e'] + .5, .25)
-place(sfx, whoosh(.2), wd(103) - .3, .35); place(sfx, thud(110, .2, .9), wd(104), .45)
+place(sfx, whoosh(.4, False), WD[102]['e'] + .1, .3); place(sfx, chime(2093, .5), WD[102]['e'] + .45, .35)
+place(sfx, boing(170, .5), wd(103) - .1, .3); place(sfx, thud(110, .2, .9), wd(104) - .05, .45)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
