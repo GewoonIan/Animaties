@@ -19,60 +19,120 @@
       "voice": "narrator",
       "say": "Waarom heb je altijd tegenwind, heen én terug?",
       "show": "Waarom heb je altijd tegenwind, heen én terug?",
-      "pause": 0.2,
+      "pause": 0.3,
       "solo": true
     },
     {
       "scene": 1,
       "voice": "narrator",
-      "say": "Tim fietst naar zijn werk. Zuidwestenwind, pal tegen: de windrichting die je hier het vaakst hebt.",
-      "show": "Tim fietst naar zijn werk. Zuidwestenwind, pal tegen: de windrichting die je hier het vaakst hebt.",
-      "pause": 0.2,
+      "say": "Tim en Sanne fietsen naar het strand.",
+      "show": "Tim en Sanne fietsen naar het strand.",
+      "pause": 0.25,
       "solo": true
     },
     {
       "scene": 2,
-      "voice": "narrator",
-      "say": "'s Middags fietst hij terug. Nu moet de wind mee zijn. Maar het voelt wéér als tegenwind.",
-      "show": "'s Middags fietst hij terug. Nu moet de wind mee zijn. Maar het voelt wéér als tegenwind.",
-      "pause": 0.2,
+      "voice": "tim",
+      "say": "Tegenwind. Natuurlijk.",
+      "show": "Tegenwind. Natuurlijk.",
+      "pause": 0.25,
+      "solo": true
+    },
+    {
+      "scene": 2,
+      "voice": "sanne",
+      "say": "Straks terug hebben we hem mee.",
+      "show": "Straks terug hebben we hem mee.",
+      "pause": 0.25,
       "solo": true
     },
     {
       "scene": 3,
       "voice": "narrator",
-      "say": "Wacht. Is dat gewoon zeuren, of klopt het?",
-      "show": "Wacht. Is dat gewoon zeuren, of klopt het?",
-      "pause": 0.2,
+      "say": "Op de terugweg.",
+      "show": "Op de terugweg.",
+      "pause": 0.25,
+      "solo": true
+    },
+    {
+      "scene": 3,
+      "voice": "tim",
+      "say": "Wéér tegenwind?!",
+      "show": "Wéér tegenwind?!",
+      "pause": 0.25,
+      "solo": true
+    },
+    {
+      "scene": 3,
+      "voice": "sanne",
+      "say": "Je zeurt.",
+      "show": "Je zeurt.",
+      "pause": 0.25,
       "solo": true
     },
     {
       "scene": 4,
       "voice": "narrator",
-      "say": "Kijk, het klopt half. Tegenwind remt je harder af dan wind mee je helpt. Waait het even hard als jij fietst, dan duurt je rondje twintig procent langer.",
-      "show": "Kijk, het klopt half. Tegenwind remt je harder af dan wind mee je helpt. Waait het even hard als jij fietst, dan duurt je rondje 20 procent langer.",
-      "pause": 0.2,
+      "say": "Of heeft hij gelijk?",
+      "show": "Of heeft hij gelijk?",
+      "pause": 0.6,
       "solo": true
     },
     {
       "scene": 5,
       "voice": "narrator",
-      "say": "En wind mee voel je nauwelijks, dus denk je dat het je benen zijn.",
-      "show": "En wind mee voel je nauwelijks, dus denk je dat het je benen zijn.",
-      "pause": 0.2,
+      "say": "Kijk, hier waait het meestal uit het zuidwesten. En tegenwind remt je harder af dan wind mee je helpt.",
+      "show": "Kijk, hier waait het meestal uit het zuidwesten. En tegenwind remt je harder af dan wind mee je helpt.",
+      "pause": 0.25,
       "solo": true
     },
     {
       "scene": 6,
       "voice": "narrator",
-      "say": "Dus Tims snelste rit ooit, waar hij op elke verjaardag over opschept? Gewoon wind mee.",
-      "show": "Dus Tims snelste rit ooit, waar hij op elke verjaardag over opschept? Gewoon wind mee.",
-      "pause": 0.0,
-      "solo": true,
-      "gap": [
-        12,
-        1.3
-      ]
+      "say": "Waait het even hard als jij fietst, dan doe je er twintig procent langer over.",
+      "show": "Waait het even hard als jij fietst, dan doe je er 20 procent langer over.",
+      "pause": 0.25,
+      "solo": true
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "En wind mee voel je bijna niet: je fietst gewoon mee met de lucht.",
+      "show": "En wind mee voel je bijna niet: je fietst gewoon mee met de lucht.",
+      "pause": 0.25,
+      "solo": true
+    },
+    {
+      "scene": 8,
+      "voice": "narrator",
+      "say": "Tim heeft nu de oplossing.",
+      "show": "Tim heeft nu de oplossing.",
+      "pause": 0.25,
+      "solo": true
+    },
+    {
+      "scene": 9,
+      "voice": "tim",
+      "say": "Heen fiets jij voorop.",
+      "show": "Heen fiets jij voorop.",
+      "pause": 0.25,
+      "solo": true
+    },
+    {
+      "scene": 9,
+      "voice": "sanne",
+      "say": "En terug?",
+      "show": "En terug?",
+      "pause": 0.35,
+      "solo": true
+    },
+    {
+      "scene": 9,
+      "voice": "tim",
+      "say": "Dan ook.",
+      "show": "Dan ook.",
+      "pause": 0,
+      "solo": true
     }
   ]
 }

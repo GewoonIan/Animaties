@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(8) - .1, wd(24) - .1, wd(41) - .1, wd(49) - .1, wd(77) - .1, wd(91) - .1, VO_DUR + .7]
+B = [0, wd(8) - .1, wd(15) - .1, wd(23) - .1, wd(30) - .1, wd(34) - .1, wd(53) - .1, wd(68) - .1, wd(82) - .1, wd(87) - .1, VO_DUR + .8]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -81,37 +81,32 @@ def horn(dur=.9, f=180):
 
 def softwind(dur, cut=500): n = int(dur * SR); x = lp(rng.standard_normal(n), cut); return x * (.7 + .3 * np.sin(2 * np.pi * .4 * T(n))) * .6
 def blow(dur=.5): n = int(dur * SR); return lp(rng.standard_normal(n), 700) * np.sin(np.pi * T(n) / dur) ** .5 * .9
-# 0 hook: inhale, BLOW + WHAM, spin, tiptoe plucks, BLOW + WHAM, stamp
-place(sfx, blow(.45), wd(2) - .3, .55); place(sfx, thud(90, .25, 1.1), wd(2) + .02, .75)
-place(sfx, whoosh(.15), wd(4) + .12, .35)
-for k in np.arange(wd(4) + .2, wd(6) - .1, .09): place(sfx, pluck(1046 + 260 * ((int(k * 11)) % 3), .12) * .5, k, .18)
-place(sfx, blow(.45), wd(6) - .25, .55); place(sfx, thud(90, .25, 1.1), wd(6) + .02, .75); place(sfx, thud(110, .25, 1.0), wd(5) - .05, .45)
-for i in (1, 2, 4, 5): place(sfx, whoosh(.36), B[i] - .22, .3)
-# 1 headwind shove: soft wind, intro stamp, PAL TEGEN shove; calendar stamps x12, stamp
-place(sfx, env_in_out(softwind(wd(16) - B[1], 600), .2, .2), B[1], .35)
-place(sfx, thud(110, .2, .9), wd(13) - .05, .45); place(sfx, thud(80, .25, 1.0), wd(14), .55)
-s0 = wd(17) - .05; s1 = wd(23) + .1
-for i in range(12): place(sfx, thud(160, .08, .7), s0 + i * (s1 - s0) / 12, .4)
-place(sfx, thud(110, .2, .9), wd(22) - .05, .45)
-# 2 the lazy passenger: phone taps, one "tik", yawn, stamps
-for k in np.arange(B[2] + .3, wd(32) - .2, .45): place(sfx, tick(), k, .12)
-place(sfx, pop(700), wd(32) + .1, .35); place(sfx, thud(110, .2, .9), wd(29) - .05, .4)
-place(sfx, env_in_out(lp(rng.standard_normal(int(.6 * SR)), 600) * .4, .1, .3), wd(35), .25); place(sfx, thud(110, .2, .9), wd(38) - .05, .45)
-# 3 WACHT stamp; innocent whistle (soft glock notes); tags
-place(sfx, thud(80, .3, 1.0), wd(41), .7)
-for i, m in enumerate([79, 83, 86, 83, 79]): place(sfx, chime(440 * 2 ** ((m - 69) / 12), .5) * .5, wd(41) + .3 + i * .28, .3)
-place(sfx, boing(260, .35), wd(42), .2); place(sfx, pop(450), wd(45) - .05, .3); place(sfx, pop(650), wd(47) - .05, .3)
-# 4 race: stamp, start whoosh, wind blowing on lane B, finish bell A, +20% stamp
-place(sfx, thud(110, .2, .9), wd(50) - .05, .45); place(sfx, whoosh(.4, False), wd(53) - .1, .35)
-place(sfx, env_in_out(softwind(wd(76) - wd(53), 700), .2, .2), wd(53), .3)
-dB = wd(76) + .05 - (wd(53) - .1); place(sfx, chime(1568, .8), wd(53) - .1 + dB / 1.2, .35); place(sfx, chime(1046, .8), wd(76) + .05, .3)
-place(sfx, thud(100, .25, 1.0), wd(75) - .05, .6)
-# 5 shh, thought pop, sparkle, stamp
-place(sfx, thud(110, .2, .9), wd(80) - .05, .4); place(sfx, pop(520), wd(84) - .1, .35); place(sfx, sparkle_sfx(), wd(84), .3); place(sfx, thud(110, .2, .9), wd(89) - .05, .4)
-# 6 birthday: chatter, PR pop, stamp; the wink (ping) in the pause; realisation; stamp
-place(sfx, env_in_out(murmur(B[7] - B[6]), .1, .2), B[6], .22); place(sfx, pop(600), wd(92), .3); place(sfx, thud(110, .2, .9), wd(93) - .05, .45)
-place(sfx, whoosh(.4, False), WD[102]['e'] + .1, .3); place(sfx, chime(2093, .5), WD[102]['e'] + .45, .35)
-place(sfx, boing(170, .5), wd(103) - .1, .3); place(sfx, thud(110, .2, .9), wd(104) - .05, .45)
+# 0 hook: rooster spins (creak), blows twice, colour-swap stamp
+for k in np.arange(0, .35, .07): place(sfx, tick(), k, .25)
+place(sfx, blow(.45), wd(3) - .1, .55); place(sfx, thud(90, .2, .9), wd(3) + .15, .5)
+for k in np.arange(wd(5) - .05, wd(5) + .2, .06): place(sfx, tick(), k, .25)
+place(sfx, thud(110, .25, 1.0), wd(5) - .05, .5); place(sfx, blow(.45), wd(7) - .1, .55); place(sfx, thud(90, .2, .9), wd(7) + .1, .5)
+for i in (1, 3, 5, 6, 9): place(sfx, whoosh(.36), B[i] - .22, .3)
+# 1-2 cycling there: soft headwind, a bike bell
+place(sfx, env_in_out(softwind(B[3] - B[1], 600), .2, .2), B[1], .35); place(sfx, chime(2637, .4) * .6, B[1] + .4, .3); place(sfx, chime(2637, .4) * .6, B[1] + .55, .3)
+# 3 the way back: seagulls-free beach (soft surf), a huff, a stamp
+place(sfx, env_in_out(lp(rng.standard_normal(int((B[4] - B[3]) * SR)), 400) * .4, .3, .3), B[3], .3); place(sfx, pop(500), B[3] + .1, .3)
+# 4 deadpan: silence + a tiny tick
+place(sfx, tick(), B[4] + .3, .2)
+# 5 map pop + arrow whoosh + stamp; balance: heavy thud, feather swish, stamps
+place(sfx, pop(520), B[5] + .05, .35); place(sfx, whoosh(.5, False), wd(39), .35); place(sfx, thud(110, .2, .9), wd(41) - .08, .45)
+place(sfx, whoosh(.25, False), wd(43) - .1, .4); place(sfx, thud(70, .35, 1.2), wd(43) + .2, .8); place(sfx, thud(110, .15, .7), wd(44), .35)
+place(sfx, bp(rng.standard_normal(int(.4 * SR)), 2500, 7000) * np.sin(np.pi * T(int(.4 * SR)) / .4) * .3, wd(49), .3); place(sfx, thud(110, .15, .7), wd(51) - .05, .35)
+# 6 EVEN HARD stamp, arrows pop; clock fills, red wedge, +20% stamp
+place(sfx, thud(110, .2, .9), wd(55) - .05, .45); place(sfx, pop(600), wd(55), .3)
+for j in range(8): place(sfx, tick(), wd(60) - .1 + j * .08, .3)
+place(sfx, thud(150, .12, .7), wd(64), .4); place(sfx, thud(100, .25, 1.0), wd(65) - .05, .6)
+# 7 tailwind calm: stamp, soft swell, stamp
+place(sfx, thud(110, .2, .9), wd(71) - .05, .4); place(sfx, sparkle_sfx(), wd(75), .25); place(sfx, thud(110, .15, .7), wd(75) - .1, .35)
+# 8 the solution: sparkle + stamp
+place(sfx, sparkle_sfx(), B[8] + .1, .35); place(sfx, thud(110, .2, .9), wd(85) - .05, .45)
+# 9 tandem: bell, stamps, final sting
+place(sfx, chime(2637, .4) * .6, B[9] + .1, .3); place(sfx, thud(110, .2, .9), wd(88) - .05, .4); place(sfx, thud(110, .2, .9), wd(91) - .05, .4); place(sfx, thud(90, .25, 1.0), wd(93) - .05, .5); place(sfx, boing(200, .5), wd(94) + .1, .3)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
@@ -154,9 +149,9 @@ DMAJ = [(38, (62, 66, 69)), (43, (62, 67, 71)), (45, (61, 64, 69)), (38, (62, 66
 
 
 BEAT = 60 / 140
-playful(0, B[1], DMAJ, .55, mel=[(0, 74), (.5, 78), (1, 81), (2, 79), (3, 78)])
-place(music, strings((50, 57, 62, 66), B[4] - B[1], .25), B[1])
-playful(B[4], B[7], DMAJ, .55)
+playful(0, B[5], DMAJ, .5, mel=[(0, 74), (.5, 78), (1, 81), (2, 79), (3, 78)])
+place(music, strings((50, 57, 62, 66), B[8] - B[5], .22), B[5])
+playful(B[8], B[10], DMAJ, .55)
 music = lp(music, 6000)
 
 # ---- VO + mix ----
