@@ -92,7 +92,7 @@ place(sfx, env_in_out(softwind(B[3] - B[1], 600), .2, .2), B[1], .35); place(sfx
 # 3 the way back: seagulls-free beach (soft surf), a huff, a stamp
 place(sfx, env_in_out(lp(rng.standard_normal(int((B[4] - B[3]) * SR)), 400) * .4, .3, .3), B[3], .3); place(sfx, pop(500), B[3] + .1, .3)
 # 4 deadpan: silence + a tiny tick
-place(sfx, tick(), B[4] + .3, .2)
+place(sfx, tick(), B[4] + .3, .2); place(sfx, boing(260, .35), wd(31), .25)
 # 5 map pop + arrow whoosh + stamp; balance: heavy thud, feather swish, stamps
 place(sfx, pop(520), B[5] + .05, .35); place(sfx, whoosh(.5, False), wd(40), .35); place(sfx, thud(110, .2, .9), wd(42) - .08, .45)
 place(sfx, whoosh(.25, False), wd(44) - .1, .4); place(sfx, thud(70, .35, 1.2), wd(44) + .2, .8); place(sfx, thud(110, .15, .7), wd(45), .35)

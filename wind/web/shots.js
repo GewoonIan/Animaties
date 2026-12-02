@@ -204,6 +204,7 @@ SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); cam(ctx, lt, 1.0, 1.06, B[5] - B[4], 540, 900, 2, 4);
   beach(ctx, t, 0);
   drawGuy(ctx, Object.assign({ x: 540, y: 2120, s: 1150, face: lt > .25 ? { eyes: 'half', mouth: 'flat', look: [0, 0], browOne: 1 } : { eyes: 'normal', mouth: 'flat', look: [-1, 0] } }, SAN));
+  questionMark(ctx, 540, 700, 1.6, clamp((t - wd(31) + .05) / .25), t);
   ctx.restore(); grade3(ctx, 'warm', t);
 } });
 
