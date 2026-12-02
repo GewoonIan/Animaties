@@ -132,30 +132,30 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'cut', draw(ctx, lt, t) {
 SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
   const tw = wd(78) - .12;
   if (t < tw) {
-    ctx.save(); ctx.translate(0, -120); cam(ctx, lt, 1.12, 1.2, tw - B[6], 600, 1200, 2, 8);
+    ctx.save(); { const z = 1.22 + .06 * clamp(lt / (tw - B[6])); ctx.translate(540, 880); ctx.scale(z, z); ctx.translate(-610, -1400); }
     legendRoom(ctx, t, true);
     for (let i = 0; i < 3; i++) { const tx = 690 + i * 110, ty = 1450; for (let j = 0; j < 4; j++) coin(ctx, tx - 24 + j * 16, ty - 40 - (j % 2) * 12, 16, j + i, t); pouch(ctx, tx + 20, ty - 6, .8, .4); for (let j = 0; j < 3; j++) sparkle(ctx, tx + Math.cos(t * 3 + j * 2 + i) * 50, ty - 70 + Math.sin(t * 4 + j * 2) * 30, 16, .6 + .4 * Math.sin(t * 6 + j + i)); }
     ctx.restore();
     const k = clamp((t - wd(77) + .05) / .16);
-    if (k > 0) { ctx.save(); ctx.translate(540, 420); ctx.rotate(-.05); const sc = lerp(2, 1, easeOut(k)); ctx.scale(sc, sc); ctx.globalAlpha = k; label(ctx, 'BRUIDSSCHAT', 0, 0, 80, 1, '#fff', '#b8862a'); ctx.restore(); }
+    if (k > 0) { ctx.save(); ctx.translate(540, 300); ctx.rotate(-.05); const sc = lerp(2, 1, easeOut(k)); ctx.scale(sc, sc); ctx.globalAlpha = k; label(ctx, 'BRUIDSSCHAT', 0, 0, 80, 1, '#fff', '#b8862a'); ctx.restore(); }
     grade3(ctx, 'sepia', t);
   } else {
     const l2 = t - tw;
-    ctx.save(); ctx.translate(0, UP); cam(ctx, l2, 1.1, 1.0, B[7] - tw, 540, 1300, 2, 9);
+    ctx.save(); ctx.translate(0, UP); cam(ctx, l2, 1.0, .95, B[7] - tw, 540, 1300, 2, 9);
     sky(ctx, ['#9fd4ff', '#fff0d0']); ctx.fillStyle = '#8fcf6a'; ctx.fillRect(-200, 1480, W + 400, 900); line(ctx, -200, 1480, W + 200, 1480, 6);
     // flower arch behind the middle couple
     line(ctx, 330, 1490, 330, 980, 18, '#a87a4a'); line(ctx, 750, 1490, 750, 980, 18, '#a87a4a');
     ctx.beginPath(); ctx.arc(540, 980, 210, Math.PI, 0); ctx.lineWidth = 22; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 14; ctx.strokeStyle = '#a87a4a'; ctx.stroke();
     for (let i = 0; i <= 12; i++) { const a = Math.PI + i * Math.PI / 12; circle(ctx, 540 + Math.cos(a) * 210, 980 + Math.sin(a) * 210, 20); fillStroke(ctx, ['#ff7aa8', '#ffffff', '#ffd84a'][i % 3], 4); }
     // three couples: bride (white dress, veil) next to groom (top hat)
-    [[160, '#7a4a2a'], [540, '#c8903a'], [920, '#3a2a22']].forEach(([cx, hc], i) => {
+    [[200, '#7a4a2a'], [540, '#c8903a'], [880, '#3a2a22']].forEach(([cx, hc], i) => {
       const hop = Math.abs(Math.sin(l2 * 7 + i)) * 18 * Math.min(1, l2 * 3);
-      const bx = cx - 70, gx = cx + 70;
-      drawGuy(ctx, { x: gx, y: 1500 - hop * .6, s: 400, hat: 'tophat', noZip: true, cols: { hair: ['#3a2a1a', '#6a4a2a', '#d8b060'][i], hairDk: '#2a1a10', jacket: '#2a2a3a', jacketDk: '#1a1a24' }, arms: { L: [-.25, -.45, 1], R: [.2, -.85, 1] }, face: { eyes: 'happy', mouth: 'grin', turn: -.3 } });
-      veil(ctx, bx, 1500 - hop, 380);
-      drawGuy(ctx, { x: bx, y: 1500 - hop, s: 380, longHair: true, noZip: true, cols: { hair: hc, hairDk: '#3a2a1a', jacket: '#ffffff', jacketDk: '#e8e4da', leg: '#ffffff' }, arms: { L: [-.2, -.85, 1], R: [.25, -.45, -1] }, face: { eyes: 'happy', mouth: 'smile', turn: .3, blush: 1 } });
+      const bx = cx - 58, gx = cx + 58;
+      drawGuy(ctx, { x: gx, y: 1500 - hop * .6, s: 340, hat: 'tophat', noZip: true, cols: { hair: ['#3a2a1a', '#6a4a2a', '#d8b060'][i], hairDk: '#2a1a10', jacket: '#2a2a3a', jacketDk: '#1a1a24' }, arms: { L: [-.25, -.45, 1], R: [.2, -.85, 1] }, face: { eyes: 'happy', mouth: 'grin', turn: -.3 } });
+      veil(ctx, bx, 1500 - hop, 320);
+      drawGuy(ctx, { x: bx, y: 1500 - hop, s: 320, longHair: true, noZip: true, cols: { hair: hc, hairDk: '#3a2a1a', jacket: '#ffffff', jacketDk: '#e8e4da', leg: '#ffffff' }, arms: { L: [-.2, -.85, 1], R: [.25, -.45, -1] }, face: { eyes: 'happy', mouth: 'smile', turn: .3, blush: 1 } });
       // bouquet in the bride's raised hand
-      for (let j = 0; j < 5; j++) { circle(ctx, bx - 92 + Math.cos(j * 1.3) * 14, 1500 - hop - 330 + Math.sin(j * 1.3) * 10, 11); fillStroke(ctx, ['#ff7aa8', '#ffd84a', '#ffffff'][j % 3], 3); }
+      for (let j = 0; j < 5; j++) { circle(ctx, bx - 78 + Math.cos(j * 1.3) * 12, 1500 - hop - 280 + Math.sin(j * 1.3) * 9, 10); fillStroke(ctx, ['#ff7aa8', '#ffd84a', '#ffffff'][j % 3], 3); }
     });
     // floating hearts
     for (let i = 0; i < 6; i++) { const ph = (l2 * .5 + i / 6) % 1; const hx = 100 + i * 170 + Math.sin(ph * 6 + i) * 30, hy = lerp(1000, 600, ph); ctx.save(); ctx.globalAlpha = 1 - ph; ctx.translate(hx, hy); ctx.scale(1.4, 1.4); ctx.beginPath(); ctx.moveTo(0, 10); ctx.bezierCurveTo(-22, -6, -12, -24, 0, -12); ctx.bezierCurveTo(12, -24, 22, -6, 0, 10); fillStroke(ctx, '#ff5a8a', 3); ctx.restore(); }

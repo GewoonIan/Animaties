@@ -512,248 +512,339 @@
    "spk": "narrator"
   },
   {
-   "w": "Sindsdien",
-   "s": 21.378,
-   "e": 21.786,
+   "w": "Dat",
+   "s": 21.338,
+   "e": 21.51,
    "line": 8,
    "spk": "narrator"
   },
   {
-   "w": "zetten",
-   "s": 21.829,
-   "e": 22.023,
+   "w": "geld",
+   "s": 21.563,
+   "e": 21.757,
    "line": 8,
    "spk": "narrator"
   },
   {
-   "w": "kinderen",
-   "s": 22.044,
-   "e": 22.324,
+   "w": "werd",
+   "s": 21.789,
+   "e": 21.918,
    "line": 8,
    "spk": "narrator"
   },
   {
    "w": "hun",
-   "s": 22.355,
-   "e": 22.441,
+   "s": 21.939,
+   "e": 22.025,
    "line": 8,
    "spk": "narrator"
   },
   {
-   "w": "schoen,",
-   "s": 22.474,
-   "e": 22.839,
+   "w": "bruidsschat.",
+   "s": 22.058,
+   "e": 22.638,
    "line": 8,
    "spk": "narrator"
   },
   {
-   "w": "voor",
-   "s": 22.947,
-   "e": 23.076,
+   "w": "Zo",
+   "s": 23.047,
+   "e": 23.198,
    "line": 8,
    "spk": "narrator"
   },
   {
-   "w": "het",
-   "s": 23.097,
-   "e": 23.162,
+   "w": "konden",
+   "s": 23.251,
+   "e": 23.445,
    "line": 8,
    "spk": "narrator"
   },
   {
-   "w": "geval",
-   "s": 23.194,
-   "e": 23.409,
+   "w": "alle",
+   "s": 23.488,
+   "e": 23.681,
    "line": 8,
    "spk": "narrator"
   },
   {
-   "w": "er",
-   "s": 23.441,
-   "e": 23.495,
+   "w": "drie",
+   "s": 23.713,
+   "e": 23.863,
    "line": 8,
-   "spk": "narrator"
-  },
-  {
-   "w": "weer",
-   "s": 23.528,
-   "e": 23.645,
-   "line": 8,
-   "spk": "narrator"
-  },
-  {
-   "w": "iets",
-   "s": 23.678,
-   "e": 23.785,
-   "line": 8,
-   "spk": "narrator"
-  },
-  {
-   "w": "in",
-   "s": 23.828,
-   "e": 23.892,
-   "line": 8,
-   "spk": "narrator"
-  },
-  {
-   "w": "valt.",
-   "s": 23.946,
-   "e": 24.279,
-   "line": 8,
-   "spk": "narrator"
-  },
-  {
-   "w": "Tim",
-   "s": 24.639,
-   "e": 24.844,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "zet",
-   "s": 24.898,
-   "e": 25.015,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "zijn",
-   "s": 25.048,
-   "e": 25.166,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "schoen",
-   "s": 25.199,
-   "e": 25.392,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "dus",
-   "s": 25.424,
-   "e": 25.521,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "bij",
-   "s": 25.563,
-   "e": 25.65,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "het",
-   "s": 25.682,
-   "e": 25.757,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "open",
-   "s": 25.833,
-   "e": 26.048,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "raam.",
-   "s": 26.069,
-   "e": 26.36,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "Net",
-   "s": 26.671,
-   "e": 26.811,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "als",
-   "s": 26.843,
-   "e": 26.929,
-   "line": 9,
-   "spk": "narrator"
-  },
-  {
-   "w": "in",
-   "s": 26.962,
-   "e": 27.004,
-   "line": 9,
    "spk": "narrator"
   },
   {
    "w": "de",
-   "s": 27.037,
-   "e": 27.079,
+   "s": 23.886,
+   "e": 23.939,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "dochters",
+   "s": 23.971,
+   "e": 24.25,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "toch",
+   "s": 24.304,
+   "e": 24.455,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "trouwen.",
+   "s": 24.498,
+   "e": 25.036,
+   "line": 8,
+   "spk": "narrator"
+  },
+  {
+   "w": "Sindsdien",
+   "s": 25.283,
+   "e": 25.691,
    "line": 9,
    "spk": "narrator"
   },
   {
-   "w": "legende.",
-   "s": 27.112,
-   "e": 27.563,
+   "w": "zetten",
+   "s": 25.735,
+   "e": 25.928,
    "line": 9,
    "spk": "narrator"
   },
   {
-   "w": "De",
-   "s": 27.923,
-   "e": 28.009,
-   "line": 10,
+   "w": "kinderen",
+   "s": 25.949,
+   "e": 26.229,
+   "line": 9,
    "spk": "narrator"
   },
   {
-   "w": "volgende",
-   "s": 28.041,
-   "e": 28.321,
-   "line": 10,
+   "w": "hun",
+   "s": 26.26,
+   "e": 26.347,
+   "line": 9,
    "spk": "narrator"
   },
   {
-   "w": "ochtend",
-   "s": 28.364,
-   "e": 28.589,
-   "line": 10,
+   "w": "schoen,",
+   "s": 26.379,
+   "e": 26.744,
+   "line": 9,
    "spk": "narrator"
   },
   {
-   "w": "zit",
-   "s": 28.622,
-   "e": 28.751,
-   "line": 10,
+   "w": "voor",
+   "s": 26.852,
+   "e": 26.981,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "het",
+   "s": 27.002,
+   "e": 27.067,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "geval",
+   "s": 27.099,
+   "e": 27.314,
+   "line": 9,
    "spk": "narrator"
   },
   {
    "w": "er",
-   "s": 28.783,
-   "e": 28.826,
-   "line": 10,
+   "s": 27.347,
+   "e": 27.4,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "weer",
+   "s": 27.433,
+   "e": 27.55,
+   "line": 9,
    "spk": "narrator"
   },
   {
    "w": "iets",
-   "s": 28.859,
-   "e": 28.966,
+   "s": 27.583,
+   "e": 27.69,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "in",
+   "s": 27.734,
+   "e": 27.798,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "valt.",
+   "s": 27.851,
+   "e": 28.185,
+   "line": 9,
+   "spk": "narrator"
+  },
+  {
+   "w": "Tim",
+   "s": 28.545,
+   "e": 28.749,
    "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "zet",
+   "s": 28.803,
+   "e": 28.92,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "zijn",
+   "s": 28.953,
+   "e": 29.071,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "schoen",
+   "s": 29.104,
+   "e": 29.297,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "dus",
+   "s": 29.329,
+   "e": 29.426,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "bij",
+   "s": 29.469,
+   "e": 29.555,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "het",
+   "s": 29.587,
+   "e": 29.662,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "open",
+   "s": 29.738,
+   "e": 29.953,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "raam.",
+   "s": 29.974,
+   "e": 30.265,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "Net",
+   "s": 30.576,
+   "e": 30.716,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "als",
+   "s": 30.748,
+   "e": 30.834,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "in",
+   "s": 30.867,
+   "e": 30.909,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 30.942,
+   "e": 30.984,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "legende.",
+   "s": 31.017,
+   "e": 31.469,
+   "line": 10,
+   "spk": "narrator"
+  },
+  {
+   "w": "De",
+   "s": 31.829,
+   "e": 31.914,
+   "line": 11,
+   "spk": "narrator"
+  },
+  {
+   "w": "volgende",
+   "s": 31.946,
+   "e": 32.226,
+   "line": 11,
+   "spk": "narrator"
+  },
+  {
+   "w": "ochtend",
+   "s": 32.269,
+   "e": 32.494,
+   "line": 11,
+   "spk": "narrator"
+  },
+  {
+   "w": "zit",
+   "s": 32.527,
+   "e": 32.656,
+   "line": 11,
+   "spk": "narrator"
+  },
+  {
+   "w": "er",
+   "s": 32.688,
+   "e": 32.731,
+   "line": 11,
+   "spk": "narrator"
+  },
+  {
+   "w": "iets",
+   "s": 32.764,
+   "e": 32.871,
+   "line": 11,
    "spk": "narrator"
   },
   {
    "w": "in.",
-   "s": 28.998,
-   "e": 29.223,
-   "line": 10,
+   "s": 32.904,
+   "e": 33.129,
+   "line": 11,
    "spk": "narrator"
   },
   {
    "w": "Regenwater.",
-   "s": 29.81,
-   "e": 30.552,
-   "line": 11,
+   "s": 33.715,
+   "e": 34.457,
+   "line": 12,
    "spk": "narrator"
   }
  ],
@@ -765,8 +856,9 @@
   "4": 12.883,
   "5": 17.68,
   "6": 21.338,
-  "7": 24.599,
-  "8": 27.883
+  "7": 25.243,
+  "8": 28.505,
+  "9": 31.789
  },
- "dur": 30.557
+ "dur": 34.462
 }

@@ -22,14 +22,20 @@ def synth(text, voice):
     r = json.load(urllib.request.urlopen(req)); json.dump(r, open(cache, 'w')); return r
 
 # group consecutive lines by voice
+# group consecutive lines by voice; a line with "solo": true is synthesised on its own and skipped
+# when grouping its neighbours (so their cached audio can be reused)
 groups = []
 for i, ln in enumerate(lines):
     v = ln.get('voice', 'narrator')
-    if groups and groups[-1][0] == v: groups[-1][1].append(i)
+    if ln.get('solo'): groups.append([v, [i]]); continue
+    last = next((g for g in reversed(groups) if not lines[g[1][0]].get('solo')), None)
+    prev = max((j for j in range(i) if not lines[j].get('solo')), default=None)
+    if last and last[0] == v and prev is not None and last[1][-1] == prev: last[1].append(i)
     else: groups.append([v, [i]])
 
 out, words, scenes, t = [], [], {}, 0.0
 SR = 44100
+segs = {}
 for v, idx in groups:
     text, spans = '', {}
     for i in idx:
@@ -48,11 +54,16 @@ for v, idx in groups:
         nxt = cs[spans[idx[j + 1]][0][0]] if j + 1 < len(idx) else len(a) / SR
         a0 = max(0, s0 - .04); a1 = min(e0 + .12, (e0 + nxt) / 2) if j + 1 < len(idx) else min(len(a) / SR, e0 + .2)
         seg = a[int(a0 * SR):int(a1 * SR)].copy(); f = int(.01 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
-        if i == 0 or ln['scene'] != lines[i - 1]['scene']: scenes[ln['scene']] = round(t, 3)
-        for w, (c0, c1) in zip(ln['show'].split(), ws):
-            words.append({'w': w, 's': round(t + cs[c0] - a0, 3), 'e': round(t + ce[c1 - 1] - a0, 3), 'line': i, 'spk': v, **({'nocap': True} if ln.get('nocap') else {})})
-        out.append(seg); t += len(seg) / SR
-        pad = np.zeros(int(ln['pause'] * SR), np.float32); out.append(pad); t += len(pad) / SR
+        segs[i] = (seg, [(w, cs[c0] - a0, ce[c1 - 1] - a0) for w, (c0, c1) in zip(ln['show'].split(), ws)], v, np.abs(a).max())
+ref = max(p for _, _, _, p in segs.values())
+for i, ln in enumerate(lines):
+    seg, ws, v, peak = segs[i]
+    if ln.get('solo'): seg = seg * (ref / peak) * .92   # match loudness of a solo take to the rest
+    seg = seg * ln.get('gain', 1.0)
+    if i == 0 or ln['scene'] != lines[i - 1]['scene']: scenes[ln['scene']] = round(t, 3)
+    for w, s_, e_ in ws: words.append({'w': w, 's': round(t + s_, 3), 'e': round(t + e_, 3), 'line': i, 'spk': v, **({'nocap': True} if ln.get('nocap') else {})})
+    out.append(seg); t += len(seg) / SR
+    pad = np.zeros(int(ln['pause'] * SR), np.float32); out.append(pad); t += len(pad) / SR
 
 vo = np.concatenate(out); vo *= .9 / np.abs(vo).max()
 sf.write(os.path.join(HERE, 'audio', 'vo.wav'), vo, SR)

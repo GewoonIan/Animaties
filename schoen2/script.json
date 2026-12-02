@@ -75,7 +75,8 @@
       "voice": "narrator",
       "say": "Dat geld werd hun bruidsschat. Zo konden alle drie de dochters toch trouwen.",
       "show": "Dat geld werd hun bruidsschat. Zo konden alle drie de dochters toch trouwen.",
-      "pause": 0.2
+      "pause": 0.2,
+      "solo": true
     },
     {
       "scene": 7,
