@@ -12,70 +12,79 @@
     "use_speaker_boost": true,
     "speed": 1.15
   },
-  "el_tempo": 1.2,
+  "el_tempo": 1.3,
   "lines": [
     {
       "scene": 0,
       "voice": "narrator",
       "say": "Waarom is de kaasschaaf eigenlijk niet Nederlands?",
       "show": "Waarom is de kaasschaaf eigenlijk niet Nederlands?",
-      "pause": 0.2
+      "pause": 0.15,
+      "solo": true
     },
     {
       "scene": 1,
       "voice": "narrator",
       "say": "Tim snapt de vraag niet. Kaasschaaf op z'n boterham: typisch Nederlands toch?",
       "show": "Tim snapt de vraag niet. Kaasschaaf op z'n boterham: typisch Nederlands toch?",
-      "pause": 0.2
+      "pause": 0.15,
+      "solo": true
     },
     {
       "scene": 2,
       "voice": "narrator",
       "say": "Spoel terug naar Noorwegen. Meubelmaker Thor Bjeurklund snijdt kaas met een mes: dikke, scheve plakken.",
       "show": "Spoel terug naar Noorwegen. Meubelmaker Thor Bjørklund snijdt kaas met een mes: dikke, scheve plakken.",
-      "pause": 0.2
+      "pause": 0.15,
+      "solo": true
     },
     {
       "scene": 3,
       "voice": "narrator",
       "say": "Hout schaaft hij juist in dunne, gladde krullen. Zijn idee: een schaaf voor kaas.",
       "show": "Hout schaaft hij juist in dunne, gladde krullen. Zijn idee: een schaaf voor kaas.",
-      "pause": 0.2
+      "pause": 0.15,
+      "solo": true
     },
     {
       "scene": 4,
       "voice": "narrator",
       "say": "In negentienvijfentwintig vraagt hij patent aan op de oestehheuvel. Letterlijk: kaasschaaf.",
       "show": "In 1925 vraagt hij patent aan op de ostehøvel. Letterlijk: kaasschaaf.",
-      "pause": 0.2
+      "pause": 0.15,
+      "solo": true
     },
     {
       "scene": 5,
       "voice": "narrator",
       "say": "Wacht. Hoe komt een Noorse uitvinding dan in zoveel Nederlandse keukenlades?",
       "show": "Wacht. Hoe komt een Noorse uitvinding dan in zoveel Nederlandse keukenlades?",
-      "pause": 0.2
+      "pause": 0.15,
+      "solo": true
     },
     {
       "scene": 6,
       "voice": "narrator",
       "say": "Kijk, een schaaf snijdt dunne, gelijke plakjes. Dun betekent: langer doen met dezelfde kaas.",
       "show": "Kijk, een schaaf snijdt dunne, gelijke plakjes. Dun betekent: langer doen met dezelfde kaas.",
-      "pause": 0.2
+      "pause": 0.15,
+      "solo": true
     },
     {
       "scene": 7,
       "voice": "narrator",
       "say": "Perfect voor een land dat zo'n tweeëntwintig kilo kaas per persoon per jaar eet.",
       "show": "Perfect voor een land dat zo'n 22 kilo kaas per persoon per jaar eet.",
-      "pause": 0.2
+      "pause": 0.15,
+      "solo": true
     },
     {
       "scene": 8,
       "voice": "narrator",
       "say": "Zo fan zijn we, dat we zelfs bezuinigen ernaar vernoemden: de kaasschaafmethode. Overal een dun plakje vanaf.",
       "show": "Zo fan zijn we, dat we zelfs bezuinigen ernaar vernoemden: de kaasschaafmethode. Overal een dun plakje vanaf.",
-      "pause": 0.0
+      "pause": 0.0,
+      "solo": true
     }
   ]
 }

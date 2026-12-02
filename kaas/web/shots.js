@@ -160,9 +160,9 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
     ctx.save(); const [sx, sy] = shake(t, 14 * hk, 3); ctx.translate(sx, sy);
     burstBg(ctx, t, '#c89a5a', '#ddb070', 540, 800, .3);
     const k1 = clamp((t - eq) / .18), k2 = clamp((t - wd(46)) / .18), k3 = clamp((t - wd(47) + .05) / .2);
-    if (k1 > 0) { ctx.save(); ctx.translate(250, 560); ctx.scale(backOut(k1), backOut(k1)); woodPlane(ctx, 0, 60, .9); ctx.restore(); }
-    if (k2 > 0) { text(ctx, '+', 540, 560, 140, '#fff', INK, 12); ctx.save(); ctx.translate(830, 560); ctx.scale(backOut(k2), backOut(k2)); cheese(ctx, -20, 90, 200, 130, 45); ctx.restore(); }
-    if (k3 > 0) { text(ctx, '=', 540, 860, 140, '#fff', INK, 12); ctx.save(); ctx.translate(540, 1130); ctx.scale(backOut(k3), backOut(k3)); kaasschaaf(ctx, 0, 60, 1.3, -1.57); ctx.restore(); }
+    if (k1 > 0) { ctx.save(); ctx.translate(260, 560); ctx.scale(backOut(k1), backOut(k1)); woodPlane(ctx, 0, 70, 1.35); ctx.restore(); }
+    if (k2 > 0) { text(ctx, '+', 560, 540, 160, '#fff', INK, 12); ctx.save(); ctx.translate(840, 560); ctx.scale(backOut(k2), backOut(k2)); cheese(ctx, -30, 120, 280, 190, 55); ctx.restore(); }
+    if (k3 > 0) { text(ctx, '=', 540, 800, 160, '#fff', INK, 12); ctx.save(); ctx.translate(560, 1050); ctx.scale(backOut(k3), backOut(k3)); kaasschaaf(ctx, 0, 40, 1.9, -1.57); ctx.restore(); }
     ctx.restore(); grade3(ctx, 'sepia', t);
   }
 } });
@@ -199,7 +199,7 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
   // the map
   const mk = clamp((t - wd(60)) / .25);
   if (mk > 0) {
-    ctx.save(); ctx.translate(560, 470); ctx.rotate(-.03); ctx.scale(backOut(mk), backOut(mk));
+    ctx.save(); ctx.translate(560, 390); ctx.rotate(-.03); ctx.scale(backOut(mk) * .8, backOut(mk) * .8);
     rrect(ctx, -400, -270, 800, 540, 22); fillStroke(ctx, '#8fd0f0', 9);
     ctx.beginPath(); [[60, -260], [260, -270], [330, -150], [250, -20], [170, 40], [100, 50], [60, 0], [120, -100], [50, -200]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 6);
     ctx.beginPath(); [[-400, 120], [-230, 90], [-150, 140], [-170, 270], [-400, 270]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 6);
@@ -212,18 +212,18 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
     ctx.restore();
   }
   ctx.restore();
-  slam(ctx, 'WACHT.', 540, 1080, 90, t, wd(59), '#2a2530', -.04);
+  slam(ctx, 'WACHT.', 800, 860, 90, t, wd(59), '#2a2530', -.04);
   grade5(ctx, 'morning');
 } });
 
 // ===== 6. Split: KNIFE (thick slices, block shrinks fast) vs SCHAAF (thin slices, block barely shrinks) =====
 SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
   const D = 620, inK = easeOut(clamp(lt / .25));
-  const panel = (y0, y1, fromLeft, thick) => {
+  const panel = (y0, y1, fromLeft, thick, yb = y1) => {
     ctx.save(); ctx.beginPath(); ctx.rect(0, y0, W, y1 - y0); ctx.clip(); ctx.translate((1 - inK) * (fromLeft ? -W : W), 0);
     burstBg(ctx, t, thick ? '#8a8f99' : '#ffb02e', thick ? '#9aa0aa' : '#ffcf4a', 540, (y0 + y1) / 2, .2);
     const n = Math.floor(clamp((t - B[6] - .2) / (B[7] - B[6] - .4)) * (thick ? 5 : 12)), w = thick ? 480 - n * 82 : 480 - n * 6;
-    const by = y1 - 90; cheese(ctx, 600 - (480 - w) / 2, by, Math.max(40, w), 220, 60);
+    const by = yb - 90; cheese(ctx, 600 - (480 - w) / 2, by, Math.max(40, w), 220, 60);
     for (let i = 0; i < n; i++) { if (thick) { ctx.save(); ctx.translate(150 + (i % 3) * 30, by - 20 - i * 34); ctx.rotate((i % 2 ? .1 : -.12)); rrect(ctx, -60, -15, 120, 30, 4); fillStroke(ctx, '#ffd23a', 5); ctx.restore(); } else cheeseSlice(ctx, 160 + (i % 2) * 20, by - 10 - i * 14, 160, (i % 2 ? .05 : -.05), .1); }
     const tool = Math.sin(t * (thick ? 9 : 14));
     if (thick) { ctx.save(); ctx.translate(600 + (480 - Math.max(40, w)) / 2 - Math.max(40, w) / 2 + 40, by - 260 + tool * 40); ctx.rotate(.15); rrect(ctx, -16, -120, 32, 110, 10); fillStroke(ctx, '#5a3a20', 6); ctx.beginPath(); ctx.moveTo(-14, -10); ctx.lineTo(14, -10); ctx.lineTo(4, 170); ctx.closePath(); fillStroke(ctx, '#d6dce6', 6); ctx.restore(); }
@@ -231,7 +231,7 @@ SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
     label(ctx, thick ? 'MES' : 'SCHAAF', 540, y0 + 70, 64, 1, '#fff', thick ? '#3d4660' : '#e8a020');
     ctx.restore();
   };
-  panel(0, D, true, true); panel(D, 1240, false, false);
+  panel(0, D, true, true); panel(D, H, false, false, 1240);
   line(ctx, 0, D, W, D, 18, INK); line(ctx, 0, D, W, D, 10, '#ffffff');
   if (t > wd(77) - .05) slam(ctx, 'dun = langer doen', 540, 1140, 60, t, wd(77) - .05, '#2f8048', .03);
 } });
@@ -259,15 +259,15 @@ SHOTS.push({ start: B[8], end: B[9], tr: 'whip', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.05, B[9] - B[8], 540, 1300, 3, 9);
   morningKitchen(ctx, t); table(ctx, 560, 1330, 900);
   // the budget block
-  rrect(ctx, 180, 830, 760, 80, [16, 16, 0, 0]); fillStroke(ctx, '#ffffff', 7); text(ctx, 'BEGROTING', 560, 872, 50, INK, INK, 0);
-  cols.forEach(([name, c], i) => { const shaved = clamp((t - times[i]) / .3); const h = 380 - shaved * 30; rrect(ctx, 190 + i * 250, 1306 - h, 230, h, 6); fillStroke(ctx, c, 6); text(ctx, name, 305 + i * 250, 1260, name.length > 6 ? 32 : 40, '#fff', INK, 7); if (shaved > 0 && shaved < 1) cheeseSlice(ctx, 305 + i * 250 + shaved * 60, 1306 - h - 14 - shaved * 30, 200, .1, .5); });
+  rrect(ctx, 120, 830, 670, 80, [16, 16, 0, 0]); fillStroke(ctx, '#ffffff', 7); text(ctx, 'BEGROTING', 455, 872, 50, INK, INK, 0);
+  cols.forEach(([name, c], i) => { const shaved = clamp((t - times[i]) / .3); const h = 380 - shaved * 30; rrect(ctx, 130 + i * 220, 1306 - h, 210, h, 6); fillStroke(ctx, c, 6); text(ctx, name, 235 + i * 220, 1260, name.length > 6 ? 30 : 38, '#fff', INK, 7); if (shaved > 0 && shaved < 1) cheeseSlice(ctx, 235 + i * 220 + shaved * 60, 1306 - h - 14 - shaved * 30, 200, .1, .5); });
   // man in a suit with a giant slicer
-  const which = times.filter(x => t > x - .25).length - 1, ux = which < 0 ? 200 : 305 + which * 250;
+  const which = times.filter(x => t > x - .25).length - 1, ux = which < 0 ? 160 : 235 + which * 220;
   drawGuy(ctx, { x: lerp(150, ux, clamp((t - B[8]) / .5)) - 40, y: 1500, s: 560, glasses: true, noZip: true, cols: { jacket: '#2a2a3a', jacketDk: '#1a1a24', hair: '#3a2a1a', hairDk: '#1a1008' }, arms: { L: [.3, -.95, 1], R: [.35, -.9, 1] }, face: { eyes: 'half', mouth: 'smile', turn: .3 } });
   kaasschaaf(ctx, lerp(150, ux, clamp((t - B[8]) / .5)) + 140, 820 + Math.sin(t * 9) * 10, 1.1, -1.57 + .3);
   // Tim shrugs at the camera
   const shrug = t > wd(110) - .2;
-  drawGuy(ctx, { x: 940, y: 1500, s: 520, arms: shrug ? { L: [-.3, -.55, -1], R: [.3, -.55, 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: shrug ? 'half' : 'normal', mouth: shrug ? 'flat' : 'smile', look: [0, 0], browOne: shrug ? 1 : 0 } });
+  drawGuy(ctx, { x: 945, y: 1500, s: 500, arms: shrug ? { L: [-.3, -.55, -1], R: [.3, -.55, 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: shrug ? 'half' : 'normal', mouth: shrug ? 'flat' : 'smile', look: [0, 0], browOne: shrug ? 1 : 0 } });
   ctx.restore();
   slam(ctx, 'KAASSCHAAFMETHODE', 540, 240, 70, t, wd(109) - .05, '#e8a020', -.04);
   grade5(ctx, 'morning');

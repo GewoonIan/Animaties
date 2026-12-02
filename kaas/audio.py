@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(4) - .1, wd(12) - .1, wd(24) - .1, wd(31) - .1, wd(37) - .1, wd(41) - .1, wd(53) - .1, wd(61) - .1, wd(74) - .1, wd(87) - .1, VO_DUR + .8]
+B = [0, wd(7) - .1, wd(19) - .1, wd(34) - .1, wd(48) - .1, wd(59) - .1, wd(70) - .1, wd(84) - .1, wd(98) - .1, VO_DUR + .25]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -79,40 +79,39 @@ def horn(dur=.9, f=180):
     t = T(int(dur * SR)); x = sum(np.sin(2 * np.pi * f * k * t) / k for k in (1, 2, 3, 4))
     return lp(x, 1800) * np.minimum(1, t / .05) * np.minimum(1, (dur - t) / .15) * .35
 
-# 0 hook: horn + waves + slam; 0b whoosh, oranges plop into the basket, list unroll, slam
-place(sfx, horn(.8), .02, .55); place(sfx, thud(80, .3, 1.0), .05, .6)
-place(sfx, env_in_out(bp(rng.standard_normal(int(B[1] * SR)), 200, 1500) * .35, .02, .1), 0, .5)
-for i in (1, 5, 6, 8, 9): place(sfx, whoosh(.36), B[i] - .22, .4)
-for i in range(4): place(sfx, pop(500 + i * 90), wd(6) + i * .2 + .45, .35)
-place(sfx, whoosh(.6, False), wd(9), .35); place(sfx, thud(110, .25, 1.0), wd(10), .6)
-# 1-3 living room: crackle, singing notes, map card pop, moving box, weather cards, comic panel slam
-place(sfx, env_in_out(crackle(B[5] - B[2]), .05, .2), B[2], .25)
-for k in np.arange(B[2] + .1, wd(18), .4): place(sfx, chime(1046 + 200 * np.sin(k * 5), .3), k, .15)
-place(sfx, pop(600), wd(21), .4)
-place(sfx, thud(150, .12, .6), wd(27) - .1, .45)
-place(sfx, env_in_out(rainbed(.9), .05, .2), wd(28), .3); place(sfx, pop(500), wd(28), .35); place(sfx, sparkle_sfx(), wd(30) - .05, .4)
-place(sfx, thud(110, .25, 1.0), wd(33) - .1, .5); place(sfx, thud(90, .25, 1.0), wd(34) - .15, .6); place(sfx, boing(260, .4), wd(36), .35)
-# 4 WACHT stamp, globe pop, question boings
-place(sfx, thud(80, .3, 1.0), wd(37), .8); place(sfx, pop(450), wd(38) - .1, .4)
-for wi in (39, 40): place(sfx, boing(240 + wi * 4, .35), wd(wi), .3)
-# 5 paper rustle, map pop, route scribble, pin pop
-place(sfx, scribble(.5), B[6] + .1, .4); place(sfx, pop(520), wd(48), .35)
-place(sfx, scribble(1.0), wd(50), .3); place(sfx, pop(700), wd(52), .4)
-# 6 brush strokes, stamp, oranges raining
-for k in np.arange(wd(55), wd(55) + .7, .12): place(sfx, scribble(.1), k, .4)
-place(sfx, thud(100, .25, 1.0), wd(59), .7); place(sfx, sparkle_sfx(), wd(59) + .05, .35)
-for k in np.arange(wd(59) + .2, B[8], .17): place(sfx, thud(260, .05, .4), k, .25)
-# 7 market murmur + stamp, then harbour + anchor splash + stamp
-place(sfx, env_in_out(murmur(wd(73) - B[8]), .05, .1), B[8], .35); place(sfx, thud(110, .2, .8), wd(65), .5)
-place(sfx, whoosh(.4, False), wd(73) - .35, .45); place(sfx, splat(1.2), wd(73) + .1, .6); place(sfx, thud(60, .5, 1.2), wd(73) + .1, .6); place(sfx, horn(.6, 160), wd(73) + .4, .3)
-# 8 stamp, calendar flips speeding up, door plate, stamp
-place(sfx, thud(130, .15, .7), wd(79), .45)
-for j in range(40):
-    u = j / 40; k = wd(83) + (wd(86) + .2 - wd(83)) * u ** .6
-    place(sfx, scribble(.05), k, .35)
-place(sfx, chime(1568, .5), wd(86), .35); place(sfx, thud(110, .2, .9), wd(84) - .1, .5)
-# 9 morning: sparkle in the shoe, stamp, turn, ding, final stamp
-place(sfx, sparkle_sfx(), wd(96) - .2, .4); place(sfx, thud(120, .15, .7), wd(97) - .05, .45); place(sfx, scribble(.2), wd(100), .4); place(sfx, chime(1760, .6), wd(100) + .4, .35); place(sfx, thud(110, .2, .8), wd(103), .5)
+# 0 hook: KLAP, rrrits (flag ripped), NIET NEDERLANDS stamp
+place(sfx, whoosh(.2, False), 0, .4); place(sfx, thud(70, .35, 1.2), .14, .9); place(sfx, splat(.8), .14, .4)
+place(sfx, bp(rng.standard_normal(int(.35 * SR)), 1500, 7000) * np.linspace(1, .2, int(.35 * SR)) * .6, wd(3) - .05, .6)
+place(sfx, thud(110, .25, 1.0), wd(5) - .05, .6)
+for i in (2, 3, 5, 6, 8): place(sfx, whoosh(.36), B[i] - .22, .4)
+# 1 breakfast: indignant huff, TYPISCH NL stamp
+place(sfx, pop(400), wd(12) - .1, .3); place(sfx, thud(110, .2, .9), wd(16) - .05, .5)
+# 2 VHS rewind, map pin, knife chops
+place(sfx, env_in_out(bp(rng.standard_normal(int(.7 * SR)), 300, 4000) * .4, .02, .1), B[2], .5)
+for k in np.arange(B[2], B[2] + .7, .09): place(sfx, tick(), k, .3)
+place(sfx, pop(700), B[2] + .9, .4)
+for c in (27, 31, 32): place(sfx, thud(180, .1, .8), wd(c), .55); place(sfx, thud(260, .06, .4), wd(c) + .3, .35)
+place(sfx, thud(110, .2, .9), wd(31), .45)
+# 3 planing swishes, light bulb ding, equation pops
+for k in np.arange(B[3], wd(42) + .2, .45): place(sfx, bp(rng.standard_normal(int(.3 * SR)), 2000, 8000) * np.sin(np.pi * T(int(.3 * SR)) / .3) * .4, k, .4)
+place(sfx, chime(1568, .8), wd(42), .45); place(sfx, sparkle_sfx(), wd(42) + .05, .3)
+place(sfx, pop(500), wd(45) - .1, .4); place(sfx, pop(650), wd(46), .4); place(sfx, thud(100, .25, 1.0), wd(47) - .05, .6); place(sfx, sparkle_sfx(), wd(47), .35)
+# 4 fanfare-ish sparkle, patent slide, stamp, word flip
+place(sfx, sparkle_sfx(), B[4] + .05, .4); place(sfx, whoosh(.4), wd(50) - .1, .4); place(sfx, stamp(), wd(52), .7); place(sfx, pop(600), wd(56) - .05, .35); place(sfx, whoosh(.2), wd(58) - .05, .4)
+# 5 WACHT, map pop, slicer flies
+place(sfx, thud(80, .3, 1.0), wd(59), .7); place(sfx, pop(500), wd(60), .35); place(sfx, whoosh(.9, False), wd(63), .35); place(sfx, sparkle_sfx(), wd(69), .3)
+# 6 knife thuds vs slicer swishes
+n6 = B[7] - B[6]
+for j in range(5): place(sfx, thud(170, .1, .7), B[6] + .2 + j * (n6 - .4) / 5, .45)
+for j in range(12): place(sfx, bp(rng.standard_normal(int(.12 * SR)), 3000, 9000) * np.sin(np.pi * T(int(.12 * SR)) / .12) * .35, B[6] + .2 + j * (n6 - .4) / 12, .4)
+place(sfx, thud(110, .2, .9), wd(77) - .05, .5)
+# 7 cheese blocks drop, counter ticks
+for i in range(11): place(sfx, thud(200, .08, .6), wd(88) + i * .1 + .2, .4)
+for j in range(14): place(sfx, tick(), wd(88) + j * (wd(97) - wd(88)) / 14, .3)
+place(sfx, chime(1046, .8), wd(90), .3)
+# 8 slicer shaves the budget, stamp, shrug boing
+for c in (110, 111, 113): place(sfx, bp(rng.standard_normal(int(.3 * SR)), 2500, 9000) * np.sin(np.pi * T(int(.3 * SR)) / .3) * .5, wd(c), .5)
+place(sfx, stamp(), wd(109) - .05, .6); place(sfx, boing(200, .4), wd(110) - .2, .3)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
@@ -155,9 +154,9 @@ DMAJ = [(38, (62, 66, 69)), (43, (62, 67, 71)), (45, (61, 64, 69)), (38, (62, 66
 
 
 BEAT = 60 / 140
-playful(0, B[6], DMAJ, .55, mel=[(0, 74), (.5, 78), (1, 81), (2, 79), (3, 78)])
-place(music, strings((50, 57, 62, 66), B[10] - B[6], .3), B[6])
-playful(B[10], B[11], DMAJ, .6)
+playful(0, B[2], DMAJ, .55, mel=[(0, 74), (.5, 78), (1, 81), (2, 79), (3, 78)])
+place(music, strings((50, 57, 62, 66), B[5] - B[2], .3), B[2])
+playful(B[5], B[9], DMAJ, .6)
 music = lp(music, 6000)
 
 # ---- VO + mix ----
