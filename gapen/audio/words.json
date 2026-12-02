@@ -1,0 +1,784 @@
+{
+ "words": [
+  {
+   "w": "Waarom",
+   "s": 0.0,
+   "e": 0.252,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "gaap",
+   "s": 0.31,
+   "e": 0.445,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "je",
+   "s": 0.503,
+   "e": 0.542,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "mee",
+   "s": 0.581,
+   "e": 0.697,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "als",
+   "s": 0.726,
+   "e": 0.812,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "je",
+   "s": 0.842,
+   "e": 0.89,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "partner",
+   "s": 0.938,
+   "e": 1.152,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "gaapt?",
+   "s": 1.19,
+   "e": 1.664,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "Zondagavond",
+   "s": 1.873,
+   "e": 2.434,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "op",
+   "s": 2.473,
+   "e": 2.522,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 2.551,
+   "e": 2.599,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "bank.",
+   "s": 2.628,
+   "e": 2.889,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "Sanne",
+   "s": 3.015,
+   "e": 3.218,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "gaapt.",
+   "s": 3.257,
+   "e": 3.596,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "Binnen",
+   "s": 3.827,
+   "e": 4.05,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "een",
+   "s": 4.089,
+   "e": 4.167,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "seconde",
+   "s": 4.215,
+   "e": 4.515,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "gaapt",
+   "s": 4.563,
+   "e": 4.737,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "Tim",
+   "s": 4.786,
+   "e": 4.921,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "mee.",
+   "s": 4.96,
+   "e": 5.395,
+   "line": 1,
+   "spk": "narrator"
+  },
+  {
+   "w": "Maandag",
+   "s": 5.605,
+   "e": 5.895,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "in",
+   "s": 5.924,
+   "e": 5.972,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "de",
+   "s": 6.001,
+   "e": 6.05,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "trein",
+   "s": 6.079,
+   "e": 6.253,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "gaapt",
+   "s": 6.311,
+   "e": 6.486,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "een",
+   "s": 6.505,
+   "e": 6.562,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "vreemde.",
+   "s": 6.601,
+   "e": 6.969,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "Tim?",
+   "s": 7.201,
+   "e": 7.481,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "Niks.",
+   "s": 7.801,
+   "e": 8.178,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "Geen",
+   "s": 8.411,
+   "e": 8.546,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "spiertje.",
+   "s": 8.575,
+   "e": 9.165,
+   "line": 2,
+   "spk": "narrator"
+  },
+  {
+   "w": "Wacht.",
+   "s": 9.368,
+   "e": 9.746,
+   "line": 3,
+   "spk": "narrator"
+  },
+  {
+   "w": "Waarom",
+   "s": 10.181,
+   "e": 10.384,
+   "line": 3,
+   "spk": "narrator"
+  },
+  {
+   "w": "wel",
+   "s": 10.413,
+   "e": 10.52,
+   "line": 3,
+   "spk": "narrator"
+  },
+  {
+   "w": "bij",
+   "s": 10.558,
+   "e": 10.646,
+   "line": 3,
+   "spk": "narrator"
+  },
+  {
+   "w": "Sanne,",
+   "s": 10.703,
+   "e": 10.897,
+   "line": 3,
+   "spk": "narrator"
+  },
+  {
+   "w": "maar",
+   "s": 10.926,
+   "e": 11.033,
+   "line": 3,
+   "spk": "narrator"
+  },
+  {
+   "w": "niet",
+   "s": 11.071,
+   "e": 11.178,
+   "line": 3,
+   "spk": "narrator"
+  },
+  {
+   "w": "bij",
+   "s": 11.207,
+   "e": 11.303,
+   "line": 3,
+   "spk": "narrator"
+  },
+  {
+   "w": "hem?",
+   "s": 11.342,
+   "e": 11.729,
+   "line": 3,
+   "spk": "narrator"
+  },
+  {
+   "w": "Kijk,",
+   "s": 11.938,
+   "e": 12.248,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "Italiaanse",
+   "s": 12.403,
+   "e": 12.858,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "onderzoekers",
+   "s": 12.896,
+   "e": 13.264,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "keken",
+   "s": 13.322,
+   "e": 13.515,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "een",
+   "s": 13.544,
+   "e": 13.603,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "jaar",
+   "s": 13.67,
+   "e": 13.863,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "lang",
+   "s": 13.912,
+   "e": 14.028,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "naar",
+   "s": 14.067,
+   "e": 14.163,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "gapende",
+   "s": 14.203,
+   "e": 14.503,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "mensen.",
+   "s": 14.531,
+   "e": 14.841,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "Gapen",
+   "s": 15.073,
+   "e": 15.393,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "sprong",
+   "s": 15.422,
+   "e": 15.596,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "het",
+   "s": 15.624,
+   "e": 15.683,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "vaakst",
+   "s": 15.721,
+   "e": 15.924,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "over",
+   "s": 15.973,
+   "e": 16.089,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "bij",
+   "s": 16.118,
+   "e": 16.195,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "familie,",
+   "s": 16.234,
+   "e": 16.64,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "dan",
+   "s": 16.795,
+   "e": 16.96,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "vrienden,",
+   "s": 17.008,
+   "e": 17.318,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "dan",
+   "s": 17.414,
+   "e": 17.579,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "kennissen.",
+   "s": 17.637,
+   "e": 18.014,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "Bij",
+   "s": 18.333,
+   "e": 18.45,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "vreemden",
+   "s": 18.498,
+   "e": 18.818,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "het",
+   "s": 18.875,
+   "e": 18.992,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "minst.",
+   "s": 19.04,
+   "e": 19.563,
+   "line": 4,
+   "spk": "narrator"
+  },
+  {
+   "w": "Waarschijnlijk",
+   "s": 19.769,
+   "e": 20.244,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "is",
+   "s": 20.282,
+   "e": 20.34,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "het",
+   "s": 20.359,
+   "e": 20.427,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "empathie:",
+   "s": 20.466,
+   "e": 20.882,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "je",
+   "s": 21.163,
+   "e": 21.22,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "brein",
+   "s": 21.249,
+   "e": 21.394,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "voelt",
+   "s": 21.424,
+   "e": 21.559,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "mee",
+   "s": 21.589,
+   "e": 21.714,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "met",
+   "s": 21.743,
+   "e": 21.84,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "wie",
+   "s": 21.869,
+   "e": 21.946,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "je",
+   "s": 21.975,
+   "e": 22.024,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "dichtbij",
+   "s": 22.063,
+   "e": 22.362,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "staat.",
+   "s": 22.411,
+   "e": 22.759,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "Peuters",
+   "s": 23.127,
+   "e": 23.388,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "gapen",
+   "s": 23.436,
+   "e": 23.688,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "nog",
+   "s": 23.717,
+   "e": 23.833,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "niet",
+   "s": 23.872,
+   "e": 23.978,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "mee:",
+   "s": 24.017,
+   "e": 24.278,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "dat",
+   "s": 24.559,
+   "e": 24.655,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "begint",
+   "s": 24.684,
+   "e": 24.897,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "pas",
+   "s": 24.926,
+   "e": 25.033,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "rond",
+   "s": 25.09,
+   "e": 25.197,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "je",
+   "s": 25.236,
+   "e": 25.284,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "vierde,",
+   "s": 25.333,
+   "e": 25.652,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "als",
+   "s": 25.778,
+   "e": 25.884,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "je",
+   "s": 25.913,
+   "e": 25.971,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "emoties",
+   "s": 26.0,
+   "e": 26.349,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "leert",
+   "s": 26.387,
+   "e": 26.523,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "lezen.",
+   "s": 26.561,
+   "e": 27.045,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "En",
+   "s": 27.258,
+   "e": 27.355,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "zelfs",
+   "s": 27.394,
+   "e": 27.597,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "horen",
+   "s": 27.636,
+   "e": 27.839,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "over",
+   "s": 27.867,
+   "e": 28.013,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "gapen",
+   "s": 28.052,
+   "e": 28.303,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "werkt",
+   "s": 28.332,
+   "e": 28.555,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "al.",
+   "s": 28.593,
+   "e": 28.797,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "Dus",
+   "s": 29.0,
+   "e": 29.126,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "gaap",
+   "s": 29.174,
+   "e": 29.329,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "jij",
+   "s": 29.387,
+   "e": 29.474,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "nu?",
+   "s": 29.522,
+   "e": 29.745,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "Dan",
+   "s": 30.025,
+   "e": 30.132,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "zijn",
+   "s": 30.171,
+   "e": 30.287,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "we",
+   "s": 30.316,
+   "e": 30.373,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "officieel",
+   "s": 30.412,
+   "e": 30.732,
+   "line": 6,
+   "spk": "narrator"
+  },
+  {
+   "w": "vrienden.",
+   "s": 30.77,
+   "e": 31.283,
+   "line": 6,
+   "spk": "narrator"
+  }
+ ],
+ "scenes": {
+  "0": 0.0,
+  "1": 1.873,
+  "2": 5.605,
+  "3": 9.368,
+  "4": 11.938,
+  "5": 19.769,
+  "6": 27.258
+ },
+ "dur": 31.284
+}

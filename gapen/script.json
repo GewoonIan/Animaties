@@ -1,0 +1,74 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.2,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Waarom gaap je mee als je partner gaapt?",
+      "show": "Waarom gaap je mee als je partner gaapt?",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "narrator",
+      "say": "Zondagavond op de bank. Sanne gaapt. Binnen een seconde gaapt Tim mee.",
+      "show": "Zondagavond op de bank. Sanne gaapt. Binnen een seconde gaapt Tim mee.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 2,
+      "voice": "narrator",
+      "say": "Maandag in de trein gaapt een vreemde. Tim? Niks. Geen spiertje.",
+      "show": "Maandag in de trein gaapt een vreemde. Tim? Niks. Geen spiertje.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 3,
+      "voice": "narrator",
+      "say": "Wacht. Waarom wel bij Sanne, maar niet bij hem?",
+      "show": "Wacht. Waarom wel bij Sanne, maar niet bij hem?",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 4,
+      "voice": "narrator",
+      "say": "Kijk, Italiaanse onderzoekers keken een jaar lang naar gapende mensen. Gapen sprong het vaakst over bij familie, dan vrienden, dan kennissen. Bij vreemden het minst.",
+      "show": "Kijk, Italiaanse onderzoekers keken een jaar lang naar gapende mensen. Gapen sprong het vaakst over bij familie, dan vrienden, dan kennissen. Bij vreemden het minst.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Waarschijnlijk is het empathie: je brein voelt mee met wie je dichtbij staat. Peuters gapen nog niet mee: dat begint pas rond je vierde, als je emoties leert lezen.",
+      "show": "Waarschijnlijk is het empathie: je brein voelt mee met wie je dichtbij staat. Peuters gapen nog niet mee: dat begint pas rond je vierde, als je emoties leert lezen.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "En zelfs horen over gapen werkt al. Dus gaap jij nu? Dan zijn we officieel vrienden.",
+      "show": "En zelfs horen over gapen werkt al. Dus gaap jij nu? Dan zijn we officieel vrienden.",
+      "pause": 0,
+      "solo": true
+    }
+  ]
+}
