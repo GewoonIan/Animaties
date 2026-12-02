@@ -138,6 +138,18 @@ function guyRaw(ctx, o) {
     ctx.beginPath(); ctx.ellipse(bx - .038, hy + .052, .045, .02, .25, 0, TAU); ctx.ellipse(bx + .038, hy + .052, .045, .02, -.25, 0, TAU); fillStroke(ctx, o.beardCol || '#ffffff', .009);
     }
   }
+  if (o.hat === 'beanie') { // knitted Nordic beanie with a white pattern band and a pompom; sits above the eyes
+    const col = o.capCol || '#c8302f', top = hy - hr * 1.12, cb = hy - .048, ct = cb - .05;
+    ctx.beginPath(); ctx.moveTo(hx - hr * 1.0, ct + .004); ctx.bezierCurveTo(hx - hr * 1.0, top - .02, hx + hr * 1.0, top - .02, hx + hr * 1.0, ct + .004); ctx.closePath(); fillStroke(ctx, col, lw);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(hx - hr * 1.0, ct + .004); ctx.bezierCurveTo(hx - hr * 1.0, top - .02, hx + hr * 1.0, top - .02, hx + hr * 1.0, ct + .004); ctx.clip();
+    ctx.lineWidth = .006; ctx.strokeStyle = 'rgba(0,0,0,.18)'; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(hx + i * .035, ct); ctx.quadraticCurveTo(hx + i * .03, top + .02, hx + i * .012, top - .01); ctx.stroke(); }
+    ctx.restore();
+    rrect(ctx, hx - hr * 1.07, ct, hr * 2.14, cb - ct, .02); fillStroke(ctx, col, lw);
+    ctx.save(); rrect(ctx, hx - hr * 1.07, ct, hr * 2.14, cb - ct, .02); ctx.clip(); ctx.fillStyle = '#ffffff';
+    for (let x = hx - hr * 1.1; x < hx + hr * 1.1; x += .036) { ctx.beginPath(); ctx.moveTo(x, (ct + cb) / 2 - .012); ctx.lineTo(x + .012, (ct + cb) / 2); ctx.lineTo(x, (ct + cb) / 2 + .012); ctx.lineTo(x - .012, (ct + cb) / 2); ctx.closePath(); ctx.fill(); }
+    ctx.restore(); rrect(ctx, hx - hr * 1.07, ct, hr * 2.14, cb - ct, .02); fillStroke(ctx, null, lw);
+    circle(ctx, hx, top - .025, .038); fillStroke(ctx, '#ffffff', lw);
+  }
   if (o.hat === 'mitre') {
     const tilt = turn * .03, top = hy - hr - .25, base = hy - hr * .5;
     const mitre = () => { ctx.beginPath(); ctx.moveTo(hx - hr * .9, base); ctx.quadraticCurveTo(hx - hr * .95, hy - hr - .05, hx + tilt, top); ctx.quadraticCurveTo(hx + hr * .95, hy - hr - .05, hx + hr * .9, base); ctx.quadraticCurveTo(hx, base + .02, hx - hr * .9, base); ctx.closePath(); };

@@ -5,7 +5,7 @@ const wd = i => WORDS[i].s, we = i => WORDS[i].e;
 const B = [0, wd(7) - .1, wd(26) - .1, wd(41) - .1, wd(55) - .1, wd(66) - .1, wd(77) - .1, wd(91) - .1, wd(105) - .1, VO_DUR + .25];
 const UP = -260;
 const hitK = (t, t0, d = .3) => t > t0 ? Math.max(0, 1 - (t - t0) / d) : 0;
-const THOR = { beard: true, beardCol: '#e0b060', beardMouth: true, hat: 'cap', capLift: .095, capCol: '#6a7a8a', noZip: true, cols: { hair: '#c8903a', hairDk: '#9a6a2a', jacket: '#8a5a3a', jacketDk: '#6a4428' } };
+const THOR = { beard: true, beardCol: '#e0b060', beardMouth: true, hat: 'beanie', capCol: '#c8302f', noZip: true, cols: { hair: '#c8903a', hairDk: '#9a6a2a', jacket: '#8a5a3a', jacketDk: '#6a4428' } };
 
 // ---------- helpers ----------
 function burstBg(ctx, t, c1, c2, cx, cy, spin) {
@@ -193,7 +193,7 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
   woodPlane(ctx, px, py, .75);
   // the cheese curl
   if (t > go) { const ck = clamp((t - go - .2) / .8); if (ck > 0) { ctx.save(); ctx.translate(lerp(820, 600, ck), 1110 - ck * 140); ctx.rotate(-.3 + ck * .2); cheeseSlice(ctx, 0, 0, 220, 0, .25 + ck * .3); ctx.restore(); for (let i = 0; i < 5; i++) sparkle(ctx, 640 + Math.cos(i * 1.3 + t * 3) * 120, 960 + Math.sin(i * 1.7 + t * 3) * 70, 22, ck); } }
-  bulb(ctx, 260, 640, 1.1, clamp((t - idea) / .25), t);
+  bulb(ctx, 260, 560, 1.1, clamp((t - idea) / .25), t);
   ctx.restore();
   if (t < idea) label(ctx, 'dunne, gladde krullen', 540, 260, 58, clamp((t - wd(46)) / .15), '#fff', '#8a5a3a');
   if (t > wd(52) - .05) slam(ctx, 'EEN SCHAAF VOOR KAAS!', 540, 260, 64, t, wd(52) - .05, '#e8a020', -.04);
