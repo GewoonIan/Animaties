@@ -90,6 +90,8 @@ for i in (1, 2, 3, 5, 6, 7, 11, 12): place(sfx, whoosh(.25), B[i] - .15, .25)
 place(sfx, scribble(.12), B[1] + .05, .4); place(sfx, thud(140, .12, .6), B[1] + .3, .35)
 for k in np.arange(B[1] + .1, B[1] + 1.2, .14): place(sfx, thud(200, .05, .5), k, .25)
 place(sfx, env_in_out(bp(rng.standard_normal(int(1.2 * SR)), 300, 2500) * .35, .1, .2), B[1], .3)
+# 2 Sanne's stop: skid
+place(sfx, bp(rng.standard_normal(int(.35 * SR)), 1500, 5000) * np.exp(-T(int(.35 * SR)) * 6) * .6, wd(18), .4); place(sfx, thud(110, .2, .8), wd(18), .4)
 # 2 shoe bubble pop
 place(sfx, pop(700), wd(19), .4); place(sfx, sparkle_sfx(), wd(19) + .05, .2)
 # 3 mitre toss + TA-DA

@@ -54,7 +54,7 @@ function tree(ctx, x, y, s, o = {}) {
         ellipse(ctx, lx, ly, 9, 12); fillStroke(ctx, o.lightsOff ? '#5a5a5a' : col, 3.5); k++; } } }
   if (o.eyes) { googly(ctx, -48, -330, 38, o.eyes[0], o.eyes[1], o.blink); googly(ctx, 48, -330, 38, o.eyes[0], o.eyes[1], o.blink); if (o.mouth === 'o') { ellipse(ctx, 0, -262, 22, 28); fillStroke(ctx, '#3a1010', 7); } else if (o.mouth === 'big') { ctx.beginPath(); ctx.arc(0, -282, 40, .15, Math.PI - .15); ctx.closePath(); fillStroke(ctx, '#3a1010', 7); } else if (o.mouth) { ctx.beginPath(); ctx.arc(0, -270, 26, .3, Math.PI - .3); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); } }
   if (o.ticket) { ctx.save(); ctx.translate(70, -200); ctx.rotate(.15); rrect(ctx, -46, -30, 92, 60, 8); fillStroke(ctx, '#fff6c0', 5); text(ctx, o.ticket, 0, 3, 34, INK, INK, 0); ctx.restore(); }
-  if (o.mitre !== false && o.mitre != null) { const k = o.mitre; mitre(ctx, k * 170, -608 + k * k * 380, 1, -.1 + k * 1.1); }
+  if (o.mitre !== false && o.mitre != null) { const k = o.mitre; ctx.save(); ctx.translate(k * 170, -545 + k * k * 380); ctx.rotate(-.06 + k * 1.1); ctx.scale(1.15, 1); mitre(ctx, 0, 0, 1); ctx.restore(); }
   ctx.restore(); ctx.restore();
 }
 function needles(ctx, x, y, t0, lt, n = 18, seed = 2) { const f = lt - t0; if (f <= 0 || f > 1.6) return; const R = rng(seed); for (let i = 0; i < n; i++) { const vx = (R() - .5) * 600, vy = -200 - R() * 300, px = x + vx * f, py = y + vy * f + 900 * f * f; ctx.save(); ctx.translate(px, py); ctx.rotate(R() * 6 + f * 6); line(ctx, -12, 0, 12, 0, 6, '#2f8048'); ctx.restore(); } }
@@ -90,12 +90,12 @@ function speedLines(ctx, t, cx, cy, a = 1, col = 'rgba(255,255,255,.55)', n = 26
   for (let i = 0; i < n; i++) { const ang = R() * TAU, r0 = 520 + R() * 300, r1 = r0 + 250 + R() * 400; ctx.lineWidth = 6 + R() * 10; ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0); ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1); ctx.stroke(); } ctx.restore(); }
 // timeline across the top of the history part: MIDDELEEUWEN · 1800 · NU; pos 0..2 moves the marker
 function timeline(ctx, pos, t) {
-  const xs = [150, 540, 930], y = 150, names = ['MIDDELEEUWEN', '1800', 'NU'];
+  const xs = [150, 540, 930], y = 150, names = ['MIDDELEEUWEN', '19DE EEUW', 'NU'];
   ctx.save(); rrect(ctx, 40, 70, 1000, 170, 30); ctx.fillStyle = 'rgba(40,24,10,.82)'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
   line(ctx, xs[0], y, xs[2], y, 12, '#f6e7c6');
   const px = pos <= 1 ? lerp(xs[0], xs[1], pos) : lerp(xs[1], xs[2], pos - 1);
   line(ctx, xs[0], y, px, y, 12, '#ffd84a');
-  xs.forEach((x, i) => { const on = pos >= i - .05; circle(ctx, x, y, on ? 22 : 16); fillStroke(ctx, on ? '#ffd84a' : '#f6e7c6', 5); text(ctx, names[i], x, y + 58, i === 0 ? 30 : 36, on ? '#ffd84a' : '#d8c8a8', INK, 0); });
+  xs.forEach((x, i) => { const on = pos >= i - .05; circle(ctx, x, y, on ? 22 : 16); fillStroke(ctx, on ? '#ffd84a' : '#f6e7c6', 5); text(ctx, names[i], x, y + 58, i === 1 ? 32 : i === 0 ? 30 : 36, on ? '#ffd84a' : '#d8c8a8', INK, 0); });
   // marker: a little mitre for the old days, a tree once it arrives
   ctx.translate(px, y - 34 + Math.sin(t * 8) * 4); if (pos < .5) mitre(ctx, 0, 0, .42); else tree(ctx, 0, 6, .1, {}); ctx.restore();
 }
@@ -142,34 +142,44 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
   if (why) [[860, 330, 1], [960, 640, .7], [620, 420, .6]].forEach(([x, y, s], i) => questionMark(ctx, x, y, s, clamp((t - tw - i * .08) / .2), t + i));
 } });
 
-// ===== 1. 1 December: calendar page flies off, Tim races in dragging the tree =====
+// ===== 1. 1 December: the calendar flips, Tim marches in dragging the SAME happy tree from the hook by a branch =====
 SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
   cam(ctx, lt, 1.08, 1.0, .5, 540, 1000);
   room2(ctx, t);
   const flip = clamp(lt / .3); dayCal(ctx, 540, 330, 1.05 * (1 + hitK(lt, .3, .3) * .15), flip < .5 ? 30 : 1, flip); if (flip < .5) { ctx.save(); ctx.translate(540, 330); text(ctx, 'NOV', 0, -104, 40, '#fff', INK, 0); ctx.restore(); }
-  const run = ease(clamp(lt / 1.1)), X = lerp(-150, 420, run), bob = Math.abs(Math.sin(lt * 14)) * 16, ph = lt * 14;
-  const hand = [.3, -.42];
-  tree(ctx, X + hand[0] * 640 + 20, 1500 + hand[1] * 640 + 40 - bob * .5, 1.15, { rot: 1.32 + Math.sin(lt * 14) * .05, eyes: [-1, 0], blink: run >= 1 && (lt % 1) > .9 });
-  drawGuy(ctx, { x: X, y: 1500 - bob, s: 640, lean: -.14, arms: { L: [hand[0] - .04, hand[1], 1], R: hand }, legs: run < 1 ? { L: [-.045 + Math.sin(ph) * .1, -Math.max(0, Math.cos(ph)) * .06, -1], R: [.045 - Math.sin(ph) * .1, -Math.max(0, -Math.cos(ph)) * .06, -1] } : undefined, face: { eyes: 'squint', mouth: 'open', turn: .45, look: [1, 0], browAng: .2 } });
-  if (run < 1) puffs(ctx, X - 60, 1490, lt);
-  if (run < 1) for (let i = 0; i < 5; i++) line(ctx, X - 260 - i * 30, 1000 + i * 90, X - 420 - i * 30, 1000 + i * 90, 10, 'rgba(255,255,255,.5)');
-  sweat(ctx, X + 130, 1500 - .95 * 640, 1.3, 1);
+  const run = ease(clamp(lt / 1.3)), X = lerp(-80, 640, run), ph = lt * 13, moving = run < 1;
+  const bob = moving ? Math.abs(Math.sin(ph)) * 14 : 0, hop = moving ? Math.abs(Math.sin(ph + 1)) * 34 : 0;
+  // the tree hops along behind him, grinning, lights twinkling
+  const TXp = X - 330;
+  if (moving) puffs(ctx, TXp - 40, 1495, lt, 3);
+  tree(ctx, TXp, 1500 - hop, .95, { rot: moving ? Math.sin(ph) * .08 : 0, lights: true, twinkle: lt, eyes: [1, -.2], blink: (lt % 1.1) > 1.0, mouth: 'big' });
+  drawGuy(ctx, { x: X, y: 1500 - bob, s: 640, lean: moving ? .1 : 0, arms: { L: [-.4, -.56, 1], R: moving ? [.22, -.5 - Math.sin(ph) * .05, 1] : [.125, -.375] },
+    legs: moving ? { L: [-.045 + Math.sin(ph) * .1, -Math.max(0, Math.cos(ph)) * .06, -1], R: [.045 - Math.sin(ph) * .1, -Math.max(0, -Math.cos(ph)) * .06, -1] } : undefined,
+    face: { eyes: 'happy', mouth: 'grin', turn: .35, look: [1, 0] } });
+  if (moving) for (let i = 0; i < 4; i++) line(ctx, TXp - 230 - i * 30, 1020 + i * 110, TXp - 400 - i * 30, 1020 + i * 110, 10, 'rgba(255,255,255,.5)');
   grade3(ctx, 'warm');
 } });
 
-// ===== 2. Sanne blocks the doorway: "Tim. Eerst Sinterklaas." and points at the shoe =====
+// ===== 2. Sanne steps in: palm up "Tim." Tim and the tree skid to a halt. "Eerst Sinterklaas." she points at the shoe by the radiator =====
 SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
-  const point = t > wd(19) - .05;
-  ctx.translate(540, 900); const z = lerp(1.18, 1.0, ease(clamp(lt / .15))); ctx.scale(z, z); ctx.translate(-540, -900);
-  punchZ(ctx, t, [wd(19)], 540, 900, .06);
+  const stopT = wd(18), point = t > wd(19) - .05, halt = hitK(t, stopT + .05, .35);
+  ctx.translate(540, 950); const z = lerp(1.12, 1.0, ease(clamp(lt / .15))); ctx.scale(z, z); ctx.translate(-540, -950);
+  punchZ(ctx, t, [stopT, wd(19)], 540, 900, .06);
   room2(ctx, t);
-  doorway(ctx, 700, 1500, 400, 900, '#a87850');
-  drawGuy(ctx, Object.assign({ x: 700, y: 1560, s: 820, arms: point ? { L: [-.36, -.6], R: [.125, -.375] } : FOLD, face: { eyes: 'half', mouth: talk(t, 18, 20) ? 'open' : 'flat', turn: -.3, look: point ? [-1, .3] : [-.8, 0], browAng: .25 } }, SANNE));
-  // the tree's tip pokes in from the left and freezes
-  tree(ctx, -170, 1500, 1.2, { rot: 1.32, eyes: [1, 0] });
-  // the shoe pops up in a bubble
+  radiator(ctx, 640, 1460, .75); shoe(ctx, 640, 1500, .8, {});
+  // Tim + tree, frozen mid-step, leaning back from the skid
+  const lean = -.12 * halt - .03;
+  tree(ctx, 150, 1500, .95, { rot: lean, lights: true, lightsOff: point, twinkle: lt, eyes: point ? [1, .6] : [1, 0], mouth: 'o' });
+  drawGuy(ctx, { x: 400, y: 1500, s: 640, lean, arms: { L: [-.4, -.56, 1], R: [.125, -.375] }, face: { eyes: 'wide', mouth: point ? 'flat' : 'o', turn: .35, look: point ? [1, .5] : [1, 0], browUp: 1 } });
+  if (halt > 0) for (let i = 0; i < 3; i++) line(ctx, 470, 1380 + i * 40, 470 - 120 * halt, 1380 + i * 40, 8, 'rgba(255,255,255,.7)');
+  // Sanne: stop hand, then pointing at the shoe
+  const arms = point ? { L: [-.36, -.42], R: [.125, -.375] } : { L: [-.38, -.78], R: [.125, -.375] };
+  drawGuy(ctx, Object.assign({ x: 880, y: 1500, s: 700, arms, face: { eyes: 'half', mouth: talk(t, 18, 20) ? 'open' : 'flat', turn: -.3, look: point ? [-1, .6] : [-1, 0], browAng: .25 } }, SANNE));
+  // the shoe gets a glowing ring + it pops up in a bubble
   const k = clamp((t - wd(19)) / .2);
-  if (k > 0) { ctx.save(); ctx.translate(250, 760); ctx.scale(backOut(k), backOut(k)); circle(ctx, 0, 0, 175); fillStroke(ctx, '#fff6dc', 9); ctx.lineWidth = 12; ctx.strokeStyle = '#ffd84a'; circle(ctx, 0, 0, 160); ctx.stroke(); shoe(ctx, 10, 60, 1.05, {}); ctx.restore(); }
+  if (k > 0) { circle(ctx, 640, 1450, 120 + Math.sin(t * 10) * 6); ctx.lineWidth = 10 * k; ctx.strokeStyle = '#ffd84a'; ctx.stroke();
+    ctx.save(); ctx.translate(640, 760); ctx.scale(backOut(k), backOut(k)); circle(ctx, 0, 0, 175); fillStroke(ctx, '#fff6dc', 9); ctx.lineWidth = 12; ctx.strokeStyle = '#ffd84a'; circle(ctx, 0, 0, 160); ctx.stroke(); shoe(ctx, 10, 60, 1.05, {}); ctx.restore(); line(ctx, 640, 935, 640, 1320, 6, 'rgba(255,216,74,' + (.8 * k) + ')'); }
+  slam(ctx, 'TIM.', 540, 220, 90, t, stopT, '#d8202f');
   grade3(ctx, 'warm');
 } });
 
@@ -184,7 +194,7 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
   if (done) burst(ctx, TX, 860, 170 + flash * 60, 12, '#fff3a0');
   tree(ctx, TX, 1500, 1.0, { mitre: done ? 0 : false, lights: true, eyes: [-.6, -.4], mouth: true });
   const f = clamp(lt / land); // mitre arcs from Tim's hand onto the peak, spinning
-  if (!done) mitre(ctx, lerp(460, TX, f), lerp(980, 892, f) - Math.sin(f * Math.PI) * 220, 1, f * TAU);
+  if (!done) mitre(ctx, lerp(460, TX, f), lerp(980, 955, f) - Math.sin(f * Math.PI) * 220, 1, f * TAU);
   drawGuy(ctx, { x: 330, y: 1290, s: 600, shadow: false, arms: done ? { L: [-.34, -.8, 1], R: [.34, -.8, 1] } : { L: [-.125, -.375], R: [.26, -.82, 1] }, face: { eyes: done ? 'happy' : 'normal', mouth: talk(t, 21, 22) ? 'open' : 'grin', turn: .3, look: [1, -.5] } });
   if (done) { for (let i = 0; i < 6; i++) sparkle(ctx, TX + Math.cos(i) * 190, 860 + Math.sin(i * 1.7) * 160, 34 + Math.sin(lt * 9 + i) * 10, 1); }
   slam(ctx, 'SINTERKLAASBOOM', 540, 220, 76, t, wd(22), '#d42a35');
