@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(10) - .1, wd(18) - .1, wd(21) - .1, wd(23) - .1, wd(24) - .1, wd(27) - .1, wd(29) - .1, wd(38) - .1, wd(48) - .1, wd(55) - .1, wd(64) - .1, wd(74) - .1, VO_DUR + .5]
+B = [0, wd(10) - .1, wd(18) - .1, wd(21) - .1, wd(23) - .1, wd(24) - .1, wd(27) - .1, wd(29) - .1, wd(38) - .1, wd(48) - .1, wd(55) - .1, wd(64) - .1, wd(74) - .1, VO_DUR + .3]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -79,24 +79,34 @@ def horn(dur=.9, f=180):
     t = T(int(dur * SR)); x = sum(np.sin(2 * np.pi * f * k * t) / k for k in (1, 2, 3, 4))
     return lp(x, 1800) * np.minimum(1, t / .05) * np.minimum(1, (dur - t) / .15) * .35
 
-# 0 hook: tree shoves in, BAM stop sign, needles, question mark
-place(sfx, whoosh(.25), 0, .3); place(sfx, cannon()[:int(.6 * SR)] * .5, .08, .6); place(sfx, stamp(), .08, .8)
-place(sfx, rustle(.6), .2, .4); place(sfx, boing(160, .5), .25, .25)
-place(sfx, pop(520), wd(8) - .08, .45)
-for i in range(1, 13): place(sfx, whoosh(.3), B[i] - .18, .22)
-# 1 dragging the tree: scrape + rustle
-place(sfx, env_in_out(bp(rng.standard_normal(int((B[2] - B[1]) * SR)), 300, 2500) * .35, .1, .2), B[1], .35); place(sfx, rustle(B[2] - B[1]), B[1], .25)
-# 2 point at the shoe
-place(sfx, pop(700), wd(19), .3)
-# 3 mitre on top: sparkle; 4 eyebrow tick; 6 question mark
-place(sfx, sparkle_sfx(), B[3] + .4, .3); place(sfx, tick(), B[4] + .05, .4); place(sfx, pop(480), B[6] + .2, .4)
-# 7 crowd cheer-ish (murmur), 8 cart creak, 9 ticket, 10 snore
-place(sfx, env_in_out(murmur(B[8] - B[7]), .2, .3), B[7], .4)
-for k in np.arange(B[8], B[9], .45): place(sfx, thud(90, .08, .4), k, .3)
-place(sfx, pop(650), wd(49), .3); place(sfx, jingle(), B[9] + .2, .15)
-# 11 idea ding, 12 calendar pop + circle scribble, mitre slides with a sad slide whistle
-place(sfx, chime(1568, 1.0), wd(66) - .1, .5); place(sfx, pop(600), wd(78), .35); place(sfx, scribble(.3), wd(81), .5)
-n = int(1.2 * SR); place(sfx, np.sin(2 * np.pi * np.cumsum(np.linspace(900, 300, n)) / SR) * np.sin(np.pi * T(n) / 1.2) * .25, wd(79) + .2, .35)
+# 0 hook: BAM stop sign, needles, boing, question marks
+place(sfx, cannon()[:int(.6 * SR)] * .5, .0, .6); place(sfx, stamp(), .02, .8); place(sfx, rustle(.5), .12, .4); place(sfx, boing(160, .45), .15, .25)
+place(sfx, thud(110, .2, .8), .12, .35)
+for i in range(3): place(sfx, pop(480 + i * 80), wd(8) - .08 + i * .08, .35)
+for i in (1, 2, 3, 5, 6, 7, 11, 12): place(sfx, whoosh(.25), B[i] - .15, .25)
+# 1 calendar flip, running + dragging
+place(sfx, scribble(.12), B[1] + .05, .4); place(sfx, thud(140, .12, .6), B[1] + .3, .35)
+for k in np.arange(B[1] + .1, B[1] + 1.2, .14): place(sfx, thud(200, .05, .5), k, .25)
+place(sfx, env_in_out(bp(rng.standard_normal(int(1.2 * SR)), 300, 2500) * .35, .1, .2), B[1], .3)
+# 2 shoe bubble pop
+place(sfx, pop(700), wd(19), .4); place(sfx, sparkle_sfx(), wd(19) + .05, .2)
+# 3 mitre toss + TA-DA
+place(sfx, whoosh(.3), B[3], .3); place(sfx, chime(1568, .8), B[3] + .35, .4); place(sfx, sparkle_sfx(), B[3] + .35, .35); place(sfx, thud(120, .2, .7), wd(22), .35)
+# 4 buzzer NEE
+n = int(.35 * SR); place(sfx, lp(np.sign(np.sin(2 * np.pi * 110 * T(n))), 1800) * np.minimum(1, (len(T(n)) - np.arange(n)) / (.05 * SR)) * .35, B[4] + .04, .45)
+# 5 question pops
+for i in range(3): place(sfx, pop(520 + i * 90), wd(24 + i), .3)
+# 7 crowd, 8 cart rattle + border sparkle, 9 shove back, 10 calendar ticks + cheer
+place(sfx, env_in_out(murmur(B[8] - B[7]), .1, .2), B[7], .4); place(sfx, thud(110, .2, .7), B[7] + .15, .35)
+for k in np.arange(B[8], B[9], .2): place(sfx, thud(90, .06, .4), k, .25)
+place(sfx, sparkle_sfx(), B[8] + 1.0, .3); place(sfx, thud(110, .2, .7), B[8] + .45, .3)
+place(sfx, whoosh(.3), B[9], .25); place(sfx, whoosh(.3, False), wd(53), .4); place(sfx, thud(110, .2, .8), wd(53), .4)
+for i in range(5): place(sfx, tick(), B[10] + i * (wd(62) - B[10]) / 5, .4)
+place(sfx, jingle(), wd(62), .3); place(sfx, sparkle_sfx(), wd(62), .3)
+# 11 idea ding + OP Z'N DUITS slam, 12 calendar pop, circle scribble, sad slide whistle
+place(sfx, chime(1568, 1.0), wd(66) - .1, .5); place(sfx, thud(110, .2, .8), wd(72), .4)
+place(sfx, pop(600), wd(78), .35); place(sfx, scribble(.3), wd(81), .5)
+n = int(.9 * SR); place(sfx, np.sin(2 * np.pi * np.cumsum(np.linspace(900, 300, n)) / SR) * np.sin(np.pi * T(n) / .9) * .25, wd(81) + .1, .35)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
@@ -138,7 +148,7 @@ DMAJ = [(38, (62, 66, 69)), (43, (62, 67, 71)), (45, (61, 64, 69)), (38, (62, 66
 
 
 
-BEAT = 60 / 132
+BEAT = 60 / 150
 playful(0, B[7], DMAJ, .55, mel=[(0, 74), (.5, 78), (1, 81), (2, 79), (3, 78)])
 place(music, strings((50, 57, 62, 66), B[11] - B[7], .3), B[7])
 playful(B[11], B[-1], DMAJ, .55, mel=[(0, 81), (1, 78), (2, 74)])

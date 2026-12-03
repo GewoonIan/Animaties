@@ -75,174 +75,214 @@ function bakery(ctx) { rrect(ctx, -120, 420, 560, 1080, 6); fillStroke(ctx, '#e0
   rrect(ctx, 40, 440, 260, 90, 10); fillStroke(ctx, '#f6efe0', 6); text(ctx, 'BAKKER', 170, 486, 46, INK, INK, 0);
   rrect(ctx, 180, 820, 200, 680, 8); fillStroke(ctx, '#6a4a3a', 7); rrect(ctx, -60, 760, 200, 220, 8); fillStroke(ctx, '#f6e7b0', 6); }
 
+// ---------- extra fx: speed lines, timeline banner, red X ----------
+function speedLines(ctx, t, cx, cy, a = 1, col = 'rgba(255,255,255,.55)', n = 26) { if (a <= 0) return; const R = rng(Math.floor(t * 20)); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const ang = R() * TAU, r0 = 520 + R() * 300, r1 = r0 + 250 + R() * 400; ctx.lineWidth = 6 + R() * 10; ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0); ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1); ctx.stroke(); } ctx.restore(); }
+// timeline across the top of the history part: MIDDELEEUWEN · 1800 · NU; pos 0..2 moves the marker
+function timeline(ctx, pos, t) {
+  const xs = [150, 540, 930], y = 150, names = ['MIDDELEEUWEN', '1800', 'NU'];
+  ctx.save(); rrect(ctx, 40, 70, 1000, 170, 30); ctx.fillStyle = 'rgba(40,24,10,.82)'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  line(ctx, xs[0], y, xs[2], y, 12, '#f6e7c6');
+  const px = pos <= 1 ? lerp(xs[0], xs[1], pos) : lerp(xs[1], xs[2], pos - 1);
+  line(ctx, xs[0], y, px, y, 12, '#ffd84a');
+  xs.forEach((x, i) => { const on = pos >= i - .05; circle(ctx, x, y, on ? 22 : 16); fillStroke(ctx, on ? '#ffd84a' : '#f6e7c6', 5); text(ctx, names[i], x, y + 58, i === 0 ? 30 : 36, on ? '#ffd84a' : '#d8c8a8', INK, 0); });
+  // marker: a little mitre for the old days, a tree once it arrives
+  ctx.translate(px, y - 34 + Math.sin(t * 8) * 4); if (pos < .5) mitre(ctx, 0, 0, .42); else tree(ctx, 0, 6, .1, {}); ctx.restore();
+}
+function redX(ctx, x, y, s, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const sc = lerp(2.2, 1, easeIn(clamp(k * 1.4))) * s; ctx.scale(sc, sc); ctx.globalAlpha = Math.min(1, k * 3); ctx.rotate(-.08);
+  for (const r of [.78, -.78]) { ctx.save(); ctx.rotate(r); rrect(ctx, -230, -42, 460, 84, 30); fillStroke(ctx, '#e8202f', 10); ctx.restore(); } ctx.restore(); }
+function dayCal(ctx, x, y, s, day, flip) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -130, -150, 260, 300, 14); fillStroke(ctx, '#ffffff', 8); ctx.fillStyle = '#d8443a'; ctx.fillRect(-126, -146, 252, 80); text(ctx, 'DEC', 0, -104, 46, '#fff', INK, 0); text(ctx, String(day), 0, 50, 150, INK, INK, 0);
+  if (flip > 0 && flip < 1) { ctx.save(); ctx.translate(0, -66); ctx.scale(1, 1 - flip * 2 > -1 ? Math.cos(flip * Math.PI) : -1); rrect(ctx, -126, 0, 252, 212, 6); fillStroke(ctx, '#f4f1ea', 6); ctx.restore(); } ctx.restore(); }
+function puffs(ctx, x, y, lt, n = 4) { for (let i = 0; i < n; i++) { const f = ((lt * 3 + i / n) % 1); ctx.save(); ctx.globalAlpha = (1 - f) * .8; circle(ctx, x - f * 140 - i * 20, y - f * 40 - (i % 2) * 20, 18 + f * 40); fillStroke(ctx, '#f3efe6', 5); ctx.restore(); } }
+
 // ---------- shots ----------
 const SHOTS = [];
 window.LOOP = false;
 const wd = i => WORDS[i].s, we = i => WORDS[i].e;
-const B = [0, wd(10) - .1, wd(18) - .1, wd(21) - .1, wd(23) - .1, wd(24) - .1, wd(27) - .1, wd(29) - .1, wd(38) - .1, wd(48) - .1, wd(55) - .1, wd(64) - .1, wd(74) - .1, VO_DUR + .5];
+const B = [0, wd(10) - .1, wd(18) - .1, wd(21) - .1, wd(23) - .1, wd(24) - .1, wd(27) - .1, wd(29) - .1, wd(38) - .1, wd(48) - .1, wd(55) - .1, wd(64) - .1, wd(74) - .1, VO_DUR + .3];
 const hitK = (t, t0, d = .3) => t > t0 ? Math.max(0, 1 - (t - t0) / d) : 0;
 const talk = (t, i0, i1) => t > wd(i0) && t < we(i1) && Math.sin(t * 22) > 0;
+const punchZ = (ctx, t, times, cx = 540, cy = 900, amt = .07) => { const k = Math.max(0, ...times.map(x => hitK(t, x, .25))); ctx.translate(cx, cy); ctx.scale(1 + k * amt, 1 + k * amt); ctx.translate(-cx, -cy); };
 
-// ===== 0. Hook: a tree is pushed through the front door, BAM: a giant STOP sign with a mitre. The tree folds double. =====
-SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
-  const why = t > wd(8) - .08, slamT = .04, hit = hitK(lt, slamT + .1, .35), wHit = hitK(t, wd(8) - .08, .3);
-  ctx.save(); const [sx, sy] = shake(t, 30 * hit + 16 * wHit, 3); ctx.translate(sx, sy);
-  const z = 1 + lt * .03; ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900);
-  if (!why) burstBg(ctx, t, '#2f8048', '#3fa05e', 540, 800, .25); else burstBg(ctx, t, '#5a2fb0', '#7a4bd8', 540, 800, -.4);
+// ===== 0. Hook: tree pushed through the door, BAM: giant STOP sign with a mitre, the tree folds double =====
+SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
+  const tw = wd(8) - .08, why = t > tw, slamT = 0, hit = hitK(lt, .1, .4), wHit = hitK(t, tw, .3);
+  ctx.save(); const [sx, sy] = shake(t, 34 * hit + 18 * wHit, 3); ctx.translate(sx, sy);
+  const zw = why ? lerp(1, 1.22, ease(clamp((t - tw) / .25))) : 1 + lt * .03; ctx.translate(660, 820); ctx.scale(zw, zw); ctx.translate(-660, -820);
+  if (!why) burstBg(ctx, t, '#2f8048', '#3fa05e', 540, 800, .35); else burstBg(ctx, t, '#5a2fb0', '#7a4bd8', 660, 820, -.6);
   ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-300, 1380, W + 600, 900);
   doorway(ctx, 700, 1380, 320, 760);
-  // tree pushed in from the doorway, leaning left; after the slam its top folds over
-  const push = clamp(lt / (slamT + .1)), bend = lerp(0, -1.5, backOut(clamp((lt - slamT - .1) / .35)));
-  tree(ctx, lerp(820, 680, ease(push)), 1380, 1.25, { rot: -.35 - (1 - push) * .3, bend, eyes: [why ? .3 : -.8, why ? -1 : .2], mouth: false });
-  needles(ctx, 440, 760, slamT + .1, lt, 22);
+  const bend = lerp(-.2, -1.5, backOut(clamp((lt - .1) / .3)));
+  tree(ctx, 690, 1380, 1.25, { rot: -.35, bend, eyes: why ? [.2, -1] : [-.8, .2], mouth: false });
+  needles(ctx, 470, 760, .1, lt, 26);
+  speedLines(ctx, t, 290, 820, hit * 1.2);
   ctx.restore();
-  // the STOP sign slams in (in front)
-  const k = clamp((lt - slamT) / .1); if (k > 0) { ctx.save(); const sc = lerp(2.2, 1, easeIn(k)) * (1 + hit * .06); ctx.translate(290, 820); ctx.scale(sc, sc); ctx.rotate(-.08); ctx.globalAlpha = Math.min(1, k * 2); stopSign(ctx, 0, 0, .95); ctx.restore(); }
-  slam(ctx, 'NOG NIET!', 560, 200, 92, lt, slamT + .22, '#d8202f');
-  questionMark(ctx, 820, 420, 1.0, clamp((t - wd(8) + .08) / .25), t);
+  const k = clamp((lt - slamT) / .1); ctx.save(); const sc = lerp(1.9, 1, easeIn(k)) * (1 + hit * .06); ctx.translate(290, 820); ctx.scale(sc, sc); ctx.rotate(-.08); stopSign(ctx, 0, 0, .95); ctx.restore();
+  slam(ctx, 'NOG NIET!', 600, 210, 110, lt, .12, '#d8202f');
+  if (why) [[860, 330, 1], [930, 620, .7], [640, 420, .6]].forEach(([x, y, s], i) => questionMark(ctx, x, y, s, clamp((t - tw - i * .08) / .2), t + i));
 } });
 
-// ===== 1. 1 December: Tim drags the huge tree into the living room =====
+// ===== 1. 1 December: calendar page flies off, Tim races in dragging the tree =====
 SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.0, 1.05, B[2] - B[1], 540, 1100);
-  room2(ctx, t); wallCal(ctx, 820, 470, 1.1, 'DEC', '1');
-  const pull = lt * 70, X = 330 + pull, bob = Math.abs(Math.sin(lt * 6)) * 10;
+  cam(ctx, lt, 1.08, 1.0, .5, 540, 1000);
+  room2(ctx, t);
+  const flip = clamp(lt / .3); dayCal(ctx, 540, 330, 1.05 * (1 + hitK(lt, .3, .3) * .15), flip < .5 ? 30 : 1, flip); if (flip < .5) { ctx.save(); ctx.translate(540, 330); text(ctx, 'NOV', 0, -104, 40, '#fff', INK, 0); ctx.restore(); }
+  const run = ease(clamp(lt / 1.1)), X = lerp(-150, 420, run), bob = Math.abs(Math.sin(lt * 14)) * 16, ph = lt * 14;
   const hand = [.3, -.42];
-  tree(ctx, X + hand[0] * 640 + 20, 1500 + hand[1] * 640 + 40, 1.15, { rot: 1.32 + Math.sin(lt * 6) * .03, eyes: [-1, 0] });
-  drawGuy(ctx, { x: X, y: 1500 - bob, s: 640, lean: -.12, arms: { L: [hand[0] - .04, hand[1], 1], R: hand }, legs: { L: [-.08 + Math.sin(lt * 6) * .05, 0, -1], R: [.06 - Math.sin(lt * 6) * .05, 0, -1] }, face: { eyes: 'squint', mouth: 'open', turn: .45, look: [1, 0], browAng: .2 } });
-  sweat(ctx, X + 130, 1500 - .95 * 640, 1.2, 1); sweat(ctx, X - 90, 1500 - 1.0 * 640, .9, Math.abs(Math.sin(lt * 4)));
-  slam(ctx, '1 DECEMBER', 540, 200, 72, lt, .05, '#d8443a');
+  tree(ctx, X + hand[0] * 640 + 20, 1500 + hand[1] * 640 + 40 - bob * .5, 1.15, { rot: 1.32 + Math.sin(lt * 14) * .05, eyes: [-1, 0], blink: run >= 1 && (lt % 1) > .9 });
+  drawGuy(ctx, { x: X, y: 1500 - bob, s: 640, lean: -.14, arms: { L: [hand[0] - .04, hand[1], 1], R: hand }, legs: run < 1 ? { L: [-.045 + Math.sin(ph) * .1, -Math.max(0, Math.cos(ph)) * .06, -1], R: [.045 - Math.sin(ph) * .1, -Math.max(0, -Math.cos(ph)) * .06, -1] } : undefined, face: { eyes: 'squint', mouth: 'open', turn: .45, look: [1, 0], browAng: .2 } });
+  if (run < 1) puffs(ctx, X - 60, 1490, lt);
+  if (run < 1) for (let i = 0; i < 5; i++) line(ctx, X - 260 - i * 30, 1000 + i * 90, X - 420 - i * 30, 1000 + i * 90, 10, 'rgba(255,255,255,.5)');
+  sweat(ctx, X + 130, 1500 - .95 * 640, 1.3, 1);
   grade3(ctx, 'warm');
 } });
 
-// ===== 2. Sanne in the doorway: arms folded, then points at the shoe by the radiator. "Tim. Eerst Sinterklaas." =====
+// ===== 2. Sanne blocks the doorway: "Tim. Eerst Sinterklaas." and points at the shoe =====
 SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.04, 1.0, B[3] - B[2], 540, 1100);
-  room2(ctx, t); wallCal(ctx, 160, 470, .9, 'DEC', '1');
-  radiator(ctx, 280, 1460, .9); shoe(ctx, 280, 1500, .9, {});
-  doorway(ctx, 780, 1500, 340, 820, '#a87850');
   const point = t > wd(19) - .05;
-  drawGuy(ctx, Object.assign({ x: 780, y: 1500, s: 700, arms: point ? { L: [-.34, -.56], R: [.125, -.375] } : FOLD, face: { eyes: 'half', mouth: talk(t, 18, 20) ? 'open' : 'flat', turn: -.3, look: point ? [-1, .4] : [-.6, 0], browAng: .2 } }, SANNE));
-  if (point) { const k = clamp((t - wd(19)) / .2); circle(ctx, 280, 1440, 130 + Math.sin(t * 10) * 6); ctx.lineWidth = 10 * k; ctx.strokeStyle = '#ffd84a'; ctx.stroke(); }
+  ctx.translate(540, 900); const z = lerp(1.18, 1.0, ease(clamp(lt / .15))); ctx.scale(z, z); ctx.translate(-540, -900);
+  punchZ(ctx, t, [wd(19)], 540, 900, .06);
+  room2(ctx, t);
+  doorway(ctx, 700, 1500, 400, 900, '#a87850');
+  drawGuy(ctx, Object.assign({ x: 700, y: 1560, s: 820, arms: point ? { L: [-.36, -.6], R: [.125, -.375] } : FOLD, face: { eyes: 'half', mouth: talk(t, 18, 20) ? 'open' : 'flat', turn: -.3, look: point ? [-1, .3] : [-.8, 0], browAng: .25 } }, SANNE));
+  // the tree's tip pokes in from the left and freezes
+  tree(ctx, -170, 1500, 1.2, { rot: 1.32, eyes: [1, 0] });
+  // the shoe pops up in a bubble
+  const k = clamp((t - wd(19)) / .2);
+  if (k > 0) { ctx.save(); ctx.translate(250, 760); ctx.scale(backOut(k), backOut(k)); circle(ctx, 0, 0, 175); fillStroke(ctx, '#fff6dc', 9); ctx.lineWidth = 12; ctx.strokeStyle = '#ffd84a'; circle(ctx, 0, 0, 160); ctx.stroke(); shoe(ctx, 10, 60, 1.05, {}); ctx.restore(); }
   grade3(ctx, 'warm');
 } });
 
-// ===== 3. Tim on a stool puts a little mitre on the top of the tree and presents it: "Kijk. Sinterklaasboom." =====
+// ===== 3. Tim flips a little mitre onto the top: "Kijk. Sinterklaasboom." TA-DA =====
 SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.0, 1.06, B[4] - B[3], 540, 1000);
-  room2(ctx, t);
-  const TX = 600, top = [TX, 1500 - 608 * 1.0];
-  const place = clamp(lt / .35), done = lt > .4;
-  stool(ctx, 360, 1290);
-  tree(ctx, TX, 1500, 1.0, { mitre: done ? 0 : false, lights: true, eyes: [-.6, 0], mouth: true });
-  const S = 600, Y = 1290, X = 360;
-  const reach = [(top[0] - X) / S - .05, (top[1] - 30 - Y) / S];
-  const arms = done ? { L: [-.34, -.78, 1], R: [.34, -.78, 1] } : { L: [-.125, -.375], R: reach };
-  drawGuy(ctx, { x: X, y: Y, s: S, shadow: false, arms, face: { eyes: done ? 'happy' : 'normal', mouth: talk(t, 21, 22) ? 'open' : 'grin', turn: .3, look: [1, -.5] } });
-  if (!done) mitre(ctx, X + reach[0] * S + 10, Y + reach[1] * S - 10 - (1 - place) * 60, 1, -.1);
-  if (done) for (let i = 0; i < 4; i++) sparkle(ctx, TX + [-150, 150, -90, 110][i], top[1] - [40, 70, 200, 170][i], 30 + Math.sin(lt * 8 + i) * 8, clamp((lt - .4) / .2));
-  label(ctx, 'SINTERKLAASBOOM', 540, 220, 64, clamp((t - wd(22)) / .2), '#fff', '#d42a35');
+  const land = .35, done = lt > land, flash = hitK(lt, land, .5);
+  if (done) burstBg(ctx, t, '#e8a020', '#f6c44a', 620, 820, .5); else room2(ctx, t);
+  punchZ(ctx, t, [B[3] + land, wd(22)], 600, 900, .07);
+  if (done) { ctx.fillStyle = '#7a3a2a'; ctx.fillRect(-300, 1500, W + 600, 800); line(ctx, -300, 1500, W + 300, 1500, 6); }
+  const TX = 640;
+  stool(ctx, 330, 1290);
+  if (done) burst(ctx, TX, 860, 170 + flash * 60, 12, '#fff3a0');
+  tree(ctx, TX, 1500, 1.0, { mitre: done ? 0 : false, lights: true, eyes: [-.6, -.4], mouth: true });
+  const f = clamp(lt / land); // mitre arcs from Tim's hand onto the peak, spinning
+  if (!done) mitre(ctx, lerp(460, TX, f), lerp(980, 892, f) - Math.sin(f * Math.PI) * 220, 1, f * TAU);
+  drawGuy(ctx, { x: 330, y: 1290, s: 600, shadow: false, arms: done ? { L: [-.34, -.8, 1], R: [.34, -.8, 1] } : { L: [-.125, -.375], R: [.26, -.82, 1] }, face: { eyes: done ? 'happy' : 'normal', mouth: talk(t, 21, 22) ? 'open' : 'grin', turn: .3, look: [1, -.5] } });
+  if (done) { for (let i = 0; i < 6; i++) sparkle(ctx, TX + Math.cos(i) * 190, 860 + Math.sin(i * 1.7) * 160, 34 + Math.sin(lt * 9 + i) * 10, 1); }
+  slam(ctx, 'SINTERKLAASBOOM', 540, 220, 76, t, wd(22), '#d42a35');
   grade3(ctx, 'warm');
 } });
 
-// ===== 4. Sanne raises one eyebrow: "Nee." =====
+// ===== 4. Sanne: "Nee." Snap zoom + big red X =====
 SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
-  const snap = clamp(lt / .12); ctx.translate(540, 800); const z = lerp(1.15, 1.0, ease(snap)) + lt * .04; ctx.scale(z, z); ctx.translate(-540, -800);
-  room2(ctx, t);
+  const [sx, sy] = shake(t, 14 * hitK(lt, .06, .3), 3); ctx.translate(sx, sy);
+  ctx.translate(540, 800); const z = lerp(1.2, 1.0, ease(clamp(lt / .12))); ctx.scale(z, z); ctx.translate(-540, -800);
+  burstBg(ctx, t, '#b8282f', '#d0404a', 540, 700, .3);
   drawGuy(ctx, Object.assign({ x: 540, y: 1760, s: 1050, arms: FOLD, face: { eyes: 'half', mouth: talk(t, 23, 23) ? 'open' : 'flat', look: [0, 0], browOne: 1 } }, SANNE));
-  grade3(ctx, 'warm');
+  redX(ctx, 540, 360, .8, clamp((lt - .04) / .15));
 } });
 
-// ===== 5. Tim, palms up: "Waarom eigenlijk niet?" =====
+// ===== 5. Tim, palms up: "Waarom eigenlijk niet?" question marks pop around him =====
 SHOTS.push({ start: B[5], end: B[6], tr: 'cut', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.0, 1.08, B[6] - B[5], 540, 800);
+  ctx.translate(540, 800); const z = lerp(1.15, 1.04, ease(clamp(lt / .15))); ctx.scale(z, z); ctx.translate(-540, -800);
+  burstBg(ctx, t, '#2f63c9', '#4a7ee0', 540, 700, -.3);
+  drawGuy(ctx, { x: 540, y: 1740, s: 1000, arms: { L: [-.3, -.52, 1], R: [.3, -.52, 1] }, face: { eyes: 'wide', mouth: talk(t, 24, 26) ? 'open' : 'o', browUp: 1 } });
+  [[200, 520, .8], [880, 450, .9], [790, 900, .6]].forEach(([x, y, s], i) => questionMark(ctx, x, y, s, clamp((t - wd(24 + i)) / .18), t + i));
+} });
+
+// ===== 6. Sanne into the camera: "Goeie vraag." =====
+SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
+  ctx.translate(540, 800); const z = lerp(1.0, 1.1, ease(clamp(lt / (B[7] - B[6])))); ctx.scale(z, z); ctx.translate(-540, -800);
   room2(ctx, t);
-  tree(ctx, 880, 1500, 1.1, { mitre: 0, lights: true, eyes: [-1, -.3] });
-  drawGuy(ctx, { x: 470, y: 1720, s: 980, arms: { L: [-.3, -.52, 1], R: [.3, -.52, 1] }, face: { eyes: 'wide', mouth: talk(t, 24, 26) ? 'open' : 'o', turn: .1, browUp: 1 } });
+  drawGuy(ctx, Object.assign({ x: 540, y: 1760, s: 1050, face: { eyes: 'normal', mouth: talk(t, 27, 28) ? 'open' : 'flat', look: [0, 0], browOne: 1 } }, SANNE));
+  questionMark(ctx, 540, 330, 1.0, clamp(lt / .2), t);
   grade3(ctx, 'warm');
 } });
 
-// ===== 6. Sanne looks into the camera: "Goeie vraag." =====
-SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
-  const snap = clamp(lt / .12); ctx.translate(540, 800); const z = lerp(1.15, 1.0, ease(snap)) + lt * .03; ctx.scale(z, z); ctx.translate(-540, -800);
-  room2(ctx, t);
-  const atCam = lt > .35;
-  drawGuy(ctx, Object.assign({ x: 540, y: 1760, s: 1050, face: atCam ? { eyes: 'normal', mouth: talk(t, 27, 28) ? 'open' : 'flat', look: [0, 0], browOne: 1 } : { eyes: 'normal', mouth: 'o', look: [-1, 0], turn: -.2 } }, SANNE));
-  questionMark(ctx, 540, 330, 1.0, clamp((lt - .2) / .25), t);
-  grade3(ctx, 'warm');
-} });
-
-// ===== 7. Sepia: medieval town party under a mitre flag =====
-SHOTS.push({ start: B[7], end: B[8], tr: 'whip', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.0, 1.08, B[8] - B[7], 540, 1100);
+// ===== 7. History, sepia. MIDDELEEUWEN: the town parties under a mitre flag =====
+SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
+  cam(ctx, lt, 1.12, 1.0, .6, 540, 1100);
   sepiaSky(ctx); roofs(ctx, 1200, 1.1, '#d8b888', '#b89068', '#f6e7b0', 5); ctx.fillStyle = '#b89a70'; ctx.fillRect(-300, 1200, W + 600, 1000); line(ctx, -300, 1200, W + 300, 1200, 7);
-  // flag with a mitre
-  line(ctx, 540, 1200, 540, 420, 14, '#7a5a3a'); ctx.save(); ctx.translate(540, 440); ctx.beginPath(); ctx.moveTo(0, 0); for (let i = 0; i <= 10; i++) ctx.lineTo(i * 32, Math.sin(t * 6 + i * .6) * 12); ctx.lineTo(320, 200 + Math.sin(t * 6 + 6) * 12); for (let i = 10; i >= 0; i--) ctx.lineTo(i * 32, 200 + Math.sin(t * 6 + i * .6) * 12); ctx.closePath(); fillStroke(ctx, '#f6efe0', 7); mitre(ctx, 160, 165 + Math.sin(t * 6 + 3) * 12, .85); ctx.restore();
-  [[160, 0], [330, 1], [760, 2], [930, 3]].forEach(([x, i]) => { const hop = Math.abs(Math.sin(lt * 7 + i)) * 30; drawGuy(ctx, { x, y: 1480 - hop, s: 380, noZip: true, longHair: i % 2 === 1, cols: { jacket: ['#8a6a4a', '#6a8a6a', '#8a5a6a', '#6a6a8a'][i], jacketDk: '#555', hair: '#5a3a20', hairDk: '#3a2410' }, arms: { L: [-.25, -.93, 1], R: [.25, -.93, 1] }, face: { eyes: 'happy', mouth: 'open' } }); });
-  slam(ctx, 'MIDDELEEUWEN', 540, 200, 76, lt, .1, '#7a4a2a');
+  line(ctx, 540, 1200, 540, 420, 14, '#7a5a3a'); ctx.save(); ctx.translate(540, 440); ctx.beginPath(); ctx.moveTo(0, 0); for (let i = 0; i <= 10; i++) ctx.lineTo(i * 32, Math.sin(t * 8 + i * .6) * 14); ctx.lineTo(320, 200 + Math.sin(t * 8 + 6) * 14); for (let i = 10; i >= 0; i--) ctx.lineTo(i * 32, 200 + Math.sin(t * 8 + i * .6) * 14); ctx.closePath(); fillStroke(ctx, '#f6efe0', 7); mitre(ctx, 160, 165 + Math.sin(t * 8 + 3) * 14, .85); ctx.restore();
+  [[150, 0], [320, 1], [760, 2], [940, 3]].forEach(([x, i]) => { const hop = Math.abs(Math.sin(lt * 9 + i)) * 40; drawGuy(ctx, { x, y: 1480 - hop, s: 400, noZip: true, longHair: i % 2 === 1, cols: { jacket: ['#8a6a4a', '#6a8a6a', '#8a5a6a', '#6a6a8a'][i], jacketDk: '#555', hair: '#5a3a20', hairDk: '#3a2410' }, arms: { L: [-.25, -.93, 1], R: [.25, -.93, 1] }, face: { eyes: 'happy', mouth: 'open' } }); });
+  const R = rng(5); for (let i = 0; i < 30; i++) { const x = R() * W, y = ((R() * 1400 + lt * (300 + R() * 300)) % 1400) + 300; ctx.save(); ctx.translate(x, y); ctx.rotate(lt * 6 + i); ctx.fillStyle = ['#f6efe0', '#c89a60', '#8a5a3a'][i % 3]; ctx.fillRect(-10, -5, 20, 10); ctx.restore(); }
   grade3(ctx, 'sepia');
+  timeline(ctx, 0, t); slam(ctx, 'SINT: AL EEUWEN', 540, 420, 64, lt, .15, '#7a4a2a');
 } });
 
-// ===== 8. 1800: a cart with a christmas tree crosses the border sign DUITSLAND → NL =====
+// ===== 8. 1800: the tree arrives on a cart across the border DUITSLAND → NL; the timeline marker races on =====
 SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
   sepiaSky(ctx); ctx.fillStyle = '#c8b080'; ctx.fillRect(-300, 1100, W + 600, 1000); line(ctx, -300, 1100, W + 300, 1100, 7);
   ctx.fillStyle = '#a89060'; ctx.fillRect(-300, 1280, W + 600, 140); line(ctx, -300, 1280, W + 300, 1280, 5); line(ctx, -300, 1420, W + 300, 1420, 5);
-  borderSign(ctx, 560, 1240, 1.1);
-  const cx = lerp(-420, 760, ease(clamp(lt / (B[9] - B[8])))), wob = Math.sin(lt * 10) * .03;
-  const walk = lt * 12;
-  drawGuy(ctx, { x: cx + 420, y: 1420, s: 420, lean: .08, noZip: true, cols: { jacket: '#6a5a4a', jacketDk: '#55483b', hair: '#7a5230', hairDk: '#5a3a20' }, hat: 'cap', arms: { L: [-.25, -.45, 1], R: [-.2, -.5, 1] }, legs: { L: [-.045 + Math.sin(walk) * .07, -Math.max(0, Math.cos(walk)) * .05, -1], R: [.045 - Math.sin(walk) * .07, -Math.max(0, -Math.cos(walk)) * .05, -1] }, face: { eyes: 'normal', mouth: 'smile', turn: .4 } });
+  borderSign(ctx, 540, 1240, 1.15);
+  const p = clamp(lt / (B[9] - B[8])), cx = lerp(-380, 700, ease(p)), wob = Math.sin(lt * 12) * .04, walk = lt * 15;
+  const crossed = cx > 420, ch = hitK(t, B[8] + .95, .4);
+  drawGuy(ctx, { x: cx + 420, y: 1420, s: 420, lean: .1, noZip: true, cols: { jacket: '#6a5a4a', jacketDk: '#55483b', hair: '#7a5230', hairDk: '#5a3a20' }, hat: 'cap', arms: { L: [-.25, -.45, 1], R: [-.2, -.5, 1] }, legs: { L: [-.045 + Math.sin(walk) * .08, -Math.max(0, Math.cos(walk)) * .06, -1], R: [.045 - Math.sin(walk) * .08, -Math.max(0, -Math.cos(walk)) * .06, -1] }, face: { eyes: 'normal', mouth: 'smile', turn: .4 } });
   tree(ctx, cx + 20, 1240 - 110, .85, { rot: wob, eyes: [1, 0], mouth: true });
   cart(ctx, cx, 1440, 1.0, lt);
-  slam(ctx, '1800', 540, 200, 90, lt, .1, '#7a4a2a');
+  for (let i = 0; i < 4; i++) line(ctx, cx - 280 - i * 25, 1000 + i * 100, cx - 460 - i * 25, 1000 + i * 100, 9, 'rgba(255,255,255,.55)');
+  if (crossed) { const k = clamp((cx - 420) / 120); for (let i = 0; i < 5; i++) sparkle(ctx, 540 + Math.cos(i * 1.3) * 300 * k, 880 - Math.sin(i * 1.3) * 120 * k, 30, 1 - k * .6); }
   grade3(ctx, 'sepia');
+  timeline(ctx, lerp(0, 1, ease(clamp(lt / .6))), t); slam(ctx, 'NIEUW: UIT DUITSLAND', 540, 420, 58, lt, .45, '#2f8048');
 } });
 
-// ===== 9. Queue at the bakery: a man in a mitre in front, the tree at the back with ticket #99 =====
+// ===== 9. The queue: the man in the mitre has ticket 1. The tree sneaks to the front... and gets sent to the back =====
 SHOTS.push({ start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.0, 1.05, B[10] - B[9], 700, 1100);
   sepiaSky(ctx); bakery(ctx); ctx.fillStyle = '#b89a70'; ctx.fillRect(-300, 1500, W + 600, 900); line(ctx, -300, 1500, W + 300, 1500, 7);
-  drawGuy(ctx, Object.assign({ x: 470, y: 1500, s: 440, face: { eyes: 'happy', mouth: 'smile', turn: -.4 } }, MITREMAN));
-  drawGuy(ctx, { x: 640, y: 1500, s: 420, noZip: true, longHair: true, cols: { jacket: '#6a8a6a', jacketDk: '#557055', hair: '#5a3a20', hairDk: '#3a2410' }, face: { eyes: 'normal', mouth: 'flat', turn: -.4 } });
-  const hop = Math.abs(Math.sin(lt * 5)) * 8;
-  tree(ctx, 900, 1500 - hop, .82, { eyes: [-1, 0], blink: (lt % 1.6) > 1.48, ticket: '#99', mouth: true });
-  label(ctx, 'NIEUWKOMER: ACHTERAAN', 540, 230, 52, clamp((t - wd(49)) / .2), '#fff', '#2f8048');
+  const back = ease(clamp((t - wd(53)) / .3)), sneak = ease(clamp(lt / .4));
+  drawGuy(ctx, Object.assign({ x: 470, y: 1500, s: 450, arms: back > 0 ? { L: [-.125, -.375], R: [.32, -.62] } : undefined, face: { eyes: back > 0 ? 'half' : 'happy', mouth: 'smile', turn: .4, look: [1, 0] } }, MITREMAN));
+  ctx.save(); ctx.translate(470, 1500 - 1.25 * 450); rrect(ctx, -40, -70, 80, 54, 8); fillStroke(ctx, '#fff6c0', 5); text(ctx, '1', 0, -42, 40, INK, INK, 0); ctx.restore();
+  drawGuy(ctx, { x: 700, y: 1500, s: 430, noZip: true, longHair: true, cols: { jacket: '#6a8a6a', jacketDk: '#557055', hair: '#5a3a20', hairDk: '#3a2410' }, face: { eyes: 'normal', mouth: 'flat', turn: -.4, look: [back > 0 ? 1 : -1, 0] } });
+  const tx = back > 0 ? lerp(610, 930, back) : lerp(930, 610, sneak), hop = Math.abs(Math.sin(lt * 9)) * 12;
+  tree(ctx, tx, 1500 - hop, .82, { rot: back > 0 && back < 1 ? .25 : 0, eyes: back > 0 ? [-1, 0] : [-1, -.3], ticket: back > 0 ? '#2' : null, mouth: true });
+  if (back > 0 && back < 1) for (let i = 0; i < 3; i++) line(ctx, tx - 160 - i * 30, 1200 + i * 70, tx - 300 - i * 30, 1200 + i * 70, 9, 'rgba(255,255,255,.6)');
   grade3(ctx, 'sepia');
+  timeline(ctx, 1, t); slam(ctx, 'NIEUWKOMER? ACHTERAAN!', 540, 420, 56, t, wd(53), '#d8443a');
 } });
 
-// ===== 10. A Dutch street: trees wait patiently in front of every door =====
+// ===== 10. Since then: trees wait at every door while the calendar flips 1-5 Dec; on "weg" it hits 6 and they cheer =====
 SHOTS.push({ start: B[10], end: B[11], tr: 'cut', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.08, 1.0, B[11] - B[10], 540, 1100);
   sepiaSky(ctx); roofs(ctx, 1300, 1.25, '#d8b888', '#b89068', '#f6e7b0', 7); ctx.fillStyle = '#b89a70'; ctx.fillRect(-300, 1300, W + 600, 900); line(ctx, -300, 1300, W + 300, 1300, 7);
+  const tGo = wd(62) - .05, go = t > tGo, day = go ? 6 : Math.min(5, 1 + Math.floor((t - B[10]) / ((tGo - B[10]) / 5)));
   [[150, 0], [430, 1], [700, 2], [960, 3]].forEach(([x, i]) => { rrect(ctx, x - 55, 1120, 110, 180, 6); fillStroke(ctx, '#6a4a3a', 6);
-    const tap = Math.sin(lt * 8 + i * 1.7) * .04; tree(ctx, x + 40, 1440, .55, { rot: tap, eyes: [i % 2 ? -.6 : .6, .3], blink: ((lt + i * .4) % 1.7) > 1.55, mouth: i !== 2 });
-    if (i === 2) text(ctx, 'z', x + 120, 1080 - ((lt * 60) % 60), 50, '#fff', INK, 7); });
-  label(ctx, 'WACHTEN TOT DE SINT WEG IS', 540, 230, 48, clamp((lt - .15) / .2), '#fff', '#7a4a2a');
+    const jump = go ? Math.abs(Math.sin((t - tGo) * 10 + i)) * 60 : 0, tap = go ? 0 : Math.sin(lt * 10 + i * 1.7) * .05;
+    tree(ctx, x + 40, 1440 - jump, .55, { rot: tap, eyes: go ? [0, -1] : [i % 2 ? -.6 : .6, .3], blink: !go && ((lt + i * .4) % 1.3) > 1.18, mouth: go || i !== 2 });
+    if (go) sparkle(ctx, x + 40, 1060 - jump, 26, 1); });
+  if (go) burst(ctx, 540, 640, 280, 14, '#ffd84a');
+  dayCal(ctx, 540, 640, 1.1 * (1 + hitK(t, tGo, .3) * .2), day, 0);
+  if (go) { for (let i = 0; i < 6; i++) sparkle(ctx, 540 + Math.cos(i) * 230, 640 + Math.sin(i * 1.6) * 200, 34, 1); }
   grade3(ctx, 'sepia');
+  timeline(ctx, lerp(1, 2, ease(clamp(lt / .5))), t);
 } });
 
-// ===== 11. Payoff: Tim springs up with a light bulb and points at the tree: "Uit Duitsland? Dan doen we het lekker op z'n Duits!" =====
-SHOTS.push({ start: B[11], end: B[12], tr: 'cut', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.0, 1.05, B[12] - B[11], 540, 1000);
-  room2(ctx, t);
-  tree(ctx, 820, 1500, 1.15, { mitre: 0, lights: true, eyes: [-1, 0], mouth: true });
-  const idea = t > wd(66) - .1, spring = idea ? Math.max(0, Math.sin(clamp((t - wd(66) + .1) / .35) * Math.PI)) * 60 : 0;
-  drawGuy(ctx, { x: 360, y: 1520 - spring, s: 760, arms: idea ? { L: [-.15, -.4, 1], R: [.33, -.82] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: idea ? 'happy' : 'normal', mouth: talk(t, 64, 73) ? 'open' : (idea ? 'grin' : 'o'), turn: .3, look: [1, 0], browUp: idea ? 1 : 0 } });
-  bulb(ctx, 360, 1520 - spring - 1.18 * 760, .9, clamp((t - wd(66) + .1) / .25));
-  label(ctx, 'OP Z\'N DUITS!', 540, 220, 70, clamp((t - wd(72)) / .2), '#fff', '#2a2a2a');
+// ===== 11. Payoff: light bulb! Tim points at the tree: "Uit Duitsland? Dan doen we het lekker op z'n Duits!" =====
+SHOTS.push({ start: B[11], end: B[12], tr: 'whip', draw(ctx, lt, t) {
+  const idea = t > wd(66) - .1, flash = hitK(t, wd(66) - .1, .4);
+  punchZ(ctx, t, [wd(66) - .1, wd(72)], 450, 900, .08);
+  if (idea) burstBg(ctx, t, '#f2b02a', '#ffd25a', 360, 700, .5); else room2(ctx, t);
+  if (idea) { ctx.fillStyle = '#7a3a2a'; ctx.fillRect(-300, 1500, W + 600, 800); line(ctx, -300, 1500, W + 300, 1500, 6); }
+  tree(ctx, 820, 1500, 1.15, { mitre: 0, lights: true, eyes: idea ? [-1, 0] : [-1, .3], mouth: true });
+  const spring = idea ? Math.max(0, Math.sin(clamp((t - wd(66) + .1) / .35) * Math.PI)) * 70 : 0;
+  drawGuy(ctx, { x: 360, y: 1520 - spring, s: 780, arms: idea ? { L: [-.15, -.4, 1], R: [.33, -.82] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: idea ? 'happy' : 'normal', mouth: talk(t, 64, 73) ? 'open' : (idea ? 'grin' : 'o'), turn: .3, look: [1, 0], browUp: idea ? 1 : 0 } });
+  bulb(ctx, 360, 1520 - spring - 1.2 * 780, 1.0, clamp((t - wd(66) + .1) / .2));
+  if (flash > 0) speedLines(ctx, t, 360, 700, flash);
+  slam(ctx, "OP Z'N DUITS!", 540, 210, 84, t, wd(72), '#2a2a2a');
   grade3(ctx, 'warm');
 } });
 
-// ===== 12. Sanne calmly holds up her phone: 24 December circled. Tim's smile fades, the mitre slides off the top =====
+// ===== 12. Sanne holds up her phone: 24 DECEMBER, circled. Tim deflates, the mitre slides off =====
 SHOTS.push({ start: B[12], end: B[13], tr: 'cut', draw(ctx, lt, t) {
+  const tc = wd(81), endZ = ease(clamp((t - (VO_DUR - .55)) / .4));
+  ctx.translate(620, 1000); const z = 1 + endZ * .35; ctx.scale(z, z); ctx.translate(-620, -1000);
+  punchZ(ctx, t, [tc], 540, 600, .06);
   room2(ctx, t);
-  const slide = clamp((t - wd(79)) / 1.4);
-  tree(ctx, 820, 1500, 1.15, { mitre: slide, lights: true, eyes: slide > .2 ? [-.3, 1] : [-1, 0] });
-  const sad = clamp((t - wd(80)) / .6);
-  drawGuy(ctx, { x: 620, y: 1540, s: 700, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: sad > .5 ? 'half' : 'happy', mouth: sad > .5 ? 'frown' : 'grin', turn: -.3, look: [-1, 0] } });
-  const up = ease(clamp((lt - .1) / .35));
+  const slide = clamp((t - tc) / .9);
+  tree(ctx, 860, 1500, 1.15, { mitre: slide, lights: true, eyes: slide > .2 ? [-.3, 1] : [-1, 0] });
+  const sad = clamp((t - tc - .1) / .4);
+  drawGuy(ctx, { x: 620, y: 1540 + sad * 20, s: 700, arms: { L: [-.125, -.375], R: [.125, -.375] }, headTilt: sad * .12, face: { eyes: sad > .5 ? 'half' : 'happy', mouth: sad > .5 ? 'frown' : 'grin', turn: -.3, look: sad > .5 ? [0, .6] : [-1, 0] } });
+  const up = ease(clamp(lt / .25));
   drawGuy(ctx, Object.assign({ x: 180, y: 1540, s: 700, arms: { L: [-.125, -.375], R: [lerp(.125, .3, up), lerp(-.375, -.85, up), 1] }, face: { eyes: 'half', mouth: talk(t, 74, 82) ? 'open' : 'smile', turn: .3, look: [1, 0] } }, SANNE));
-  const big = clamp((t - wd(78)) / .3);
-  phoneCal(ctx, 180 + .3 * 700 + 30, 1540 - .85 * 700 - 40 + (1 - up) * 300, .42, clamp((t - wd(81)) / .35), -.06);
-  if (big > 0) { ctx.save(); ctx.translate(540, 520); ctx.scale(backOut(big), backOut(big)); phoneCal(ctx, 0, 0, .95, clamp((t - wd(81)) / .35), .04); ctx.restore(); }
+  phoneCal(ctx, 180 + .3 * 700 + 30, 1540 - .85 * 700 - 40 + (1 - up) * 300, .42, clamp((t - tc) / .3), -.06);
+  const big = clamp((t - wd(78)) / .2);
+  if (big > 0) { ctx.save(); ctx.translate(540, 520); ctx.scale(backOut(big), backOut(big)); phoneCal(ctx, 0, 0, .95, clamp((t - tc) / .3), .04); ctx.restore(); }
+  if (slide > 0 && slide < 1) text(ctx, 'woeps', 1000, 900, 46, '#fff', INK, 8);
   grade3(ctx, 'warm');
 } });

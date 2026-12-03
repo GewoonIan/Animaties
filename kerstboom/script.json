@@ -12,14 +12,14 @@
     "use_speaker_boost": true,
     "speed": 1.15
   },
-  "el_tempo": 1.12,
+  "el_tempo": 1.3,
   "lines": [
     {
       "scene": 0,
       "voice": "narrator",
       "say": "Je zet je kerstboom pas ná Sinterklaas. Maar waarom eigenlijk?",
       "show": "Je zet je kerstboom pas ná Sinterklaas. Maar waarom eigenlijk?",
-      "pause": 0.25,
+      "pause": 0.15,
       "solo": true
     },
     {
@@ -27,7 +27,7 @@
       "voice": "narrator",
       "say": "Eén december. Tim sleept de kerstboom naar binnen.",
       "show": "1 december. Tim sleept de kerstboom naar binnen.",
-      "pause": 0.15,
+      "pause": 0.05,
       "solo": true
     },
     {
@@ -35,7 +35,7 @@
       "voice": "sanne",
       "say": "Tim. Eerst Sinterklaas.",
       "show": "Tim. Eerst Sinterklaas.",
-      "pause": 0.2,
+      "pause": 0.1,
       "solo": true
     },
     {
@@ -43,7 +43,7 @@
       "voice": "tim",
       "say": "Kijk. Sinterklaasboom.",
       "show": "Kijk. Sinterklaasboom.",
-      "pause": 0.15,
+      "pause": 0.05,
       "solo": true
     },
     {
@@ -51,7 +51,7 @@
       "voice": "sanne",
       "say": "Nee.",
       "show": "Nee.",
-      "pause": 0.2,
+      "pause": 0.05,
       "solo": true
     },
     {
@@ -59,7 +59,7 @@
       "voice": "tim",
       "say": "Waarom eigenlijk niet?",
       "show": "Waarom eigenlijk niet?",
-      "pause": 0.15,
+      "pause": 0.05,
       "solo": true
     },
     {
@@ -67,7 +67,7 @@
       "voice": "sanne",
       "say": "Goeie vraag.",
       "show": "Goeie vraag.",
-      "pause": 0.4,
+      "pause": 0.12,
       "solo": true
     },
     {
@@ -75,7 +75,7 @@
       "voice": "narrator",
       "say": "Kijk, Sinterklaas vieren we hier al sinds de middeleeuwen.",
       "show": "Kijk, Sinterklaas vieren we hier al sinds de middeleeuwen.",
-      "pause": 0.15,
+      "pause": 0.05,
       "solo": true
     },
     {
@@ -83,7 +83,7 @@
       "voice": "narrator",
       "say": "De kerstboom kwam pas in de negentiende eeuw uit Duitsland.",
       "show": "De kerstboom kwam pas in de negentiende eeuw uit Duitsland.",
-      "pause": 0.15,
+      "pause": 0.05,
       "solo": true
     },
     {
@@ -91,7 +91,7 @@
       "voice": "narrator",
       "say": "Een nieuwkomer dus, en die sluit achteraan.",
       "show": "Een nieuwkomer dus, en die sluit achteraan.",
-      "pause": 0.15,
+      "pause": 0.05,
       "solo": true
     },
     {
@@ -99,7 +99,7 @@
       "voice": "narrator",
       "say": "Sindsdien wacht de boom tot de Sint weg is.",
       "show": "Sindsdien wacht de boom tot de Sint weg is.",
-      "pause": 0.3,
+      "pause": 0.12,
       "solo": true
     },
     {
@@ -107,7 +107,7 @@
       "voice": "tim",
       "say": "Uit Duitsland? Dan doen we het lekker op zijn Duits!",
       "show": "Uit Duitsland? Dan doen we het lekker op z'n Duits!",
-      "pause": 0.2,
+      "pause": 0.08,
       "solo": true
     },
     {
