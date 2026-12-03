@@ -99,7 +99,7 @@
       "voice": "narrator",
       "say": "Sindsdien krijg je je eigen voorletter.",
       "show": "Sindsdien krijg je je eigen voorletter.",
-      "pause": 0.3,
+      "pause": 0.2,
       "solo": true
     },
     {
@@ -107,7 +107,7 @@
       "voice": "narrator",
       "say": "Tim legt zijn tee dus op Sannes stapel. Volgens de traditie is die nu van hem.",
       "show": "Tim legt zijn T dus op Sannes stapel. Volgens de traditie is die nu van hem.",
-      "pause": 0.35,
+      "pause": 0.9,
       "solo": true
     },
     {

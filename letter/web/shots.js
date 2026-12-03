@@ -2,7 +2,7 @@
 const SHOTS = [];
 window.LOOP = false;
 const wd = i => WORDS[i].s, we = i => WORDS[i].e;
-const B = [0, wd(11) - .1, wd(20) - .1, wd(29) - .1, wd(34) - .1, wd(39) - .1, wd(41) - .1, wd(49) - .1, wd(63) - .1, wd(71) - .1, wd(80) - .1, wd(86) - .1, wd(94) - .1, VO_DUR + .15];
+const B = [0, wd(11) - .1, wd(20) - .1, wd(29) - .1, wd(34) - .1, wd(39) - .1, wd(41) - .1, wd(49) - .1, wd(63) - .1, wd(71) - .1, wd(80) - .1, wd(86) - .1, we(93) + .1, VO_DUR + .7];
 const hitK = (t, t0, d = .3) => t > t0 ? Math.max(0, 1 - (t - t0) / d) : 0;
 const talk = (t, i0, i1) => t > wd(i0) && t < we(i1) && Math.sin(t * 22) > 0;
 const TABLE_Y = 1400, CY = 1720, CS = 800; // table top, character feet + size behind the table
@@ -113,12 +113,21 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   const cx = 540, cy = 900;
   ctx.save(); const [sx, sy] = shake(t, 20 * wHit + 14 * land, 3); ctx.translate(sx, sy);
   const z = 1 + lt * .035; ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
+  const punch = hitK(lt, wd(5) - .05, .35); ctx.translate(cx, cy); ctx.scale(1 + punch * .08, 1 + punch * .08); ctx.translate(-cx, -cy);
   if (!why) burstBg(ctx, t, '#e8892a', '#f4a945', cx, cy, .25); else burstBg(ctx, t, '#5a2fb0', '#7a4bd8', cx, cy, -.4);
+  // chocolate letters raining down behind the T (they freeze and tumble away on "waarom")
+  { const R = rng(9), CH = 'AMSKWJBEPLRN';
+    for (let i = 0; i < 16; i++) { const ch = CH[i % CH.length], x = 60 + R() * 960, sp = 420 + R() * 380, ph = R() * 2400, sz = 90 + R() * 90, rs = (R() - .5) * 4;
+      let y = ((ph + lt * sp) % 2300) - 250; let rot = rs * lt + R() * 6;
+      if (why) { const f = lt - tw; y += f * f * 2600; rot += f * rs * 3; }
+      if (Math.abs(x - cx) < 230 && y > 380 && y < 1200) continue;
+      letterGlyph(ctx, ch, x, y, sz, { rot: rot * .3 }); } }
   ctx.fillStyle = 'rgba(0,0,0,.22)'; ellipse(ctx, cx, 1150, 360, 50); ctx.fill();
   plate(ctx, cx, 1120, 1.1);
   const hop = why ? Math.abs(Math.sin((lt - tw) * 10)) * 26 * Math.max(0, 1 - (lt - tw) / .8) : Math.abs(Math.sin(lt * 7)) * 14;
   const sq = 1 + land * .12;
-  ctx.save(); ctx.translate(cx, 1112 - hop); ctx.scale(1 / sq, sq); letterGlyph(ctx, 'T', 0, 0, 560, { shine: (lt * .7) % 1.6 }); ctx.restore();
+  const dance = why ? Math.sin((lt - tw) * 40) * .06 * Math.max(0, 1 - (lt - tw) / .5) : Math.sin(lt * 7) * .07;
+  ctx.save(); ctx.translate(cx, 1112 - hop); ctx.rotate(dance); ctx.scale(1 / sq, sq); letterGlyph(ctx, 'T', 0, 0, 560, { shine: (lt * .7) % 1.6 }); ctx.restore();
   // face on the crossbar
   const fy = 1112 - hop - 560 * .9 * sq, blink = (lt % 2.2) > 2.08;
   googly(ctx, cx - 75, fy + 10, 50, why ? .1 : .5, why ? -1 : .3, blink && !why); googly(ctx, cx + 85, fy + 10, 50, why ? .1 : .5, why ? -1 : .3, blink && !why);
@@ -200,11 +209,14 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'cut', draw(ctx, lt, t) {
   grade3(ctx, 'warm');
 } });
 
-// ===== 6. Sepia, end of the 1800s: gift stacks under a white sheet =====
+// ===== 6. Sepia, end of the 1800s: gift stacks under a white sheet; the sheet whips off on "laken" =====
 SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
+  const tl = wd(48) + .05, lk = clamp((t - tl) / .4);
   cam(ctx, lt, 1.0, 1.07, B[7] - B[6], 540, 1200);
   ctx.save(); ctx.translate(540, 1300); ctx.scale(1.3, 1.3); ctx.translate(-540, -1500);
-  sepiaRoom(ctx, t); oldStacks(ctx); sheet(ctx, 0, t);
+  sepiaRoom(ctx, t); const tops = oldStacks(ctx);
+  ['J', 'A', 'K'].forEach((ch, i) => { const k = clamp((t - tl - .15 - i * .12) / .25); if (k > 0) { letterGlyph(ctx, ch, [250, 540, 830][i], tops[i] + 6, 150 * backOut(k), { kind: 'bread' }); if (k < 1) sparkle(ctx, [250, 540, 830][i] + 70, tops[i] - 150, 30, 1 - k); } });
+  sheet(ctx, lk, t);
   ctx.restore();
   slam(ctx, 'EIND 1800', 540, 200, 72, lt, .1, '#7a4a2a');
   grade3(ctx, 'sepia');
@@ -216,8 +228,7 @@ SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
   ctx.translate(540, 1000); const z = lerp(1.0, 1.08, ease(zk)); ctx.scale(z, z); ctx.translate(-540, -1000);
   ctx.save(); ctx.translate(540, 1300); ctx.scale(1.3, 1.3); ctx.translate(-540, -1500);
   sepiaRoom(ctx, t); const tops = oldStacks(ctx);
-  ['J', 'A', 'K'].forEach((ch, i) => { const k = clamp((lt - .25 - i * .15) / .25); if (k > 0) { ctx.save(); ctx.translate(tops[i][0] || [250, 540, 830][i], 0); ctx.restore(); letterGlyph(ctx, ch, [250, 540, 830][i], tops[i] + 6, 150 * backOut(k), { kind: 'bread' }); if (k < 1) sparkle(ctx, [250, 540, 830][i] + 70, tops[i] - 150, 30, 1 - k); } });
-  sheet(ctx, lt / .45, t);
+  ['J', 'A', 'K'].forEach((ch, i) => letterGlyph(ctx, ch, [250, 540, 830][i], tops[i] + 6, 150, { kind: 'bread' }));
   ctx.restore();
   label(ctx, 'BROODDEEG', 540, 200, 64, clamp((t - wd(56) + .1) / .25), '#fff', '#7a4a2a');
   label(ctx, 'VOORLETTER = JOUW STAPEL', 540, 330, 48, clamp((t - wd(58)) / .25), '#fff', '#d8443a');
@@ -275,8 +286,8 @@ SHOTS.push({ start: B[11], end: B[12], tr: 'cut', draw(ctx, lt, t) {
   homeRoom(ctx, t);
   const X = 580, S = CS, Y = CY;
   const SXs = 350, TXs = 830, sTop = TABLE_Y + 10 - BIG_H, tTop = TABLE_Y + 10 - SMALL_H;
-  const look = lt < .45 ? Math.sin(lt * 14) : 0;
-  const grabS = clamp((lt - .45) / .25), hideS = clamp((lt - .75) / .25), grabT = clamp((lt - .8) / .25), moveT = clamp((lt - 1.05) / .4), nod = lt > 1.5;
+  const look = lt < .25 ? Math.sin(lt * 20) : 0;
+  const grabS = clamp((lt - .25) / .2), hideS = clamp((lt - .45) / .2), grabT = clamp((lt - .5) / .2), moveT = clamp((lt - .7) / .35), nod = lt > 1.1;
   // L arm: to the S on Sanne's stack, then down behind his back
   const sHand = [(SXs - X) / S, (sTop - 40 - Y) / S];
   const L = hideS > 0 ? [lerp(sHand[0], -.2, hideS), lerp(sHand[1], -.4, hideS), 1] : [lerp(-.125, sHand[0], ease(grabS)), lerp(-.375, sHand[1], ease(grabS)), 1];
@@ -284,7 +295,7 @@ SHOTS.push({ start: B[11], end: B[12], tr: 'cut', draw(ctx, lt, t) {
   const tHand = [(TXs - X) / S, (tTop - 40 - Y) / S], sDrop = [(SXs - X) / S + .05, (sTop - 40 - Y) / S - .02];
   const R = moveT > 0 ? [lerp(tHand[0], sDrop[0], ease(moveT)), lerp(tHand[1], sDrop[1], ease(moveT)) - Math.sin(moveT * Math.PI) * .12, 1] : [lerp(.125, tHand[0], ease(grabT)), lerp(-.375, tHand[1], ease(grabT)), 1];
   const sHeld = grabS >= 1, tHeld = grabT >= 1;
-  drawGuy(ctx, { x: X, y: Y, s: S, arms: { L, R }, headTilt: nod ? Math.sin((lt - 1.5) * 12) * .08 : 0,
+  drawGuy(ctx, { x: X, y: Y, s: S, arms: { L, R }, headTilt: nod ? Math.sin((lt - 1.1) * 12) * .08 : 0,
     propBehind: (c, k, p) => { if (k === 'L' && sHeld && hideS > .5) { c.save(); c.scale(1 / S, 1 / S); letterGlyph(c, 'S', p[0] * S, p[1] * S + 40, 150); c.restore(); } },
     face: nod ? { eyes: 'happy', mouth: 'smile', turn: 0 } : { eyes: 'normal', mouth: 'flat', look: [look, 0], turn: look * .3, browOne: 1 } });
   livingTable(ctx);
@@ -293,8 +304,8 @@ SHOTS.push({ start: B[11], end: B[12], tr: 'cut', draw(ctx, lt, t) {
   // the letters
   if (!sHeld) letterGlyph(ctx, 'S', SXs, sTop + 6, 150); else if (hideS <= .5) letterGlyph(ctx, 'S', X + L[0] * S, Y + L[1] * S + 40, 150);
   if (!tHeld) letterGlyph(ctx, 'T', TXs, tTop + 6, 150); else if (moveT < 1) letterGlyph(ctx, 'T', X + R[0] * S, Y + R[1] * S + 40, 150); else letterGlyph(ctx, 'T', SXs, sTop + 6, 150);
-  if (moveT >= 1) for (let i = 0; i < 3; i++) sparkle(ctx, SXs + [-100, 100, 0][i], sTop - [40, 80, 190][i], 26, clamp((lt - 1.45) / .2));
-  if (nod) label(ctx, 'NU VAN TIM', SXs, sTop - 250, 50, clamp((lt - 1.5) / .2), '#fff', '#2f8048');
+  if (moveT >= 1) for (let i = 0; i < 3; i++) sparkle(ctx, SXs + [-100, 100, 0][i], sTop - [40, 80, 190][i], 26, clamp((lt - 1.05) / .2));
+  if (nod) label(ctx, 'NU VAN TIM', SXs, sTop - 250, 50, clamp((lt - 1.1) / .2), '#fff', '#2f8048');
   grade3(ctx, 'warm');
 } });
 
@@ -302,17 +313,17 @@ SHOTS.push({ start: B[11], end: B[12], tr: 'cut', draw(ctx, lt, t) {
 SHOTS.push({ start: B[12], end: B[13], tr: 'cut', draw(ctx, lt, t) {
   homeRoom(ctx, t);
   const SXs = 370, sTop = TABLE_Y + 10 - BIG_H, S = CS, TX = 840;
-  const walk = clamp(lt / .5), sx = lerp(-200, 160, ease(walk));
-  const reach = clamp((lt - .55) / .25), raise = clamp((lt - .85) / .25);
-  const bites = [lt > 1.2, lt > 1.5, lt > 1.8], gone = lt > 1.95;
-  const fullMouth = lt > 1.2;
+  const walk = clamp(lt / .6), sx = lerp(-200, 160, ease(walk));
+  const reach = clamp((lt - .7) / .25), raise = clamp((lt - 1.0) / .3);
+  const BT = [1.5, 1.95, 2.4], bites = BT.map(b => lt > b), gone = lt > 2.6;
+  const fullMouth = lt > 1.5;
   const handTarget = [(SXs + 10 - sx) / S, (sTop - 40 - CY) / S], mouth = [.08, -.78];
   const R = raise > 0 ? [lerp(handTarget[0], mouth[0], ease(raise)), lerp(handTarget[1], mouth[1], ease(raise)), 1] : [lerp(.125, handTarget[0], ease(reach)), lerp(-.375, handTarget[1], ease(reach)), 1];
   const chew = fullMouth && Math.sin(lt * 16) > 0;
   const speaking = t > wd(102) - .05;
   const atCam = t > wd(102) - .3;
   drawGuy(ctx, { x: TX, y: CY, s: S, arms: { L: [-.125, -.375], R: [.125, -.375] },
-    face: atCam ? { eyes: 'half', mouth: 'flat', look: [0, 0], turn: 0 } : lt > 1.2 ? { eyes: 'wide', mouth: 'o', mouthS: 1.1, look: [-1, 0], turn: -.35 } : { eyes: 'happy', mouth: 'smile', turn: -.3 } });
+    face: atCam ? { eyes: 'half', mouth: 'flat', look: [0, 0], turn: 0 } : lt > 1.5 ? { eyes: 'wide', mouth: 'o', mouthS: 1.1, look: [-1, 0], turn: -.35 } : { eyes: 'happy', mouth: 'smile', turn: -.3 } });
   drawGuy(ctx, Object.assign({ x: sx, y: CY - (walk < 1 ? Math.abs(Math.sin(lt * 18)) * 10 : 0), s: S, arms: { L: [-.125, -.375], R: gone ? [.125, -.375] : R },
     face: fullMouth ? { eyes: speaking ? 'half' : 'happy', mouth: chew || speaking ? 'wavy' : 'flat', blush: 1, look: [1, 0], turn: .35 } : { eyes: 'normal', mouth: 'smile', turn: .3, look: [1, .3] } }, SANNE));
   livingTable(ctx);
@@ -321,7 +332,7 @@ SHOTS.push({ start: B[12], end: B[13], tr: 'cut', draw(ctx, lt, t) {
   // the T: on the stack, then in Sanne's hand, then bitten away
   const bl = []; if (bites[0]) bl.push([150, -440, 150]); if (bites[1]) bl.push([-150, -440, 160]); if (bites[2]) bl.push([0, -250, 260]);
   if (!gone) { if (reach < 1) letterGlyph(ctx, 'T', SXs, sTop + 6, 150); else letterGlyph(ctx, 'T', sx + R[0] * S + 30, CY + R[1] * S + 60, 150, { bites: bl, rot: raise * -.3 }); }
-  for (let i = 0; i < 3; i++) if (bites[i]) { const k = clamp((lt - [1.2, 1.5, 1.8][i]) / .35); if (k < 1) for (let j = 0; j < 4; j++) { circle(ctx, sx + .1 * S + Math.cos(j * 1.7 + i) * 60 * k, CY - .8 * S + 120 * k * k + j * 6, 7); fillStroke(ctx, '#6e3d22', 3); } }
-  if (lt > 1.2 && lt < 1.95) text(ctx, 'HAP!', sx + 260, CY - 1.15 * S, 70, '#fff', INK, 12);
+  for (let i = 0; i < 3; i++) if (bites[i]) { const k = clamp((lt - BT[i]) / .35); if (k < 1) for (let j = 0; j < 4; j++) { circle(ctx, sx + .1 * S + Math.cos(j * 1.7 + i) * 60 * k, CY - .8 * S + 120 * k * k + j * 6, 7); fillStroke(ctx, '#6e3d22', 3); } }
+  if (lt > 1.5 && lt < 2.6) text(ctx, bites[1] && !bites[2] ? 'HAP!!' : 'HAP!', sx + 260, CY - 1.15 * S, 70, '#fff', INK, 12);
   grade3(ctx, 'warm');
 } });

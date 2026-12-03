@@ -6,7 +6,7 @@ from scipy import signal
 SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
-B = [0, wd(11) - .1, wd(20) - .1, wd(29) - .1, wd(34) - .1, wd(39) - .1, wd(41) - .1, wd(49) - .1, wd(63) - .1, wd(71) - .1, wd(80) - .1, wd(86) - .1, wd(94) - .1, VO_DUR + .15]
+B = [0, wd(11) - .1, wd(20) - .1, wd(29) - .1, wd(34) - .1, wd(39) - .1, wd(41) - .1, wd(49) - .1, wd(63) - .1, wd(71) - .1, wd(80) - .1, wd(86) - .1, WD[93]['e'] + .1, VO_DUR + .7]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -80,7 +80,7 @@ def horn(dur=.9, f=180):
     return lp(x, 1800) * np.minimum(1, t / .05) * np.minimum(1, (dur - t) / .15) * .35
 
 # 0 hook: plate clink, happy bounce, question mark plops on "waarom"
-place(sfx, clink(), .03, .5); place(sfx, thud(140, .15, .6), .03, .4)
+place(sfx, clink(), .03, .5); place(sfx, thud(140, .15, .6), .03, .4); place(sfx, whoosh(.3), wd(5) - .2, .3); place(sfx, thud(120, .2, .7), wd(5) - .05, .4)
 place(sfx, pop(520), wd(7) - .08, .45); place(sfx, thud(110, .2, .9), wd(7) - .08, .45)
 for i in range(1, 13): place(sfx, whoosh(.3), B[i] - .18, .22)
 # 1 paper rustle, letters lifted with a sparkle
@@ -93,8 +93,8 @@ place(sfx, clink(), B[3] + .05, .4); place(sfx, clink(), wd(31), .3); place(sfx,
 # 4/5 question mark
 place(sfx, pop(480), B[5] + .2, .4)
 # 6-8 sepia: sheet whoosh off, bread letters pop, kid
-place(sfx, whoosh(.5), B[7] + .02, .4)
-for i in range(3): place(sfx, pop(500 + i * 90), B[7] + .25 + i * .15, .3)
+place(sfx, whoosh(.5), wd(48) + .05, .4)
+for i in range(3): place(sfx, pop(500 + i * 90), wd(48) + .2 + i * .12, .3)
 place(sfx, pop(700), B[8] + .35, .3)
 for k in np.arange(B[8] + .55, B[8] + 1.5, .13): place(sfx, thud(180, .06, .5), k, .25)
 place(sfx, sparkle_sfx(), B[8] + 1.55, .25)
@@ -102,8 +102,8 @@ place(sfx, sparkle_sfx(), B[8] + 1.55, .25)
 place(sfx, chime(1760, 1.2), wd(75) - .05, .5); place(sfx, sparkle_sfx(), wd(75), .35)
 # 10-12 swap and payoff
 place(sfx, sparkle_sfx(), B[10] + .1, .2)
-place(sfx, whoosh(.2), B[11] + .5, .25); place(sfx, whoosh(.25), B[11] + 1.05, .25); place(sfx, thud(150, .1, .5), B[11] + 1.45, .35); place(sfx, sparkle_sfx(), B[11] + 1.45, .2)
-for d in (1.2, 1.5, 1.8): place(sfx, crunch(1.0), B[12] + d, .6)
+place(sfx, whoosh(.2), B[11] + .3, .25); place(sfx, whoosh(.25), B[11] + .7, .25); place(sfx, thud(150, .1, .5), B[11] + 1.05, .35); place(sfx, sparkle_sfx(), B[11] + 1.05, .2)
+for d in (1.5, 1.95, 2.4): place(sfx, crunch(1.0), B[12] + d, .6)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
