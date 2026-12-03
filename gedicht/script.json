@@ -1,0 +1,122 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.22,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Je schrijft een sinterklaasgedicht. Maar eigenlijk ben je iemand aan het afkraken.",
+      "show": "Je schrijft een sinterklaasgedicht. Maar eigenlijk ben je iemand aan het afkraken.",
+      "pause": 0.1,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "narrator",
+      "say": "Vier december, drieëntwintig-zevenenveertig. Tim heeft Sanne getrokken.",
+      "show": "4 december, 23:47. Tim heeft Sanne getrokken.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 2,
+      "voice": "narrator",
+      "say": "Hij laat het gedicht door A.I. schrijven.",
+      "show": "Hij laat het gedicht door AI schrijven.",
+      "pause": 0.1,
+      "solo": true
+    },
+    {
+      "scene": 3,
+      "voice": "sanne",
+      "say": "Dit is veel te lief. Waar is de sneer?",
+      "show": "Dit is veel te lief. Waar is de sneer?",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 4,
+      "voice": "tim",
+      "say": "Waarom moet het eigenlijk gemeen?",
+      "show": "Waarom moet het eigenlijk gemeen?",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "sanne",
+      "say": "Goeie vraag.",
+      "show": "Goeie vraag.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "Kijk, het is een oude traditie: één keer per jaar mag je iemand spottend de waarheid zeggen.",
+      "show": "Kijk, het is een oude traditie: één keer per jaar mag je iemand spottend de waarheid zeggen.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Wel via iemand van buiten, zodat niemand boos wordt.",
+      "show": "Wel via iemand van buiten, zodat niemand boos wordt.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 8,
+      "voice": "narrator",
+      "say": "Bij ons doet Sinterklaas dat. Sindsdien mag Sint alles zeggen.",
+      "show": "Bij ons doet Sinterklaas dat. Sindsdien mag Sint alles zeggen.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 9,
+      "voice": "narrator",
+      "say": "En met de Sint ga je geen ruzie maken.",
+      "show": "En met de Sint ga je geen ruzie maken.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 10,
+      "voice": "narrator",
+      "say": "Pakjesavond. Tim leest trots voor.",
+      "show": "Pakjesavond. Tim leest trots voor.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 11,
+      "voice": "tim",
+      "say": "Sanne snurkt zo hard als een trein. Gelukkig zegt Sint dit, en niet ik. Fijn!",
+      "show": "Sanne snurkt zo hard als een trein. Gelukkig zegt Sint dit, en niet ik. Fijn!",
+      "pause": 0.4,
+      "solo": true
+    },
+    {
+      "scene": 12,
+      "voice": "sanne",
+      "say": "Leuk. Ik had jou ook.",
+      "show": "Leuk. Ik had jou ook.",
+      "pause": 0,
+      "solo": true
+    }
+  ]
+}
