@@ -1,0 +1,122 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.25,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Je krijgt met Sinterklaas een chocoladeletter. Maar waarom eigenlijk een letter?",
+      "show": "Je krijgt met Sinterklaas een chocoladeletter. Maar waarom eigenlijk een letter?",
+      "pause": 0.25,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "narrator",
+      "say": "Vijf december. Sanne krijgt een es, Tim een tee.",
+      "show": "Vijf december. Sanne krijgt een S, Tim een T.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 2,
+      "voice": "tim",
+      "say": "Volgend jaar wil ik een wee. Die is groter.",
+      "show": "Volgend jaar wil ik een W. Die is groter.",
+      "pause": 0.15,
+      "solo": true
+    },
+    {
+      "scene": 2,
+      "voice": "sanne",
+      "say": "Weegt precies hetzelfde. Alleen dunner.",
+      "show": "Weegt precies hetzelfde. Alleen dunner.",
+      "pause": 0.15,
+      "solo": true
+    },
+    {
+      "scene": 3,
+      "voice": "tim",
+      "say": "Waarom dan überhaupt een letter?",
+      "show": "Waarom dan überhaupt een letter?",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 4,
+      "voice": "narrator",
+      "say": "Goeie vraag.",
+      "show": "Goeie vraag.",
+      "pause": 0.45,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Kijk, vroeger lagen de cadeaus onder een laken.",
+      "show": "Kijk, vroeger lagen de cadeaus onder een laken.",
+      "pause": 0.15,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Op elke stapel lag een letter van brooddeeg: de voorletter van wie het was.",
+      "show": "Op elke stapel lag een letter van brooddeeg: de voorletter van wie het was.",
+      "pause": 0.15,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Zo wist je welke stapel van jou was.",
+      "show": "Zo wist je welke stapel van jou was.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "Toen chocolade betaalbaar werd, werd die letter van chocolade.",
+      "show": "Toen chocolade betaalbaar werd, werd die letter van chocolade.",
+      "pause": 0.15,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "Sindsdien krijg je je eigen voorletter.",
+      "show": "Sindsdien krijg je je eigen voorletter.",
+      "pause": 0.3,
+      "solo": true
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Tim legt zijn tee dus op Sannes stapel. Volgens de traditie is die nu van hem.",
+      "show": "Tim legt zijn T dus op Sannes stapel. Volgens de traditie is die nu van hem.",
+      "pause": 0.35,
+      "solo": true
+    },
+    {
+      "scene": 7,
+      "voice": "sanne",
+      "say": "Welke tee?",
+      "show": "Welke T?",
+      "pause": 0,
+      "solo": true
+    }
+  ]
+}
