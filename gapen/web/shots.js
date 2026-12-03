@@ -243,11 +243,22 @@ SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
   const yt = wd(97) - .2, k = yawnK(t, yt, 1.9), point = t > wd(104) - .1;
   ctx.save(); cam(ctx, lt, 1.0, 1.08, B[7] - B[6], 540, 900, 2, 7);
   burstBg(ctx, t, '#ffb02e', '#ffcf4a', 540, 760, .2);
-  drawGuy(ctx, { x: 540, y: 820 + .835 * 1000, s: 1000, shadow: false, headTilt: -.08 * k, arms: point ? { L: [-.125, -.375], R: [.18, -.72, 1] } : k > .3 ? { L: [-.3, -.95, 1], R: [.3, -.95, -1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: point ? { eyes: 'happy', mouth: 'grin', look: [0, 0] } : yawnFace(k, { look: [0, 0] }) });
-  if (point) { const fk = clamp((t - wd(104) + .1) / .2); ctx.save(); ctx.translate(720, 1000); ctx.scale(1 + .3 * fk, 1 + .3 * fk); circle(ctx, 0, 0, 40); fillStroke(ctx, '#ffffff', 7); line(ctx, 0, 0, -10, -70, 22, INK); line(ctx, 0, 0, -10, -70, 12, '#ffffff'); ctx.restore(); }
+  drawGuy(ctx, { x: 540, y: 820 + .835 * 1000, s: 1000, shadow: false, headTilt: -.08 * k, arms: point ? { L: [-.125, -.375], R: [.1, -.62, 1] } : k > .3 ? { L: [-.3, -.95, 1], R: [.3, -.95, -1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: point ? { eyes: 'happy', mouth: 'grin', look: [0, 0] } : yawnFace(k, { look: [0, 0] }) });
+  if (point) { // "I want YOU": arm forward, fist with curled fingers, index finger pointing straight at the viewer
+    const fk = easeOut(clamp((t - wd(104) + .1) / .2)), hx = 760, hy = 1000, sc = 1.05 + .45 * fk;
+    ctx.save(); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(625, 1010); ctx.quadraticCurveTo(720, 930, hx + 30, hy - 10); ctx.lineWidth = 78; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 62; ctx.strokeStyle = '#2f4f86'; ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.translate(hx, hy); ctx.scale(sc, sc);
+    // fist seen from the side, index finger pointing forward-down at the viewer
+    ellipse(ctx, 0, 0, 58, 50); fillStroke(ctx, '#ffffff', 7);
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(-20 + i * 22, 30, 12, Math.PI * .1, Math.PI * .9); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); }
+    ctx.save(); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-25, 10); ctx.lineTo(-95, 95); ctx.lineWidth = 50; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 36; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.translate(-95, 95); ctx.rotate(-.9); ellipse(ctx, -4, 0, 10, 13); fillStroke(ctx, '#ffd6dc', 4); ctx.restore();
+    ctx.save(); ctx.translate(-10, -42); ctx.rotate(-.6); ellipse(ctx, 0, 0, 16, 30); fillStroke(ctx, '#ffffff', 6); ctx.restore();
+    for (let i = 0; i < 3; i++) { const a = Math.PI * .72 + (i - 1) * .4; line(ctx, -95 + Math.cos(a) * 50, 95 + Math.sin(a) * 50, -95 + Math.cos(a) * 85, 95 + Math.sin(a) * 85, 7, `rgba(255,255,255,${fk})`); }
+    ctx.restore(); }
   ctx.restore();
   if (t > wd(96) && t < yt + .3) label(ctx, 'alleen al horen…', 540, 220, 60, clamp((t - wd(96)) / .15), '#fff', '#3d7ad8');
   slam(ctx, 'GAAP JIJ NU?', 540, 220, 92, t, wd(102) - .05, '#2a2530', -.04);
-  if (t > wd(108)) slam(ctx, 'OFFICIEEL VRIENDEN', 540, 1150, 58, t, wd(108) - .05, '#2f8048', .03);
+  if (t > wd(108)) slam(ctx, 'OFFICIEEL VRIENDEN', 540, 360, 58, t, wd(108) - .05, '#2f8048', .03);
   grade4(ctx, 'cozy', t);
 } });
