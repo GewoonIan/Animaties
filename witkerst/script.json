@@ -1,0 +1,131 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ",
+    "meteo": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.17,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Je hoopt elk jaar op een witte kerst. Maar waarom komt die eigenlijk nooit?",
+      "show": "Je hoopt elk jaar op een witte kerst. Maar waarom komt die eigenlijk nooit?",
+      "pause": 0.1,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "narrator",
+      "say": "Kerstavond. Tim staat klaar met zijn slee.",
+      "show": "Kerstavond. Tim staat klaar met zijn slee.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 2,
+      "voice": "tim",
+      "say": "Regen?!",
+      "show": "Regen?!",
+      "pause": 0.1,
+      "solo": true
+    },
+    {
+      "scene": 3,
+      "voice": "tim",
+      "say": "Vroeger lag er met kerst altijd sneeuw!",
+      "show": "Vroeger lag er met kerst áltijd sneeuw!",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 4,
+      "voice": "sanne",
+      "say": "Echt?",
+      "show": "Echt?",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "tim",
+      "say": "Waarom dan nu nooit meer?",
+      "show": "Waarom dan nu nooit meer?",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "sanne",
+      "say": "Goeie vraag.",
+      "show": "Goeie vraag.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Kijk, een witte kerst telt officieel alleen als het grasveld bij het weerstation in De Bilt op beide kerstdagen helemaal wit is.",
+      "show": "Kijk, een witte kerst telt officieel alleen als het grasveld bij het weerstation in De Bilt op beide kerstdagen helemaal wit is.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 8,
+      "voice": "narrator",
+      "say": "Dat gebeurde in ruim honderd jaar maar acht keer: het was dus altijd al zeldzaam.",
+      "show": "Dat gebeurde in ruim honderd jaar maar acht keer: het was dus altijd al zeldzaam.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 9,
+      "voice": "narrator",
+      "say": "Maar door warmere winters valt sneeuw nu vaker als regen.",
+      "show": "Maar door warmere winters valt sneeuw nu vaker als regen.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 10,
+      "voice": "narrator",
+      "say": "De laatste keer was tweeduizendtien.",
+      "show": "De laatste keer was 2010.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 11,
+      "voice": "narrator",
+      "say": "Sindsdien hopen we elk jaar weer.",
+      "show": "Sindsdien hopen we elk jaar weer.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 12,
+      "voice": "narrator",
+      "say": "Dus rijdt Tim op kerstnacht met een sneeuwkanon naar De Bilt.",
+      "show": "Dus rijdt Tim op kerstnacht met een sneeuwkanon naar De Bilt.",
+      "pause": 0.7,
+      "solo": true
+    },
+    {
+      "scene": 13,
+      "voice": "meteo",
+      "say": "Eén sprietje gras. Telt niet.",
+      "show": "Eén sprietje gras. Telt niet.",
+      "pause": 0,
+      "solo": true
+    }
+  ]
+}
