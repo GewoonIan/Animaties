@@ -7,9 +7,10 @@ const UP = -260, SEATY = 1370;
 const hitK = (t, t0, d = .3) => t > t0 ? Math.max(0, 1 - (t - t0) / d) : 0;
 const NAP = { hat: 'bicorne', noZip: true, cols: { jacket: '#2a3a7a', jacketDk: '#1e2a5a', hair: '#3a2a1a', hairDk: '#1a1008' } };
 const CLERK = { glasses: true, noZip: true, hair: 'grey', cols: { jacket: '#4a3a5a', jacketDk: '#3a2a48', hair: '#c8c8d0', hairDk: '#9a9aa6' } };
-const ZONDER = { shades: true, noZip: true, cols: { jacket: '#2a2a30', jacketDk: '#1a1a20', hair: '#2a1a10', hairDk: '#100800' } };
+const ZONDER = { shades: true, noZip: true, cols: { jacket: '#4a4a58', jacketDk: '#363642', hair: '#2a1a10', hairDk: '#100800' } };
 const NURSE = { longHair: true, noZip: true, cols: { jacket: '#7cc8d8', jacketDk: '#5aa8b8', hair: '#6a4028', hairDk: '#4a2a18' } };
-const CROSS = null; // no special pose: seated -> hands in the lap, standing -> arms by the sides
+const CROSS = null;
+const ZCROSS = { L: [.075, -.53], R: [-.075, -.5] }; // Zondervan: arms folded, elbows out, forearms half over each other // no special pose: seated -> hands in the lap, standing -> arms by the sides
 
 // ---------- helpers ----------
 function burstBg(ctx, t, c1, c2, cx, cy, spin) {
@@ -93,7 +94,7 @@ SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
     for (const sd of [-1, 1]) { const ph = (t * 1.8 + (sd > 0 ? .5 : 0)) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; ctx.translate(hx + sd * 62, hy + 8 + ph * 40); ctx.beginPath(); ctx.moveTo(0, -12); ctx.quadraticCurveTo(9, 0, 0, 6); ctx.quadraticCurveTo(-9, 0, 0, -12); fillStroke(ctx, '#8fd3ff', 3); ctx.restore(); }
   }
   drawGuy(ctx, seated(840, 520, { noZip: true, cols: { jacket: '#7a9a6a', jacketDk: '#5f7d52', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: { eyes: 'closed', mouth: 'flat' } }));
-  drawGuy(ctx, seated(1000, 520, Object.assign({}, ZONDER, { arms: CROSS, face: { eyes: 'normal', mouth: 'flat' } })));
+  drawGuy(ctx, seated(1000, 520, Object.assign({}, ZONDER, { arms: ZCROSS, face: { eyes: 'normal', mouth: 'flat' } })));
   ctx.restore();
   if (t > c1 && t < c2) speech(ctx, 330, 380, 'Meneer Naaktgeboren?', 46, clamp((t - c1) / .15), -1);
   if (t > c2) speech(ctx, 330, 380, 'Mevrouw Vroegindewei?', 46, clamp((t - c2) / .15), -1);
@@ -140,7 +141,7 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
   waitingRoom(ctx, t); [460, 610, 760, 910].forEach(x => chair(ctx, x));
   drawGuy(ctx, seated(610, 520, { face: { eyes: 'normal', mouth: 'flat', look: [0, 0], browOne: 1 } }));
   drawGuy(ctx, seated(760, 520, { noZip: true, cols: { jacket: '#7a9a6a', jacketDk: '#5f7d52', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: { eyes: 'closed', mouth: 'flat' } }));
-  drawGuy(ctx, seated(910, 520, Object.assign({}, ZONDER, { arms: CROSS, face: { eyes: 'normal', mouth: 'flat' } })));
+  drawGuy(ctx, seated(910, 520, Object.assign({}, ZONDER, { arms: ZCROSS, face: { eyes: 'normal', mouth: 'flat' } })));
   ctx.restore();
   slam(ctx, 'WACHT.', 540, 230, 96, t, wd(48), '#2a2530', -.04);
   slam(ctx, 'KLOPT DAT?', 540, 360, 64, t, wd(49), '#2f8048', .04);
@@ -214,8 +215,8 @@ SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
   drawGuy(ctx, seated(610, 520, { headTilt: -nod, face: { eyes: turnK > 0 ? 'normal' : 'half', mouth: t > wd(114) ? 'smile' : 'flat', look: [turnK > 0 ? 1 : 0, -.3], turn: turnK * .5, browUp: t > wd(114) ? 0 : turnK } }));
   drawGuy(ctx, seated(760, 520, { noZip: true, cols: { jacket: '#7a9a6a', jacketDk: '#5f7d52', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: { eyes: turnK > 0 ? 'wide' : 'closed', mouth: 'flat', look: [1, -.3], turn: turnK * .5 } }));
   // Zondervan rises (slow motion)
-  if (rise <= 0) drawGuy(ctx, seated(910, 520, Object.assign({}, ZONDER, { arms: CROSS, face: { eyes: 'normal', mouth: 'flat' } })));
-  else { const e = ease(rise); drawGuy(ctx, Object.assign({}, ZONDER, { x: 910, y: lerp(SEATY + .39 * 520, 1500, e), s: lerp(520, 580, e), shadow: false, arms: CROSS, legs: e < 1 ? { L: [-.1, lerp((1500 - SEATY - .39 * 520) / 520, 0, e), 1], R: [.1, lerp((1500 - SEATY - .39 * 520) / 520, 0, e), -1] } : undefined, face: { eyes: 'normal', mouth: 'smile', turn: -.2 } })); if (rise > .5) for (let i = 0; i < 4; i++) sparkle(ctx, 910 + Math.cos(t * 3 + i * 1.6) * 170, 900 + Math.sin(t * 3 + i * 1.6) * 160, 22, .8); }
+  if (rise <= 0) drawGuy(ctx, seated(910, 520, Object.assign({}, ZONDER, { arms: ZCROSS, face: { eyes: 'normal', mouth: 'flat' } })));
+  else { const e = ease(rise); drawGuy(ctx, Object.assign({}, ZONDER, { x: 910, y: lerp(SEATY + .39 * 520, 1500, e), s: lerp(520, 580, e), shadow: false, arms: ZCROSS, legs: e < 1 ? { L: [-.1, lerp((1500 - SEATY - .39 * 520) / 520, 0, e), 1], R: [.1, lerp((1500 - SEATY - .39 * 520) / 520, 0, e), -1] } : undefined, face: { eyes: 'normal', mouth: 'smile', turn: -.2 } })); if (rise > .5) for (let i = 0; i < 4; i++) sparkle(ctx, 910 + Math.cos(t * 3 + i * 1.6) * 170, 900 + Math.sin(t * 3 + i * 1.6) * 160, 22, .8); }
   ctx.restore();
   if (t > call) speech(ctx, 330, 380, 'Meneer Zondervan?', 50, clamp((t - call) / .15), -1);
   if (t > wd(112)) slam(ctx, 'DE ECHTE REBEL', 600, 560, 64, t, wd(113) - .05, '#2a2530', .04);

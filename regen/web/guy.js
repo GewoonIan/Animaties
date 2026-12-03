@@ -95,7 +95,9 @@ function guyRaw(ctx, o) {
   for (const [k, side] of [['L', -1], ['R', 1]]) {
     const a = arms[k]; const sx = side * .085, sy = -.655;
     let bend = (a[2] == null || a[2] === 'hip') ? side * -1 : a[2] * side;
-    const p = ik2(sx, sy, a[0], a[1], .15, .14, bend);
+    let p = ik2(sx, sy, a[0], a[1], .15, .14, bend);
+    // elbows always point OUTWARD: take whichever bend puts the elbow further from the body's centre (unless the arm is marked 'free')
+    if (a[3] !== 'free') { const q = ik2(sx, sy, a[0], a[1], .15, .14, -bend); if (side * q[1][0] > side * p[1][0] + 1e-4) p = q; }
     hands[k] = p[2];
     if (o.propBehind) o.propBehind(ctx, k, p[2]);
     limb(ctx, p, .062, .038, C.jacket);
