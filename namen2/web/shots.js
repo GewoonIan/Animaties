@@ -52,161 +52,173 @@ function friesland(ctx, x, y, s, zk) { ctx.save(); ctx.translate(x, y); ctx.scal
   ctx.beginPath(); [[-120, -240], [10, -270], [70, -230], [30, -150], [-60, -130], [-110, -170]].forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); fillStroke(ctx, '#ffd23a', 6 / z);
   text(ctx, 'Friesland', -30, -195, 26, INK, INK, 0); ctx.restore(); rrect(ctx, -300, -340, 600, 680, 20); fillStroke(ctx, null, 8); ctx.restore(); }
 
-// ===== 0. Hook: from frame 1 the door with "Fam. Naaktgeboren", Tim gaping, the question on screen; a red MYTHE? stamp SLAMS across the plate =====
 function mytheStamp(ctx, x, y, s, txt, k, hk) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(-.2); const sc = lerp(2.4, 1, easeIn(k)) * s * (1 + .05 * hk); ctx.scale(sc, sc); ctx.globalAlpha = Math.min(1, k * 2); rrect(ctx, -300, -95, 600, 190, 20); ctx.lineWidth = 22; ctx.strokeStyle = '#c8202f'; ctx.stroke(); text(ctx, txt, 0, 6, 140, '#c8202f', INK, 0); ctx.restore(); }
+// ===================== v2: completely new visuals =====================
+function brassPlate(ctx, x, y, s, txt) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -330, -110, 660, 220, 26); fillStroke(ctx, '#d9a93a', 12); rrect(ctx, -300, -82, 600, 164, 16); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(120,80,10,.5)'; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.moveTo(-300, -82); ctx.lineTo(-120, -82); ctx.lineTo(-220, 82); ctx.lineTo(-300, 82); ctx.closePath(); ctx.fill(); for (const [sx, sy] of [[-300, -80], [300, -80], [-300, 80], [300, 80]]) { circle(ctx, sx, sy, 13); fillStroke(ctx, '#b88a2a', 4); line(ctx, sx - 7, sy, sx + 7, sy, 3); } ctx.font = 'italic 800 52px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#3a2a10'; ctx.fillText(txt, 0, 8); ctx.restore(); }
+function inkSplats(ctx, x, y, k, seed = 3) { if (k <= 0) return; const R = rng(seed); ctx.save(); ctx.fillStyle = '#c8202f'; for (let i = 0; i < 9; i++) { const a = R() * TAU, d = (120 + R() * 220) * k; circle(ctx, x + Math.cos(a) * d, y + Math.sin(a) * d * .6, 6 + R() * 14); ctx.fill(); } ctx.restore(); }
+function clipboardBig(ctx, x, y, s, rows, ticks, t) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -260, -300, 520, 600, 18); fillStroke(ctx, '#c98b4a', 9); rrect(ctx, -220, -250, 440, 520, 8); fillStroke(ctx, '#ffffff', 6); rrect(ctx, -80, -330, 160, 60, 14); fillStroke(ctx, '#9aa6b8', 6); text(ctx, 'WACHTLIJST', 0, -200, 40, '#2f8acb', INK, 0);
+  rows.forEach((r, i) => { const y0 = -120 + i * 110; rrect(ctx, -190, y0 - 28, 56, 56, 8); fillStroke(ctx, '#ffffff', 5); ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = '700 40px Poppins, sans-serif'; ctx.fillStyle = INK; ctx.fillText(r, -110, y0); ctx.restore(); const k = clamp(ticks[i]); if (k > 0) { ctx.beginPath(); ctx.moveTo(-182, y0); ctx.lineTo(-166, y0 + 18); ctx.lineTo(lerp(-166, -130, k), lerp(y0 + 18, y0 - 30, k)); ctx.lineWidth = 9; ctx.strokeStyle = '#2f8048'; ctx.stroke(); } });
+  ctx.restore(); }
+function tearCalendar(ctx, x, y, s, year, flip) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -230, -260, 460, 520, 24); fillStroke(ctx, '#ffffff', 10); rrect(ctx, -230, -260, 460, 130, [24, 24, 0, 0]); fillStroke(ctx, '#d8443a', 10); for (const rx of [-120, 0, 120]) { rrect(ctx, rx - 12, -290, 24, 70, 12); fillStroke(ctx, '#ccd3de', 6); } text(ctx, 'JAAR', 0, -190, 56, '#ffffff', INK, 0); text(ctx, String(year), 0, 60, 150, INK, INK, 0);
+  if (flip > 0 && flip < 1) { ctx.save(); ctx.translate(0, -130); ctx.rotate(-flip * 1.4); ctx.translate(flip * 300, -flip * 400); ctx.globalAlpha = 1 - flip; rrect(ctx, -230, 0, 460, 390, 10); fillStroke(ctx, '#f6f2e8', 8); ctx.restore(); }
+  ctx.restore(); }
+function hourglass(ctx, x, y, s, t) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -70, -110, 140, 20, 6); fillStroke(ctx, '#a8784a', 5); rrect(ctx, -70, 90, 140, 20, 6); fillStroke(ctx, '#a8784a', 5); ctx.beginPath(); ctx.moveTo(-55, -90); ctx.lineTo(55, -90); ctx.lineTo(8, 0); ctx.lineTo(55, 90); ctx.lineTo(-55, 90); ctx.lineTo(-8, 0); ctx.closePath(); fillStroke(ctx, 'rgba(190,230,255,.6)', 6); const k = (t * .4) % 1; ctx.fillStyle = '#e8c060'; ctx.beginPath(); ctx.moveTo(-40 * (1 - k), -80 + 70 * k); ctx.lineTo(40 * (1 - k), -80 + 70 * k); ctx.lineTo(4, -5); ctx.lineTo(-4, -5); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(-45, 85); ctx.lineTo(45, 85); ctx.lineTo(10 * (1 - k) + 2, 85 - 60 * k); ctx.lineTo(-10 * (1 - k) - 2, 85 - 60 * k); ctx.closePath(); ctx.fill(); line(ctx, 0, -5, 0, 80, 3, '#e8c060'); ctx.restore(); }
+function corkBoard(ctx, x, y, w, h) { rrect(ctx, x - w / 2, y - h / 2, w, h, 16); fillStroke(ctx, '#8a5a3a', 10); rrect(ctx, x - w / 2 + 24, y - h / 2 + 24, w - 48, h - 48, 8); fillStroke(ctx, '#d8a868', 5); ctx.fillStyle = 'rgba(120,70,30,.25)'; const R = rng(9); for (let i = 0; i < 60; i++) { circle(ctx, x - w / 2 + 30 + R() * (w - 60), y - h / 2 + 30 + R() * (h - 60), 3); ctx.fill(); } }
+function nameTag(ctx, x, y, s, txt, rot, col = '#fff6c8') { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); rrect(ctx, -170, -50, 340, 100, 8); fillStroke(ctx, col, 6); circle(ctx, 0, -42, 12); fillStroke(ctx, '#d8443a', 4); text(ctx, txt, 0, 8, txt.length > 11 ? 38 : 44, INK, INK, 0); ctx.restore(); }
+function timeline(ctx, k, t) { const y = 760; line(ctx, 90, y, lerp(90, 990, k), y, 14, INK); line(ctx, 90, y, lerp(90, 990, k), y, 6, '#ffffff'); if (k > .95) { ctx.beginPath(); ctx.moveTo(1000, y); ctx.lineTo(960, y - 26); ctx.lineTo(960, y + 26); ctx.closePath(); fillStroke(ctx, '#ffffff', 6); } }
+function conveyor(ctx, y, t) { rrect(ctx, -100, y, W + 200, 70, 30); fillStroke(ctx, '#5a5f6a', 8); for (let i = 0; i < 14; i++) { const x = ((i * 100 + t * 220) % 1400) - 150; circle(ctx, x, y + 35, 18); fillStroke(ctx, '#9aa6b8', 5); } }
+function bigBook(ctx, x, y, s, open, glow) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); if (glow > 0) { const g = ctx.createRadialGradient(0, 0, 20, 0, 0, 300); g.addColorStop(0, `rgba(255,230,140,${.6 * glow})`); g.addColorStop(1, 'rgba(255,230,140,0)'); ctx.fillStyle = g; ctx.fillRect(-320, -320, 640, 640); } rrect(ctx, -240, -170, 480, 340, 18); fillStroke(ctx, '#7a2a2a', 10); rrect(ctx, -220, -150, 440, 300, 10); fillStroke(ctx, '#fbf3df', 6); line(ctx, 0, -150, 0, 150, 6, 'rgba(0,0,0,.25)'); text(ctx, 'BURGERLIJKE', -110, -40, 30, '#7a2a2a', INK, 0); text(ctx, 'STAND', -110, 0, 40, '#7a2a2a', INK, 0); for (let i = 0; i < 6; i++) line(ctx, 30, -100 + i * 40, 190, -100 + i * 40, 5, 'rgba(0,0,0,.2)'); ctx.restore(); }
+function puzzleNL(ctx, x, y, s, pop, t) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const shapes = [[['Noord', -40, -150], [[-150, -60], [-60, -120], [60, -110], [40, -20], [-60, 10], [-140, -10]]], [['', 90, -70], [[60, -110], [180, -140], [210, -20], [150, 40], [40, -20]]], [['', -40, 90], [[-140, -10], [-60, 10], [40, -20], [150, 40], [120, 170], [-20, 230], [-120, 160]]]];
+  ctx.beginPath(); [[-150, -60], [-60, -120], [60, -110], [180, -140], [210, -20], [150, 40], [120, 170], [-20, 230], [-120, 160], [-140, -10]].forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); fillStroke(ctx, '#f2dca0', 7);
+  line(ctx, -60, 10, 150, 40, 4, 'rgba(0,0,0,.3)'); line(ctx, 40, -20, 60, -110, 4, 'rgba(0,0,0,.3)');
+  // Friesland piece lifts out and glows
+  const fp = [[-60, -150], [60, -160], [70, -100], [-10, -80], [-70, -100]];
+  ctx.save(); ctx.translate(0, -60 * pop); ctx.rotate(-.08 * pop); if (pop > 0) { ctx.shadowColor = 'rgba(255,220,80,.9)'; ctx.shadowBlur = 40 * pop; } ctx.beginPath(); fp.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); fillStroke(ctx, '#ffd23a', 7); ctx.shadowBlur = 0; text(ctx, 'Friesland', 0, -118, 26, INK, INK, 0); ctx.restore();
+  ctx.restore(); }
+
+// ===== 0. Hook: a brass plate "Fam. Naaktgeboren" fills the frame, Tim's face right beside it; a red MYTHE? stamp SLAMS on it with ink splats =====
 SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
-  const st = .3, sk = clamp((t - st) / .13), hk = hitK(t, st + .1, .35), nk = hitK(t, wd(9), .3);
-  ctx.save(); const [sx, sy] = shake(t, 22 * hk + 10 * nk, 3); ctx.translate(sx, sy);
-  const z = 1 + lt * .05; ctx.translate(560, 760); ctx.scale(z, z); ctx.translate(-560, -760);
-  burstBg(ctx, t, '#ff8a1a', '#ffa64a', 540, 760, .35);
-  rrect(ctx, 520, 360, 440, 880, 12); fillStroke(ctx, '#2f63c9', 9); rrect(ctx, 580, 420, 320, 240, 10); fillStroke(ctx, '#bfe6ff', 7); circle(ctx, 900, 860, 18); fillStroke(ctx, '#e8b830', 5);
-  ctx.save(); ctx.translate(740, 760); ctx.rotate(-.03); rrect(ctx, -215, -60, 430, 120, 14); fillStroke(ctx, '#e8b830', 8); text(ctx, 'Fam. Naaktgeboren', 0, 4, 34, INK, INK, 0); ctx.restore();
-  ctx.save(); ctx.translate(0, UP); drawGuy(ctx, { x: 300, y: 1500, s: 700, face: t > wd(9) - .1 ? { eyes: 'normal', mouth: 'flat', look: [0, 0], browOne: 1, turn: .2 } : { eyes: 'wide', mouth: 'o', mouthS: 1.8, look: [1, -.2], browUp: 1, turn: .3 } }); ctx.restore();
-  mytheStamp(ctx, 740, 760, .7, 'MYTHE?', sk, hk + nk);
-  if (hk > 0) burst(ctx, 740, 760, 150 * hk + 40, 12, '#ffffff', 4, .55);
+  const st = .3, sk = clamp((t - st) / .13), hk = hitK(t, st + .1, .35), turn = t > wd(9) - .1, nk = hitK(t, wd(9), .3);
+  ctx.save(); const [sx, sy] = shake(t, 24 * hk + 10 * nk, 3); ctx.translate(sx, sy);
+  const z = 1 + lt * .05; ctx.translate(540, 820); ctx.scale(z, z); ctx.translate(-540, -820);
+  ctx.fillStyle = '#2f63c9'; ctx.fillRect(-200, -200, W + 400, H + 400); for (let x = -200; x < W + 200; x += 120) line(ctx, x, -200, x, H + 200, 6, 'rgba(0,0,0,.12)');
+  brassPlate(ctx, 540, 600, 1.4, 'Fam. Naaktgeboren');
+  inkSplats(ctx, 540, 600, sk * (1 - clamp((t - st - .6) / 1.5) * 0), 5);
+  mytheStamp(ctx, 540, 600, 1.15, 'MYTHE?', sk, hk + nk);
+  // Tim's big face peeking in from the right
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1240); ctx.clip();
+  drawGuy(ctx, { x: 760, y: 1020 + .835 * 1250, s: 1250, shadow: false, face: turn ? { eyes: 'half', mouth: 'flat', look: [0, 0], browOne: 1, turn: -.2 } : { eyes: 'wide', mouth: 'o', mouthS: 1.8, look: [-1, -.3], browUp: 1, turn: -.5 } });
   ctx.restore();
-  label(ctx, 'EXPRES OM NAPOLEON TE PESTEN?', 540, 210, 50, 1, '#fff', '#2a2530');
-  if (t > wd(9) - .05) slam(ctx, 'KLOPT NIET.', 540, 1150, 70, t, wd(9) - .05, '#c8202f', -.04);
+  ctx.restore();
+  label(ctx, 'EXPRES OM NAPOLEON TE PESTEN?', 540, 200, 50, 1, '#fff', '#2a2530');
+  if (turn) slam(ctx, 'KLOPT NIET.', 300, 900, 72, t, wd(9) - .05, '#c8202f', -.05);
 } });
 
-// ===== 1. Waiting room (tl light): the assistant calls names, people stand up; Tim bites his lip trying not to laugh. Zondervan sits in the corner, shades on =====
-SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
-  const c1 = wd(11), c2 = wd(13), hold = t > wd(15) - .1;
-  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[2] - B[1], 600, 1300, 2, 2);
-  waitingRoom(ctx, t);
-  const xs = [360, 520, 680, 840, 1000];
-  xs.forEach(x => chair(ctx, x));
-  // assistant at the door
-  drawGuy(ctx, Object.assign({ x: 130, y: 1500, s: 560, arms: { L: [-.125, -.375], R: [.2, -.55, 1] }, prop: (c, k, p) => { if (k === 'R') P.clipboard(c, p); }, face: { eyes: 'normal', mouth: (t > c1 && t < c1 + .7) || (t > c2 && t < c2 + .8) ? (Math.sin(t * 20) > 0 ? 'open' : 'smile') : 'smile', turn: .4, look: [1, 0] } }, NURSE));
-  const up1 = clamp((t - c1 - .4) / .35), up2 = clamp((t - c2 - .4) / .35);
-  const stand = (x, k, extra) => k > 0 ? Object.assign({ x, y: 1500 - (1 - k) * 0, s: 520, face: { eyes: 'normal', mouth: 'smile', turn: -.3 } }, extra) : seated(x, 520, Object.assign({ face: { eyes: 'half', mouth: 'flat' } }, extra));
-  drawGuy(ctx, stand(360, up1, { noZip: true, cols: { jacket: '#e24b4b', jacketDk: '#b83a3a', hair: '#7a5230', hairDk: '#5a3a20' } }));
-  drawGuy(ctx, stand(520, up2, { longHair: true, noZip: true, cols: { jacket: '#b48cff', jacketDk: '#8a68d0', hair: '#c8903a', hairDk: '#8a6020' } }));
-  // Tim: lips pressed together, shaking with suppressed laughter
-  const giggle = t > c1 + .3, shakeT = giggle ? Math.sin(t * 38) * .025 : 0, bounce = giggle ? Math.abs(Math.sin(t * 19)) * -6 : 0;
-  const tim = seated(680, 520, { headTilt: shakeT, bob: bounce / 520, arms: giggle ? { L: [.02, -.775, -1], R: [.1, -.45, 1] } : null, face: giggle ? { eyes: 'happy', mouth: 'grin', blush: 1, look: [0, 0] } : { eyes: 'normal', mouth: 'smile', look: [-1, 0] } });
-  drawGuy(ctx, tim);
-  if (giggle) { // tears of laughter at the eye corners
-    const hx = 680, hy = tim.y - .835 * 520 + bounce;
-    // hand clamped over his mouth (drawn on top of the head)
-    ctx.save(); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(hx - 70, hy + 200); ctx.quadraticCurveTo(hx - 60, hy + 90, hx - 8, hy + 48); ctx.lineWidth = 44; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 32; ctx.strokeStyle = '#2f4f86'; ctx.stroke(); ctx.restore();
-    ctx.save(); ctx.translate(hx + 4, hy + 40); ctx.rotate(-.15); ellipse(ctx, 0, 0, 36, 22); fillStroke(ctx, '#ffffff', 6); for (const fx of [-12, 2, 16]) line(ctx, fx, -16, fx + 2, -2, 3, 'rgba(0,0,0,.35)'); ctx.restore();
-    for (let i = 0; i < 2; i++) { const ph = (t * 1.6 + i * .5) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; text(ctx, 'pff', hx + 120 + i * 30, hy + 10 - ph * 60 - i * 40, 34, '#ffffff', INK, 6); ctx.restore(); }
-    for (const sd of [-1, 1]) { const ph = (t * 1.8 + (sd > 0 ? .5 : 0)) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; ctx.translate(hx + sd * 62, hy + 8 + ph * 40); ctx.beginPath(); ctx.moveTo(0, -12); ctx.quadraticCurveTo(9, 0, 0, 6); ctx.quadraticCurveTo(-9, 0, 0, -12); fillStroke(ctx, '#8fd3ff', 3); ctx.restore(); }
-  }
-  drawGuy(ctx, seated(840, 520, { noZip: true, cols: { jacket: '#7a9a6a', jacketDk: '#5f7d52', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: { eyes: 'closed', mouth: 'flat' } }));
-  drawGuy(ctx, seated(1000, 520, Object.assign({}, ZONDER, { arms: ZCROSS, face: { eyes: 'normal', mouth: 'flat' } })));
+// ===== 1. Waiting room, split: top — the assistant's clipboard, names get ticked as she calls them; bottom — Tim close-up, hand over his mouth, trying not to laugh =====
+SHOTS.push({ start: B[1], end: B[2], tr: 'whip', draw(ctx, lt, t) {
+  const D = 700, giggle = t > wd(12);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, D); ctx.clip(); ctx.fillStyle = '#e6efe8'; ctx.fillRect(0, 0, W, D);
+  clipboardBig(ctx, 540, 400, .95, ['Naaktgeboren', 'Vroegindewei', 'Zondervan'], [(t - wd(12)) / .25, (t - wd(14)) / .25, 0], t);
+  const pen = t < wd(14) + .2 ? [250, 290] : [250, 400]; ctx.save(); ctx.translate(pen[0] + 30, pen[1]); ctx.rotate(-.6); rrect(ctx, -10, -120, 20, 120, 6); fillStroke(ctx, '#2f63c9', 5); ctx.restore();
   ctx.restore();
-  if (t > c1 && t < c2) speech(ctx, 330, 380, 'Meneer Naaktgeboren?', 46, clamp((t - c1) / .15), -1);
-  if (t > c2) speech(ctx, 330, 380, 'Mevrouw Vroegindewei?', 46, clamp((t - c2) / .15), -1);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, D, W, H - D); ctx.clip(); ctx.fillStyle = '#cfe0d4'; ctx.fillRect(0, D, W, H - D);
+  const shakeT = giggle ? Math.sin(t * 38) * .025 : 0;
+  drawGuy(ctx, { x: 540, y: 980 + .835 * 900, s: 900, shadow: false, headTilt: shakeT, arms: giggle ? { L: [.02, -.775, -1], R: [.125, -.375] } : null, face: giggle ? { eyes: 'happy', mouth: 'grin', blush: 1 } : { eyes: 'normal', mouth: 'smile', look: [0, -1] } });
+  if (giggle) { const hx = 540, hy = 980; ctx.save(); ctx.translate(hx + 4, hy + 60); ctx.rotate(-.15); ellipse(ctx, 0, 0, 56, 34); fillStroke(ctx, '#ffffff', 7); ctx.restore(); for (const sd of [-1, 1]) { const ph = (t * 1.8 + (sd > 0 ? .5 : 0)) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; ctx.translate(hx + sd * 105, hy + 10 + ph * 60); ctx.beginPath(); ctx.moveTo(0, -16); ctx.quadraticCurveTo(12, 0, 0, 8); ctx.quadraticCurveTo(-12, 0, 0, -16); fillStroke(ctx, '#8fd3ff', 4); ctx.restore(); } text(ctx, 'pff', hx + 230, hy - 80 - ((t * 60) % 40), 50, '#ffffff', INK, 7); }
+  ctx.restore();
+  line(ctx, 0, D, W, D, 18, INK); line(ctx, 0, D, W, D, 10, '#ffffff');
   grade5(ctx, 'office');
 } });
 
-// ===== 2. Rewind to 1811 (sepia): Napoleon unrolls the decree; Dutch villagers queue at a French clerk, whisper, giggle, and give silly names =====
+// ===== 2. 1811: tear-off calendar pages fly back to 1811; Napoleon close-up unrolls a scroll to the floor; two villagers whisper (hourglass = temporary); silly name tags slap onto a cork board =====
 SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
-  const rw = wd(17) - .1, queue = wd(26) - .15;
-  if (t < rw) { // rewind
-    const u = clamp((t - B[2]) / (rw - B[2]));
-    burstBg(ctx, t, '#c89a5a', '#d8ae70', 540, 820, -2);
-    ctx.save(); ctx.translate(540, 820 + Math.sin(t * 60) * 4); text(ctx, String(Math.round(lerp(2025, 1811, easeIn(u)))), 0, 0, 230, '#ffffff', INK, 16); ctx.restore();
-    grade3(ctx, 'sepia', t); vhs(ctx, t, '◀◀', 1.6); return;
+  const cal = wd(17) - .1, nap = wd(26) - .1, wh = wd(32) - .1;
+  if (t < cal + .45) { // calendar flying back
+    burstBg(ctx, t, '#c89a5a', '#d8ae70', 540, 760, -1.2);
+    const u = clamp((t - B[2]) / (cal + .2 - B[2])), yr = Math.round(lerp(2025, 1811, easeIn(u)));
+    tearCalendar(ctx, 540, 760, 1.3, yr, (t * 9) % 1 * (u < 1 ? 1 : 0));
+    grade3(ctx, 'sepia', t); vhs(ctx, t, '◀◀', 1.2); return;
   }
-  if (t < queue) { // Napoleon with the decree
-    ctx.save(); ctx.translate(0, UP); cam(ctx, t - rw, 1.0, 1.06, queue - rw, 540, 1300, 2, 3);
-    sepiaRoom(ctx, t);
-    drawGuy(ctx, Object.assign({ x: 260, y: 1500, s: 720, arms: { L: [.34, -.48, 1], R: [.44, -.74, 1] }, face: { eyes: 'normal', mouth: Math.sin(t * 18) > 0 && t > wd(19) ? 'open' : 'flat', turn: .3, browAng: .2 } }, NAP));
-    ctx.restore();
-    oldPaper(ctx, 700, 640, 560, 640, clamp((t - wd(19)) / .9), ['DECREET:', 'iedereen kiest', 'een achternaam']);
-    label(ctx, '1811', 540, 200, 80, clamp((t - rw) / .15), '#fff', '#7a4a2a');
+  if (t < nap) { // Napoleon close-up, the scroll unrolls to the floor
+    burstBg(ctx, t, '#c89a5a', '#d8ae70', 300, 600, .2);
+    drawGuy(ctx, Object.assign({ x: 300, y: 560 + .835 * 1100, s: 1100, shadow: false, arms: { L: [.3, -.62], R: [.38, -.66] }, face: { eyes: 'normal', mouth: Math.sin(t * 18) > 0 ? 'open' : 'flat', turn: .3, browAng: .25 } }, NAP));
+    const k = easeOut(clamp((t - cal - .5) / .7));
+    ctx.save(); ctx.translate(720, 640); rrect(ctx, -170, 0, 340, 20 + 1100 * k, 6); fillStroke(ctx, '#f2e2b8', 7); ctx.save(); ctx.beginPath(); ctx.rect(-170, 0, 340, 20 + 1100 * k); ctx.clip(); ctx.font = 'italic 700 48px Georgia, serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#4a3018'; ['DECREET', '18 aug 1811', '', 'ACHTERNAAM', 'VERPLICHT'].forEach((l, i) => ctx.fillText(l, 0, 80 + i * 80)); ctx.restore(); circle(ctx, 0, 20 + 1100 * k, 34); fillStroke(ctx, '#f2e2b8', 7); ctx.restore();
+    label(ctx, '1811', 540, 200, 84, 1, '#fff', '#7a4a2a');
     grade3(ctx, 'sepia', t); return;
   }
-  ctx.save(); ctx.translate(0, UP); cam(ctx, t - queue, 1.0, 1.05, B[3] - queue, 540, 1300, 2, 4);
-  sepiaRoom(ctx, t);
-  drawGuy(ctx, Object.assign({ x: 880, y: 1500, s: 600, arms: { L: [-.3, -.5, 1], R: [-.15, -.45, 1] }, prop: (c, k, p) => { if (k === 'L') { c.save(); c.translate(p[0], p[1]); c.scale(1 / 600, 1 / 600); quill(c, 0, 0, .7, -.3 + Math.sin(t * 20) * .1); c.restore(); } }, face: { eyes: 'half', mouth: 'flat', look: [-.5, .8], turn: -.3, browAng: .1 } }, CLERK));
-  clerkTable(ctx, 780, 1260, 360); rrect(ctx, 690, 1200, 180, 40, 4); fillStroke(ctx, '#fbf3df', 5);
-  const villagers = [[600, '#8a6a4a', '#c8903a'], [430, '#6a8a6a', '#5a3a20'], [260, '#8a7a5a', '#2a1a10'], [100, '#7a5a7a', '#c8c8d0']];
-  const g = t > wd(32);
-  villagers.forEach(([x, jc, hc], i) => drawGuy(ctx, { x, y: 1500, s: 520, noZip: true, longHair: i === 1, cols: { jacket: jc, jacketDk: '#555', hair: hc, hairDk: '#2a1a10' }, arms: g && i > 0 ? { L: [.05, -.62, -1], R: [.125, -.375] } : { L: [-.125, -.375], R: [.125, -.375] }, headTilt: g ? Math.sin(t * 30 + i) * .04 : 0, face: { eyes: g ? 'happy' : 'normal', mouth: g ? 'grin' : 'smile', turn: .4, look: [1, 0], blush: g ? 1 : 0 } }));
-  ctx.restore();
-  // whisper "tijdelijk" then silly names
-  if (t < wd(32)) speech(ctx, 300, 520, 'psst… tijdelijk!', 44, clamp((t - wd(29)) / .15), 1);
-  const names = [['Naaktgeboren!', wd(35) - .1], ['Boerendans!', wd(38)], ['Pannekoek!', wd(40)]];
-  names.forEach(([n, t0], i) => { if (t > t0) speech(ctx, 560 - i * 40, 400 + i * 120, n, 46, clamp((t - t0) / .15), 1); });
-  if (t > wd(37)) slam(ctx, 'OM DE FRANSEN TE PESTEN', 540, 210, 50, t, wd(37) - .05, '#2a4aa8', -.03);
-  grade3(ctx, 'sepia', t);
-} });
-
-// ===== 4. Sepia: MYTHE stamp over the giggling queue; an old document already says "Naaktgeboren"; Napoleon files everyone in a giant cabinet; a nameless man gets a blank card and a pen =====
-SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
-  const doc = wd(44) - .1, arch = wd(51) - .1, blank = wd(56) - .1;
-  if (t < doc) {
+  if (t < wh) { // whispering villagers, hourglass thought
     ctx.save(); ctx.translate(0, UP); sepiaRoom(ctx, t);
-    drawGuy(ctx, Object.assign({ x: 880, y: 1500, s: 600, face: { eyes: 'half', mouth: 'flat', turn: -.3 } }, CLERK)); clerkTable(ctx, 780, 1260, 360);
-    [[600, '#8a6a4a', '#c8903a'], [430, '#6a8a6a', '#5a3a20'], [260, '#8a7a5a', '#2a1a10'], [100, '#7a5a7a', '#c8c8d0']].forEach(([x, jc, hc], i) => drawGuy(ctx, { x, y: 1500, s: 520, noZip: true, longHair: i === 1, cols: { jacket: jc, jacketDk: '#555', hair: hc, hairDk: '#2a1a10' }, face: { eyes: 'happy', mouth: 'grin', turn: .4 } }));
-    ctx.restore(); grade3(ctx, 'sepia', t);
-    const sk = clamp((t - wd(42) + .05) / .13), hk = hitK(t, wd(42) + .08, .3);
-    if (sk > 0) { const [sx, sy] = shake(t, 14 * hk, 3); mytheStamp(ctx, 540 + sx, 760 + sy, 1, 'MYTHE', sk, hk); }
-    return;
-  }
-  if (t < arch) {
-    burstBg(ctx, t, '#c89a5a', '#d8ae70', 540, 760, .12);
-    oldPaper(ctx, 540, 720, 760, 760, clamp((t - doc) / .6), ['Jan Naaktgeboren', 'Pieter Boerendans', 'Grietje Vroegindewei']);
-    slam(ctx, 'AL VÓÓR 1811', 540, 230, 76, t, wd(49) - .05, '#7a4a2a', -.04);
+    drawGuy(ctx, { x: 380, y: 1500, s: 720, noZip: true, cols: { jacket: '#8a6a4a', jacketDk: '#6a5038', hair: '#c8903a', hairDk: '#8a6020' }, arms: { L: [-.125, -.375], R: [.22, -.78, 1] }, face: { eyes: 'half', mouth: 'smile', turn: .6, look: [1, 0] } });
+    drawGuy(ctx, { x: 720, y: 1500, s: 700, noZip: true, longHair: true, cols: { jacket: '#6a8a6a', jacketDk: '#4e6a4e', hair: '#5a3a20', hairDk: '#3a2410' }, face: { eyes: 'happy', mouth: 'grin', turn: -.5, look: [-1, 0] } });
+    ctx.restore();
+    thoughtCloud(ctx, 560, 380, 440, 300, clamp((t - nap) / .3), (c) => { hourglass(c, 0, 0, 1.1, t); });
+    slam(ctx, 'TIJDELIJK…', 540, 160, 64, t, wd(30) - .05, '#7a4a2a', -.04);
     grade3(ctx, 'sepia', t); return;
   }
-  ctx.save(); ctx.translate(0, UP); cam(ctx, t - arch, 1.0, 1.05, B[4] - arch, 540, 1300, 2, 6);
-  sepiaRoom(ctx, t);
-  const filled = Math.floor(clamp((t - arch) / (blank - arch)) * 14) + 1;
-  cabinet(ctx, 720, 1500, .95, t, t < blank ? filled : 14);
-  const fileArm = t < blank && Math.sin(t * 7) > 0;
-  drawGuy(ctx, Object.assign({ x: 300, y: 1500, s: 680, arms: { L: [.36, -.5, 1], R: fileArm ? [.47, -.86, 1] : [.44, -.72, 1] }, prop: (c, k, p) => { if (k === 'R' && t < blank) { c.save(); c.translate(p[0], p[1]); c.scale(1 / 680, 1 / 680); card(c, 30, 0, .35, 'naam'); c.restore(); } if (k === 'R' && t > blank) { c.save(); c.translate(p[0], p[1]); c.scale(1 / 680, 1 / 680); card(c, 40, -10, .5, null); quill(c, 120, 20, .5, .4); c.restore(); } }, face: { eyes: 'normal', mouth: 'smile', turn: .3 } }, NAP));
-  if (t > blank) drawGuy(ctx, { x: 540, y: 1500, s: 560, noZip: true, cols: { jacket: '#8a8a7a', jacketDk: '#6a6a5a', hair: '#7a5230', hairDk: '#5a3a20' }, face: { eyes: 'wide', mouth: 'o', turn: -.4, look: [-1, 0] } });
-  ctx.restore();
-  if (t > blank) slam(ctx, 'KIES ER EEN!', 540, 230, 74, t, wd(62) - .05, '#2a4aa8', -.04);
-  else label(ctx, 'netjes registreren', 540, 230, 62, clamp((t - wd(53)) / .15), '#fff', '#7a4a2a');
+  // silly name tags slap onto a cork board; villagers giggle below
+  burstBg(ctx, t, '#c89a5a', '#d8ae70', 540, 600, .15);
+  corkBoard(ctx, 540, 600, 860, 640);
+  [['Naaktgeboren', wd(34), -.08, 330, 420], ['Boerendans', wd(35) + .05, .06, 730, 520], ['Pannekoek', wd(36) + .05, -.04, 380, 720], ['Vroegindewei', wd(38), .07, 720, 790]].forEach(([n, t0, r, x, y]) => { const k = clamp((t - t0) / .15); if (k > 0) nameTag(ctx, x, y, lerp(2.2, 1.3, easeIn(k)), n, r); });
+  ctx.save(); for (let i = 0; i < 4; i++) drawGuy(ctx, { x: 160 + i * 250, y: 1240, s: 360, noZip: true, longHair: i % 2 === 1, cols: { jacket: ['#8a6a4a', '#6a8a6a', '#8a7a5a', '#7a5a7a'][i], jacketDk: '#555', hair: ['#c8903a', '#5a3a20', '#2a1a10', '#c8c8d0'][i], hairDk: '#2a1a10' }, headTilt: Math.sin(t * 30 + i) * .05, face: { eyes: 'happy', mouth: 'grin', blush: 1 } }); ctx.restore();
+  slam(ctx, 'OM DE FRANSEN TE PESTEN', 540, 160, 50, t, wd(37) - .05, '#2a4aa8', -.03);
   grade3(ctx, 'sepia', t);
 } });
 
-// ===== 5. Map zooms to Friesland; a Frisian, arms crossed, smugly writes ZONDERVAN; the clerk is baffled =====
+// ===== 3. Explanation: MYTHE stamp on the board (tags fall); a timeline with "Naaktgeboren" before 1811; a conveyor belt into the big BURGERLIJKE STAND book; a man with a ??? tag gets a pen =====
+SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
+  const tl = wd(44) - .1, cv = wd(51) - .1, bl = wd(56) - .1;
+  if (t < tl) {
+    const sk = clamp((t - wd(42) + .05) / .13), hk = hitK(t, wd(42) + .08, .35), fall = clamp((t - wd(42) - .3) / .8);
+    ctx.save(); const [sx, sy] = shake(t, 16 * hk, 3); ctx.translate(sx, sy);
+    burstBg(ctx, t, '#c89a5a', '#d8ae70', 540, 600, .15); corkBoard(ctx, 540, 600, 860, 640);
+    [['Naaktgeboren', -.08, 330, 420], ['Boerendans', .06, 730, 520], ['Pannekoek', -.04, 380, 720], ['Vroegindewei', .07, 720, 790]].forEach(([n, r, x, y], i) => nameTag(ctx, x + fall * (i % 2 ? 60 : -60), y + easeIn(fall) * (900 + i * 80), 1.3, n, r + fall * (i % 2 ? 1.5 : -1.5)));
+    mytheStamp(ctx, 540, 620, 1.05, 'MYTHE', sk, hk); ctx.restore();
+    grade3(ctx, 'sepia', t); return;
+  }
+  if (t < cv) { // timeline: the name already existed long before 1811
+    burstBg(ctx, t, '#c89a5a', '#d8ae70', 540, 760, .1);
+    const k = easeOut(clamp((t - tl) / .5)); timeline(ctx, k, t);
+    const nk = clamp((t - tl - .3) / .3); if (nk > 0) { ctx.save(); ctx.translate(800, 760); ctx.scale(backOut(nk) * 1.5, backOut(nk) * 1.5); line(ctx, 0, -40, 0, 40, 10, INK); circle(ctx, 0, -70, 40); ctx.fillStyle = '#2a3a7a'; ctx.fill(); ctx.beginPath(); ctx.moveTo(-60, -90); ctx.quadraticCurveTo(0, -150, 60, -90); ctx.closePath(); ctx.fillStyle = '#1e1c24'; ctx.fill(); text(ctx, '1811', 0, 100, 54, '#ffffff', INK, 8); ctx.restore(); }
+    const dk = clamp((t - wd(46) + .1) / .3); if (dk > 0) { ctx.save(); ctx.translate(320, 520); ctx.rotate(-.05); ctx.scale(backOut(dk) * 1.25, backOut(dk) * 1.25); rrect(ctx, -200, -130, 400, 260, 10); fillStroke(ctx, '#e8d4a0', 7); ctx.font = 'italic 700 46px Georgia, serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#4a3018'; ctx.fillText('Naaktgeboren', 0, 10); ctx.fillStyle = 'rgba(74,48,24,.5)'; ctx.font = 'italic 600 30px Georgia, serif'; ctx.fillText('oud register', 0, 70); ctx.restore(); line(ctx, 320, 690, 320, 750, 6, INK); }
+    slam(ctx, 'AL VÓÓR 1811', 540, 220, 80, t, wd(49) - .05, '#7a4a2a', -.04);
+    grade3(ctx, 'sepia', t); return;
+  }
+  // conveyor into the big book; then the nameless man gets a pen
+  ctx.save(); ctx.translate(0, UP); sepiaRoom(ctx, t);
+  conveyor(ctx, 1430, t);
+  bigBook(ctx, 800, 1060, .95, 1, .6 + .4 * Math.sin(t * 6));
+  const people = 4; for (let i = 0; i < people; i++) { const x = ((t - cv) * 260 + i * 260) % 1100 - 200; if (x > 700 && t < bl) continue; const nameless = t > bl && i === 0; const px = nameless ? 420 : x; if (t > bl && i !== 0) continue; drawGuy(ctx, { x: px, y: 1430, s: 540, noZip: true, cols: { jacket: ['#8a6a4a', '#6a8a6a', '#8a7a5a', '#7a5a7a'][i], jacketDk: '#555', hair: ['#c8903a', '#5a3a20', '#2a1a10', '#c8c8d0'][i], hairDk: '#2a1a10' }, arms: nameless ? { L: [-.125, -.375], R: [.28, -.62, 1] } : null, face: nameless ? { eyes: 'wide', mouth: 'o', look: [1, 0] } : { eyes: 'normal', mouth: 'smile', turn: .5 } }); if (!nameless) nameTag(ctx, px, 1430 - 540 * .55, .45, '✓', 0); else { nameTag(ctx, px, 1430 - 540 * .55, .5, '???', 0, '#ffffff'); const pk = clamp((t - bl - .3) / .3); if (pk > 0) { ctx.save(); ctx.translate(lerp(900, px + 160, easeOut(pk)), 1430 - 540 * .62); ctx.rotate(-.8); rrect(ctx, -10, -90, 20, 100, 6); fillStroke(ctx, '#2f63c9', 5); ctx.restore(); } } }
+  ctx.restore();
+  if (t < bl) label(ctx, 'IEDEREEN REGISTREREN', 540, 220, 60, clamp((t - cv) / .15), '#fff', '#7a4a2a');
+  else slam(ctx, 'KIES ER EEN!', 540, 220, 78, t, wd(62) - .05, '#2a4aa8', -.04);
+  grade3(ctx, 'sepia', t);
+} });
+
+// ===== 4. Friesland pops out of a puzzle map of NL; close-up: ZONDERVAN written letter by letter; pull back: smug Frisian (arms folded), baffled clerk =====
 SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
-  const scene = wd(72) - .15;
-  if (t < scene) {
-    burstBg(ctx, t, '#c89a5a', '#d8ae70', 540, 760, .15);
-    friesland(ctx, 540, 760, 1.0, easeOut(clamp((t - wd(68)) / .6)));
-    slam(ctx, 'FRIESLAND', 540, 230, 80, t, wd(69) - .05, '#2a4aa8', -.04);
+  const wr = wd(72) - .1, pull = wd(76) - .1;
+  if (t < wr) {
+    burstBg(ctx, t, '#5fa8d8', '#76b8e2', 540, 760, .12);
+    puzzleNL(ctx, 540, 820, 1.9, easeOut(clamp((t - wd(69)) / .4)), t);
+    slam(ctx, 'FRIESLAND', 540, 220, 84, t, wd(69) - .05, '#2a4aa8', -.04);
     grade3(ctx, 'sepia', t); return;
   }
-  ctx.save(); ctx.translate(0, UP); cam(ctx, t - scene, 1.0, 1.06, B[5] - scene, 560, 1300, 2, 7);
+  if (t < pull) { // close-up of the card being written
+    ctx.fillStyle = '#c8a878'; ctx.fillRect(0, 0, W, H);
+    const lk = clamp((t - wr - .1) / (pull - wr - .3)), txt = 'ZONDERVAN'.slice(0, Math.ceil(lk * 9));
+    ctx.save(); ctx.translate(540, 760); ctx.rotate(-.04); rrect(ctx, -460, -200, 920, 400, 20); fillStroke(ctx, '#fbf3df', 10); line(ctx, -400, 120, 400, 120, 5, 'rgba(0,0,0,.25)'); text(ctx, 'naam:', -330, -120, 40, '#6a7488', INK, 0); ctx.font = '800 120px Poppins, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText(txt, -400, 30); const tw = ctx.measureText(txt).width; ctx.restore();
+    ctx.save(); ctx.translate(540 - 400 + tw + 40, 760); ctx.rotate(-.5); quill(ctx, 0, 0, 1.3, Math.sin(t * 20) * .1); ctx.restore();
+    grade3(ctx, 'sepia', t); return;
+  }
+  ctx.save(); ctx.translate(0, UP); cam(ctx, t - pull, 1.08, 1.0, B[5] - pull, 560, 1300, 2, 5);
   sepiaRoom(ctx, t);
-  const conf = t > wd(75) + .3;
-  drawGuy(ctx, Object.assign({ x: 860, y: 1500, s: 600, arms: conf ? { L: [-.2, -.95, 1], R: [-.15, -.45, 1] } : { L: [-.3, -.5, 1], R: [-.15, -.45, 1] }, face: conf ? { eyes: 'wide', mouth: 'wavy', look: [-1, .6], browUp: 1, turn: -.3 } : { eyes: 'half', mouth: 'flat', turn: -.3 } }, CLERK));
-  clerkTable(ctx, 760, 1260, 380);
-  const writing = t > wd(74) && t < wd(75) + .3;
-  drawGuy(ctx, { x: 380, y: 1500, s: 660, noZip: true, cols: { jacket: '#3a5a9a', jacketDk: '#2a4278', hair: '#e8c060', hairDk: '#b8903a' }, arms: writing ? { L: [-.125, -.375], R: [.5, -.4, 1] } : ZCROSS, face: { eyes: t > wd(84) ? 'half' : 'normal', mouth: t > wd(84) ? 'grin' : 'smile', turn: .3, look: [1, .5], browOne: t > wd(82) ? 1 : 0 } });
-  // the card on the table: letters appear
-  const lk = clamp((t - wd(74)) / .6); const txt = 'ZONDERVAN'.slice(0, Math.ceil(lk * 9));
-  card(ctx, 700, 1170, .75, lk > 0 ? txt : null, -.04);
+  drawGuy(ctx, Object.assign({ x: 860, y: 1500, s: 620, arms: { L: [-.2, -.95, 1], R: [-.15, -.45, 1] }, face: { eyes: 'wide', mouth: 'wavy', look: [-1, .6], browUp: 1, turn: -.3 } }, CLERK));
+  clerkTable(ctx, 760, 1260, 380); card(ctx, 760, 1170, .7, 'ZONDERVAN', -.04);
+  drawGuy(ctx, { x: 360, y: 1500, s: 680, noZip: true, cols: { jacket: '#3a5a9a', jacketDk: '#2a4278', hair: '#e8c060', hairDk: '#b8903a' }, arms: ZCROSS, face: { eyes: 'half', mouth: 'grin', turn: .3, look: [1, .2], browOne: 1 } });
   ctx.restore();
-  if (conf) { questionMark(ctx, 900, 380, .9, clamp((t - wd(75) - .3) / .25), t); }
-  if (t > wd(83)) slam(ctx, 'PRIMA ZONDER!', 540, 230, 74, t, wd(84) - .05, '#2a4aa8', -.04);
+  questionMark(ctx, 900, 380, .9, clamp((t - pull - .2) / .25), t);
+  slam(ctx, 'PRIMA ZONDER!', 540, 220, 76, t, wd(84) - .05, '#2a4aa8', -.04);
   grade3(ctx, 'sepia', t);
 } });
 
-// ===== 6. Waiting room: "Meneer Zondervan?" He rises in slow motion, shades on, arms crossed; everyone turns; Tim nods with respect =====
+// ===== 5. Waiting room, lights dim, a spotlight: "Meneer Zondervan?" — he rises in slow motion, shades on, arms folded; everyone turns; Tim nods =====
 SHOTS.push({ start: B[5], end: B[6], tr: 'cut', draw(ctx, lt, t) {
-  const call = wd(98) - .1, rise = clamp((t - call - .35) / 1.0), turnK = clamp((t - call - .4) / .3);
-  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.08, B[6] - B[5], 640, 1250, 2, 8);
+  const call = wd(96) - .1, dim = clamp((t - call) / .4), rise = clamp((t - call - .4) / 1.1), turnK = clamp((t - call - .4) / .3);
+  ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.0, 1.06, B[6] - B[5], 640, 1250, 2, 8);
   waitingRoom(ctx, t); [460, 610, 760, 910].forEach(x => chair(ctx, x));
-  drawGuy(ctx, Object.assign({ x: 130, y: 1500, s: 560, arms: { L: [-.125, -.375], R: [.2, -.55, 1] }, prop: (c, k, p) => { if (k === 'R') P.clipboard(c, p); }, face: { eyes: 'normal', mouth: t > call && t < call + .8 && Math.sin(t * 20) > 0 ? 'open' : 'smile', turn: .4, look: [1, 0] } }, NURSE));
+  drawGuy(ctx, Object.assign({ x: 140, y: 1500, s: 560, arms: { L: [-.125, -.375], R: [.2, -.55, 1] }, prop: (c, k, p) => { if (k === 'R') P.clipboard(c, p); }, face: { eyes: 'normal', mouth: t > call && t < call + .8 && Math.sin(t * 20) > 0 ? 'open' : 'smile', turn: .4, look: [1, 0] } }, NURSE));
   drawGuy(ctx, seated(460, 520, { noZip: true, cols: { jacket: '#ff9a2a', jacketDk: '#d87a1a', hair: '#3a2a22', hairDk: '#1a1008' }, face: { eyes: turnK > 0 ? 'wide' : 'half', mouth: turnK > 0 ? 'o' : 'flat', look: [turnK > 0 ? 1 : 0, -.3], turn: turnK * .5 } }));
-  const nod = t > wd(102) ? Math.abs(Math.sin((t - wd(102)) * 6)) * .15 : 0;
-  drawGuy(ctx, seated(610, 520, { headTilt: -nod, face: { eyes: turnK > 0 ? 'normal' : 'half', mouth: t > wd(102) ? 'smile' : 'flat', look: [turnK > 0 ? 1 : 0, -.3], turn: turnK * .5, browUp: t > wd(102) ? 0 : turnK } }));
+  const nod = t > wd(100) ? Math.abs(Math.sin((t - wd(100)) * 6)) * .15 : 0;
+  drawGuy(ctx, seated(610, 520, { headTilt: -nod, face: { eyes: 'normal', mouth: t > wd(100) ? 'smile' : 'flat', look: [turnK > 0 ? 1 : 0, -.3], turn: turnK * .5 } }));
   drawGuy(ctx, seated(760, 520, { noZip: true, cols: { jacket: '#7a9a6a', jacketDk: '#5f7d52', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: { eyes: turnK > 0 ? 'wide' : 'closed', mouth: 'flat', look: [1, -.3], turn: turnK * .5 } }));
-  // Zondervan rises (slow motion)
+  // dim the room, spotlight on Zondervan
+  if (dim > 0) { ctx.save(); ctx.fillStyle = `rgba(10,10,30,${.55 * dim})`; ctx.fillRect(-300, -300, W + 600, 2400); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(910, 1100, 40, 910, 1150, 420); g.addColorStop(0, `rgba(255,240,180,${.45 * dim})`); g.addColorStop(1, 'rgba(255,240,180,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(840, -300); ctx.lineTo(980, -300); ctx.lineTo(1160, 1500); ctx.lineTo(660, 1500); ctx.closePath(); ctx.fill(); ctx.restore(); }
   if (rise <= 0) drawGuy(ctx, seated(910, 520, Object.assign({}, ZONDER, { arms: ZCROSS, face: { eyes: 'normal', mouth: 'flat' } })));
-  else { const e = ease(rise); drawGuy(ctx, Object.assign({}, ZONDER, { x: 910, y: lerp(SEATY + .39 * 520, 1500, e), s: lerp(520, 580, e), shadow: false, arms: ZCROSS, legs: e < 1 ? { L: [-.1, lerp((1500 - SEATY - .39 * 520) / 520, 0, e), 1], R: [.1, lerp((1500 - SEATY - .39 * 520) / 520, 0, e), -1] } : undefined, face: { eyes: 'normal', mouth: 'smile', turn: -.2 } })); if (rise > .5) for (let i = 0; i < 4; i++) sparkle(ctx, 910 + Math.cos(t * 3 + i * 1.6) * 170, 900 + Math.sin(t * 3 + i * 1.6) * 160, 22, .8); }
+  else { const e = ease(rise); drawGuy(ctx, Object.assign({}, ZONDER, { x: 910, y: lerp(SEATY + .39 * 520, 1500, e), s: lerp(520, 600, e), shadow: false, arms: ZCROSS, legs: e < 1 ? { L: [-.1, lerp((1500 - SEATY - .39 * 520) / 520, 0, e), 1], R: [.1, lerp((1500 - SEATY - .39 * 520) / 520, 0, e), -1] } : undefined, face: { eyes: 'normal', mouth: 'smile', turn: -.2 } })); for (let i = 0; i < 4; i++) sparkle(ctx, 910 + Math.cos(t * 3 + i * 1.6) * 180, 950 + Math.sin(t * 3 + i * 1.6) * 170, 24, .8 * rise); }
   ctx.restore();
   if (t > call) speech(ctx, 330, 380, 'Meneer Zondervan?', 50, clamp((t - call) / .15), -1);
-  if (t > wd(100)) slam(ctx, 'DE ECHTE REBEL', 600, 560, 64, t, wd(101) - .05, '#2a2530', .04);
+  if (t > wd(99)) slam(ctx, 'DE ECHTE REBEL', 600, 560, 66, t, wd(99) - .05, '#2a2530', .04);
   grade5(ctx, 'office');
 } });

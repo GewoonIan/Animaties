@@ -79,32 +79,31 @@ def horn(dur=.9, f=180):
     t = T(int(dur * SR)); x = sum(np.sin(2 * np.pi * f * k * t) / k for k in (1, 2, 3, 4))
     return lp(x, 1800) * np.minimum(1, t / .05) * np.minimum(1, (dur - t) / .15) * .35
 
-# 0 hook: the MYTHE? stamp slams, 'klopt niet' stamp
-place(sfx, whoosh(.2, False), .1, .35); place(sfx, stamp(), .4, .9); place(sfx, thud(110, .25, 1.0), wd(9) - .05, .55)
-for i in (1, 2, 5): place(sfx, whoosh(.36), B[i] - .22, .35)
-# 1 waiting room: hum, calls (pop), chairs scrape, suppressed giggles
-place(sfx, env_in_out(np.sin(2 * np.pi * 100 * T(int((B[2] - B[1]) * SR))) * .04, .1, .1), B[1], .4)
-for c in (11, 13): place(sfx, pop(520), wd(c), .3); place(sfx, bp(rng.standard_normal(int(.3 * SR)), 300, 1200) * .4, wd(c) + .4, .35)
-for k in np.arange(wd(11) + .3, B[2], .5): place(sfx, bp(rng.standard_normal(int(.12 * SR)), 800, 3000) * np.exp(-T(int(.12 * SR)) * 20) * .5, k, .3)
-# 2 rewind squeal + ticks, decree unroll, giggles, quill scratching, stamp
-nr = int((wd(17) - .1 - B[2]) * SR); place(sfx, env_in_out(np.sin(2 * np.pi * np.cumsum(np.linspace(1400, 300, nr)) / SR) * .25, .02, .05), B[2], .45)
-for k in np.arange(B[2], wd(17) - .1, .06): place(sfx, tick(), k, .2)
-place(sfx, scribble(.6), wd(19), .4)
-for k in np.arange(wd(32), wd(41), .35): place(sfx, bp(rng.standard_normal(int(.1 * SR)), 1200, 4000) * np.exp(-T(int(.1 * SR)) * 25) * .5, k, .25)
-for k in np.arange(wd(35), B[3], .2): place(sfx, scribble(.12), k, .3)
-place(sfx, thud(110, .2, .9), wd(37) - .05, .45)
-# 4 MYTHE stamp, paper, drawers clacking, card + pen
-place(sfx, stamp(), wd(42) + .05, .9); place(sfx, scribble(.4), wd(44) - .1, .35); place(sfx, thud(110, .2, .9), wd(49) - .05, .45)
-for k in np.arange(wd(51), wd(56) - .1, .3): place(sfx, thud(260, .06, .5), k, .35); place(sfx, tick(), k + .05, .3)
-place(sfx, pop(600), wd(56), .35); place(sfx, thud(110, .2, .9), wd(62) - .05, .45)
-# 5 map zoom whoosh, stamp, letters scratched, puzzled boing, stamp
-place(sfx, whoosh(.6, False), wd(68), .35); place(sfx, thud(110, .2, .9), wd(69) - .05, .45)
-for k in np.arange(wd(74), wd(75) + .3, .1): place(sfx, scribble(.08), k, .4)
-place(sfx, boing(220, .45), wd(75) + .35, .35); place(sfx, thud(110, .2, .9), wd(84) - .05, .45)
-# 6 call, slow-motion rise (low swell), sparkle, stamp
-place(sfx, pop(520), wd(98) - .1, .35)
-n6 = int(1.0 * SR); place(sfx, env_in_out(np.sin(2 * np.pi * np.cumsum(np.linspace(80, 160, n6)) / SR) * .35, .3, .3), wd(98) + .25, .5)
-place(sfx, sparkle_sfx(), wd(99) + .3, .35); place(sfx, thud(110, .2, .9), wd(101) - .05, .45)
+# 0 hook: MYTHE? stamp with ink splat, KLOPT NIET stamp
+place(sfx, whoosh(.2, False), .1, .35); place(sfx, stamp(), .4, .9); place(sfx, splat(.6), .42, .35); place(sfx, thud(110, .25, 1.0), wd(9) - .05, .55)
+for i in (1, 2, 3, 4, 5): place(sfx, whoosh(.36), B[i] - .22, .3)
+# 1 clipboard: pen ticks, suppressed giggles
+place(sfx, env_in_out(np.sin(2 * np.pi * 100 * T(int((B[2] - B[1]) * SR))) * .04, .1, .1), B[1], .35)
+for c in (12, 14): place(sfx, scribble(.18), wd(c), .5); place(sfx, tick(), wd(c) + .2, .35)
+for k in np.arange(wd(12) + .2, B[2], .4): place(sfx, bp(rng.standard_normal(int(.12 * SR)), 800, 3000) * np.exp(-T(int(.12 * SR)) * 20) * .5, k, .3)
+# 2 calendar flips back, scroll unroll, whisper, tags slap on the board
+for k in np.arange(B[2], wd(17) + .3, .11): place(sfx, scribble(.06), k, .35)
+place(sfx, whoosh(.8, False), wd(17) + .4, .35); place(sfx, thud(140, .12, .6), wd(17) + 1.2, .35)
+place(sfx, bp(rng.standard_normal(int(.8 * SR)), 2500, 7000) * np.sin(np.pi * T(int(.8 * SR)) / .8) * .25, wd(26), .3); place(sfx, thud(110, .2, .9), wd(30) - .05, .4)
+for c in (34, 35, 36, 38): place(sfx, thud(200, .08, .7), wd(c) + .1, .45); place(sfx, pop(700), wd(c) + .1, .2)
+place(sfx, thud(110, .2, .9), wd(37) - .05, .4)
+# 3 MYTHE stamp, tags fall, timeline whoosh, marker pop, conveyor hum, pen
+place(sfx, stamp(), wd(42) + .05, .9); place(sfx, whoosh(.6, False), wd(42) + .35, .3)
+place(sfx, whoosh(.5), wd(44) - .1, .35); place(sfx, pop(600), wd(44) + .2, .3); place(sfx, pop(500), wd(46), .35); place(sfx, thud(110, .2, .9), wd(49) - .05, .45)
+place(sfx, env_in_out(lp(rng.standard_normal(int((B[4] - wd(51)) * SR)), 200) * .6, .2, .2), wd(51) - .1, .35)
+for k in np.arange(wd(51), wd(56), .45): place(sfx, tick(), k, .3)
+place(sfx, pop(700), wd(56) + .3, .35); place(sfx, thud(110, .2, .9), wd(62) - .05, .45)
+# 4 puzzle piece pops, quill scratching ZONDERVAN, stamp, confused boing
+place(sfx, pop(520), wd(69), .4); place(sfx, sparkle_sfx(), wd(69) + .1, .3); place(sfx, thud(110, .2, .9), wd(69) - .05, .4)
+for k in np.arange(wd(72), wd(76) - .2, .1): place(sfx, scribble(.08), k, .45)
+place(sfx, boing(220, .45), wd(76) + .1, .3); place(sfx, thud(110, .2, .9), wd(84) - .05, .45)
+# 5 call, lights dim (low swell), slow-motion rise, sparkle, stamp
+place(sfx, pop(520), wd(96) - .1, .35); n6 = int(1.4 * SR); place(sfx, env_in_out(np.sin(2 * np.pi * np.cumsum(np.linspace(70, 140, n6)) / SR) * .4, .3, .4), wd(96) + .2, .5); place(sfx, sparkle_sfx(), wd(97) + .5, .3); place(sfx, thud(110, .2, .9), wd(99) - .05, .45)
 
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
