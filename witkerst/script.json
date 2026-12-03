@@ -92,7 +92,7 @@
       "voice": "narrator",
       "say": "Maar door warmere winters valt sneeuw nu vaker als regen.",
       "show": "Maar door warmere winters valt sneeuw nu vaker als regen.",
-      "pause": 0.05,
+      "pause": 0.9,
       "solo": true
     },
     {
@@ -100,7 +100,7 @@
       "voice": "narrator",
       "say": "De laatste keer was tweeduizendtien.",
       "show": "De laatste keer was 2010.",
-      "pause": 0.05,
+      "pause": 0.7,
       "solo": true
     },
     {

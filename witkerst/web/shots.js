@@ -158,10 +158,10 @@ function sprout(ctx, x, y, s, k) { if (k <= 0) return; ctx.save(); ctx.translate
 function clipboard(ctx, x, y, s, stamp, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); rrect(ctx, -150, -200, 300, 400, 14); fillStroke(ctx, '#c98b4a', 8); rrect(ctx, -125, -165, 250, 350, 6); fillStroke(ctx, '#ffffff', 5); rrect(ctx, -50, -220, 100, 44, 10); fillStroke(ctx, '#9aa6b8', 5);
   text(ctx, 'WITTE KERST?', 0, -120, 30, INK, INK, 0); for (let i = 0; i < 4; i++) line(ctx, -100, -60 + i * 44, 100, -60 + i * 44, 4, 'rgba(0,0,0,.25)');
   if (stamp > 0) { ctx.save(); ctx.rotate(-.25); const sc = lerp(2.5, 1, easeIn(clamp(stamp))); ctx.scale(sc, sc); ctx.globalAlpha = Math.min(1, stamp * 2); rrect(ctx, -140, -60, 280, 120, 14); ctx.lineWidth = 14; ctx.strokeStyle = '#d8202f'; ctx.stroke(); text(ctx, 'TELT NIET', 0, 4, 54, '#d8202f', INK, 0); ctx.restore(); } ctx.restore(); }
-function car(ctx, x, y, s, t, lights = true) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+function car(ctx, x, y, s, t, lights = true, glass = '#bfe0f8') { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   if (lights) { const g = ctx.createRadialGradient(240, -70, 10, 420, -40, 320); g.addColorStop(0, 'rgba(255,240,170,.7)'); g.addColorStop(1, 'rgba(255,240,170,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(240, -80); ctx.lineTo(700, -200); ctx.lineTo(700, 80); ctx.closePath(); ctx.fill(); }
   rrect(ctx, -230, -130, 470, 100, 26); fillStroke(ctx, '#2f63c9', 8); ctx.beginPath(); ctx.moveTo(-140, -130); ctx.lineTo(-90, -210); ctx.lineTo(110, -210); ctx.lineTo(170, -130); ctx.closePath(); fillStroke(ctx, '#2f63c9', 8);
-  ctx.beginPath(); ctx.moveTo(-110, -135); ctx.lineTo(-75, -190); ctx.lineTo(5, -190); ctx.lineTo(5, -135); ctx.closePath(); fillStroke(ctx, '#bfe0f8', 5); ctx.beginPath(); ctx.moveTo(25, -135); ctx.lineTo(25, -190); ctx.lineTo(100, -190); ctx.lineTo(140, -135); ctx.closePath(); fillStroke(ctx, '#bfe0f8', 5);
+  ctx.beginPath(); ctx.moveTo(-110, -135); ctx.lineTo(-75, -190); ctx.lineTo(5, -190); ctx.lineTo(5, -135); ctx.closePath(); fillStroke(ctx, glass, 5); ctx.beginPath(); ctx.moveTo(25, -135); ctx.lineTo(25, -190); ctx.lineTo(100, -190); ctx.lineTo(140, -135); ctx.closePath(); fillStroke(ctx, glass, 5);
   circle(ctx, 225, -95, 14); fillStroke(ctx, '#fff6c0', 4);
   for (const wx of [-140, 140]) { circle(ctx, wx, -30, 50); fillStroke(ctx, '#2a2a34', 7); circle(ctx, wx, -30, 20); fillStroke(ctx, '#c8ccd0', 4); ctx.save(); ctx.translate(wx, -30); ctx.rotate(t * 12); line(ctx, -18, 0, 18, 0, 4); ctx.restore(); }
   line(ctx, -230, -60, -300, -60, 8); ctx.restore(); }
@@ -179,7 +179,8 @@ const B = [0, wd(14) - .1, wd(21) - .1, wd(22) - .1, wd(29) - .1, wd(30) - .1, w
 const hitK = (t, t0, d = .3) => t > t0 ? Math.max(0, 1 - (t - t0) / d) : 0;
 const talk = (t, i0, i1) => t > wd(i0) && t < we(i1) && Math.sin(t * 22) > 0;
 const punchZ = (ctx, t, times, cx = 540, cy = 900, amt = .07) => { const k = Math.max(0, ...times.map(x => hitK(t, x, .25))); ctx.translate(cx, cy); ctx.scale(1 + k * amt, 1 + k * amt); ctx.translate(-cx, -cy); };
-const WIN = [190, 300, 700, 820]; // the living-room window
+const WIN = [190, 300, 700, 820];
+const TIMX = 10, TIMY = -40, TIMS = 460; // the living-room window
 
 function googlyEye(ctx, x, y, r, lx, ly) { circle(ctx, x, y, r); fillStroke(ctx, '#fff', r * .16); circle(ctx, x + lx * r * .4, y + ly * r * .4, r * .45); ctx.fillStyle = INK; ctx.fill(); circle(ctx, x + lx * r * .4 - r * .15, y + ly * r * .4 - r * .15, r * .13); ctx.fillStyle = '#fff'; ctx.fill(); }
 // the christmas card as a character: googly eyes + mouth on the red frame
@@ -332,7 +333,7 @@ SHOTS.push({ start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
 
 // ===== 10. Warmer winters: a snowflake falls, the thermometer rises, halfway it melts into a raindrop. Then the counter 23 → 3 =====
 SHOTS.push({ start: B[10], end: B[11], tr: 'cut', draw(ctx, lt, t) {
-  const split = wd(78) - .1, two = t > split;
+  const split = wd(80) - .1, two = t > split;
   ctx.fillStyle = '#2a4a70'; ctx.fillRect(-300, -300, W + 600, 2400);
   if (!two) {
     const f = clamp(lt / (split - B[10])), y = lerp(250, 1180, f), melt = clamp((f - .45) / .2);
@@ -345,14 +346,14 @@ SHOTS.push({ start: B[10], end: B[11], tr: 'cut', draw(ctx, lt, t) {
     if (y > 1150) { puff(ctx, 480, 1200, 40, t, '#9fd8ff', 3, 1); }
     ctx.fillStyle = '#4a9a4a'; ctx.fillRect(-300, 1230, W + 600, 900);
   } else {
-    const k = clamp((t - split) / .5);
+    const k = ease(clamp((t - split - .3) / 1.2));
     text(ctx, 'SNEEUWDAGEN PER JAAR', 540, 260, 58, '#ffffff', INK, 8);
     const base = 1250;
     [[310, '1961', 23], [770, 'NU', 3]].forEach(([x, lab, n], i) => { const h = (i === 0 ? 1 : k) * n * 30 * (i === 0 ? 1 : 1) + (i === 1 ? (1 - k) * 23 * 30 : 0);
       rrect(ctx, x - 130, base - h, 260, h, 14); fillStroke(ctx, '#ffffff', 8);
       text(ctx, String(i === 1 ? Math.round(lerp(23, 3, k)) : 23), x, base - h - 70, 110, i === 1 ? '#ffd84a' : '#ffffff', INK, 10);
       text(ctx, lab, x, base + 80, 64, '#9fe0ff', INK, 0); });
-    if (k >= 1) { const a = clamp((t - split - .5) / .2); ctx.save(); ctx.globalAlpha = a; text(ctx, '→', 540, 1000, 120, '#ffd84a', INK, 10); ctx.restore(); }
+    if (k >= 1) { const a = clamp((t - split - 1.5) / .2); ctx.save(); ctx.globalAlpha = a; text(ctx, '→', 540, 1000, 120, '#ffd84a', INK, 10); ctx.restore(); }
   }
   coolGrade(ctx);
 } });
@@ -390,8 +391,14 @@ SHOTS.push({ start: B[13], end: B[14], tr: 'whip', draw(ctx, lt, t) {
   for (let i = 0; i < 8; i++) { const x = ((i * 220 - lt * 900) % 1760 + 1760) % 1760 - 300; ctx.fillRect(x, 1355, 100, 14); ctx.fillStyle = '#e8e8ee'; ctx.fillRect(x, 1355, 100, 12); ctx.fillStyle = '#2a2a34'; }
   const x = lerp(-200, 560, ease(clamp(lt / .9))), bob = Math.sin(lt * 30) * 3;
   snowCannon(ctx, x - 640, 1450 + bob, 1.15, t);
-  car(ctx, x, 1440 + bob, 1.3, t);
-  ctx.save(); ctx.beginPath(); ctx.rect(x - 110, 1170, 120, 90); ctx.clip(); drawGuy(ctx, { x: x - 50, y: 1560, s: 480, shadow: false, face: { eyes: 'happy', mouth: 'grin', turn: .5 } }); ctx.restore();
+  car(ctx, x, 1440 + bob, 1.3, t, true);
+  // Tim sticks out of the sunroof, scarf flapping, grinning into the wind
+  const roof = 1440 + bob - 210 * 1.3;
+  ctx.save(); ctx.beginPath(); ctx.rect(x - 400, 0, 800, roof + 4); ctx.clip();
+  drawGuy(ctx, { x: x + TIMX, y: 1440 + bob + TIMY, s: TIMS, shadow: false, arms: { L: [-.3, -.95, 1], R: [.32, -.9, 1] }, face: { eyes: 'happy', mouth: 'grin', turn: .35, look: [1, 0] } });
+  ctx.restore();
+  rrect(ctx, x + TIMX - 120, roof - 8, 240, 18, 8); fillStroke(ctx, '#24488f', 6);
+  for (let i = 0; i < 3; i++) line(ctx, x - 200 - i * 60, roof - 260 + i * 70, x - 330 - i * 60, roof - 260 + i * 70, 7, 'rgba(255,255,255,.5)');
   for (let i = 0; i < 4; i++) line(ctx, x - 900 - i * 40, 1280 + i * 40, x - 1100 - i * 40, 1280 + i * 40, 8, 'rgba(255,255,255,.4)');
   slam(ctx, 'KERSTNACHT', 540, 200, 76, lt, .05, '#2f63c9');
 } });

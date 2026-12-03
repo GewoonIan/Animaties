@@ -107,8 +107,9 @@ for i in (54, 55): place(sfx, tick(), wd(i) + .15, .8)
 for k in range(8): place(sfx, chime(2200 + k * 90, .25), B[9] + [5, 16, 37, 49, 63, 80, 108, 109][k] / 125 * 1.6, .25)
 place(sfx, thud(70, .3), wd(71), .8)
 # 10 melt drip, counter falling
-place(sfx, bloop(400), B[10] + (B[11] - B[10]) * .5 - .3, .6)
-place(sfx, whoosh(.5, False), wd(78) - .1, .5)
+place(sfx, bloop(400), wd(80) - .5, .6)
+for k in range(20): place(sfx, tick(), wd(80) + .2 + k * .06, .5)
+place(sfx, thud(70, .3, .8), wd(80) + 1.5)
 # 11 snow globe shake + stamp
 place(sfx, jingle(), B[11], .35); place(sfx, stamp(), wd(88) + .1, .9)
 # 12 rain on the houses
