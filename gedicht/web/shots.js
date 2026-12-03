@@ -301,9 +301,10 @@ SHOTS.push({ start: B[10], end: B[11], tr: 'cut', draw(ctx, lt, t) {
   homeRoom(ctx, t);
   candle(ctx, 880, 1420, 1.1, t); candle(ctx, 160, 1420, .9, t + 1);
   const red = clamp((t - wd(80)) / .5), laugh = t > wd(83) - .1;
-  drawGuy(ctx, { x: 540, y: 1720, s: 900, noZip: true, cols: { jacket: '#5a7a4a', jacketDk: '#4a6a3a', hair: '#8a8a94', hairDk: '#5a5a64', head: red > 0 ? mixHex('#ffffff', '#ff8a8a', red) : '#ffffff' }, arms: { L: [-.2, -.6, 1], R: [.2, -.6, 1] },
-    prop: (c, k, p) => { if (k === 'L') { c.save(); c.scale(1 / 900, 1 / 900); poemScroll(c, p[0] * 900 + 90, p[1] * 900 - 260, 300, 380, 1, { seed: 9 }); c.restore(); } },
+  drawGuy(ctx, { x: 540, y: 1720, s: 900, noZip: true, cols: { jacket: '#5a7a4a', jacketDk: '#4a6a3a', hair: '#8a8a94', hairDk: '#5a5a64', head: red > 0 ? mixHex('#ffffff', '#ff8a8a', red) : '#ffffff' }, arms: { L: [-.27, -.63, 1], R: [.27, -.63, 1] },
     face: laugh ? { eyes: 'happy', mouth: Math.sin(t * 18) > 0 ? 'grin' : 'open', blush: 1 } : { eyes: 'wide', mouth: 'wavy', blush: 1 } });
+  poemScroll(ctx, 540, 1153, 400, 400, 1, { seed: 9 }); // held in front of him with both hands on the top roller
+  for (const hx of [540 - .27 * 900, 540 + .27 * 900]) { circle(ctx, hx, 1720 - .63 * 900, 30); fillStroke(ctx, '#ffffff', 7); }
   if (laugh) text(ctx, 'HAHA!', 200, 700 + Math.sin(t * 9) * 10, 80, '#ffd84a', INK, 10);
   if (t > wd(84) - .05) slam(ctx, 'GEEN RUZIE MET DE SINT', 540, 260, 54, t, wd(84) - .05, '#2f8048');
   grade3(ctx, 'sepia'); candleGlow(ctx);
