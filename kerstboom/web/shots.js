@@ -41,8 +41,18 @@ function tree(ctx, x, y, s, o = {}) {
   tier(0);
   ctx.save(); ctx.translate(0, -230); ctx.rotate(o.bend || 0); ctx.translate(0, 230);
   tier(1); tier(2);
-  if (o.lights) { const R = rng(4); for (let i = 0; i < 14; i++) { const ty = -120 - R() * 420, half = (370 - ((-60 - ty) / 150) * 95) / 2 * ((ty + 640) / 600); circle(ctx, (R() - .5) * half * 1.4, ty, 11); fillStroke(ctx, ['#ffd84a', '#ff6b6b', '#7cc8f5'][i % 3], 4); } }
-  if (o.eyes) { googly(ctx, -48, -330, 38, o.eyes[0], o.eyes[1], o.blink); googly(ctx, 48, -330, 38, o.eyes[0], o.eyes[1], o.blink); if (o.mouth) { ctx.beginPath(); ctx.arc(0, -270, 26, .3, Math.PI - .3); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); } }
+  if (o.lights) { // garlands: one sagging string per tier, bulbs evenly spaced, colours alternating
+    const COLS = ['#ffd84a', '#ff5a5a', '#7cc8f5', '#8be07a']; let k = 0;
+    for (const [ti, h] of [[0, 70], [1, 22], [2, 40], [2, 135]]) {
+      const by = -60 - ti * 150, w = 370 - ti * 95, y = by - h, half = (w / 2) * (1 - h / 240) * .9, sag = 22;
+      ctx.beginPath(); ctx.moveTo(-half, y - 6); ctx.quadraticCurveTo(0, y + sag * 2 - 6, half, y - 6); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(20,40,20,.7)'; ctx.stroke();
+      const n = Math.max(3, Math.round(half * 2 / 62));
+      for (let j = 0; j < n; j++) { const u = (j + .5) / n, lx = lerp(-half, half, u), ly = y - 6 + sag * 2 * 2 * u * (1 - u) + 8;
+        if (o.eyes && Math.abs(lx) < 95 && ly < -215 && ly > -380) { k++; continue; }
+        const col = COLS[k % 4], on = o.lightsOff ? 0 : (o.twinkle != null ? .55 + .45 * Math.sin(o.twinkle * 8 + k * 1.9) : 1);
+        if (on > 0) { ctx.save(); ctx.globalAlpha = on * .4; circle(ctx, lx, ly, 22); ctx.fillStyle = col; ctx.fill(); ctx.restore(); }
+        ellipse(ctx, lx, ly, 9, 12); fillStroke(ctx, o.lightsOff ? '#5a5a5a' : col, 3.5); k++; } } }
+  if (o.eyes) { googly(ctx, -48, -330, 38, o.eyes[0], o.eyes[1], o.blink); googly(ctx, 48, -330, 38, o.eyes[0], o.eyes[1], o.blink); if (o.mouth === 'o') { ellipse(ctx, 0, -262, 22, 28); fillStroke(ctx, '#3a1010', 7); } else if (o.mouth === 'big') { ctx.beginPath(); ctx.arc(0, -282, 40, .15, Math.PI - .15); ctx.closePath(); fillStroke(ctx, '#3a1010', 7); } else if (o.mouth) { ctx.beginPath(); ctx.arc(0, -270, 26, .3, Math.PI - .3); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke(); } }
   if (o.ticket) { ctx.save(); ctx.translate(70, -200); ctx.rotate(.15); rrect(ctx, -46, -30, 92, 60, 8); fillStroke(ctx, '#fff6c0', 5); text(ctx, o.ticket, 0, 3, 34, INK, INK, 0); ctx.restore(); }
   if (o.mitre !== false && o.mitre != null) { const k = o.mitre; mitre(ctx, k * 170, -608 + k * k * 380, 1, -.1 + k * 1.1); }
   ctx.restore(); ctx.restore();
@@ -104,22 +114,32 @@ const hitK = (t, t0, d = .3) => t > t0 ? Math.max(0, 1 - (t - t0) / d) : 0;
 const talk = (t, i0, i1) => t > wd(i0) && t < we(i1) && Math.sin(t * 22) > 0;
 const punchZ = (ctx, t, times, cx = 540, cy = 900, amt = .07) => { const k = Math.max(0, ...times.map(x => hitK(t, x, .25))); ctx.translate(cx, cy); ctx.scale(1 + k * amt, 1 + k * amt); ctx.translate(-cx, -cy); };
 
-// ===== 0. Hook: tree pushed through the door, BAM: giant STOP sign with a mitre, the tree folds double =====
+// ===== 0. Hook: a happy, bouncing tree with twinkling lights. BAM: a giant STOP sign with a mitre drops in front of it.
+//            The tree jumps back in shock, its lights go out. "NOG NIET!" On "waarom": purple, question marks =====
 SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
-  const tw = wd(8) - .08, why = t > tw, slamT = 0, hit = hitK(lt, .1, .4), wHit = hitK(t, tw, .3);
-  ctx.save(); const [sx, sy] = shake(t, 34 * hit + 18 * wHit, 3); ctx.translate(sx, sy);
-  const zw = why ? lerp(1, 1.22, ease(clamp((t - tw) / .25))) : 1 + lt * .03; ctx.translate(660, 820); ctx.scale(zw, zw); ctx.translate(-660, -820);
-  if (!why) burstBg(ctx, t, '#2f8048', '#3fa05e', 540, 800, .35); else burstBg(ctx, t, '#5a2fb0', '#7a4bd8', 660, 820, -.6);
-  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-300, 1380, W + 600, 900);
-  doorway(ctx, 700, 1380, 320, 760);
-  const bend = lerp(-.2, -1.5, backOut(clamp((lt - .1) / .3)));
-  tree(ctx, 690, 1380, 1.25, { rot: -.35, bend, eyes: why ? [.2, -1] : [-.8, .2], mouth: false });
-  needles(ctx, 470, 760, .1, lt, 26);
-  speedLines(ctx, t, 290, 820, hit * 1.2);
+  const tw = wd(8) - .08, why = t > tw, tS = .4, land = tS + .14, hit = hitK(lt, land, .4), wHit = hitK(t, tw, .3);
+  const shocked = lt > land;
+  ctx.save(); const [sx, sy] = shake(t, 36 * hit + 16 * wHit, 3); ctx.translate(sx, sy);
+  const z = why ? lerp(1.04, 1.16, ease(clamp((t - tw) / .25))) : 1 + lt * .025; ctx.translate(640, 900); ctx.scale(z, z); ctx.translate(-640, -900);
+  if (!why) burstBg(ctx, t, shocked ? '#b8282f' : '#2f8048', shocked ? '#d0404a' : '#3fa05e', 640, 800, .35); else burstBg(ctx, t, '#5a2fb0', '#7a4bd8', 640, 800, -.6);
+  ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(-300, 1400, W + 600, 900);
+  // the tree: happy bounce before, a startled hop back after the slam
+  const bounce = shocked ? 0 : Math.abs(Math.sin(lt * 11)) * 40, sq = shocked ? 1 : 1 + Math.sin(lt * 22) * .03;
+  const jumpBack = shocked ? Math.sin(clamp((lt - land) / .3) * Math.PI) * 90 : 0, back = shocked ? ease(clamp((lt - land) / .3)) * 60 : 0;
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ellipse(ctx, 680 + back, 1405, 200, 30); ctx.fill();
+  ctx.save(); ctx.translate(680 + back, 1400 - bounce - jumpBack); ctx.scale(1 / sq, sq);
+  tree(ctx, 0, 0, 1.45, { rot: shocked ? .08 * hitK(lt, land, .5) : Math.sin(lt * 11) * .05, lights: true, lightsOff: shocked, twinkle: lt, eyes: why ? [-.6, -1] : shocked ? [-.9, 0] : [-.3, .2], blink: !shocked && (lt % .9) > .82, mouth: shocked ? 'o' : 'big' });
   ctx.restore();
-  const k = clamp((lt - slamT) / .1); ctx.save(); const sc = lerp(1.9, 1, easeIn(k)) * (1 + hit * .06); ctx.translate(290, 820); ctx.scale(sc, sc); ctx.rotate(-.08); stopSign(ctx, 0, 0, .95); ctx.restore();
-  slam(ctx, 'NOG NIET!', 600, 210, 110, lt, .12, '#d8202f');
-  if (why) [[860, 330, 1], [930, 620, .7], [640, 420, .6]].forEach(([x, y, s], i) => questionMark(ctx, x, y, s, clamp((t - tw - i * .08) / .2), t + i));
+  if (!shocked) for (let i = 0; i < 4; i++) sparkle(ctx, 680 + [-260, 250, -200, 230][i], 1400 - [300, 420, 700, 820][i] - bounce, 30 + Math.sin(lt * 10 + i) * 10, 1);
+  if (shocked) { sweat(ctx, 680 + back + 190, 1400 - jumpBack - 1.3 * 470, 1.6, clamp((lt - land) / .2)); }
+  ctx.restore();
+  // STOP sign drops from the sky and slams into the ground in front of the tree
+  const f = clamp((lt - tS) / .14), sy2 = lerp(-900, 700, easeIn(f)), sqS = hitK(lt, land, .3);
+  if (f > 0) { ctx.save(); const [kx, ky] = shake(t, 20 * hit, 3); ctx.translate(310 + kx, sy2 + ky); ctx.scale(1 + sqS * .1, 1 - sqS * .1); ctx.rotate(-.06); stopSign(ctx, 0, 0, 1.0); ctx.restore(); }
+  if (hit > 0) { speedLines(ctx, t, 310, 700, hit * 1.2); puff(ctx, 250, 1230, 60 + (1 - hit) * 60, t, '#f3efe6', 3, hit); puff(ctx, 390, 1240, 50 + (1 - hit) * 60, t, '#f3efe6', 4, hit); }
+  if (!shocked) label(ctx, '1 DECEMBER', 540, 200, 70, clamp(lt / .1), '#fff', '#2f8048');
+  else slam(ctx, 'NOG NIET!', 560, 210, 110, lt, land, '#d8202f');
+  if (why) [[860, 330, 1], [960, 640, .7], [620, 420, .6]].forEach(([x, y, s], i) => questionMark(ctx, x, y, s, clamp((t - tw - i * .08) / .2), t + i));
 } });
 
 // ===== 1. 1 December: calendar page flies off, Tim races in dragging the tree =====

@@ -79,9 +79,11 @@ def horn(dur=.9, f=180):
     t = T(int(dur * SR)); x = sum(np.sin(2 * np.pi * f * k * t) / k for k in (1, 2, 3, 4))
     return lp(x, 1800) * np.minimum(1, t / .05) * np.minimum(1, (dur - t) / .15) * .35
 
-# 0 hook: BAM stop sign, needles, boing, question marks
-place(sfx, cannon()[:int(.6 * SR)] * .5, .0, .6); place(sfx, stamp(), .02, .8); place(sfx, rustle(.5), .12, .4); place(sfx, boing(160, .45), .15, .25)
-place(sfx, thud(110, .2, .8), .12, .35)
+# 0 hook: happy jingle, falling whistle, BAM stop sign, shocked boing, lights off, question marks
+place(sfx, jingle(), .0, .3)
+n = int(.4 * SR); place(sfx, np.sin(2 * np.pi * np.cumsum(np.linspace(1400, 500, n)) / SR) * np.sin(np.pi * T(n) / .4) * .2, .14, .4)
+place(sfx, cannon()[:int(.6 * SR)] * .5, .54, .6); place(sfx, stamp(), .54, .8); place(sfx, boing(200, .45), .6, .25)
+place(sfx, tick(), .75, .4)
 for i in range(3): place(sfx, pop(480 + i * 80), wd(8) - .08 + i * .08, .35)
 for i in (1, 2, 3, 5, 6, 7, 11, 12): place(sfx, whoosh(.25), B[i] - .15, .25)
 # 1 calendar flip, running + dragging
