@@ -83,16 +83,16 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); const [sx, sy] = shake(t, 24 * hk + 10 * nk, 3); ctx.translate(sx, sy);
   const z = 1 + lt * .05; ctx.translate(540, 820); ctx.scale(z, z); ctx.translate(-540, -820);
   ctx.fillStyle = '#2f63c9'; ctx.fillRect(-200, -200, W + 400, H + 400); for (let x = -200; x < W + 200; x += 120) line(ctx, x, -200, x, H + 200, 6, 'rgba(0,0,0,.12)');
-  brassPlate(ctx, 540, 600, 1.4, 'Fam. Naaktgeboren');
-  inkSplats(ctx, 540, 600, sk * (1 - clamp((t - st - .6) / 1.5) * 0), 5);
-  mytheStamp(ctx, 540, 600, 1.15, 'MYTHE?', sk, hk + nk);
-  // Tim's big face peeking in from the right
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1240); ctx.clip();
-  drawGuy(ctx, { x: 760, y: 1020 + .835 * 1250, s: 1250, shadow: false, face: turn ? { eyes: 'half', mouth: 'flat', look: [0, 0], browOne: 1, turn: -.2 } : { eyes: 'wide', mouth: 'o', mouthS: 1.8, look: [-1, -.3], browUp: 1, turn: -.5 } });
+  brassPlate(ctx, 540, 440, 1.3, 'Fam. Naaktgeboren');
+  inkSplats(ctx, 540, 440, sk * (1 - clamp((t - st - .6) / 1.5) * 0), 5);
+  mytheStamp(ctx, 540, 440, 1.1, 'MYTHE?', sk, hk + nk);
+  // Tim, full body, standing next to the plate
+  ctx.save(); ctx.translate(0, UP);
+  drawGuy(ctx, { x: 760, y: 1500, s: 680, face: turn ? { eyes: 'half', mouth: 'flat', look: [0, 0], browOne: 1, turn: -.2 } : { eyes: 'wide', mouth: 'o', mouthS: 1.8, look: [-1, -.6], browUp: 1, turn: -.5 } });
   ctx.restore();
   ctx.restore();
-  label(ctx, 'EXPRES OM NAPOLEON TE PESTEN?', 540, 200, 50, 1, '#fff', '#2a2530');
-  if (turn) slam(ctx, 'KLOPT NIET.', 300, 900, 72, t, wd(9) - .05, '#c8202f', -.05);
+  label(ctx, 'EXPRES OM NAPOLEON TE PESTEN?', 540, 170, 50, 1, '#fff', '#2a2530');
+  if (turn) slam(ctx, 'KLOPT NIET.', 300, 880, 72, t, wd(9) - .05, '#c8202f', -.05);
 } });
 
 // ===== 1. Waiting room, split: top — the assistant's clipboard, names get ticked as she calls them; bottom — Tim close-up, hand over his mouth, trying not to laugh =====
