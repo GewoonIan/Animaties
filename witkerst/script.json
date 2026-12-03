@@ -34,7 +34,7 @@
     {
       "scene": 2,
       "voice": "tim",
-      "say": "Regen?!",
+      "say": "Regen?",
       "show": "Regen?!",
       "pause": 0.1,
       "solo": true
