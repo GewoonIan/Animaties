@@ -80,6 +80,8 @@ def horn(dur=.9, f=180):
     t = T(int(dur * SR)); x = sum(np.sin(2 * np.pi * f * k * t) / k for k in (1, 2, 3, 4))
     return lp(x, 1800) * np.minimum(1, t / .05) * np.minimum(1, (dur - t) / .15) * .35
 
+_rb = rainbed
+def rainbed(dur, heavy=1.0): return _rb(dur, heavy) * .35  # rain kept well under the voice
 # whips / cuts
 for b in B[1:-1]: place(sfx, whoosh(.25), b - .12, .35)
 # 0 hook: sleigh-bell jingle on the snowy card, then the rain swells in as we pull back; question pop
