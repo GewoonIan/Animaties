@@ -112,7 +112,7 @@ SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
   if (t < queue) { // Napoleon with the decree
     ctx.save(); ctx.translate(0, UP); cam(ctx, t - rw, 1.0, 1.06, queue - rw, 540, 1300, 2, 3);
     sepiaRoom(ctx, t);
-    drawGuy(ctx, Object.assign({ x: 260, y: 1500, s: 720, arms: { L: [.3, -.62, 1], R: [.42, -.6, 1] }, face: { eyes: 'normal', mouth: Math.sin(t * 18) > 0 && t > wd(25) ? 'open' : 'flat', turn: .3, browAng: .2 } }, NAP));
+    drawGuy(ctx, Object.assign({ x: 260, y: 1500, s: 720, arms: { L: [.34, -.48, 1], R: [.44, -.74, 1] }, face: { eyes: 'normal', mouth: Math.sin(t * 18) > 0 && t > wd(25) ? 'open' : 'flat', turn: .3, browAng: .2 } }, NAP));
     ctx.restore();
     oldPaper(ctx, 700, 640, 560, 640, clamp((t - wd(25)) / .9), ['DECREET:', 'iedereen kiest', 'een achternaam']);
     label(ctx, '1811', 540, 200, 80, clamp((t - rw) / .15), '#fff', '#7a4a2a');
@@ -170,7 +170,7 @@ SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
   const filled = Math.floor(clamp((t - arch) / (blank - arch)) * 14) + 1;
   cabinet(ctx, 720, 1500, .95, t, t < blank ? filled : 14);
   const fileArm = t < blank && Math.sin(t * 7) > 0;
-  drawGuy(ctx, Object.assign({ x: 300, y: 1500, s: 680, arms: { L: [-.125, -.375], R: fileArm ? [.45, -.85, 1] : [.38, -.6, 1] }, prop: (c, k, p) => { if (k === 'R' && t < blank) { c.save(); c.translate(p[0], p[1]); c.scale(1 / 680, 1 / 680); card(c, 30, 0, .35, 'naam'); c.restore(); } if (k === 'R' && t > blank) { c.save(); c.translate(p[0], p[1]); c.scale(1 / 680, 1 / 680); card(c, 40, -10, .5, null); quill(c, 120, 20, .5, .4); c.restore(); } }, face: { eyes: 'normal', mouth: 'smile', turn: .3 } }, NAP));
+  drawGuy(ctx, Object.assign({ x: 300, y: 1500, s: 680, arms: { L: [.36, -.5, 1], R: fileArm ? [.47, -.86, 1] : [.44, -.72, 1] }, prop: (c, k, p) => { if (k === 'R' && t < blank) { c.save(); c.translate(p[0], p[1]); c.scale(1 / 680, 1 / 680); card(c, 30, 0, .35, 'naam'); c.restore(); } if (k === 'R' && t > blank) { c.save(); c.translate(p[0], p[1]); c.scale(1 / 680, 1 / 680); card(c, 40, -10, .5, null); quill(c, 120, 20, .5, .4); c.restore(); } }, face: { eyes: 'normal', mouth: 'smile', turn: .3 } }, NAP));
   if (t > blank) drawGuy(ctx, { x: 540, y: 1500, s: 560, noZip: true, cols: { jacket: '#8a8a7a', jacketDk: '#6a6a5a', hair: '#7a5230', hairDk: '#5a3a20' }, face: { eyes: 'wide', mouth: 'o', turn: -.4, look: [-1, 0] } });
   ctx.restore();
   if (t > blank) slam(ctx, 'KIES ER EEN!', 540, 230, 74, t, wd(74) - .05, '#2a4aa8', -.04);
