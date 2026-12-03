@@ -79,9 +79,9 @@ function chair(ctx, x, col = '#b86a3a') { rrect(ctx, x - 70, SEATY - 10, 140, 26
 // ---------- gapen ----------
 const SAN = SANNE;
 const yawnK = (t, t0, dur = 1.0) => { const u = (t - t0) / dur; return u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * Math.min(1, u * 1.3)) ** .7; };
-const yawnFace = (k, extra = {}) => k > .05 ? Object.assign({ eyes: 'closed', mouth: 'o', mouthS: 1 + 2.6 * k }, extra) : Object.assign({ eyes: 'normal', mouth: 'smile' }, extra);
+const yawnFace = (k, extra = {}, stache = false) => k > .05 ? Object.assign({ eyes: 'closed', mouth: 'o', mouthS: 1 + (stache ? .55 : .95) * k, mouthY: (stache ? .036 : .014) * k, browUp: k > .5 ? 1 : 0 }, extra) : Object.assign({ eyes: 'normal', mouth: 'smile' }, extra);
 // the "yawn wave": rings travelling from a to b; returns progress
-function yawnWave(ctx, ax, ay, bx, by, k, col = '#ffffff') { if (k <= 0 || k >= 1.2) return; const u = clamp(k), x = lerp(ax, bx, u), y = lerp(ay, by, u) - Math.sin(u * Math.PI) * 50, ang = Math.atan2(by - ay, bx - ax); ctx.save(); ctx.translate(x, y); ctx.rotate(ang); for (let i = 0; i < 3; i++) { const r = 30 + i * 26; ctx.globalAlpha = (1 - i * .25) * (k < 1 ? 1 : 1 - (k - 1) * 5); ctx.beginPath(); ctx.arc(-i * 26, 0, r, -.75, .75); ctx.lineWidth = 11; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = col; ctx.stroke(); } ctx.restore(); }
+function yawnWave(ctx, ax, ay, bx, by, k) { if (k <= 0 || k >= 1.2) return; const u = clamp(k), arc = (v) => [lerp(ax, bx, v), lerp(ay, by, v) - Math.sin(v * Math.PI) * 90]; const fade = k < 1 ? 1 : 1 - (k - 1) * 5; ctx.save(); ctx.globalAlpha = fade; for (let i = 1; i < 7; i++) { const v = u - i * .07; if (v <= 0) break; const [px, py] = arc(v); circle(ctx, px, py, 7 - i * .6); ctx.fillStyle = '#ffffff'; ctx.fill(); } const [x, y] = arc(u); ctx.translate(x, y + Math.sin(u * 20) * 4); const sc = .6 + .4 * Math.sin(Math.min(1, u * 1.5) * Math.PI / 2); ctx.scale(sc, sc); ctx.beginPath(); for (const [cx, cy, r] of [[-28, 6, 26], [0, -10, 32], [28, 6, 26], [0, 16, 26]]) { ctx.moveTo(cx + r, cy); ctx.arc(cx, cy, r, 0, TAU); } ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); ctx.fill(); for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 14, -4, 7, Math.PI * 1.1, Math.PI * 1.9); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); } ellipse(ctx, 0, 14, 9, 12); fillStroke(ctx, '#3a1a20', 4); ctx.restore(); }
 function zzz(ctx, x, y, t) { for (let i = 0; i < 3; i++) { const ph = (t * .8 + i / 3) % 1; ctx.save(); ctx.globalAlpha = 1 - ph; text(ctx, 'z', x + ph * 50 + i * 10, y - ph * 120, 40 + ph * 30, '#ffffff', INK, 7); ctx.restore(); } }
 function brainIcon(ctx, x, y, s, glow) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); if (glow > 0) { const g = ctx.createRadialGradient(0, 0, 10, 0, 0, 140); g.addColorStop(0, `rgba(255,230,120,${.8 * glow})`); g.addColorStop(1, 'rgba(255,230,120,0)'); ctx.fillStyle = g; ctx.fillRect(-150, -150, 300, 300); } ctx.beginPath(); for (const [cx, cy, r] of [[-35, -10, 38], [0, -28, 40], [35, -10, 38], [-22, 22, 34], [22, 22, 34]]) { ctx.moveTo(cx + r, cy); ctx.arc(cx, cy, r, 0, TAU); } ctx.fillStyle = glow > .5 ? '#ffb3d0' : '#f0c8d8'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.fill(); line(ctx, 0, -60, 0, 50, 5, 'rgba(0,0,0,.3)'); ctx.beginPath(); ctx.arc(-30, -8, 16, 0, 3); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.stroke(); ctx.beginPath(); ctx.arc(30, 8, 16, 3, 6); ctx.stroke(); ctx.restore(); }
 function trainInterior(ctx, t, scroll) {
@@ -122,8 +122,8 @@ SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
   // TV glow on the right
   rrect(ctx, 880, 880, 220, 160, 10); fillStroke(ctx, '#2a2530', 7); ctx.fillStyle = `rgba(150,200,255,${.6 + .2 * Math.sin(t * 7)})`; ctx.fillRect(895, 895, 190, 130);
   sofa(ctx, 470, 1500, .9);
-  drawGuy(ctx, seated(330, 560, Object.assign({ arms: { L: [-.125, -.4], R: [.125, -.4] }, face: yawnFace(ks, { turn: .3 }) }, SAN)));
-  drawGuy(ctx, seated(620, 560, { arms: { L: [-.125, -.4], R: [.125, -.4] }, face: yawnFace(kt, { turn: -.2, look: t > wv && t < yt ? [-1, 0] : [1, 0] }) }));
+  drawGuy(ctx, seated(330, 560, Object.assign({ arms: { L: [-.03, -.39, 1], R: [.05, -.38, -1] }, headTilt: -.08 * ks, face: yawnFace(ks, { turn: .3 }) }, SAN)));
+  drawGuy(ctx, seated(620, 560, { arms: { L: [-.05, -.38, 1], R: [.03, -.39, -1] }, headTilt: -.08 * kt, face: yawnFace(kt, { turn: -.2, look: t > wv && t < yt ? [-1, 0] : [1, 0] }) }));
   yawnWave(ctx, 380, 1150, 590, 1150, clamp((t - wv) / (yt - wv)));
   ctx.restore();
   label(ctx, 'zondagavond', 540, 220, 64, clamp((t - B[1]) / .15), '#fff', '#e8a020');
@@ -138,8 +138,8 @@ SHOTS.push({ start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.3, 1.38, B[3] - B[2], 540, 1180, 2, 3);
   trainInterior(ctx, t, (t - B[2]) * 900);
   trainSeat(ctx, 260); trainSeat(ctx, 820);
-  drawGuy(ctx, seated(260, 560, { noZip: true, hair: 'grey', mustache: true, cols: { jacket: '#5a5f6a', jacketDk: '#44484f', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: yawnFace(ks, { turn: .4 }) }));
-  drawGuy(ctx, seated(820, 560, { arms: { L: [-.06, -.55, -1], R: [.06, -.55, 1] }, prop: (c, k, p) => { if (k === 'R') P.phone(c, p); }, face: { eyes: 'half', mouth: 'flat', look: [0, 1], turn: -.2 } }));
+  drawGuy(ctx, seated(260, 560, { noZip: true, hair: 'grey', mustache: true, headTilt: -.1 * ks, arms: { L: [-.1, -.36, 1], R: [.1, -.36, -1] }, cols: { jacket: '#5a5f6a', jacketDk: '#44484f', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: yawnFace(ks, { turn: .4 }, true) }));
+  drawGuy(ctx, seated(820, 560, { arms: { L: [-.02, -.4, 1], R: [.06, -.42, -1] }, prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0] - .02, p[1] - .02); c.rotate(-.5); rrect(c, -.025, -.045, .05, .085, .01); fillStroke(c, '#2a2530', .008); c.fillStyle = '#7cc8f5'; c.fillRect(-.018, -.037, .036, .066); c.restore(); } }, headTilt: .12, face: { eyes: 'half', mouth: 'flat', look: [.2, 1], turn: -.2 } }));
   // the shield bubble and the wave that bounces off it
   const sk = clamp((t - wv) / .3);
   if (sk > 0) { ctx.save(); ctx.globalAlpha = .35 * sk + .4 * bounce; ellipse(ctx, 820, 1050, 260, 330); ctx.fillStyle = '#bfe6ff'; ctx.fill(); ctx.restore(); ctx.save(); ctx.globalAlpha = sk; ellipse(ctx, 820, 1050, 260, 330); ctx.lineWidth = 8; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore(); }
@@ -162,7 +162,7 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
   // tiny reminder cards: Sanne (yawn) vs stranger (no yawn)
   const ck = clamp((t - wd(35)) / .2), ck2 = clamp((t - wd(38)) / .2);
   if (ck > 0) { ctx.save(); ctx.translate(230, 560); ctx.scale(backOut(ck), backOut(ck)); circle(ctx, 0, 0, 110); fillStroke(ctx, '#ffffff', 8); ctx.save(); circle(ctx, 0, 0, 104); ctx.clip(); drawGuy(ctx, Object.assign({ x: 0, y: 330, s: 400, shadow: false, face: yawnFace(.8) }, SAN)); ctx.restore(); text(ctx, '✓', 80, 80, 60, '#2f8048', INK, 0); ctx.restore(); }
-  if (ck2 > 0) { ctx.save(); ctx.translate(850, 760); ctx.scale(backOut(ck2), backOut(ck2)); circle(ctx, 0, 0, 110); fillStroke(ctx, '#ffffff', 8); ctx.save(); circle(ctx, 0, 0, 104); ctx.clip(); drawGuy(ctx, { x: 0, y: 330, s: 400, shadow: false, noZip: true, hair: 'grey', mustache: true, cols: { jacket: '#5a5f6a', jacketDk: '#44484f', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: yawnFace(.8) }); ctx.restore(); text(ctx, '✗', 80, 80, 60, '#d8443a', INK, 0); ctx.restore(); }
+  if (ck2 > 0) { ctx.save(); ctx.translate(850, 760); ctx.scale(backOut(ck2), backOut(ck2)); circle(ctx, 0, 0, 110); fillStroke(ctx, '#ffffff', 8); ctx.save(); circle(ctx, 0, 0, 104); ctx.clip(); drawGuy(ctx, { x: 0, y: 330, s: 400, shadow: false, noZip: true, hair: 'grey', mustache: true, cols: { jacket: '#5a5f6a', jacketDk: '#44484f', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: yawnFace(.8, {}, true) }); ctx.restore(); text(ctx, '✗', 80, 80, 60, '#d8443a', INK, 0); ctx.restore(); }
   ctx.restore();
   slam(ctx, 'WACHT.', 540, 200, 96, t, wd(31), '#2a2530', -.04);
 } });

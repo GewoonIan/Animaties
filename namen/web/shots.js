@@ -9,7 +9,7 @@ const NAP = { hat: 'bicorne', noZip: true, cols: { jacket: '#2a3a7a', jacketDk: 
 const CLERK = { glasses: true, noZip: true, hair: 'grey', cols: { jacket: '#4a3a5a', jacketDk: '#3a2a48', hair: '#c8c8d0', hairDk: '#9a9aa6' } };
 const ZONDER = { shades: true, noZip: true, cols: { jacket: '#2a2a30', jacketDk: '#1a1a20', hair: '#2a1a10', hairDk: '#100800' } };
 const NURSE = { longHair: true, noZip: true, cols: { jacket: '#7cc8d8', jacketDk: '#5aa8b8', hair: '#6a4028', hairDk: '#4a2a18' } };
-const CROSS = { L: [.09, -.5, -1], R: [-.09, -.5, 1] };
+const CROSS = null; // no special pose: seated -> hands in the lap, standing -> arms by the sides
 
 // ---------- helpers ----------
 function burstBg(ctx, t, c1, c2, cx, cy, spin) {
@@ -24,7 +24,7 @@ function slam(ctx, str, x, y, size, t, t0, bg = '#d8443a', rot = -.06) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const sc = lerp(2.3, 1, easeIn(k)); ctx.scale(sc, sc); ctx.globalAlpha = Math.min(1, k * 2); label(ctx, str, 0, 0, size, 1, '#fff', bg); ctx.restore();
 }
 // seated figure on a chair: feet on the floor (y 1500), seat at SEATY
-function seated(x, s, extra) { const oy = SEATY + .39 * s; return Object.assign({ x, y: oy, s, shadow: false, legs: { L: [-.1, (1500 - oy) / s, 1], R: [.1, (1500 - oy) / s, -1] } }, extra); }
+function seated(x, s, extra) { const oy = SEATY + .39 * s; const r = Object.assign({ x, y: oy, s, shadow: false, legs: { L: [-.1, (1500 - oy) / s, 1], R: [.1, (1500 - oy) / s, -1] } }, extra); if (!r.arms) r.arms = { L: [-.04, -.39, 1], R: [.04, -.39, -1] }; return r; } // hands resting in the lap, elbows out
 function chair(ctx, x, col = '#5a8ab0') { rrect(ctx, x - 70, SEATY - 10, 140, 26, 6); fillStroke(ctx, col, 6); rrect(ctx, x - 64, SEATY - 160, 128, 140, 12); fillStroke(ctx, col, 6); line(ctx, x - 55, SEATY + 16, x - 60, 1500, 8, '#8a8f99'); line(ctx, x + 55, SEATY + 16, x + 60, 1500, 8, '#8a8f99'); }
 function waitingRoom(ctx, t) {
   ctx.fillStyle = '#e6efe8'; ctx.fillRect(-300, -300, W + 600, 2400);
@@ -82,7 +82,7 @@ SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
   drawGuy(ctx, stand(520, up2, { longHair: true, noZip: true, cols: { jacket: '#b48cff', jacketDk: '#8a68d0', hair: '#c8903a', hairDk: '#8a6020' } }));
   // Tim: lips pressed together, shaking with suppressed laughter
   const giggle = t > c1 + .3, shakeT = giggle ? Math.sin(t * 38) * .025 : 0, bounce = giggle ? Math.abs(Math.sin(t * 19)) * -6 : 0;
-  const tim = seated(680, 520, { headTilt: shakeT, bob: bounce / 520, arms: giggle ? { L: [.02, -.775, -1], R: [.1, -.45, 1] } : { L: [-.15, -.42, 1], R: [.15, -.42, -1] }, face: giggle ? { eyes: 'happy', mouth: 'grin', blush: 1, look: [0, 0] } : { eyes: 'normal', mouth: 'smile', look: [-1, 0] } });
+  const tim = seated(680, 520, { headTilt: shakeT, bob: bounce / 520, arms: giggle ? { L: [.02, -.775, -1], R: [.1, -.45, 1] } : null, face: giggle ? { eyes: 'happy', mouth: 'grin', blush: 1, look: [0, 0] } : { eyes: 'normal', mouth: 'smile', look: [-1, 0] } });
   drawGuy(ctx, tim);
   if (giggle) { // tears of laughter at the eye corners
     const hx = 680, hy = tim.y - .835 * 520 + bounce;
@@ -138,7 +138,7 @@ SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
 SHOTS.push({ start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.15, 1.22, B[4] - B[3], 610, 1100, 2, 5);
   waitingRoom(ctx, t); [460, 610, 760, 910].forEach(x => chair(ctx, x));
-  drawGuy(ctx, seated(610, 520, { arms: { L: [-.15, -.42, 1], R: [.15, -.42, -1] }, face: { eyes: 'normal', mouth: 'flat', look: [0, 0], browOne: 1 } }));
+  drawGuy(ctx, seated(610, 520, { face: { eyes: 'normal', mouth: 'flat', look: [0, 0], browOne: 1 } }));
   drawGuy(ctx, seated(760, 520, { noZip: true, cols: { jacket: '#7a9a6a', jacketDk: '#5f7d52', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: { eyes: 'closed', mouth: 'flat' } }));
   drawGuy(ctx, seated(910, 520, Object.assign({}, ZONDER, { arms: CROSS, face: { eyes: 'normal', mouth: 'flat' } })));
   ctx.restore();
@@ -211,7 +211,7 @@ SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
   drawGuy(ctx, Object.assign({ x: 130, y: 1500, s: 560, arms: { L: [-.125, -.375], R: [.2, -.55, 1] }, prop: (c, k, p) => { if (k === 'R') P.clipboard(c, p); }, face: { eyes: 'normal', mouth: t > call && t < call + .8 && Math.sin(t * 20) > 0 ? 'open' : 'smile', turn: .4, look: [1, 0] } }, NURSE));
   drawGuy(ctx, seated(460, 520, { noZip: true, cols: { jacket: '#ff9a2a', jacketDk: '#d87a1a', hair: '#3a2a22', hairDk: '#1a1008' }, face: { eyes: turnK > 0 ? 'wide' : 'half', mouth: turnK > 0 ? 'o' : 'flat', look: [turnK > 0 ? 1 : 0, -.3], turn: turnK * .5 } }));
   const nod = t > wd(114) ? Math.abs(Math.sin((t - wd(114)) * 6)) * .15 : 0;
-  drawGuy(ctx, seated(610, 520, { headTilt: -nod, arms: { L: [-.15, -.42, 1], R: [.15, -.42, -1] }, face: { eyes: turnK > 0 ? 'normal' : 'half', mouth: t > wd(114) ? 'smile' : 'flat', look: [turnK > 0 ? 1 : 0, -.3], turn: turnK * .5, browUp: t > wd(114) ? 0 : turnK } }));
+  drawGuy(ctx, seated(610, 520, { headTilt: -nod, face: { eyes: turnK > 0 ? 'normal' : 'half', mouth: t > wd(114) ? 'smile' : 'flat', look: [turnK > 0 ? 1 : 0, -.3], turn: turnK * .5, browUp: t > wd(114) ? 0 : turnK } }));
   drawGuy(ctx, seated(760, 520, { noZip: true, cols: { jacket: '#7a9a6a', jacketDk: '#5f7d52', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: { eyes: turnK > 0 ? 'wide' : 'closed', mouth: 'flat', look: [1, -.3], turn: turnK * .5 } }));
   // Zondervan rises (slow motion)
   if (rise <= 0) drawGuy(ctx, seated(910, 520, Object.assign({}, ZONDER, { arms: CROSS, face: { eyes: 'normal', mouth: 'flat' } })));

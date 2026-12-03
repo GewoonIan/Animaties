@@ -247,7 +247,7 @@ function guyFace(ctx, hx, hy, f, o) {
       line(ctx, -.022, .002, .022, -.002, .012); ctx.restore();
     }
   }
-  const mx = hx + (f.mouthX || 0), my = hy + .072; const m = f.mouth || 'smile';
+  const mx = hx + (f.mouthX || 0), my = hy + .072 + (f.mouthY || 0); const m = f.mouth || 'smile';
   ctx.lineWidth = .012; ctx.strokeStyle = INK; ctx.lineCap = 'round';
   if (m === 'smile') { ctx.beginPath(); ctx.arc(mx, my - .03, .032, .55, Math.PI - .55); ctx.stroke(); }
   else if (m === 'flat') line(ctx, mx - .02, my, mx + .02, my, .012);
