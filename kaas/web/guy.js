@@ -67,7 +67,8 @@ function guyRaw(ctx, o) {
   for (const [k, side] of [['L', -1], ['R', 1]]) {
     const [tx, ty, bend] = legs[k];
     const p = ik2(side * .045, hipY, tx, ty, .18, .18, bend != null ? bend : side * -.15 * 0 + (o.kneeBend || 1) * -side);
-    limb(ctx, p, .036, .017, C.leg);
+    // stop the leg just above the sole so its rounded end never peeks out under the shoe
+    limb(ctx, [p[0], p[1], [p[2][0], p[2][1] - .022]], .036, .017, C.leg);
     // shoe
     const dir = o.shoes === 'side' ? 1 : side;
     const fx = p[2][0] + dir * .028, fy = p[2][1] - .012;
