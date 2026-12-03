@@ -1,0 +1,67 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ",
+    "assistent": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.38,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Nederlanders kozen expres rare achternamen om Napoleon te pesten. Klopt niet.",
+      "show": "Nederlanders kozen expres rare achternamen om Napoleon te pesten. Klopt niet.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "assistent",
+      "say": "Meneer Naaktgeboren? Mevrouw Vroegindewei?",
+      "show": "Meneer Naaktgeboren? Mevrouw Vroegindewei?",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 2,
+      "voice": "narrator",
+      "say": "Het verhaal: in achttienhonderdelf moet iedereen van Napoleon een achternaam kiezen. Nederlanders denken dat het tijdelijk is, en kiezen expres gekke namen om de Fransen te pesten.",
+      "show": "Het verhaal: in 1811 moet iedereen van Napoleon een achternaam kiezen. Nederlanders denken dat het tijdelijk is, en kiezen expres gekke namen om de Fransen te pesten.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 4,
+      "voice": "narrator",
+      "say": "Grotendeels onzin. Namen als Naaktgeboren bestonden al vóór Napoleon. Hij wilde alleen iedereen registreren. Wie nog géén vaste achternaam had, moest er één kiezen.",
+      "show": "Grotendeels onzin. Namen als Naaktgeboren bestonden al vóór Napoleon. Hij wilde alleen iedereen registreren. Wie nog géén vaste achternaam had, moest er één kiezen.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Maar een paar Friezen protesteerden wél. Zij noemden zich Zondervan: ze hadden nooit een achternaam gehad, en konden prima zonder.",
+      "show": "Maar een paar Friezen protesteerden wél. Zij noemden zich Zondervan: ze hadden nooit een achternaam gehad, en konden prima zonder.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "Dus de raarste naam in de wachtkamer is niet Naaktgeboren. Het is Zondervan: een achternaam als protest tegen achternamen.",
+      "show": "Dus de raarste naam in de wachtkamer is niet Naaktgeboren. Het is Zondervan: een achternaam als protest tegen achternamen.",
+      "pause": 0,
+      "solo": true
+    }
+  ]
+}
