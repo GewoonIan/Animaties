@@ -122,8 +122,8 @@ SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
   // TV glow on the right
   rrect(ctx, 880, 880, 220, 160, 10); fillStroke(ctx, '#2a2530', 7); ctx.fillStyle = `rgba(150,200,255,${.6 + .2 * Math.sin(t * 7)})`; ctx.fillRect(895, 895, 190, 130);
   sofa(ctx, 470, 1500, .9);
-  drawGuy(ctx, seated(330, 560, Object.assign({ arms: { L: [-.03, -.39, 1], R: [.05, -.38, -1] }, headTilt: -.08 * ks, face: yawnFace(ks, { turn: .3 }) }, SAN)));
-  drawGuy(ctx, seated(620, 560, { arms: { L: [-.05, -.38, 1], R: [.03, -.39, -1] }, headTilt: -.08 * kt, face: yawnFace(kt, { turn: -.2, look: t > wv && t < yt ? [-1, 0] : [1, 0] }) }));
+  drawGuy(ctx, seated(330, 560, Object.assign({ arms: { L: [-.04, -.39, -1], R: [.04, -.39, -1] }, headTilt: -.08 * ks, face: yawnFace(ks, { turn: .3 }) }, SAN)));
+  drawGuy(ctx, seated(620, 560, { arms: { L: [-.04, -.39, -1], R: [.04, -.39, -1] }, headTilt: -.08 * kt, face: yawnFace(kt, { turn: -.2, look: t > wv && t < yt ? [-1, 0] : [1, 0] }) }));
   yawnWave(ctx, 380, 1150, 590, 1150, clamp((t - wv) / (yt - wv)));
   ctx.restore();
   label(ctx, 'zondagavond', 540, 220, 64, clamp((t - B[1]) / .15), '#fff', '#e8a020');
@@ -138,8 +138,8 @@ SHOTS.push({ start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(0, UP); cam(ctx, lt, 1.3, 1.38, B[3] - B[2], 540, 1180, 2, 3);
   trainInterior(ctx, t, (t - B[2]) * 900);
   trainSeat(ctx, 260); trainSeat(ctx, 820);
-  drawGuy(ctx, seated(260, 560, { noZip: true, hair: 'grey', mustache: true, headTilt: -.1 * ks, arms: { L: [-.1, -.36, 1], R: [.1, -.36, -1] }, cols: { jacket: '#5a5f6a', jacketDk: '#44484f', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: yawnFace(ks, { turn: .4 }, true) }));
-  drawGuy(ctx, seated(820, 560, { arms: { L: [-.02, -.4, 1], R: [.06, -.42, -1] }, prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0] - .02, p[1] - .02); c.rotate(-.5); rrect(c, -.025, -.045, .05, .085, .01); fillStroke(c, '#2a2530', .008); c.fillStyle = '#7cc8f5'; c.fillRect(-.018, -.037, .036, .066); c.restore(); } }, headTilt: .12, face: { eyes: 'half', mouth: 'flat', look: [.2, 1], turn: -.2 } }));
+  drawGuy(ctx, seated(260, 560, { noZip: true, hair: 'grey', mustache: true, headTilt: -.1 * ks, arms: { L: [-.06, -.38, -1], R: [.06, -.38, -1] }, cols: { jacket: '#5a5f6a', jacketDk: '#44484f', hair: '#c8c8d0', hairDk: '#9a9aa6' }, face: yawnFace(ks, { turn: .4 }, true) }));
+  drawGuy(ctx, seated(820, 560, { arms: { L: [-.03, -.4, -1], R: [.07, -.42, -1] }, prop: (c, k, p) => { if (k === 'R') { c.save(); c.translate(p[0] - .02, p[1] - .02); c.rotate(-.5); rrect(c, -.025, -.045, .05, .085, .01); fillStroke(c, '#2a2530', .008); c.fillStyle = '#7cc8f5'; c.fillRect(-.018, -.037, .036, .066); c.restore(); } }, headTilt: .12, face: { eyes: 'half', mouth: 'flat', look: [.2, 1], turn: -.2 } }));
   // the shield bubble and the wave that bounces off it
   const sk = clamp((t - wv) / .3);
   if (sk > 0) { ctx.save(); ctx.globalAlpha = .35 * sk + .4 * bounce; ellipse(ctx, 820, 1050, 260, 330); ctx.fillStyle = '#bfe6ff'; ctx.fill(); ctx.restore(); ctx.save(); ctx.globalAlpha = sk; ellipse(ctx, 820, 1050, 260, 330); ctx.lineWidth = 8; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore(); }

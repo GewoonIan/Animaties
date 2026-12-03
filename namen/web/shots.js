@@ -24,7 +24,7 @@ function slam(ctx, str, x, y, size, t, t0, bg = '#d8443a', rot = -.06) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const sc = lerp(2.3, 1, easeIn(k)); ctx.scale(sc, sc); ctx.globalAlpha = Math.min(1, k * 2); label(ctx, str, 0, 0, size, 1, '#fff', bg); ctx.restore();
 }
 // seated figure on a chair: feet on the floor (y 1500), seat at SEATY
-function seated(x, s, extra) { const oy = SEATY + .39 * s; const r = Object.assign({ x, y: oy, s, shadow: false, legs: { L: [-.1, (1500 - oy) / s, 1], R: [.1, (1500 - oy) / s, -1] } }, extra); if (!r.arms) r.arms = { L: [-.04, -.39, 1], R: [.04, -.39, -1] }; return r; } // hands resting in the lap, elbows out
+function seated(x, s, extra) { const oy = SEATY + .39 * s; const r = Object.assign({ x, y: oy, s, shadow: false, legs: { L: [-.1, (1500 - oy) / s, 1], R: [.1, (1500 - oy) / s, -1] } }, extra); if (!r.arms) r.arms = { L: [-.04, -.39, -1], R: [.04, -.39, -1] }; return r; } // hands resting in the lap, elbows out
 function chair(ctx, x, col = '#5a8ab0') { rrect(ctx, x - 70, SEATY - 10, 140, 26, 6); fillStroke(ctx, col, 6); rrect(ctx, x - 64, SEATY - 160, 128, 140, 12); fillStroke(ctx, col, 6); line(ctx, x - 55, SEATY + 16, x - 60, 1500, 8, '#8a8f99'); line(ctx, x + 55, SEATY + 16, x + 60, 1500, 8, '#8a8f99'); }
 function waitingRoom(ctx, t) {
   ctx.fillStyle = '#e6efe8'; ctx.fillRect(-300, -300, W + 600, 2400);
