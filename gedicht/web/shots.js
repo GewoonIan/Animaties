@@ -176,8 +176,9 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); const [sx, sy] = shake(t, 28 * Math.max(hit, hitZ * .8), 3); ctx.translate(sx, sy);
   const zk = ease(clamp((t - tz) / .25)), z = lerp(1, 1.55, zk); const [hx, hy] = HEAD(760, 1720, 1000);
   ctx.translate(lerp(540, hx, zk), lerp(960, hy + 120, zk)); ctx.scale(z, z); ctx.translate(-lerp(540, hx, zk), -lerp(960, hy + 120, zk));
-  burstBg(ctx, t, '#c8102f', '#ff3a3a', 700, 800, .6);
-  drawGuy(ctx, { x: 760, y: 1720, s: 1000, lean: -.06 * hit, headTilt: .08, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'half', mouth: 'frown', browAng: SADBROW, look: [-1, .5] } });
+  if (t < tz) burstBg(ctx, t, '#ffd23a', '#ffb000', 700, 800, .6); else burstBg(ctx, t, '#c8102f', '#ff3a3a', 700, 800, .6);
+  if (t < tz) drawGuy(ctx, { x: 760, y: 1720, s: 1000, lean: -.06 * hit, arms: { L: [-.32, -.95, 1], R: [.33, -.9, 1] }, face: { eyes: 'happy', mouth: Math.sin(t * 16) > 0 ? 'grin' : 'open', look: [-1, 0] } });
+  else drawGuy(ctx, { x: 760, y: 1720, s: 1000, headTilt: .08, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'half', mouth: 'frown', browAng: SADBROW, look: [-1, .5] } });
   const k = clamp((lt + .08) / .18); poemScroll(ctx, 330, 150, 520, 1350, easeOut(k), { sign: 'Sint', seed: 4 });
   if (k < 1) speedLines && speedLines(ctx, t, 330, 800, 1);
   ctx.restore();
