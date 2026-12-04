@@ -103,7 +103,8 @@ place(sfx, stamp(), B[5] + .02, 1.0)
 for i in range(12): place(sfx, pop(500 + i * 40), B[6] + i * .07 + .05, .3)
 place(sfx, boing(240), wd(57), .4); place(sfx, thud(140, .15, 1.0), wd(60) - .1); place(sfx, radio_jingle(.6), wd(60))
 # 8 years flip: a tick per year, gold clunk, stamp
-for k in range(26): place(sfx, tick(), B[8] + k * (wd(71) - B[8]) / 26, .4)
+for k in range(26): place(sfx, tick(), B[8] + k * (wd(71) - B[8]) * .5 / 26, .4)
+place(sfx, thud(90, .25, .8), B[8] + (wd(71) - B[8]) * .5)
 place(sfx, stamp(), wd(71) - .05, 1.0)
 # 9 romance: sparkle; 10 "Ja.": pops, radio stutter, sad
 place(sfx, sparkle_sfx(), B[9] + .3, .4)

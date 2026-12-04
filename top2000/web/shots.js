@@ -318,7 +318,7 @@ SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
 // ===== 8. Since then: the calendar flips through the years and every year the same gold "1" lands on the same spot. 22× OP 1 =====
 SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
   ctx.fillStyle = '#2a2440'; ctx.fillRect(-300, -300, W + 600, 2400); burstBg(ctx, t, '#2a2440', '#3a3058', 540, 1200, .2);
-  const dur = wd(71) - B[8], k = clamp(lt / dur), year = Math.min(2025, 2000 + Math.floor(k * 26));
+  const dur = (wd(71) - B[8]) * .5, k = clamp(lt / dur), year = Math.min(2025, 2000 + Math.floor(k * 26));
   const ph = (k * 26) % 1, drop = k >= 1 ? 0 : 1 - easeOut(clamp(ph / .5));
   goldOne(ctx, 540, 1150 - drop * 420, 1.6);
   yearCal(ctx, 540, 380, 1.1, year);
