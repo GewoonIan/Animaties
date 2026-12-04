@@ -159,6 +159,7 @@ function crowd(ctx, t, laughK, xs, y, s, seed = 1) { const cols = ['#8a5a3a', '#
 function door(ctx, x, y, s, open) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -160, -600, 320, 600, 8); fillStroke(ctx, '#1a2440', 8); ctx.fillStyle = 'rgba(255,255,255,.15)'; for (let i = 0; i < 5; i++) { circle(ctx, -100 + i * 50, -500 + i * 40, 4); ctx.fill(); }
   ctx.beginPath(); ctx.moveTo(-160, -600); ctx.lineTo(-160 + 320 * (1 - open * .75), -600 + open * 40); ctx.lineTo(-160 + 320 * (1 - open * .75), -open * 40); ctx.lineTo(-160, 0); ctx.closePath(); fillStroke(ctx, '#8a4a2a', 8); ctx.restore(); }
 
+const SADBROW = .3;
 // ---------- shots ----------
 const SHOTS = []; window.LOOP = false;
 const wd = i => WORDS[i].s, we = i => WORDS[i].e;
@@ -175,8 +176,8 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); const [sx, sy] = shake(t, 28 * Math.max(hit, hitZ * .8), 3); ctx.translate(sx, sy);
   const zk = ease(clamp((t - tz) / .25)), z = lerp(1, 1.55, zk); const [hx, hy] = HEAD(760, 1720, 1000);
   ctx.translate(lerp(540, hx, zk), lerp(960, hy + 120, zk)); ctx.scale(z, z); ctx.translate(-lerp(540, hx, zk), -lerp(960, hy + 120, zk));
-  burstBg(ctx, t, '#ffd23a', '#ffb000', 700, 800, .6);
-  drawGuy(ctx, { x: 760, y: 1720, s: 1000, lean: -.06 * hit, arms: { L: [-.32, -.95, 1], R: [.33, -.9, 1] }, face: { eyes: 'wide', mouth: zk > .5 ? 'open' : 'o', mouthS: 1.3, browUp: 1, look: [-1, 0] } });
+  burstBg(ctx, t, '#c8102f', '#ff3a3a', 700, 800, .6);
+  drawGuy(ctx, { x: 760, y: 1720, s: 1000, lean: -.06 * hit, headTilt: .08, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'half', mouth: 'frown', browAng: SADBROW, look: [-1, .5] } });
   const k = clamp((lt + .08) / .18); poemScroll(ctx, 330, 150, 520, 1350, easeOut(k), { sign: 'Sint', seed: 4 });
   if (k < 1) speedLines && speedLines(ctx, t, 330, 800, 1);
   ctx.restore();
