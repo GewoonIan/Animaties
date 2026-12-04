@@ -1,0 +1,113 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.15,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Je snert wordt dikker terwijl jij slaapt.",
+      "show": "Je snert wordt dikker terwijl jij slaapt.",
+      "pause": 0.1,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "narrator",
+      "say": "Tim kookt snert. Officieel Nederlands erfgoed, dus hij neemt het serieus.",
+      "show": "Tim kookt snert. Officieel Nederlands erfgoed, dus hij neemt het serieus.",
+      "pause": 0.1,
+      "solo": true
+    },
+    {
+      "scene": 2,
+      "voice": "sanne",
+      "say": "Dat is soep, Tim.",
+      "show": "Dat is soep, Tim.",
+      "pause": 0.1,
+      "solo": true,
+      "prev_ctx": "Tim kookt snert en de lepel zakt om in de pan.",
+      "tempo": 1.1
+    },
+    {
+      "scene": 3,
+      "voice": "tim",
+      "say": "Hoe krijgen ze die lepel eigenlijk rechtop?",
+      "show": "Hoe krijgen ze die lepel eigenlijk rechtop?",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 4,
+      "voice": "narrator",
+      "say": "Kijk, het geheim zit in de varkenspootjes en krabbetjes.",
+      "show": "Kijk, het geheim zit in de varkenspootjes en krabbetjes.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Die geven gelatine af, hetzelfde spul als in snoep.",
+      "show": "Die geven gelatine af, hetzelfde spul als in snoep.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "En gelatine wordt stijf als de soep 's nachts afkoelt.",
+      "show": "En gelatine wordt stijf als de soep 's nachts afkoelt.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Daarom is snert pas echt snert na een nacht.",
+      "show": "Daarom is snert pas echt snert na een nacht.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 8,
+      "voice": "narrator",
+      "say": "Dus Tim gaat niet slapen. Hij wil het zien.",
+      "show": "Dus Tim gaat niet slapen. Hij wil het zien.",
+      "pause": 0.9,
+      "solo": true
+    },
+    {
+      "scene": 9,
+      "voice": "tim",
+      "say": "Hij staat!",
+      "show": "Hij staat!",
+      "pause": 0.25,
+      "solo": true,
+      "prev_ctx": "Tim heeft de hele nacht naar de pan zitten staren en eindelijk staat de lepel rechtop.",
+      "next_ctx": "Mooi. En de rookworst?",
+      "tempo": 1.05
+    },
+    {
+      "scene": 10,
+      "voice": "sanne",
+      "say": "Mooi. En de rookworst?",
+      "show": "Mooi. En de rookworst?",
+      "pause": 0,
+      "solo": true,
+      "prev_ctx": "Hij staat!",
+      "tempo": 1.08
+    }
+  ]
+}
