@@ -41,10 +41,13 @@
     {
       "scene": 2,
       "voice": "tim",
-      "say": "Kijk. Sinterklaasboom.",
+      "say": "Kijk! Sinterklaasboom!",
       "show": "Kijk. Sinterklaasboom.",
       "pause": 0.05,
-      "solo": true
+      "solo": true,
+      "prev_ctx": "Tim. Eerst Sinterklaas.",
+      "next_ctx": "Nee.",
+      "tempo": 1.12
     },
     {
       "scene": 2,
@@ -60,7 +63,10 @@
       "say": "Waarom eigenlijk niet?",
       "show": "Waarom eigenlijk niet?",
       "pause": 0.05,
-      "solo": true
+      "solo": true,
+      "prev_ctx": "Kijk! Sinterklaasboom! Nee.",
+      "next_ctx": "Goeie vraag.",
+      "tempo": 1.12
     },
     {
       "scene": 4,

@@ -12,9 +12,12 @@ cfg = json.load(open(os.path.join(HERE, 'script.json')))
 VOICES, lines = cfg['voices'], cfg['lines']
 TEMPO = cfg.get('el_tempo', 1.0)
 
-def synth(text, voice):
+def synth(text, voice, prev=None, nxt=None):
     vs = cfg.get('voice_settings', {}).get(voice, cfg['el_settings'])
-    body = json.dumps({'text': text, 'model_id': cfg.get('el_model', 'eleven_multilingual_v2'), 'language_code': 'nl', 'voice_settings': vs}).encode()
+    req_ = {'text': text, 'model_id': cfg.get('el_model', 'eleven_multilingual_v2'), 'language_code': 'nl', 'voice_settings': vs}
+    if prev: req_['previous_text'] = prev  # context only, not spoken: gives short lines natural intonation
+    if nxt: req_['next_text'] = nxt
+    body = json.dumps(req_).encode()
     cache = os.path.join(HERE, 'audio', 'el_' + hashlib.sha1(body + VOICES[voice].encode()).hexdigest()[:12] + '.json')
     if os.path.exists(cache): return json.load(open(cache))
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICES[voice]}/with-timestamps?output_format=mp3_44100_128', data=body,
@@ -43,7 +46,8 @@ for v, idx in groups:
         ws = []
         for w in lines[i].get('say_el', lines[i]['say']).split(): ws.append((len(text), len(text) + len(w))); text += w + ' '
         text = text.rstrip(); spans[i] = ws
-    r = synth(text, v)
+    r = synth(text, v, lines[idx[0]].get('prev_ctx'), lines[idx[-1]].get('next_ctx'))
+    TEMPO = lines[idx[0]].get('tempo', cfg.get('el_tempo', 1.0))  # per-line tempo override
     wav = subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-ac', '1', '-ar', str(SR), '-af', f'atempo={TEMPO}', '-f', 'wav', '-'], input=base64.b64decode(r['audio_base64']), capture_output=True).stdout
     a, _ = sf.read(io.BytesIO(wav)); a = a.astype(np.float32)
     al = r['alignment']; assert ''.join(al['characters']) == text, 'alignment mismatch'
