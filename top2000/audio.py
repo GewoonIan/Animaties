@@ -7,7 +7,7 @@ SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
 we = lambda i: WD[i]['e']
-B = [0, wd(14) - .1, wd(21) - .1, wd(31) - .1, wd(41) - .1, wd(48) - .1, wd(50) - .1, wd(54) - .1, wd(60) - .1, wd(73) - .1, wd(84) - .08, VO_DUR + .6]
+B = [0, wd(14) - .1, wd(23) - .1, wd(33) - .1, wd(43) - .1, wd(50) - .1, wd(52) - .1, wd(56) - .1, wd(62) - .1, wd(75) - .1, wd(86) - .08, VO_DUR + .6]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -91,24 +91,24 @@ place(sfx, thud(60, .4, 1.4), .12); place(sfx, whoosh(.4, True), .12, .7); place
 for k in range(18): place(sfx, tick(), .3 + k * (wd(5) - .3) / 18, .35)
 place(sfx, stamp(), wd(9) - .05, 1.0)
 # 1 midnight jingle, 168 stamp
-place(sfx, radio_jingle(.6), B[1] + .05); place(sfx, stamp(), wd(19) - .05, .9)
+place(sfx, radio_jingle(.6), B[1] + .05); place(sfx, stamp(), wd(21) - .05, .9)
 # 2 question pop, 2000 stamp
-place(sfx, pop(600), wd(21), .5); place(sfx, stamp(), wd(30) - .05, .8)
+place(sfx, pop(600), wd(23), .5); place(sfx, stamp(), wd(32) - .05, .8)
 # 3 calendar slam, 4 countdown ticks + midnight fireworks
 place(sfx, thud(110, .25, .9), B[3] + .05)
-for k in range(5): place(sfx, tick(), wd(45) + k * .2, .6)
-for d in (0, .12, .25): place(sfx, thud(50, .5, .8), wd(47) - .05 + d); place(sfx, crackle(.6), wd(47) + d, .5)
+for k in range(5): place(sfx, tick(), wd(47) + k * .2, .6)
+for d in (0, .12, .25): place(sfx, thud(50, .5, .8), wd(49) - .05 + d); place(sfx, crackle(.6), wd(49) + d, .5)
 # 5 stamp, 6 radios pop on, 7 shrug + START click + jingle
 place(sfx, stamp(), B[5] + .02, 1.0)
 for i in range(12): place(sfx, pop(500 + i * 40), B[6] + i * .07 + .05, .3)
-place(sfx, boing(240), wd(55), .4); place(sfx, thud(140, .15, 1.0), wd(58) - .1); place(sfx, radio_jingle(.6), wd(58))
+place(sfx, boing(240), wd(57), .4); place(sfx, thud(140, .15, 1.0), wd(60) - .1); place(sfx, radio_jingle(.6), wd(60))
 # 8 years flip: a tick per year, gold clunk, stamp
-for k in range(26): place(sfx, tick(), B[8] + k * (wd(69) - B[8]) / 26, .4)
-place(sfx, stamp(), wd(69) - .05, 1.0)
+for k in range(26): place(sfx, tick(), B[8] + k * (wd(71) - B[8]) / 26, .4)
+place(sfx, stamp(), wd(71) - .05, 1.0)
 # 9 romance: sparkle; 10 "Ja.": pops, radio stutter, sad
 place(sfx, sparkle_sfx(), B[9] + .3, .4)
-for i in range(7): place(sfx, pop(900 - i * 60), wd(84) - .05 + i * .03, .5)
-place(sfx, static(1.2), wd(84), .5); place(sfx, stamp(), wd(92) - .05, .9)
+for i in range(7): place(sfx, pop(900 - i * 60), wd(86) - .05 + i * .03, .5)
+place(sfx, static(1.2), wd(86), .5); place(sfx, stamp(), wd(94) - .05, .9)
 def strings(ms, dur, g=1.0):
     n = int(dur * SR); t = T(n); x = np.zeros(n)
     for m in ms:
@@ -145,12 +145,12 @@ BEAT = 60 / 128
 playful(.3, B[3], DMAJ, .55, mel=[(0, 81), (.5, 78), (1, 74), (2, 76), (3, 78)])
 playful(B[3], B[9], DM, .45, mel=[(0, 74), (1, 77), (2, 81)])
 # romantic soft piano-ish glock bed, cut dead on "Ja."
-cut = wd(84) - .05
+cut = wd(86) - .05
 for i, m in enumerate([74, 78, 81, 78, 76, 79, 83, 79, 74, 78, 81, 86]):
     if B[9] + i * .35 < cut: place(music, glock(m, 1.2, .5), B[9] + i * .35)
 place(music, strings((50, 57, 62, 66), cut - B[9], .3), B[9])
 music[int(cut * SR):] = 0
-place(music, glock(50, 2.0, .6), cut + .1); place(music, glock(49, 2.0, .5), wd(92))
+place(music, glock(50, 2.0, .6), cut + .1); place(music, glock(49, 2.0, .5), wd(94))
 # ---- VO + mix ----
 vo, vsr = sf.read('audio/vo.wav')
 if vo.ndim > 1: vo = vo.mean(1)

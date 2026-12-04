@@ -202,7 +202,7 @@ const hitK = (t, t0, d = .3) => t > t0 ? Math.max(0, 1 - (t - t0) / d) : 0;
 const talk = (t, i0, i1) => t > wd(i0) && t < we(i1) && Math.sin(t * 22) > 0;
 const flash = (ctx, k) => { if (k > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore(); } };
 function stampBig(ctx, x, y, s, k, txt, col) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(-.14); const sc = s * (1 + (1 - easeOut(k)) * .7); ctx.scale(sc, sc); ctx.font = '700 64px Poppins'; const w = ctx.measureText(txt).width + 70; rrect(ctx, -w / 2, -60, w, 120, 16); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); ctx.restore(); stampMark(ctx, x, y, s, k, txt, col); }
-const B = [0, wd(14) - .1, wd(21) - .1, wd(31) - .1, wd(41) - .1, wd(48) - .1, wd(50) - .1, wd(54) - .1, wd(60) - .1, wd(73) - .1, wd(84) - .08, VO_DUR + .6];
+const B = [0, wd(14) - .1, wd(23) - .1, wd(33) - .1, wd(43) - .1, wd(50) - .1, wd(52) - .1, wd(56) - .1, wd(62) - .1, wd(75) - .1, wd(86) - .08, VO_DUR + .6];
 
 // ===== 0. HOOK: a dusty 1999 radio with an EENMALIG tag, cobwebs. BAM: it jumps on, dust flies, a year counter races 1999 → 2026. Zoom on the tag: EENMALIG?! =====
 SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
@@ -213,7 +213,6 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   const jump = on ? Math.abs(Math.sin(t * 16)) * 16 * clamp(1 - (t - tOn) / 2) + hit * 60 : 0;
   oldRadio(ctx, 540, 1150 - jump, 1.35, t, { on, dust: 1 - clamp((t - tOn) / .3), tune: .3 + .4 * on });
   cobweb(ctx, 135, 880 - jump, 260 * (1 - clamp((t - tOn) / .25)), 1, 0);
-  tag(ctx, 700, 930 - jump, 1.1, 'EENMALIG', .2);
   if (on) { puff(ctx, 540, 1100, 300 * easeOut(clamp((t - tOn) / .5)), t, '#c8bca8', 4, clamp(1 - (t - tOn) / .6)); }
   ctx.restore();
   // year counter racing 1999 → 2026
@@ -230,14 +229,14 @@ SHOTS.push({ start: B[1], end: B[2], tr: 'whip', draw(ctx, lt, t) {
   homeRoom(ctx, t); xmasLights(ctx, t, 110);
   // doorway right
   rrect(ctx, 760, 620, 300, 900, 8); fillStroke(ctx, '#3a2a2a', 8); rrect(ctx, 760, 620, 300, 900, 8); ctx.fillStyle = 'rgba(255,230,180,.25)'; ctx.fill();
-  drawGuy(ctx, Object.assign({ x: 910, y: 1500, s: 560, face: { eyes: 'half', mouth: talk(t, 14, 18) ? 'open' : 'flat', turn: -.4, look: [-1, .2], browOne: 1 } }, SANNE));
+  drawGuy(ctx, Object.assign({ x: 910, y: 1500, s: 560, face: { eyes: 'half', mouth: talk(t, 14, 20) ? 'open' : 'flat', turn: -.4, look: [-1, .2], browOne: 1 } }, SANNE));
   sofa(ctx, 400, 1520, .8);
   oldRadio(ctx, 150, 1300, .32, t, { on: 1, col: '#2f63c9' });
-  drawGuy(ctx, Object.assign(sitFront(420, 560, { arms: { L: [-.04, -.39, -1], R: [.2, -.6, 1] }, face: { eyes: 'happy', mouth: talk(t, 19, 20) ? 'open' : 'grin', turn: .3, look: [1, -.2] } }), PJ));
+  drawGuy(ctx, Object.assign(sitFront(420, 560, { arms: { L: [-.04, -.39, -1], R: [.2, -.6, 1] }, face: { eyes: 'happy', mouth: talk(t, 21, 22) ? 'open' : 'grin', turn: .3, look: [1, -.2] } }), PJ));
   headphones(ctx, 420, SEAT - 110 + .39 * 560, 560);
   checklist(ctx, 560, 1190, .55, 3, .2);
   digiClock(ctx, 230, 330, .55, '00:00');
-  if (t > wd(19) - .05) stampBig(ctx, 540, 520, 1.4, clamp((t - wd(19) + .05) / .12), '168 UUR', '#d8202f');
+  if (t > wd(21) - .05) stampBig(ctx, 540, 520, 1.4, clamp((t - wd(21) + .05) / .12), '168 UUR', '#d8202f');
   grade3(ctx, 'warm');
 } });
 
@@ -245,13 +244,13 @@ SHOTS.push({ start: B[1], end: B[2], tr: 'whip', draw(ctx, lt, t) {
 SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
   ctx.translate(540, 900); const z = lerp(1.12, 1.0, ease(clamp(lt / .15))); ctx.scale(z, z); ctx.translate(-540, -900);
   homeRoom(ctx, t); xmasLights(ctx, t, 110);
-  const atRadio = t > wd(26) - .1;
-  drawGuy(ctx, Object.assign({ x: 540, y: 1900, s: 1050, arms: { L: [-.2, -.55, 1], R: [.12, -1.12, 1] }, face: { eyes: 'normal', mouth: talk(t, 21, 30) ? 'open' : 'wavy', look: atRadio ? [1, 0] : [-1, .8], browAng: -.2, turn: atRadio ? .3 : -.2 } }, PJ));
+  const atRadio = t > wd(28) - .1;
+  drawGuy(ctx, Object.assign({ x: 540, y: 1900, s: 1050, arms: { L: [-.2, -.55, 1], R: [.12, -1.12, 1] }, face: { eyes: 'normal', mouth: talk(t, 23, 32) ? 'open' : 'wavy', look: atRadio ? [1, 0] : [-1, .8], browAng: -.2, turn: atRadio ? .3 : -.2 } }, PJ));
   headphones(ctx, 540, 1900, 1050);
   checklist(ctx, 250, 1450, .9, 3, -.15);
   oldRadio(ctx, 920, 1520, .45, t, { on: 1, col: '#2f63c9' });
-  questionMark(ctx, 540, 300, 1.0, clamp((t - wd(21)) / .2), t);
-  if (t > wd(30) - .05) stampBig(ctx, 760, 560, 1.3, clamp((t - wd(30) + .05) / .12), '2000?', '#2f63c9');
+  questionMark(ctx, 540, 300, 1.0, clamp((t - wd(23)) / .2), t);
+  if (t > wd(32) - .05) stampBig(ctx, 760, 560, 1.3, clamp((t - wd(32) + .05) / .12), '2000?', '#2f63c9');
   grade3(ctx, 'warm');
 } });
 
@@ -266,22 +265,22 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
   drawGuy(ctx, Object.assign({ x: 360, y: 1750, s: 700, face: { eyes: 'happy', mouth: 'grin', turn: .3 } }, MANAGER));
   line(ctx, 560, 1350, 560, 1220, 8, '#3a3440'); ellipse(ctx, 560, 1200, 26, 40); fillStroke(ctx, '#5a5460', 6);
   const ck = clamp((lt + .05) / .18); if (ck > 0) { ctx.save(); ctx.translate(540, 290); ctx.rotate(-.05); ctx.scale(backOut(ck), backOut(ck)); yearCal(ctx, 0, 0, 1.0, 1999); ctx.restore(); }
-  if (t > wd(35) - .05) label(ctx, 'RADIO 2', 540, 1530, 60, clamp((t - wd(35)) / .15), '#fff', '#2f63c9');
+  if (t > wd(37) - .05) label(ctx, 'RADIO 2', 540, 1530, 60, clamp((t - wd(37)) / .15), '#fff', '#2f63c9');
   nineties(ctx, t);
 } });
 
 // ===== 4. The manager taps the list of the 2000 best songs and points at the countdown clock — it jumps to midnight: fireworks, 2000 in lights =====
 SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
-  const tMid = wd(47) - .05, mid = t > tMid;
+  const tMid = wd(49) - .05, mid = t > tMid;
   ctx.fillStyle = mid ? '#141c3a' : '#5a6a8a'; ctx.fillRect(-300, -300, W + 600, 2400);
   if (mid) { firework(ctx, 250, 420, t, tMid, '#ffd84a'); firework(ctx, 820, 360, t, tMid + .12, '#ff6b9a'); firework(ctx, 560, 200, t, tMid + .25, '#7cd6ff'); }
   bigBoard(ctx, 540, 700, mid ? 1.15 : .9, '2000', t, mid ? 1 : 0);
   digiClock(ctx, 760, mid ? 1100 : 1050, .6, mid ? '00:00' : '23:59');
-  const tap = t < wd(45) - .1 ? Math.abs(Math.sin(t * 10)) : 0;
-  drawGuy(ctx, Object.assign({ x: 330, y: 1800, s: 720, arms: t < wd(45) - .1 ? { L: [-.125, -.375], R: [.3, -.62 - tap * .04, 1] } : { L: [-.125, -.375], R: [.42, -.85, 1] }, face: mid ? { eyes: 'happy', mouth: 'grin', turn: .3 } : { eyes: 'normal', mouth: 'smile', turn: .3, look: [1, -.3] } }, MANAGER));
+  const tap = t < wd(47) - .1 ? Math.abs(Math.sin(t * 10)) : 0;
+  drawGuy(ctx, Object.assign({ x: 330, y: 1800, s: 720, arms: t < wd(47) - .1 ? { L: [-.125, -.375], R: [.3, -.62 - tap * .04, 1] } : { L: [-.125, -.375], R: [.42, -.85, 1] }, face: mid ? { eyes: 'happy', mouth: 'grin', turn: .3 } : { eyes: 'normal', mouth: 'smile', turn: .3, look: [1, -.3] } }, MANAGER));
   if (!mid) songList(ctx, 610, 1430, .9, tap);
   if (mid) { confetti(ctx, 540, 300, tMid, t, 60); }
-  if (!mid) label(ctx, 'AFTELLEN', 760, 1260, 50, clamp((t - wd(45)) / .15), '#fff', '#d8202f');
+  if (!mid) label(ctx, 'AFTELLEN', 760, 1260, 50, clamp((t - wd(47)) / .15), '#fff', '#d8202f');
   if (mid) flash(ctx, hitK(t, tMid, .3) * .6);
   nineties(ctx, t);
 } });
@@ -309,51 +308,51 @@ SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
   rrect(ctx, 120, 260, 840, 560, 20); fillStroke(ctx, '#ffffff', 8); text(ctx, 'LUISTERAARS', 540, 320, 50, INK, INK, 0);
   const gk = ease(clamp(lt / .6)); for (let i = 0; i < 6; i++) { const h = (60 + i * i * 14) * gk; rrect(ctx, 200 + i * 120, 760 - h, 80, h, 8); fillStroke(ctx, i === 5 ? '#d8202f' : '#2f63c9', 5); }
   if (gk > .9) { ctx.beginPath(); ctx.moveTo(860, 420); ctx.lineTo(900, 360); ctx.lineTo(940, 420); ctx.closePath(); ctx.fillStyle = '#2f8048'; ctx.fill(); }
-  const shrug = t > wd(55) - .1 && t < wd(58) - .1, press = clamp((t - wd(58) + .1) / .15);
+  const shrug = t > wd(57) - .1 && t < wd(60) - .1, press = clamp((t - wd(60) + .1) / .15);
   drawGuy(ctx, Object.assign({ x: 380, y: 1820, s: 760, arms: shrug ? { L: [-.36, -.58, 1], R: [.36, -.58, 1] } : press > 0 ? { L: [-.125, -.375], R: [.36, -.4, 1] } : { L: [-.125, -.375], R: [.125, -.375] }, face: shrug ? { eyes: 'half', mouth: 'flat', browUp: 1 } : { eyes: 'normal', mouth: press > 0 ? 'grin' : 'o', look: [1, -1] } }, MANAGER));
-  startBtn(ctx, 780, 1480, 1.0, press > 0 ? 1 - hitK(t, wd(58) - .1 + .15, .3) * 0 : 0);
-  if (press > 0) { stampBig(ctx, 540, 960, 1.3, press, 'NOG EEN KEER!', '#2f8048'); flash(ctx, hitK(t, wd(58) - .1, .25) * .4); }
+  startBtn(ctx, 780, 1480, 1.0, press > 0 ? 1 - hitK(t, wd(60) - .1 + .15, .3) * 0 : 0);
+  if (press > 0) { stampBig(ctx, 540, 960, 1.3, press, 'NOG EEN KEER!', '#2f8048'); flash(ctx, hitK(t, wd(60) - .1, .25) * .4); }
   nineties(ctx, t);
 } });
 
 // ===== 8. Since then: the calendar flips through the years and every year the same gold "1" lands on the same spot. 22× OP 1 =====
 SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
   ctx.fillStyle = '#2a2440'; ctx.fillRect(-300, -300, W + 600, 2400); burstBg(ctx, t, '#2a2440', '#3a3058', 540, 1200, .2);
-  const dur = wd(69) - B[8], k = clamp(lt / dur), year = Math.min(2025, 2000 + Math.floor(k * 26));
+  const dur = wd(71) - B[8], k = clamp(lt / dur), year = Math.min(2025, 2000 + Math.floor(k * 26));
   const ph = (k * 26) % 1, drop = k >= 1 ? 0 : 1 - easeOut(clamp(ph / .5));
   goldOne(ctx, 540, 1150 - drop * 420, 1.6);
   yearCal(ctx, 540, 380, 1.1, year);
   for (let i = 0; i < 4; i++) sparkle(ctx, 540 + Math.cos(i * 1.6 + t * 2) * 260, 1150 + Math.sin(i * 1.6 + t * 2) * 260, 30, 1 - drop);
-  if (t > wd(66) - .05) label(ctx, 'BOHEMIAN RHAPSODY', 540, 1560, 56, clamp((t - wd(66)) / .15), '#fff', '#b8860b');
-  if (t > wd(69) - .05) stampBig(ctx, 540, 760, 1.6, clamp((t - wd(69) + .05) / .12), '22× OP 1', '#d8202f');
+  if (t > wd(68) - .05) label(ctx, 'BOHEMIAN RHAPSODY', 540, 1560, 56, clamp((t - wd(68)) / .15), '#fff', '#b8860b');
+  if (t > wd(71) - .05) stampBig(ctx, 540, 760, 1.6, clamp((t - wd(71) + .05) / .12), '22× OP 1', '#d8202f');
   grade3(ctx, 'warm');
 } });
 
 // ===== 9 + 10. Payoff: romantic candlelight. Tim slides over, arm around Sanne, rose up, hearts float. Sanne: flat.
 //                "Ja." — the hearts pop, the light drops to cold grey, the rose wilts, the radio stutters. =====
 SHOTS.push({ start: B[9], end: B[11], tr: 'cut', draw(ctx, lt, t) {
-  const cold = t > wd(84) - .05, ck = clamp((t - wd(84) + .05) / .12);
+  const cold = t > wd(86) - .05, ck = clamp((t - wd(86) + .05) / .12);
   const slide = ease(clamp(lt / .6));
-  ctx.save(); const [sx, sy] = shake(t, 22 * hitK(t, wd(84) - .05, .35), 3); ctx.translate(sx, sy);
-  const zoom = 1.45 * (cold ? lerp(1.0, 1.06, clamp((t - wd(84)) / 2)) : lerp(1.0, 1.05, lt / 3)); ctx.translate(540, 1320); ctx.scale(zoom, zoom); ctx.translate(-540, -1320);
+  ctx.save(); const [sx, sy] = shake(t, 22 * hitK(t, wd(86) - .05, .35), 3); ctx.translate(sx, sy);
+  const zoom = 1.45 * (cold ? lerp(1.0, 1.06, clamp((t - wd(86)) / 2)) : lerp(1.0, 1.05, lt / 3)); ctx.translate(540, 1320); ctx.scale(zoom, zoom); ctx.translate(-540, -1320);
   homeRoom(ctx, t); xmasLights(ctx, cold ? 0 : t, 110);
   candle(ctx, 140, 1420, 1.0, t); candle(ctx, 960, 1420, 1.1, t + .5);
   oldRadio(ctx, 880, 1050, .3, cold ? t * 7 : t, { on: cold ? (Math.sin(t * 40) > 0 ? 1 : 0) : 1, col: '#2f63c9', tune: cold ? .5 + Math.sin(t * 30) * .2 : .6 });
   sofa(ctx, 540, 1540, .85);
-  drawGuy(ctx, Object.assign(sitFront(640, 560, { face: { eyes: 'half', mouth: talk(t, 84, 93) ? 'open' : 'flat', turn: cold ? 0 : -.25, look: cold ? [0, 0] : [-1, 0], browOne: cold ? 1 : 0 } }), SANNE));
+  drawGuy(ctx, Object.assign(sitFront(640, 560, { face: { eyes: 'half', mouth: talk(t, 86, 95) ? 'open' : 'flat', turn: cold ? 0 : -.25, look: cold ? [0, 0] : [-1, 0], browOne: cold ? 1 : 0 } }), SANNE));
   const tx = lerp(330, 470, slide);
-  drawGuy(ctx, Object.assign(sitFront(tx, 560, { headTilt: cold ? 0 : .12, arms: { L: [-.3, -.9, 1], R: [.36, -.66, 1] }, face: cold ? { eyes: 'wide', mouth: 'o', turn: .2 } : { eyes: 'happy', mouth: talk(t, 73, 83) ? 'open' : 'grin', turn: .35, blush: 1, look: [1, 0] } }), PJ));
+  drawGuy(ctx, Object.assign(sitFront(tx, 560, { headTilt: cold ? 0 : .12, arms: { L: [-.3, -.9, 1], R: [.36, -.66, 1] }, face: cold ? { eyes: 'wide', mouth: 'o', turn: .2 } : { eyes: 'happy', mouth: talk(t, 75, 85) ? 'open' : 'grin', turn: .35, blush: 1, look: [1, 0] } }), PJ));
   
-  const wilt = cold ? ease(clamp((t - wd(84)) / .7)) : 0;
+  const wilt = cold ? ease(clamp((t - wd(86)) / .7)) : 0;
   rose(ctx, tx - .3 * 560, SEAT - 110 + .39 * 560 - .9 * 560 + 20, .9, wilt, -.2);
   // hearts: float while romantic, pop on "Ja."
   for (let i = 0; i < 7; i++) { const R = rng(i + 3), hx = 220 + R() * 640, base = 1100 - R() * 500, hy = base - ((t * 70 + i * 60) % 260);
     if (!cold) heart(ctx, hx, hy, 34 + R() * 18, '#ff6b9a');
-    else { const pk = clamp((t - wd(84) + .05 - i * .03) / .18); if (pk < 1) { puff(ctx, hx, hy, 40 + pk * 50, t, '#ff9ab8', i, 1 - pk); } } }
+    else { const pk = clamp((t - wd(86) + .05 - i * .03) / .18); if (pk < 1) { puff(ctx, hx, hy, 40 + pk * 50, t, '#ff9ab8', i, 1 - pk); } } }
   ctx.restore();
-  if (!cold && t > wd(77) - .05) label(ctx, 'TRADITIE ♥', 540, 300, 64, clamp((t - wd(77)) / .15), '#fff', '#e8406a');
+  if (!cold && t > wd(79) - .05) label(ctx, 'TRADITIE ♥', 540, 300, 64, clamp((t - wd(79)) / .15), '#fff', '#e8406a');
   if (cold) { grade5(ctx, 'grey'); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(170,190,215,1)'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   else grade3(ctx, 'warm');
-  if (cold && t > wd(92) - .05) stampBig(ctx, 540, 380, 1.6, clamp((t - wd(92) + .05) / .12), 'EENMALIG', '#d8202f');
-  flash(ctx, hitK(t, wd(84) - .05, .2) * .5);
+  if (cold && t > wd(94) - .05) stampBig(ctx, 540, 380, 1.6, clamp((t - wd(94) + .05) / .12), 'EENMALIG', '#d8202f');
+  flash(ctx, hitK(t, wd(86) - .05, .2) * .5);
 } });
