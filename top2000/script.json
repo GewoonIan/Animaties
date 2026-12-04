@@ -1,0 +1,98 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.2,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Je luistert al zevenentwintig jaar naar een uitzending die maar één keer zou zijn.",
+      "show": "Je luistert al 27 jaar naar een uitzending die maar één keer zou zijn.",
+      "pause": 0.1,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "sanne",
+      "say": "Hoe lang duurt dit eigenlijk?",
+      "show": "Hoe lang duurt dit eigenlijk?",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 2,
+      "voice": "tim",
+      "say": "Honderdachtenzestig uur.",
+      "show": "168 uur.",
+      "pause": 0.1,
+      "solo": true
+    },
+    {
+      "scene": 3,
+      "voice": "tim",
+      "say": "Waarom doen we dit eigenlijk elk jaar? En waarom tweeduizend?",
+      "show": "Waarom doen we dit eigenlijk elk jaar? En waarom 2000?",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 4,
+      "voice": "narrator",
+      "say": "Kijk, in negentiennegenennegentig wilde Radio twee het jaar tweeduizend inluiden: de tweeduizend beste liedjes, aftellen tot middernacht.",
+      "show": "Kijk, in 1999 wilde Radio 2 het jaar 2000 inluiden: de 2000 beste liedjes, aftellen tot middernacht.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Eén keer.",
+      "show": "Eén keer.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "Maar heel Nederland luisterde, dus deden ze het gewoon weer.",
+      "show": "Maar heel Nederland luisterde, dus deden ze het gewoon weer.",
+      "pause": 0.05,
+      "solo": true
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Sindsdien eindigt bijna elk jaar hetzelfde: Bohemian Rhapsody, al tweeëntwintig keer op één.",
+      "show": "Sindsdien eindigt bijna elk jaar hetzelfde: Bohemian Rhapsody, al 22 keer op 1.",
+      "pause": 0.15,
+      "solo": true
+    },
+    {
+      "scene": 8,
+      "voice": "tim",
+      "say": "Net als wij, schat. Eén date, en het werd een traditie.",
+      "show": "Net als wij, schat. Eén date, en het werd een traditie.",
+      "pause": 0.3,
+      "solo": true
+    },
+    {
+      "scene": 9,
+      "voice": "sanne",
+      "say": "Ja. Bij jou dacht ik ook dat het eenmalig was.",
+      "show": "Ja. Bij jou dacht ik ook dat het eenmalig was.",
+      "pause": 0,
+      "solo": true
+    }
+  ]
+}
