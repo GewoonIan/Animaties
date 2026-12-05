@@ -15,21 +15,12 @@
   "el_tempo": 1.15,
   "lines": [
     {
-      "scene": 0,
       "voice": "narrator",
-      "say": "Om één voor twaalf: plat. Om twaalf uur: opgerold.",
-      "show": "Om één voor twaalf: plat. Om twaalf uur: opgerold.",
-      "pause": 0.12,
-      "solo": true
-    },
-    {
-      "voice": "narrator",
-      "say": "Maar waarom eigenlijk?",
-      "show": "Maar waarom eigenlijk?",
-      "pause": 0.25,
+      "say": "Dit oudejaarskoekje eet je tot middernacht plat... en daarna opgerold.",
+      "show": "Dit oudejaarskoekje eet je tot middernacht plat… en daarna opgerold.",
+      "pause": 0.3,
       "solo": true,
-      "prev_ctx": "Om één voor twaalf: plat. Om twaalf uur: opgerold.",
-      "scene": 1
+      "scene": 0
     },
     {
       "voice": "tim",
@@ -37,7 +28,7 @@
       "show": "Dan rol ik ze nu alvast op. Scheelt tijd.",
       "pause": 0.12,
       "solo": true,
-      "scene": 2
+      "scene": 1
     },
     {
       "voice": "sanne",
@@ -46,7 +37,7 @@
       "pause": 0.12,
       "solo": true,
       "prev_ctx": "Dan rol ik ze nu alvast op.",
-      "scene": 3
+      "scene": 2
     },
     {
       "voice": "tim",
@@ -55,7 +46,7 @@
       "pause": 0.2,
       "solo": true,
       "prev_ctx": "Nee. Tot middernacht plat.",
-      "scene": 4
+      "scene": 3
     },
     {
       "voice": "narrator",
@@ -63,10 +54,10 @@
       "show": "Goeie vraag.",
       "pause": 0.25,
       "solo": true,
-      "scene": 5
+      "scene": 4
     },
     {
-      "scene": 6,
+      "scene": 5,
       "voice": "sanne",
       "say": "Kijk. In het noorden en oosten eet je rond oud en nieuw kniepertjes.",
       "show": "Kijk. In het noorden en oosten eet je rond oud en nieuw kniepertjes.",
@@ -74,7 +65,7 @@
       "solo": true
     },
     {
-      "scene": 7,
+      "scene": 6,
       "voice": "sanne",
       "say": "In december plat. Dat is het oude jaar: helemaal open, je kunt het overzien.",
       "show": "In december plat. Dat is het oude jaar: helemaal open, je kunt het overzien.",
@@ -83,7 +74,7 @@
       "prev_ctx": "In het noorden en oosten eet je rond oud en nieuw kniepertjes."
     },
     {
-      "scene": 8,
+      "scene": 7,
       "voice": "sanne",
       "say": "Vanaf nieuwjaarsdag opgerold. Het nieuwe jaar moet zich nog ontrollen.",
       "show": "Vanaf nieuwjaarsdag opgerold. Het nieuwe jaar moet zich nog ontrollen.",
@@ -92,24 +83,15 @@
       "prev_ctx": "Dat is het oude jaar: helemaal open, je kunt het overzien."
     },
     {
-      "scene": 9,
+      "scene": 8,
       "voice": "narrator",
       "say": "Daarom: plat tot middernacht, daarna opgerold. En oprollen doe je heet, meteen uit het ijzer.",
       "show": "Daarom: plat tot middernacht, daarna opgerold. En oprollen doe je heet, meteen uit het ijzer.",
-      "pause": 0.2,
+      "pause": 0.35,
       "solo": true
     },
     {
-      "scene": 10,
-      "voice": "tim",
-      "say": "Drie... twee... één...",
-      "show": "Drie… twee… één…",
-      "pause": 1.3,
-      "solo": true,
-      "tempo": 1.0
-    },
-    {
-      "scene": 11,
+      "scene": 9,
       "voice": "sanne",
       "say": "Heet rollen, Tim.",
       "show": "Heet rollen, Tim.",
@@ -117,7 +99,7 @@
       "solo": true
     },
     {
-      "scene": 12,
+      "scene": 10,
       "voice": "tim",
       "say": "Gelukkig nieuwjaar!",
       "show": "Gelukkig nieuwjaar!",

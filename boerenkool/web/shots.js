@@ -317,10 +317,10 @@ function harvester(ctx, x, y, s, t) { ctx.save(); ctx.translate(x, y); ctx.scale
   ctx.restore(); }
 
 // thought bubble from the sunbathing bag: a real frosty field (what it never saw), crossed out at "nooit"
-function frostDream(ctx, t) {
-  const k = backOut(clamp((t - HB + .05) / .2)), cx = 610, cy = 1000, rw = 250, rh = 190;
+function frostDream(ctx, t, cx = 610, cy = 1000, t0 = 0, tails = [[430, 1300, 16], [480, 1235, 24]]) {
+  const k = backOut(clamp((t - t0 + .05) / .2)), rw = 250, rh = 190;
   ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-cx, -cy);
-  for (const [x, y, r] of [[430, 1300, 16], [480, 1235, 24]]) { circle(ctx, x, y, r); fillStroke(ctx, '#ffffff', 6); }
+  for (const [x, y, r] of tails) { circle(ctx, x, y, r); fillStroke(ctx, '#ffffff', 6); }
   const shape = () => { ctx.beginPath(); for (let i = 0; i <= 48; i++) { const a = i / 48 * TAU, w = 1 + .07 * Math.cos(a * 9); ctx.lineTo(cx + Math.cos(a) * rw * w, cy + Math.sin(a) * rh * w); } ctx.closePath(); };
   shape(); fillStroke(ctx, '#ffffff', 16);
   ctx.save(); shape(); ctx.clip();
@@ -338,92 +338,90 @@ function frostDream(ctx, t) {
   if (xk > 0) { ctx.save(); ctx.translate(cx, cy); ctx.scale(1 + (1 - xk) * .6, 1 + (1 - xk) * .6); ctx.globalAlpha = xk; for (const sd of [-1, 1]) { line(ctx, -190, -150 * sd, 190, 150 * sd, 58, INK); line(ctx, -190, -150 * sd, 190, 150 * sd, 40, '#e8303a'); } ctx.restore(); }
 }
 
-const B = [0, wd(7) - .1, wd(17) - .1, wd(35) - .1, wd(51) - .1, wd(65) - .1, wd(74) - .1, we(83) + .45, VO_DUR + .7];
+const B = [0, wd(7) - .1, wd(12) - .1, wd(29) - .1, wd(47) - .1, wd(63) - .1, wd(77) - .1, wd(86) - .1, we(95) + .45, VO_DUR + .7];
 const PLANT_BLUE = (ctx, k) => { if (k <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(150,170,230)'; ctx.fillRect(0, 0, W, H); ctx.restore(); };
+function googly(ctx, x, y, r, t) { for (const dx of [-r * 1.2, r * 1.2]) { circle(ctx, x + dx, y, r); fillStroke(ctx, '#fff', r * .18); circle(ctx, x + dx + Math.sin(t * 9 + dx) * r * .3, y + r * .2, r * .42); ctx.fillStyle = INK; ctx.fill(); } }
 
-// ===== 0. HOOK: a bag of kale sunbathing on a lounger with shades and a cocktail, blazing sun, calendar SEPTEMBER: NOOIT GEVROREN?! =====
-// ===== 0a. DIRECT ADDRESS: Tim holds a bag right at the camera and points at YOU: JOUW BOERENKOOL? =====
-const HB = wd(3) - .08;
-SHOTS.push({ start: 0, end: HB, tr: 'cut', draw(ctx, lt, t) {
-  const pk = 1 - clamp(lt / .2); ctx.save(); ctx.translate(540, 960); ctx.scale(1.08 + .12 * pk - lt * .04, 1.08 + .12 * pk - lt * .04); ctx.translate(-540, -960);
-  burstBg(ctx, t, '#ffd23a', '#ffbf1a', 540, 900, 1);
-  const hands = drawGuy(ctx, { x: 620, y: 1960, s: 1150, headTilt: -.05, arms: { L: [-.3, -.78, 1], R: [.1, -.43, 'hip'] }, lean: -.04, face: { eyes: 'normal', mouth: 'grin', turn: 0, look: [0, 0], browOne: 1 } });
-  kaleBag(ctx, 620 + hands.L[0] * 1150 + 10, 1960 + hands.L[1] * 1150 + 40, .78, -.12);
-  circle(ctx, 620 + hands.L[0] * 1150, 1960 + hands.L[1] * 1150, .029 * 1150); fillStroke(ctx, '#ffffff', 12);
+// ===== 0. HERO HOOK (schoen-style): the bag sunbathes on a sunburst with shades; it dreams of a frosty field, crossed out at "nooit" =====
+SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
+  const pk = 1 - clamp(t / .2); ctx.save(); ctx.translate(540, 960); ctx.scale(1.02 + .1 * pk - lt * .0, 1.02 + .1 * pk); ctx.translate(-540, -960);
+  burstBg(ctx, t, '#ffc23a', '#ffb01a', 540, 1200, .25); sunK(ctx, 900, 1000, 80, t);
+  ellipse(ctx, 540, 1640, 260, 46); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fill();
+  kaleBag(ctx, 540, 1350, 1.2, -.06, { shades: true, smile: true });
+  frostDream(ctx, t, 520, 690, 0, [[500, 1000, 16], [520, 935, 24]]);
   ctx.restore();
-  stampBig(ctx, 540, 300, 1.3, 1, 'JOUW BOERENKOOL?', '#d8303a');
-  label(ctx, 'JA, JIJ!', 540, 470, 62, clamp(lt / .12), '#fff', '#2f63c9');
+  stampBig(ctx, 540, 250, 1.5, 1, 'NOOIT GEVROREN?!', '#2f63c9');
 } });
-
-SHOTS.push({ start: HB, end: B[1], tr: 'whip', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.0, 1.06, B[1], 540, 1300);
-  const g = ctx.createLinearGradient(0, 0, 0, 1250); g.addColorStop(0, '#3aa0f0'); g.addColorStop(1, '#bfe6ff'); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, 1600);
-  ctx.fillStyle = '#7ac85a'; ctx.fillRect(-300, 1250, W + 600, 1000); { const R = rng(3); for (let i = 0; i < 60; i++) { const gx = R() * W, gy = 1290 + R() * 600; line(ctx, gx, gy, gx - 6, gy - 22, 5, '#5aa840'); line(ctx, gx + 8, gy, gx + 12, gy - 18, 5, '#5aa840'); } }
-  sunK(ctx, 880, 560, 100, t);
-  for (let i = 0; i < 3; i++) { ctx.save(); ctx.globalAlpha = .35; ctx.beginPath(); for (let k = 0; k <= 20; k++) { const yy = 1150 - k * 22; ctx.lineTo(560 + i * 120 + Math.sin(k * .8 + t * 6 + i) * 14, yy); } ctx.lineWidth = 7; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore(); }
-  calPage(ctx, 230, 690, .85, '15', 'SEPTEMBER');
-  lounger(ctx, 520, 1640, 1.1);
-  kaleBag(ctx, 360, 1440, 1.0, -.5, { shades: true, smile: true });
-  rrect(ctx, 820, 1560, 170, 24, 8); fillStroke(ctx, '#ffffff', 6); line(ctx, 905, 1584, 905, 1760, 12); cocktail(ctx, 905, 1560, .9, t);
-  frostDream(ctx, t);
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const k = 1 - clamp((t - HB) / .25); ctx.save(); ctx.translate(540, 290); ctx.scale(1 + .2 * k, 1 + .2 * k); stampBig(ctx, 0, 0, 1.5, 1, 'NOOIT GEVROREN?!', '#2f63c9'); ctx.restore();
-} });
-
-// ===== 1. kitchen: Tim with the bag above the potatoes, surprised at the camera; freezer behind him with -18°C =====
+// ===== 0b. purple flip: "Maar waarom maakt dat uit?" — googly eyes, question marks =====
 SHOTS.push({ start: B[1], end: B[2], tr: 'whip', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.05, 1.1, B[2] - B[1], 560, 1150);
+  burstBg(ctx, t, '#7a4ad8', '#6a3ac8', 540, 1100, .3);
+  const k = clamp(lt / .2); ctx.save(); ctx.translate(540, 1200); ctx.rotate(Math.sin(t * 7) * .04); kaleBag(ctx, 0, 0, 1.3, 0, {}); googly(ctx, 0, -130, 46 * backOut(k), t); ctx.restore();
+  questionMark(ctx, 200, 900, 1.3, clamp(lt / .2), t); questionMark(ctx, 880, 760, 1.1, clamp((lt - .1) / .2), t);
+  stampBig(ctx, 540, 270, 1.05, clamp(lt / .12), 'WAAROM MAAKT DAT UIT?', '#7a4ad8');
+} });
+
+// ===== 1. kitchen gag: Tim tips the bag into the pan ("Zak erin, klaar"); Sanne: NEE, echte eet je ná de vorst. "Waarom dan?" "Goeie vraag." Freezer -18°C readable =====
+SHOTS.push({ start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) {
+  const tNee = wd(18) - .1, tGQ = wd(27) - .1, zq = ease(clamp((t - tGQ) / .3)), stopped = t > tNee;
+  ctx.save(); const z = 1.05 + zq * .4; ctx.translate(540, lerp(1150, 1000, zq)); ctx.scale(z, z); ctx.translate(-lerp(560, 600, zq), -lerp(1150, 1060, zq));
   kitchenK(ctx, t);
-  const hands = drawGuy(ctx, { x: 560, y: 1800, s: 860, arms: { L: [-.27, -.72, 1], R: [.1, -.43, 'hip'] }, face: { eyes: 'wide', mouth: talk(t, 7, 16) ? 'open' : 'o', turn: 0, look: [0, 0], browUp: 1 } });
-  kaleBag(ctx, 560 + hands.L[0] * 860, 1800 + hands.L[1] * 860 + 120, .42, .1);
-  circle(ctx, 560 + hands.L[0] * 860, 1800 + hands.L[1] * 860, .029 * 860); fillStroke(ctx, '#ffffff', 11);
-  grade3(ctx, 'warm');
-  if (t > wd(11) - .1) stampBig(ctx, 540, 300, 1.35, clamp((t - wd(11) + .1) / .12), 'MAAR… NÁ DE VORST?', '#2f63c9');
+  const tip = stopped ? 0 : ease(clamp((t - wd(15) + .1) / .3));
+  if (t > tNee - .5) drawGuy(ctx, Object.assign({ x: lerp(-200, 170, easeOut(clamp((t - tNee + .5) / .4))), y: 1800, s: 800, arms: stopped ? { L: [-.125, -.375], R: [.3, -.86] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'normal', mouth: talk(t, 18, 24) ? 'open' : 'flat', turn: .4, look: [1, 0], browAng: .3 } }, SANNE));
+  const tf = t > tGQ ? { eyes: 'wide', mouth: 'o', turn: 0, look: [0, 0], browUp: 1 } : { eyes: stopped ? 'normal' : 'happy', mouth: talk(t, 12, 17) || talk(t, 25, 26) ? 'open' : stopped ? 'frown' : 'grin', turn: stopped ? -.3 : 0, look: stopped ? [-1, 0] : [0, 0], browAng: stopped ? .3 : 0 };
+  const hands = drawGuy(ctx, { x: 600, y: 1800, s: 860, arms: { L: [-.3, -.74], R: [.1, -.43, 'hip'] }, face: tf });
+  const bx = 600 + hands.L[0] * 860, by = 1800 + hands.L[1] * 860;
+  kaleBag(ctx, bx - 10, by + 120 - tip * 30, .42, .1 - tip * 2.2);
+  if (tip > .5) for (let i = 0; i < 8; i++) { const f = ((t * 2 + i / 8) % 1); curly(ctx, bx - 40 + (i % 3) * 20, by + 60 + f * 120, 12, i % 2 ? '#2f7a3a' : '#4a9a4a', t * 5 + i); }
+  circle(ctx, bx, by, .029 * 860); fillStroke(ctx, '#ffffff', 11);
+  ctx.restore(); grade3(ctx, 'warm');
+  if (t > wd(15) - .1 && t < tNee) label(ctx, 'ZAK ERIN, KLAAR 😎', 540, 300, 56, clamp((t - wd(15) + .1) / .2), '#fff', '#2f63c9');
+  if (stopped && t < tGQ) { stampBig(ctx, 540, 280, 1.6, clamp((t - tNee) / .12), 'NEE!', '#d8303a'); if (t > wd(19) - .1) label(ctx, 'ÉCHTE: NÁ DE VORST ❄', 540, 450, 52, clamp((t - wd(19) + .1) / .2), '#fff', '#2f63c9'); }
+  if (t > tGQ) { questionMark(ctx, 280, 700, 1.2, clamp((t - tGQ) / .2), t); questionMark(ctx, 820, 640, 1, clamp((t - tGQ - .1) / .2), t); stampBig(ctx, 540, 280, 1.4, clamp((t - tGQ) / .12), 'GOEIE VRAAG.', '#7a4ad8'); }
 } });
 
 // ===== 2. KIJK: Sanne joins → zoom to a kale on a frosty field: thermometer below zero, starch blocks turn into sugar cubes, the kale puts on a scarf =====
-SHOTS.push({ start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) {
-  const tZ = wd(18) - .15, zk = ease(clamp((t - tZ) / .4));
+SHOTS.push({ start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
+  const tZ = wd(30) - .15, zk = ease(clamp((t - tZ) / .4));
   if (zk < 1) { ctx.save(); ctx.translate(540, 1100); const z = 1.05 + zk * 3; ctx.scale(z, z); ctx.translate(-560, -1100);
-    kitchenK(ctx, t); drawGuy(ctx, Object.assign({ x: 300, y: 1800, s: 820, arms: { L: [-.125, -.375], R: [.3, -.7, 1] }, face: { eyes: 'normal', mouth: talk(t, 17, 17) ? 'open' : 'smile', turn: .4, look: [1, 0] } }, SANNE));
+    kitchenK(ctx, t); drawGuy(ctx, Object.assign({ x: 300, y: 1800, s: 820, arms: { L: [-.125, -.375], R: [.3, -.7, 1] }, face: { eyes: 'normal', mouth: talk(t, 29, 29) ? 'open' : 'smile', turn: .4, look: [1, 0] } }, SANNE));
     drawGuy(ctx, { x: 700, y: 1800, s: 860, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'normal', mouth: 'flat', turn: -.4, look: [-1, 0] } });
     ctx.restore(); grade3(ctx, 'warm'); }
   if (zk > 0) { ctx.save(); ctx.beginPath(); ctx.arc(540, 1000, 1400 * zk, 0, TAU); ctx.clip();
     frostField(ctx, t, clamp((t - tZ) / 2), true); moon(ctx, 860, 330, 80);
-    const val = lerp(4, -6, clamp((t - wd(20) + .2) / 1.2));
-    const scarf = clamp((t - wd(32) + .1) / .3);
-    kalePlant(ctx, 600, 1560, 1.55, t, { face: 'happy', frost: clamp((t - wd(20)) / 1), scarf, sweet: 0 });
+    const val = lerp(4, -6, clamp((t - wd(32) + .2) / 1.2));
+    const scarf = clamp((t - wd(44) + .1) / .3);
+    kalePlant(ctx, 600, 1560, 1.55, t, { face: 'happy', frost: clamp((t - wd(32)) / 1), scarf, sweet: 0 });
     thermoK(ctx, 150, 1050, .8, val);
     // magnifier: starch blocks → sugar cubes
-    const mk = clamp((t - wd(25) + .25) / .3) * (1 - clamp((t - wd(31) + .2) / .3));
+    const mk = clamp((t - wd(37) + .25) / .3) * (1 - clamp((t - wd(43) + .2) / .3));
     if (mk > 0) { ctx.save(); ctx.translate(780, 700); ctx.scale(backOut(mk), backOut(mk)); circle(ctx, 0, 0, 210); fillStroke(ctx, '#3f8a4a', 14); ctx.save(); circle(ctx, 0, 0, 200); ctx.clip(); ctx.fillStyle = '#5aa85a'; ctx.fillRect(-210, -210, 420, 420); for (let i = -200; i < 200; i += 70) line(ctx, i, -210, i + 40, 210, 4, 'rgba(0,60,0,.25)');
-      const sk = clamp((t - wd(26) + .1) / .5); for (let i = 0; i < 6; i++) { const cx = -110 + (i % 3) * 110, cy = -50 + Math.floor(i / 3) * 110 + Math.sin(t * 3 + i) * 5, c = mixHex('#d8c08a', '#ffffff', sk); rrect(ctx, cx - 38, cy - 38, 76, 76, 8 - sk * 4); fillStroke(ctx, c, 6); if (sk > .5) sparkle(ctx, cx + 22, cy - 22, 16, sk); }
+      const sk = clamp((t - wd(38) + .1) / .5); for (let i = 0; i < 6; i++) { const cx = -110 + (i % 3) * 110, cy = -50 + Math.floor(i / 3) * 110 + Math.sin(t * 3 + i) * 5, c = mixHex('#d8c08a', '#ffffff', sk); rrect(ctx, cx - 38, cy - 38, 76, 76, 8 - sk * 4); fillStroke(ctx, c, 6); if (sk > .5) sparkle(ctx, cx + 22, cy - 22, 16, sk); }
       ctx.restore(); ctx.lineWidth = 12; ctx.strokeStyle = INK; circle(ctx, 0, 0, 210); ctx.stroke(); line(ctx, 150, 150, 240, 240, 30, '#5a4a3a'); ctx.restore(); }
     // snowflake bounces off at "bevriest minder snel"
-    const bf = t - wd(28) + .1; if (bf > 0 && bf < 1) { ctx.save(); ctx.translate(lerp(1000, 720, clamp(bf / .4)) + (bf > .4 ? (bf - .4) * 600 : 0), lerp(500, 820, clamp(bf / .4)) - (bf > .4 ? (bf - .4) * 500 : 0)); ctx.rotate(bf * 6); for (let i = 0; i < 6; i++) { ctx.rotate(TAU / 6); line(ctx, 0, 0, 0, 50, 8, '#ffffff'); } ctx.restore(); if (bf > .38 && bf < .6) text(ctx, 'BOING', 760, 760, 54, '#ffd23a', INK, 10); }
+    const bf = t - wd(40) + .1; if (bf > 0 && bf < 1) { ctx.save(); ctx.translate(lerp(1000, 720, clamp(bf / .4)) + (bf > .4 ? (bf - .4) * 600 : 0), lerp(500, 820, clamp(bf / .4)) - (bf > .4 ? (bf - .4) * 500 : 0)); ctx.rotate(bf * 6); for (let i = 0; i < 6; i++) { ctx.rotate(TAU / 6); line(ctx, 0, 0, 0, 50, 8, '#ffffff'); } ctx.restore(); if (bf > .38 && bf < .6) text(ctx, 'BOING', 760, 760, 54, '#ffd23a', INK, 10); }
     ctx.restore(); PLANT_BLUE(ctx, .2 * zk);
-    if (t > wd(25) - .2) { const k = clamp((t - wd(25) + .2) / .25); label(ctx, 'ZETMEEL', 300, 300, 62, k, '#5a3a1a', '#e8d4a0'); if (t > wd(26) - .15) { const k2 = clamp((t - wd(26) + .15) / .25); ctx.save(); ctx.globalAlpha = k2; line(ctx, 520, 300, 600, 300, 14); ctx.beginPath(); ctx.moveTo(630, 300); ctx.lineTo(590, 272); ctx.lineTo(590, 328); ctx.closePath(); ctx.fillStyle = INK; ctx.fill(); ctx.restore(); label(ctx, 'SUIKER', 790, 300, 62, k2, INK, '#ffffff'); } }
+    if (t > wd(37) - .2) { const k = clamp((t - wd(37) + .2) / .25); label(ctx, 'ZETMEEL', 300, 300, 62, k, '#5a3a1a', '#e8d4a0'); if (t > wd(38) - .15) { const k2 = clamp((t - wd(38) + .15) / .25); ctx.save(); ctx.globalAlpha = k2; line(ctx, 520, 300, 600, 300, 14); ctx.beginPath(); ctx.moveTo(630, 300); ctx.lineTo(590, 272); ctx.lineTo(590, 328); ctx.closePath(); ctx.fillStyle = INK; ctx.fill(); ctx.restore(); label(ctx, 'SUIKER', 790, 300, 62, k2, INK, '#ffffff'); } }
   }
 } });
 
 // ===== 3. time-lapse of nights: moon, frost, moon, frost; the kale gets tougher and sweeter, stands with hands on hips in the snow: TOT ± -15°C =====
-SHOTS.push({ start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
-  const tN = wd(43) - .1, snow = clamp((t - tN) / .4);
-  const cyc = clamp((t - B[3]) / (tN - B[3])) * 3, ph = cyc % 1;
+SHOTS.push({ start: B[4], end: B[5], tr: 'whip', draw(ctx, lt, t) {
+  const tN = wd(55) - .1, snow = clamp((t - tN) / .4);
+  const cyc = clamp((t - B[4]) / (tN - B[4])) * 3, ph = cyc % 1;
   frostField(ctx, t, lerp(.5 + .5 * Math.abs(Math.sin(ph * Math.PI)), 1, snow), true);
   if (snow < 1) { const mx = lerp(1150, -70, ph); moon(ctx, mx, 420 - Math.sin(ph * Math.PI) * 220, 80); }
   else moon(ctx, 860, 330, 80);
   if (t < tN) { label(ctx, 'NACHT ' + (Math.floor(cyc) + 1), 540, 520, 56, 1, '#fff', '#2f63c9'); }
   if (snow > 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(-300, 1600 - snow * 60, W + 600, 600); const R = rng(4); for (let i = 0; i < 70; i++) { const x = (R() * W + Math.sin(t + i) * 40), y = (R() * H + t * 160) % H; circle(ctx, x, y, 4 + R() * 5); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill(); } }
   const grow = 1.35 + .25 * clamp(cyc / 3);
-  kalePlant(ctx, 540, 1620, grow, t, { face: snow > 0 ? 'proud' : 'happy', frost: 1, scarf: 1, hips: snow > 0, sweet: clamp((t - wd(39) + .2) / .3) });
-  if (t > wd(42) - .1) label(ctx, 'ZOETER', 820, 760, 64, clamp((t - wd(42) + .1) / .25), '#fff', '#e8609a');
-  if (t > wd(49) - .1) { const k = clamp((t - wd(49) + .1) / .25); thermoK(ctx, 150, 1080, .8, lerp(-6, -15, k)); stampBig(ctx, 540, 330, 1.6, k, 'TOT ± -15°C', '#2f63c9'); }
+  kalePlant(ctx, 540, 1620, grow, t, { face: snow > 0 ? 'proud' : 'happy', frost: 1, scarf: 1, hips: snow > 0, sweet: clamp((t - wd(51) + .2) / .3) });
+  if (t > wd(54) - .1) label(ctx, 'ZOETER', 820, 760, 64, clamp((t - wd(54) + .1) / .25), '#fff', '#e8609a');
+  if (t > wd(61) - .1) { const k = clamp((t - wd(61) + .1) / .25); thermoK(ctx, 150, 1080, .8, lerp(-6, -15, k)); stampBig(ctx, 540, 330, 1.6, k, 'TOT ± -15°C', '#2f63c9'); }
   PLANT_BLUE(ctx, .15);
 } });
 
 // ===== 4. TWIST: smash cut to sunshine. A harvester mows little plants; chopped bits fly straight into a bag; the bag gets its shades (callback) =====
-SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
+SHOTS.push({ start: B[5], end: B[6], tr: 'cut', draw(ctx, lt, t) {
   const g = ctx.createLinearGradient(0, 0, 0, 1300); g.addColorStop(0, '#3aa0f0'); g.addColorStop(1, '#c8ecff'); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, 1700);
   sunK(ctx, 870, 560, 100, t);
   ctx.fillStyle = '#8ac860'; ctx.fillRect(-300, 1300, W + 600, 900);
@@ -431,58 +429,58 @@ SHOTS.push({ start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) {
   for (let r = 0; r < 3; r++) { const y = 1430 + r * 140; for (let i = -2; i < 14; i++) { const x = ((i * 110 - scroll * (1 + r * .1)) % 1540 + 1540) % 1540 - 200; if (x > 760 - r * 20) curly(ctx, x, y, 30 + r * 8, '#3f8a4a', i); else { line(ctx, x - 10, y + 10, x + 10, y + 10, 6, '#5a8a3a'); } } }
   // trailer + bag behind the machine
   rrect(ctx, 20, 1420, 300, 40, 8); fillStroke(ctx, '#8a5a3a', 7); for (const wx of [80, 260]) { circle(ctx, wx, 1480, 34); fillStroke(ctx, '#2a2a34', 7); }
-  const fillK = clamp(lt / (B[5] - B[4] - .6));
+  const fillK = clamp(lt / (B[6] - B[5] - .6));
   kaleBag(ctx, 170, 1210, .95, 0, { fill: .2 + .8 * fillK, shades: false });
   harvester(ctx, 700, 1500, 1.05, t);
   // chopped bits arcing from the chute into the bag
   for (let i = 0; i < 16; i++) { const f = (t * 1.6 + i / 16) % 1, x = lerp(240 + 700 - 700 - 0 + 260, 170, f), y = lerp(950, 1020, f) - Math.sin(f * Math.PI) * 140; curly(ctx, x + (i % 3) * 14, y, 14, i % 2 ? '#2f7a3a' : '#4a9a4a', t * 8 + i); }
-  const sk = clamp((t - we(64) - .05) / .35);
+  const sk = clamp((t - we(76) - .05) / .35);
   if (sk > 0) { shades(ctx, 170, lerp(700, 1210 - 95 * .95, easeOut(sk)), 240 * .95, 0); if (sk >= 1) { ctx.beginPath(); ctx.arc(170, 1210 - 55 * .95, 28, .2 * Math.PI, .8 * Math.PI); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); } }
-  if (t > wd(55) - .1) label(ctx, 'MAAIBOERENKOOL', 540, 280, 72, clamp((t - wd(55) + .1) / .25), '#fff', '#3aa84a');
-  if (t > wd(58) - .1) label(ctx, 'VÓÓR DE VORST', 540, 410, 62, clamp((t - wd(58) + .1) / .25), '#fff', '#d8303a');
-  flash(ctx, hitK(t, B[4], .2) * .6);
+  if (t > wd(67) - .1) label(ctx, 'MAAIBOERENKOOL', 540, 280, 72, clamp((t - wd(67) + .1) / .25), '#fff', '#3aa84a');
+  if (t > wd(70) - .1) label(ctx, 'VÓÓR DE VORST', 540, 410, 62, clamp((t - wd(70) + .1) / .25), '#fff', '#d8303a');
+  flash(ctx, hitK(t, B[5], .2) * .6);
 } });
 
 // ===== 5. kitchen: Sanne holds the bag up; Tim looks like he got scammed =====
-SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.08, 1.13, B[6] - B[5], 540, 1250);
+SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
+  cam(ctx, lt, 1.08, 1.13, B[7] - B[6], 540, 1250);
   kitchenK(ctx, t);
-  const sh = drawGuy(ctx, Object.assign({ x: 330, y: 1800, s: 820, arms: { L: [-.125, -.375], R: [.26, -.86, 1] }, face: { eyes: 'half', mouth: talk(t, 65, 73) ? 'open' : 'flat', turn: .3, look: [1, -.2], browOne: 1 } }, SANNE));
+  const sh = drawGuy(ctx, Object.assign({ x: 330, y: 1800, s: 820, arms: { L: [-.125, -.375], R: [.26, -.86, 1] }, face: { eyes: 'half', mouth: talk(t, 77, 85) ? 'open' : 'flat', turn: .3, look: [1, -.2], browOne: 1 } }, SANNE));
   kaleBag(ctx, 330 + sh.R[0] * 820 + 10, 1800 + sh.R[1] * 820 + 150, .5, .08);
   circle(ctx, 330 + sh.R[0] * 820, 1800 + sh.R[1] * 820, .029 * 820); fillStroke(ctx, '#ffffff', 10);
   drawGuy(ctx, { x: 740, y: 1800, s: 860, arms: { L: [-.1, -.43, 'hip'], R: [.1, -.43, 'hip'] }, face: { eyes: 'wide', mouth: 'frown', turn: -.4, look: [-1, -.5], browAng: .35 } });
-  if (t > wd(70) - .1) label(ctx, 'GEEN SUIKERTRUCJE', 540, 300, 60, clamp((t - wd(70) + .1) / .25), '#fff', '#d8303a');
+  if (t > wd(82) - .1) label(ctx, 'GEEN SUIKERTRUCJE', 540, 300, 60, clamp((t - wd(82) + .1) / .25), '#fff', '#d8303a');
   grade3(ctx, 'warm');
 } });
 
 // ===== 6. Tim marches in with a real kale plant in a pot, shoves it into the freezer, door slams; close-up: -18°C =====
-SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
-  const tIn = wd(79) - .25, tSl = wd(82) + .05, tCU = tSl + .25;
+SHOTS.push({ start: B[7], end: B[8], tr: 'whip', draw(ctx, lt, t) {
+  const tIn = wd(91) - .25, tSl = wd(94) + .05, tCU = tSl + .25;
   if (t < tCU) {
     const open = t < tIn ? 0 : t < tSl ? ease(clamp((t - tIn) / .2)) : 1 - easeIn(clamp((t - tSl) / .12));
     const push = ease(clamp((t - tIn - .15) / .35));
     ctx.save(); const [sx, sy] = shake(t, 22 * hitK(t, tSl + .12, .25), 3); ctx.translate(sx, sy); cam(ctx, lt, 1.05, 1.08, 2, 600, 1200);
     kitchenK(ctx, t, { freezer: { open, content: c => { if (push > .8) kalePlant(c, 0, -60, .55, t, { pot: true, face: 'happy' }); } } });
     const walk = easeOut(clamp(lt / .5)), tx = lerp(-150, 560, walk) + push * 40;
-    const hands = drawGuy(ctx, { x: tx, y: 1800, s: 860, lean: push * .12, arms: push > 0 ? { L: [-.125, -.375], R: [.3, -.62, 1] } : { L: [-.125, -.375], R: [.2, -.5, 1] }, face: { eyes: 'happy', mouth: talk(t, 74, 83) ? 'open' : 'grin', turn: .4, look: [1, -.2] } });
+    const hands = drawGuy(ctx, { x: tx, y: 1800, s: 860, lean: push * .12, arms: push > 0 ? { L: [-.125, -.375], R: [.3, -.62, 1] } : { L: [-.125, -.375], R: [.2, -.5, 1] }, face: { eyes: 'happy', mouth: talk(t, 86, 95) ? 'open' : 'grin', turn: .4, look: [1, -.2] } });
     if (push < .85) { const px = lerp(tx + hands.R[0] * 860 + 40, 830, push), py = lerp(1800 + hands.R[1] * 860 + 210, 1160, push); kalePlant(ctx, px, py, lerp(.55, .5, push), t, { pot: true, face: 'happy' }); }
     ctx.restore(); grade3(ctx, 'warm');
-    if (t > wd(82) - .1) stampBig(ctx, 540, 320, 1.4, clamp((t - wd(82) + .1) / .12), 'MIN 15!', '#2f63c9');
+    if (t > wd(94) - .1) stampBig(ctx, 540, 320, 1.4, clamp((t - wd(94) + .1) / .12), 'MIN 15!', '#2f63c9');
     flash(ctx, hitK(t, tSl + .12, .15) * .3);
   } else { ctx.fillStyle = '#e8edf2'; ctx.fillRect(0, 0, W, H); displayBig(ctx, 540, 900, 1.25 + .05 * (t - tCU), t); }
 } });
 
 // ===== 7. NEXT MORNING, grey light. Freezer opens: the plant is slumped and glassy. Sanne taps the display (big) — "Tim. Min achttien." — silence — Tim looks at the plant: "…Hij heeft het bijna gehaald." =====
-SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
-  const tOpen = B[7] + .55, tTap = wd(85) - .25, tBack = we(86) + .1;
+SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
+  const tOpen = B[8] + .55, tTap = wd(97) - .25, tBack = we(98) + .1;
   if (t >= tTap && t < tBack) { ctx.fillStyle = '#d8dde4'; ctx.fillRect(0, 0, W, H); displayBig(ctx, 540, 900, 1.35, t); const tk = (t - tTap); const tap = tk < .25 ? easeOut(tk / .25) : 1; ctx.save(); ctx.translate(lerp(1250, 830, tap), lerp(1300, 1010, tap) + (tk > .3 && tk < .5 ? 14 : 0)); ctx.rotate(-.7); rrect(ctx, -40, -20, 360, 90, 40); fillStroke(ctx, '#d65a8a', 8); circle(ctx, -40, 25, 60); fillStroke(ctx, '#ffffff', 8); rrect(ctx, -150, 10, 120, 34, 17); fillStroke(ctx, '#ffffff', 8); ctx.restore();
     if (tk > .3 && tk < .55) text(ctx, 'TIK', 700, 700, 70, '#fff', INK, 12); return; }
   const open = ease(clamp((t - tOpen) / .3)), after = t >= tBack;
   ctx.save(); if (after) { ctx.translate(540, 1150); ctx.scale(1.35, 1.35); ctx.translate(-700, -1150); } else cam(ctx, lt, 1.0, 1.04, 2, 600, 1200);
   kitchenK(ctx, t, { grey: true, pan: false, freezer: { open, content: c => kalePlant(c, 0, -60, .58, t, { pot: true, face: 'sad', droop: 1 }) } });
   if (open > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(830, 1100, 60, 830, 1100, 700); g.addColorStop(0, `rgba(200,230,255,${.55 * open})`); g.addColorStop(1, 'rgba(200,230,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W + 400, H); ctx.restore(); }
-  drawGuy(ctx, Object.assign({ x: 380, y: 1800, s: 800, arms: FOLD, face: { eyes: 'half', mouth: talk(t, 84, 86) ? 'open' : 'flat', turn: .3, look: [1, -.2], browOne: 1 } }, SANNE));
-  const timFace = after ? { eyes: 'normal', mouth: talk(t, 87, 91) ? 'open' : 'wavy', turn: .45, look: [1, .2], browAng: -.35 } : { eyes: 'wide', mouth: 'o', turn: .45, look: [1, 0], browUp: 1 };
+  drawGuy(ctx, Object.assign({ x: 380, y: 1800, s: 800, arms: FOLD, face: { eyes: 'half', mouth: talk(t, 96, 98) ? 'open' : 'flat', turn: .3, look: [1, -.2], browOne: 1 } }, SANNE));
+  const timFace = after ? { eyes: 'normal', mouth: talk(t, 99, 103) ? 'open' : 'wavy', turn: .45, look: [1, .2], browAng: -.35 } : { eyes: 'wide', mouth: 'o', turn: .45, look: [1, 0], browUp: 1 };
   drawGuy(ctx, { x: 600, y: 1810, s: 840, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: timFace });
   if (open > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(640, 1080, 30, 640, 1080, 260); g.addColorStop(0, `rgba(160,200,255,${.45 * open})`); g.addColorStop(1, 'rgba(160,200,255,0)'); ctx.fillStyle = g; ctx.fillRect(300, 800, 700, 600); ctx.restore(); }
   ctx.restore();

@@ -7,7 +7,7 @@ SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
 we = lambda i: WD[i]['e']
-B = [0, wd(7) - .1, wd(17) - .1, wd(35) - .1, wd(51) - .1, wd(65) - .1, wd(74) - .1, we(83) + .45, VO_DUR + .7]
+B = [0, wd(7) - .1, wd(12) - .1, wd(29) - .1, wd(47) - .1, wd(63) - .1, wd(77) - .1, wd(86) - .1, we(95) + .45, VO_DUR + .7]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -95,28 +95,31 @@ def hum(dur): n = int(dur * SR); t = T(n); return (np.sin(2 * np.pi * 100 * t) *
 def icy(dur=.6): n = int(dur * SR); t = T(n); return hp(rng.standard_normal(n), 3000) * np.sin(np.pi * t / dur) * .4
 sfx = np.zeros(N); music = np.zeros(N)
 for b in B[1:-1]: place(sfx, whoosh(.25), b - .12, .3)
-# 0 hook stamp + sun sparkle; 1 stamp
-place(sfx, stamp(), 0, .8); place(sfx, pop(700), .05, .4); place(sfx, stamp(), wd(4) - .05, .7); place(sfx, whoosh(.25), wd(3) - .2, .45); place(sfx, stamp(), wd(3) - .05, .5); place(sfx, stamp(), wd(11) - .1, .7)
+# 0 hero: stamp, bubble pop, cross stamp at 'nooit'; purple flip with boing; kitchen: tip whoosh, NEE stamp, Goeie vraag
+place(sfx, stamp(), 0, .8); place(sfx, pop(700), .05, .4); place(sfx, stamp(), wd(4) - .05, .7)
+place(sfx, stamp(), wd(7) - .05, .7); place(sfx, boing(260, .5), wd(7) + .05, .5)
+place(sfx, whoosh(.3, False), wd(15) - .1, .5); place(sfx, stamp(), wd(18) - .1, .8); place(sfx, pop(600), wd(19) - .1, .4)
+place(sfx, whoosh(.3), wd(27) - .15, .6); place(sfx, stamp(), wd(27) - .1, .6); place(sfx, boing(220, .5), wd(27) + .1, .4)
 # 2 zoom into the frosty field, thermometer drops, magnifier, sugar sparkle, snowflake boing, scarf pop
-place(sfx, whoosh(.45), wd(18) - .2, .7); place(sfx, icy(1.0), wd(18) + .1, .6)
-place(sfx, drop(), wd(20) - .2, .8); place(sfx, pop(700), wd(25) - .25, .5); place(sfx, sparkle_sfx(), wd(26), .5)
-place(sfx, boing(260, .5), wd(28) + .3, .7); place(sfx, pop(900), wd(32), .5)
+place(sfx, whoosh(.45), wd(30) - .2, .7); place(sfx, icy(1.0), wd(30) + .1, .6)
+place(sfx, drop(), wd(32) - .2, .8); place(sfx, pop(700), wd(37) - .25, .5); place(sfx, sparkle_sfx(), wd(38), .5)
+place(sfx, boing(260, .5), wd(40) + .3, .7); place(sfx, pop(900), wd(44), .5)
 # 3 nights pass (soft whooshes), sweeter sparkle, ZOETER pop, -15 stamp
-for k in range(3): place(sfx, whoosh(.5, False), B[3] + .1 + k * (wd(43) - .1 - B[3]) / 3, .35)
-place(sfx, sparkle_sfx(), wd(39) - .2, .6); place(sfx, pop(800), wd(42) - .1, .45); place(sfx, drop(900, 250, .5), wd(49) - .2, .6); place(sfx, stamp(), wd(49) - .1, .7)
+for k in range(3): place(sfx, whoosh(.5, False), B[4] + .1 + k * (wd(55) - .1 - B[4]) / 3, .35)
+place(sfx, sparkle_sfx(), wd(51) - .2, .6); place(sfx, pop(800), wd(54) - .1, .45); place(sfx, drop(900, 250, .5), wd(61) - .2, .6); place(sfx, stamp(), wd(61) - .1, .7)
 # 4 harvester engine + chopping, labels, shades whoosh+pop
-place(sfx, thud(60, .4, 1.1), B[4]); place(sfx, engine(B[5] - B[4] + .1), B[4], .55)
-for k in range(int((B[5] - B[4]) / .11)): place(sfx, chop(), B[4] + .05 + k * .11, .25)
-place(sfx, stamp(), wd(55) - .1, .6); place(sfx, stamp(), wd(58) - .1, .6); place(sfx, whoosh(.3, False), we(64) + .05, .6); place(sfx, pop(1000), we(64) + .4, .6)
+place(sfx, thud(60, .4, 1.1), B[5]); place(sfx, engine(B[6] - B[5] + .1), B[5], .55)
+for k in range(int((B[6] - B[5]) / .11)): place(sfx, chop(), B[5] + .05 + k * .11, .25)
+place(sfx, stamp(), wd(67) - .1, .6); place(sfx, stamp(), wd(70) - .1, .6); place(sfx, whoosh(.3, False), we(76) + .05, .6); place(sfx, pop(1000), we(76) + .4, .6)
 # 5 GEEN SUIKERTRUCJE stamp
-place(sfx, stamp(), wd(70) - .1, .6)
+place(sfx, stamp(), wd(82) - .1, .6)
 # 6 steps in, freezer opens, slam + stamp, close-up beep
-for k in range(4): place(sfx, step(), B[6] + .05 + k * .13, .7)
-place(sfx, icy(.4), wd(79) - .25, .5); place(sfx, whoosh(.3), wd(79) - .1, .5)
-place(sfx, thud(55, .5, 1.3), wd(82) + .17); place(sfx, stamp(), wd(82) - .1, .5); place(sfx, beep(), wd(82) + .32, .6)
+for k in range(4): place(sfx, step(), B[7] + .05 + k * .13, .7)
+place(sfx, icy(.4), wd(91) - .25, .5); place(sfx, whoosh(.3), wd(91) - .1, .5)
+place(sfx, thud(55, .5, 1.3), wd(94) + .17); place(sfx, stamp(), wd(94) - .1, .5); place(sfx, beep(), wd(94) + .32, .6)
 # 7 next morning: fridge hum, door opens with icy air, tap tap on the display
-place(sfx, hum(B[8] - B[7]), B[7], .35); place(sfx, icy(.7), B[7] + .5, .7)
-t0 = wd(85) - .25 + .3; place(sfx, tick(), t0, 1.0); place(sfx, tick(), t0 + .18, 1.0)
+place(sfx, hum(B[9] - B[8]), B[8], .35); place(sfx, icy(.7), B[8] + .5, .7)
+t0 = wd(97) - .25 + .3; place(sfx, tick(), t0, 1.0); place(sfx, tick(), t0 + .18, 1.0)
 # ---- music: sunny ukulele-ish pizz, then dreamy night glock, upbeat field, kitchen pizz; stops for the next morning ----
 BEAT = 60 / 124
 def playful(t0, t1, prog, g=1.0, mel=None):
@@ -133,15 +136,15 @@ def playful(t0, t1, prog, g=1.0, mel=None):
         t += 4 * BEAT; bar += 1
 DMAJ = [(38, (62, 66, 69)), (43, (62, 67, 71)), (45, (61, 64, 69)), (38, (62, 66, 69))]
 BMIN = [(35, (62, 66, 71)), (43, (62, 67, 71)), (38, (62, 66, 69)), (45, (61, 64, 69))]
-playful(.05, B[2], DMAJ, .6, mel=[(0, 81), (.5, 83), (1, 86), (2, 81)])
+playful(.05, B[3], DMAJ, .6, mel=[(0, 81), (.5, 83), (1, 86), (2, 81)])
 # night: slow strings + sparse glock
-place(music, strings((47, 54, 62), B[4] - B[2] - .2, .25), B[2] + .2)
-t = B[2] + .3
-while t < B[4] - .3: place(music, glock(83, 1.4, .35), t); place(music, glock(78, 1.4, .25), t + BEAT * 2); t += BEAT * 4
-playful(B[4], B[7] - .1, DMAJ, .6, mel=[(0, 78), (1, 81), (2, 86)])
-music[int((B[7] - .1) * SR):] = 0
-place(music, glock(74, 1.8, .4), we(91) + .05); place(music, glock(69, 2.0, .35), we(91) + .3)
-music *= np.minimum(1, np.maximum(0, (B[8] - T(N)) / .25))
+place(music, strings((47, 54, 62), B[5] - B[3] - .2, .25), B[3] + .2)
+t = B[3] + .3
+while t < B[5] - .3: place(music, glock(83, 1.4, .35), t); place(music, glock(78, 1.4, .25), t + BEAT * 2); t += BEAT * 4
+playful(B[5], B[8] - .1, DMAJ, .6, mel=[(0, 78), (1, 81), (2, 86)])
+music[int((B[8] - .1) * SR):] = 0
+place(music, glock(74, 1.8, .4), we(103) + .05); place(music, glock(69, 2.0, .35), we(103) + .3)
+music *= np.minimum(1, np.maximum(0, (B[9] - T(N)) / .25))
 # ---- VO + mix ----
 vo, vsr = sf.read('audio/vo.wav')
 if vo.ndim > 1: vo = vo.mean(1)

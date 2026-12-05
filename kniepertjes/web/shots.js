@@ -219,13 +219,13 @@ function kniep(ctx, x, y, r, t, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0);
   const tilt = o.tilt == null ? .55 : o.tilt, ry = r * tilt, k = clamp(o.roll || 0);
   const grid = (w, h) => { ctx.save(); ctx.globalAlpha = .55; for (let i = -14; i <= 14; i++) { line(ctx, i * r * .16 - h, -h, i * r * .16 + h, h, Math.max(2, r * .022), GOLD_DK); line(ctx, i * r * .16 + h, -h, i * r * .16 - h, h, Math.max(2, r * .022), GOLD_DK); } ctx.restore(); };
+  const yEdge = lerp(ry, -ry * .6, k), hlK = r * .95 * Math.sqrt(Math.max(.15, 1 - (yEdge / ry) ** 2 * .7)), trK = r * lerp(.06, .26, k);
   if (k < 1) {
-    const yEdge = lerp(ry, -ry, k);
     ctx.save(); ctx.beginPath(); ctx.rect(-r * 1.2, -ry * 1.3, r * 2.4, yEdge + ry * 1.3); ctx.clip();
     ellipse(ctx, 0, 0, r, ry); ctx.fillStyle = GOLD; ctx.fill(); ctx.save(); ellipse(ctx, 0, 0, r, ry); ctx.clip(); ctx.save(); ctx.scale(1, tilt); grid(r, r * 1.2); ctx.restore(); ctx.restore();
     ellipse(ctx, 0, 0, r, ry); ctx.lineWidth = Math.max(4, r * .05); ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
-    if (k > 0) tube(ctx, 0, yEdge, r * .95 * Math.sqrt(Math.max(.15, 1 - (yEdge / ry) ** 2 * .7)), r * lerp(.06, .26, k));
-  } else tube(ctx, 0, -ry * .2, r * .95, r * .26);
+    if (k > 0) tube(ctx, 0, yEdge, hlK, trK);
+  } else tube(ctx, 0, yEdge, hlK, trK);
   function tube(c, cx, cy, hl, tr) {
     rrect(c, cx - hl, cy - tr, hl * 2, tr * 2, tr * .5); c.fillStyle = GOLD; c.fill();
     c.save(); rrect(c, cx - hl, cy - tr, hl * 2, tr * 2, tr * .5); c.clip(); c.translate(cx, cy); grid(hl, tr * 1.5); c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(-hl, -tr * .7, hl * 2, tr * .35); c.restore();
@@ -308,29 +308,26 @@ function hookPanel(ctx, cx, w, side, t, pulse = 0) {
   ctx.restore();
 }
 
-const B = [0, wd(12) - .1, wd(29) - .1, wd(42) - .1, wd(56) - .1, wd(66) - .1, wd(81) - .1, wd(84) - .1, we(88) - .12, VO_DUR + .6];
+const B = [0, wd(10) - .1, wd(27) - .1, wd(40) - .1, wd(54) - .1, wd(64) - .1, wd(79) - .1, we(83) - .12, VO_DUR + .6];
 
-// hero hook (schoen-style): one big kniepertje on a sunburst, a clock above it. roll 0..1, eyes 0..1, purple 0..1
+// hero (schoen-style): one big kniepertje on a sunburst, a clock above it. roll 0..1
 function hookHero(ctx, t, o = {}) {
-  const pu = o.purple || 0;
-  burstBg(ctx, t, pu ? '#7a4ad8' : '#ffc23a', pu ? '#6a3ac8' : '#ffb01a', 540, 1000, .25);
-  const pk = o.punch || 0, ck = o.clockPunch || 0;
-  ctx.save(); ctx.translate(540, 560); ctx.scale(1 + .12 * ck, 1 + .12 * ck); ledClock(ctx, 0, 0, .8, o.clock || '23:59', { col: o.clock === '00:00' ? '#7affc8' : '#ff5a4a', glow: false }); ctx.restore();
+  burstBg(ctx, t, '#ffc23a', '#ffb01a', 540, 1000, .12);
+  const ck = o.clockPunch || 0;
+  ctx.save(); ctx.translate(540, 560); ctx.scale(1 + .06 * ck, 1 + .06 * ck); ledClock(ctx, 0, 0, .8, o.clock || '23:59', { col: o.clock === '00:00' ? '#7affc8' : '#ff5a4a', glow: false }); ctx.restore();
   ellipse(ctx, 540, 1215, 300, 55); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fill();
-  ctx.save(); ctx.translate(540, 1080); ctx.scale(1 + .1 * pk, 1 - .06 * pk); kniep(ctx, 0, 0, 280, t, { roll: o.roll || 0, tilt: .5 }); ctx.restore();
-  if (o.eyes > 0) { const e = backOut(clamp(o.eyes)); for (const dx of [130, 205]) { ctx.save(); ctx.translate(540 + dx, 1000); ctx.scale(e, e); circle(ctx, 0, 0, 40); fillStroke(ctx, '#fff', 7); circle(ctx, -6 + Math.sin(t * 9) * 8, 4, 16); ctx.fillStyle = INK; ctx.fill(); ctx.restore(); } }
-  if (o.fw) { fwBurst(ctx, 230, 330, 140, ((t + .3) % 1.4)); fwBurst(ctx, 860, 300, 120, ((t + 1.0) % 1.4), '#ffffff'); }
+  kniep(ctx, 540, 1080, 280, t, { roll: o.roll || 0, tilt: .5 });
+  if (o.fw > 0) { ctx.save(); fwBurst(ctx, 200, 320, 130, ((t + .3) % 1.6)); fwBurst(ctx, 880, 300, 110, ((t + 1.1) % 1.6), '#ffffff'); ctx.restore(); }
 }
 
-// ===== 0. HOOK: one big flat cookie, clock 23:59 → 00:00, it rolls up with a POP; purple flip: googly eyes, question marks, WAAROM EIGENLIJK? =====
-SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
-  const tC = wd(5) - .05, tR = wd(8) - .15, tQ = wd(9) - .05;
-  const roll = ease(clamp((t - tR) / .3)), q = t > tQ;
-  hookHero(ctx, t, { clock: t < tC ? '23:59' : '00:00', clockPunch: hitK(t, tC, .3), roll, punch: hitK(t, tR + .3, .3), eyes: q ? (t - tQ) / .2 : 0, purple: q ? 1 : 0, fw: t > tC });
-  if (t > tR + .25 && t < tR + .8) for (let i = 0; i < 6; i++) { const a = i / 6 * TAU, f = (t - tR - .25) / .55; sparkle(ctx, 540 + Math.cos(a) * (200 + 200 * f), 1080 + Math.sin(a) * (120 + 140 * f), 30, 1 - f); }
-  if (!q) { if (t < tC) label(ctx, '23:59 → PLAT', 540, 260, 70, 1, '#fff', '#c8782e'); else label(ctx, '00:00 → OPGEROLD', 540, 260, 66, 1, '#fff', '#2f63c9'); }
-  else { questionMark(ctx, 220, 900, 1.3, clamp((t - tQ) / .2), t); questionMark(ctx, 870, 760, 1.1, clamp((t - tQ - .1) / .2), t); stampBig(ctx, 540, 270, 1.5, clamp((t - tQ) / .12), 'WAAROM EIGENLIJK?', '#7a4ad8'); }
-  flash(ctx, hitK(t, tC, .12) * .35);
+// ===== 0. HOOK: one calm, continuous shot. A big flat cookie under a 23:59 clock (TOT 00:00 → PLAT); at "daarna" the clock ticks to 00:00 and the cookie slowly rolls up (DAARNA → OPGEROLD) =====
+SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
+  const tD = wd(8) - .1, roll = ease(clamp((t - tD) / .7));
+  ctx.save(); ctx.translate(540, 960); const z = 1 + .06 * ease(clamp(lt / B[1])); ctx.scale(z, z); ctx.translate(-540, -960);
+  hookHero(ctx, t, { clock: t < tD ? '23:59' : '00:00', clockPunch: hitK(t, tD, .4), roll, fw: (t - tD) / .4 });
+  ctx.restore();
+  label(ctx, 'TOT 00:00 → PLAT', 540, 230, 64, clamp((t + .1) / .2), '#fff', '#c8782e');
+  if (t > tD) label(ctx, 'DAARNA → OPGEROLD', 540, 340, 64, clamp((t - tD) / .3), '#fff', '#2f63c9');
 } });
 
 // ===== 1. New Year's Eve, 22:14: Tim (standing at the table) wants to roll them all now — "Scheelt tijd." Sanne: NEE, tot middernacht plat. "Waarom dan?" "Goeie vraag." =====
@@ -343,17 +340,17 @@ function nyeTable(ctx, t, o = {}) {
   return h;
 }
 SHOTS.push({ start: B[1], end: B[2], tr: 'whip', draw(ctx, lt, t) {
-  const tNee = wd(21) - .1, tGQ = wd(27) - .1, zq = ease(clamp((t - tGQ) / .3));
+  const tNee = wd(19) - .1, tGQ = wd(25) - .1, zq = ease(clamp((t - tGQ) / .3));
   ctx.save(); const z = 1.04 + lt * .02 + zq * .4; ctx.translate(540, lerp(1100, 1000, zq)); ctx.scale(z, z); ctx.translate(-lerp(560, 620, zq), -lerp(1100, 1080, zq));
-  const stopped = t > tNee, rollK = stopped ? 0 : ease(clamp((t - wd(13)) / .5)) * .45;
+  const stopped = t > tNee, rollK = stopped ? 0 : ease(clamp((t - wd(11)) / .5)) * .45;
   const timArms = stopped ? { L: [-.125, -.375], R: [.125, -.375] } : { L: [-.1, -.43, 'hip'], R: [.36, -.86] };
-  const h = nyeTable(ctx, t, { timX: 620, timArms, sanne: { eyes: stopped ? 'normal' : 'half', mouth: talk(t, 21, 24) ? 'open' : 'flat', turn: .4, look: [1, 0], browAng: stopped ? .3 : 0 },
+  const h = nyeTable(ctx, t, { timX: 620, timArms, sanne: { eyes: stopped ? 'normal' : 'half', mouth: talk(t, 19, 22) ? 'open' : 'flat', turn: .4, look: [1, 0], browAng: stopped ? .3 : 0 },
     sanneArms: stopped ? { L: [-.125, -.375], R: [.28, -.88] } : { L: [-.125, -.375], R: [.125, -.375] },
-    timFace: t > tGQ ? { eyes: 'wide', mouth: 'o', turn: 0, look: [0, 0], browUp: 1 } : { eyes: stopped ? 'normal' : 'happy', mouth: talk(t, 12, 20) || talk(t, 25, 26) ? 'open' : stopped ? 'frown' : 'grin', turn: -.3, look: [-1, 0], browAng: stopped ? .3 : 0 } });
+    timFace: t > tGQ ? { eyes: 'wide', mouth: 'o', turn: 0, look: [0, 0], browUp: 1 } : { eyes: stopped ? 'normal' : 'happy', mouth: talk(t, 10, 18) || talk(t, 23, 24) ? 'open' : stopped ? 'frown' : 'grin', turn: -.3, look: [-1, 0], browAng: stopped ? .3 : 0 } });
   if (!stopped) { kniep(ctx, 620 + h.R[0] * 820 + 20, 1800 + h.R[1] * 820 - 60, 100, t, { tilt: .6, roll: rollK }); for (const k of ['R']) { circle(ctx, 620 + h[k][0] * 820, 1800 + h[k][1] * 820, .029 * 820); fillStroke(ctx, '#ffffff', 10); } }
   ctx.restore(); grade3(ctx, 'warm');
-  if (t > wd(19) - .1 && t < tNee) label(ctx, 'SCHEELT TIJD 😎', 540, 300, 56, clamp((t - wd(19) + .1) / .2), '#fff', '#2f63c9');
-  if (stopped && t < tGQ) { stampBig(ctx, 540, 280, 1.6, clamp((t - tNee) / .12), 'NEE!', '#d8303a'); if (t > wd(22) - .1) label(ctx, 'TOT MIDDERNACHT PLAT', 540, 660, 52, clamp((t - wd(22) + .1) / .2), '#fff', '#c8782e'); }
+  if (t > wd(17) - .1 && t < tNee) label(ctx, 'SCHEELT TIJD 😎', 540, 300, 56, clamp((t - wd(17) + .1) / .2), '#fff', '#2f63c9');
+  if (stopped && t < tGQ) { stampBig(ctx, 540, 280, 1.6, clamp((t - tNee) / .12), 'NEE!', '#d8303a'); if (t > wd(20) - .1) label(ctx, 'TOT MIDDERNACHT PLAT', 540, 660, 52, clamp((t - wd(20) + .1) / .2), '#fff', '#c8782e'); }
   if (t > tGQ) { questionMark(ctx, 300, 700, 1.2, clamp((t - tGQ) / .2), t); questionMark(ctx, 800, 640, 1, clamp((t - tGQ - .1) / .2), t); stampBig(ctx, 540, 280, 1.4, clamp((t - tGQ) / .12), 'GOEIE VRAAG.', '#7a4ad8'); }
 } });
 
@@ -372,15 +369,15 @@ function nlMap(ctx, t, tOn) {
     line(ctx, x, y, lx, ly, 4, 'rgba(26,29,38,.5)'); label(ctx, nm, lx, ly, 34, k, '#fff', INK); });
 }
 SHOTS.push({ start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) {
-  const tZ = wd(30) - .2, zk = ease(clamp((t - tZ) / .4));
+  const tZ = wd(28) - .2, zk = ease(clamp((t - tZ) / .4));
   if (zk < 1) { ctx.save(); ctx.translate(540, 1000); const z = 1.05 + zk * 2; ctx.scale(z, z); ctx.translate(-540, -1000);
-    nyeTable(ctx, t, { timX: 640, sanne: { eyes: 'normal', mouth: talk(t, 29, 29) ? 'open' : 'smile', turn: .4, look: [1, 0] }, timFace: { eyes: 'normal', mouth: 'flat', turn: -.4, look: [-1, 0] } }); ctx.restore(); grade3(ctx, 'warm'); }
+    nyeTable(ctx, t, { timX: 640, sanne: { eyes: 'normal', mouth: talk(t, 27, 27) ? 'open' : 'smile', turn: .4, look: [1, 0] }, timFace: { eyes: 'normal', mouth: 'flat', turn: -.4, look: [-1, 0] } }); ctx.restore(); grade3(ctx, 'warm'); }
   if (zk > 0) { ctx.save(); ctx.beginPath(); ctx.arc(540, 900, 1400 * zk, 0, TAU); ctx.clip();
-    nlMap(ctx, t, [wd(32), wd(32) + .12, wd(34) - .05, wd(34) + .1, wd(34) + .25]);
+    nlMap(ctx, t, [wd(30), wd(30) + .12, wd(32) - .05, wd(32) + .1, wd(32) + .25]);
     ctx.restore();
-    if (t > wd(32) - .1) { const k = clamp((t - wd(32) + .1) / .25); label(ctx, 'NOORDEN', 330, 520, 50, k, '#fff', '#2f63c9'); }
-    if (t > wd(34) - .1) { const k = clamp((t - wd(34) + .1) / .25); label(ctx, 'OOSTEN', 330, 900, 50, k, '#fff', '#2f63c9'); }
-    if (t > wd(41) - .15) { const k = clamp((t - wd(41) + .15) / .25); label(ctx, 'knieperties · kniepertjes · knieperkes', 540, 250, 44, k, INK, '#ffd23a'); }
+    if (t > wd(30) - .1) { const k = clamp((t - wd(30) + .1) / .25); label(ctx, 'NOORDEN', 330, 520, 50, k, '#fff', '#2f63c9'); }
+    if (t > wd(32) - .1) { const k = clamp((t - wd(32) + .1) / .25); label(ctx, 'OOSTEN', 330, 900, 50, k, '#fff', '#2f63c9'); }
+    if (t > wd(39) - .15) { const k = clamp((t - wd(39) + .15) / .25); label(ctx, 'knieperties · kniepertjes · knieperkes', 540, 250, 44, k, INK, '#ffd23a'); }
   }
 } });
 
@@ -396,17 +393,17 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
   const g = ctx.createRadialGradient(540, 900, 100, 540, 900, 1200); g.addColorStop(0, '#ffe6a8'); g.addColorStop(1, '#d8963a'); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600);
   for (let i = 0; i < 10; i++) sparkle(ctx, 120 + (i * 137) % 860, 380 + (i * 211) % 1100, 14 + 6 * Math.sin(t * 4 + i), .6);
   cam(ctx, lt, 1.0, 1.06, B[4] - B[3], 540, 960);
-  const ok = ease(clamp((t - wd(44) + .25) / .45)), R = 330, cx = 540, cy = 900;
+  const ok = ease(clamp((t - wd(42) + .25) / .45)), R = 330, cx = 540, cy = 900;
   // right half (stays), left half swings open like a book cover
   const half = (sd, sx) => { ctx.save(); ctx.translate(cx, cy); ctx.scale(sx, 1); ctx.beginPath(); ctx.arc(0, 0, R, -Math.PI / 2, Math.PI / 2, sd < 0); ctx.closePath(); ctx.fillStyle = GOLD; ctx.fill(); ctx.save(); ctx.clip(); for (let i = -12; i <= 12; i++) { line(ctx, i * 52 - R, -R, i * 52 + R, R, 6, GOLD_DK); line(ctx, i * 52 + R, -R, i * 52 - R, R, 6, GOLD_DK); } ctx.restore(); ctx.beginPath(); ctx.arc(0, 0, R, -Math.PI / 2, Math.PI / 2, sd < 0); ctx.closePath(); ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); };
   const page = (sd) => { ctx.save(); ctx.translate(cx, cy); ctx.beginPath(); ctx.arc(0, 0, R - 18, -Math.PI / 2, Math.PI / 2, sd < 0); ctx.closePath(); fillStroke(ctx, '#fff3d6', 8); ctx.restore(); };
   if (ok < .5) { half(1, 1); half(-1, 1 - ok * 2); } else { ctx.save(); ctx.translate(cx, cy); ctx.scale(1.0, 1); ctx.restore(); half(1, 1); ctx.save(); ctx.translate(cx, cy); ctx.scale(-(ok * 2 - 1), 1); ctx.translate(-cx, -cy); half(1, 1); ctx.restore(); }
-  if (ok >= .99) { page(1); page(-1); const n = Math.floor(Math.max(0, t - wd(45)) / .3); pageIcon(ctx, n, cx - 150, cy - 60, .9); pageIcon(ctx, n + 3, cx + 150, cy - 60, .9); pageIcon(ctx, n + 1, cx - 150, cy + 120, .7); pageIcon(ctx, n + 4, cx + 150, cy + 120, .7); line(ctx, cx, cy - R + 10, cx, cy + R - 10, 8, GOLD_DK);
-    if (t > wd(49) - .1) label(ctx, '2026', cx, cy - R - 10, 54, clamp((t - wd(49) + .1) / .2), '#fff', '#c8782e'); }
-  if (false) { const k = clamp((t - wd(50) + .1) / .25); ctx.save(); ctx.globalAlpha = k * .9; for (let i = 0; i < 2; i++) { ellipse(ctx, cx + (i ? 160 : -160), cy + 420, 70, 46); fillStroke(ctx, '#fff', 7); circle(ctx, cx + (i ? 160 : -160), cy + 420, 26); ctx.fillStyle = '#2a4a8a'; ctx.fill(); } ctx.restore(); }
+  if (ok >= .99) { page(1); page(-1); const n = Math.floor(Math.max(0, t - wd(43)) / .3); pageIcon(ctx, n, cx - 150, cy - 60, .9); pageIcon(ctx, n + 3, cx + 150, cy - 60, .9); pageIcon(ctx, n + 1, cx - 150, cy + 120, .7); pageIcon(ctx, n + 4, cx + 150, cy + 120, .7); line(ctx, cx, cy - R + 10, cx, cy + R - 10, 8, GOLD_DK);
+    if (t > wd(47) - .1) label(ctx, '2026', cx, cy - R - 10, 54, clamp((t - wd(47) + .1) / .2), '#fff', '#c8782e'); }
+  if (false) { const k = clamp((t - wd(48) + .1) / .25); ctx.save(); ctx.globalAlpha = k * .9; for (let i = 0; i < 2; i++) { ellipse(ctx, cx + (i ? 160 : -160), cy + 420, 70, 46); fillStroke(ctx, '#fff', 7); circle(ctx, cx + (i ? 160 : -160), cy + 420, 26); ctx.fillStyle = '#2a4a8a'; ctx.fill(); } ctx.restore(); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (t > wd(42) - .05) stampBig(ctx, 540, 280, 1.3, clamp((t - wd(42) + .05) / .12), 'PLAT = HET OUDE JAAR', '#c8782e');
-  if (t > wd(43) - .1) label(ctx, 'DECEMBER', 540, 420, 50, clamp((t - wd(43) + .1) / .2), '#fff', INK);
+  if (t > wd(40) - .05) stampBig(ctx, 540, 280, 1.3, clamp((t - wd(40) + .05) / .12), 'PLAT = HET OUDE JAAR', '#c8782e');
+  if (t > wd(41) - .1) label(ctx, 'DECEMBER', 540, 420, 50, clamp((t - wd(41) + .1) / .2), '#fff', INK);
 } });
 
 // ===== 4. a cookie rolls itself up; "2027" peeks out, with a swirl of cream. OPGEROLD = HET NIEUWE JAAR =====
@@ -414,14 +411,14 @@ SHOTS.push({ start: B[4], end: B[5], tr: 'whip', draw(ctx, lt, t) {
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffe8f0'); g.addColorStop(1, '#e8dcff'); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600);
   for (let i = 0; i < 14; i++) { const R = rng(i + 40); ctx.save(); ctx.globalAlpha = .35; circle(ctx, R() * W, R() * H, 30 + R() * 60); ctx.fillStyle = ['#ffd0e0', '#d8d0ff', '#fff0b0'][i % 3]; ctx.fill(); ctx.restore(); }
   cam(ctx, lt, 1.0, 1.08, B[5] - B[4], 540, 960);
-  const rk = ease(clamp((t - wd(58) + .35) / .55)), pk = clamp((t - wd(59)) / .4), ck = clamp((t - wd(65) + .3) / .35);
-  ellipse(ctx, 470, 1110, 320, 64); fillStroke(ctx, '#ffffff', 8);
+  const rk = ease(clamp((t - wd(56) + .35) / .55)), pk = clamp((t - wd(57)) / .4), ck = clamp((t - wd(63) + .3) / .35);
+  ellipse(ctx, 470, 990, 320, 64); fillStroke(ctx, '#ffffff', 8);
   kniep(ctx, 440, 1000, 270, t, { roll: rk, tilt: .5, paper: pk, cream: ck });
   if (rk > .2 && rk < .95) for (let i = 0; i < 3; i++) sparkle(ctx, 300 + i * 240, 820 - i * 30, 22, 1 - Math.abs(rk - .55) * 2);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (t > wd(56) - .05) label(ctx, 'NIEUWJAARSDAG', 540, 420, 52, clamp((t - wd(56) + .05) / .2), '#fff', INK);
-  if (t > wd(58) - .1) stampBig(ctx, 540, 280, .95, clamp((t - wd(58) + .1) / .12), 'OPGEROLD = HET NIEUWE JAAR', '#2f63c9');
-  if (t > wd(65) - .1) label(ctx, 'NOG ONTROLLEN…', 540, 1560, 54, clamp((t - wd(65) + .1) / .2), '#fff', '#8a5ad8');
+  if (t > wd(54) - .05) label(ctx, 'NIEUWJAARSDAG', 540, 420, 52, clamp((t - wd(54) + .05) / .2), '#fff', INK);
+  if (t > wd(56) - .1) stampBig(ctx, 540, 280, .95, clamp((t - wd(56) + .1) / .12), 'OPGEROLD = HET NIEUWE JAAR', '#2f63c9');
+  if (t > wd(63) - .1) label(ctx, 'NOG ONTROLLEN…', 540, 1560, 54, clamp((t - wd(63) + .1) / .2), '#fff', '#8a5ad8');
 } });
 
 // ===== 5. kitchen: Sanne takes a steaming cookie from the iron and rolls it round a spoon handle; Tim holds a cold flat one, staring at the clock =====
@@ -430,9 +427,9 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
   roomNYE(ctx, t, { wall: '#f6e2b8', clock: '23:5' + Math.min(8, 5 + Math.floor(lt / 1.4)), clockX: 820, clockY: 470, clockS: .5, winX: 260, garland: false });
   // counter
   rrect(ctx, -60, 1300, 640, 260, 6); fillStroke(ctx, '#b8784a', 8); rrect(ctx, -70, 1276, 660, 30, 6); fillStroke(ctx, '#e8e2d4', 8);
-  const tLift = wd(72) - .2, tRoll = wd(73) - .05, rollK = ease(clamp((t - tRoll) / .7));
+  const tLift = wd(70) - .2, tRoll = wd(71) - .05, rollK = ease(clamp((t - tRoll) / .7));
   iron(ctx, 180, 1282, .62, t, t < tLift ? 0 : clamp((t - tLift) / .25), { steam: 1, batter: t < tLift ? 0 : 0 });
-  const sh = drawGuy(ctx, Object.assign({ x: 380, y: 1800, s: 800, arms: { L: [-.08, -.62], R: [.25, -.62] }, face: { eyes: 'normal', mouth: talk(t, 66, 80) ? 'open' : 'smile', turn: .25, look: [1, .3] } }, SANNE));
+  const sh = drawGuy(ctx, Object.assign({ x: 380, y: 1800, s: 800, arms: { L: [-.08, -.62], R: [.25, -.62] }, face: { eyes: 'normal', mouth: talk(t, 64, 78) ? 'open' : 'smile', turn: .25, look: [1, .3] } }, SANNE));
   const hl = [380 + sh.L[0] * 800, 1800 + sh.L[1] * 800], hr = [380 + sh.R[0] * 800, 1800 + sh.R[1] * 800];
   spoon(ctx, (hl[0] + hr[0]) / 2 + 30, hl[1] - 4, .62, 0);
   if (t >= tLift) kniep(ctx, (hl[0] + hr[0]) / 2 + 10, hl[1] - 4 - (1 - rollK) * 30, 120, t, { roll: rollK, tilt: .5, steam: 1 });
@@ -441,57 +438,35 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
   const th = drawGuy(ctx, { x: 790, y: 1800, s: 830, arms: { L: [-.1, -.56], R: [.1, -.56] }, face: { eyes: 'normal', mouth: 'flat', turn: .1, look: [.3, -1], browAng: -.2 } });
   kniep(ctx, 790, 1800 + th.L[1] * 830 - 20, 95, t, { tilt: .7 });
   for (const h of [th.L, th.R]) { circle(ctx, 790 + h[0] * 830, 1800 + h[1] * 830, .029 * 830); fillStroke(ctx, '#ffffff', 10); }
-  if (t > wd(67) - .1) sparkle(ctx, 820, 600, 30, .6);
+  if (t > wd(65) - .1) sparkle(ctx, 820, 600, 30, .6);
   grade3(ctx, 'warm');
-  if (t > wd(66) - .05) label(ctx, 'PLAT TOT MIDDERNACHT', 540, 250, 52, clamp((t - wd(66) + .05) / .2), '#fff', '#c8782e');
-  if (t > wd(76) - .1) stampBig(ctx, 540, 400, 1.4, clamp((t - wd(76) + .1) / .12), 'HEET OPROLLEN', '#d8303a');
-  if (t > wd(72)) label(ctx, 'HEET!', hl[0] - 150, hl[1] - 40, 44, clamp((t - wd(72)) / .2), '#fff', '#e8743a');
-  if (t > wd(73)) label(ctx, 'KOUD', 935, 1800 + th.L[1] * 830 - 40, 44, clamp((t - wd(73)) / .2), '#fff', '#5a8ad8');
-} });
-
-// ===== 6. dark: clock 23:59:57 → 00:00. Tim solemnly holds the cold cookie; flash; he rolls: KRAK — crumbs everywhere; Tim under the crumbs =====
-const T0 = we(83) + .12, TK = T0 + .28;
-SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
-  const sec = t < wd(82) - .05 ? '23:59:57' : t < wd(83) - .05 ? '23:59:58' : t < T0 ? '23:59:59' : '00:00:00';
-  const [sx, sy] = shake(t, 26 * hitK(t, TK, .35), 3); ctx.save(); ctx.translate(sx, sy);
-  cam(ctx, lt, 1.08, 1.16, 1.8, 540, 1100);
-  roomNYE(ctx, t, { wall: '#5a4a6a', fw: [[T0, .5, .4, 140], [T0 + .35, .3, .3, 90, '#ffd23a'], [T0 + .6, .7, .25, 110, '#5ad0ff']], garland: false });
-  ctx.fillStyle = 'rgba(20,16,40,.35)'; ctx.fillRect(-300, -300, W + 600, H + 600);
-  ledClock(ctx, 330, 600, .62, sec, { col: t < T0 ? '#ff5a4a' : '#7affc8' });
-  const after = t > TK, under = t > TK + .55;
-  const th = drawGuy(ctx, { x: 560, y: 1800, s: 860, lean: 0, arms: { L: [-.1, -.56], R: [.1, -.56] }, face: under ? { eyes: 'half', mouth: 'wavy', look: [0, 0], browAng: -.3 } : after ? { eyes: 'wide', mouth: 'o', look: [0, 0], browUp: 1 } : { eyes: 'squint', mouth: talk(t, 81, 83) ? 'open' : 'flat', look: [-.6, -1], browAng: .2 } });
-  const cy = 1800 + th.L[1] * 860 - 20;
-  if (!after) kniep(ctx, 560, cy, 100, t, { tilt: .7, roll: ease(clamp((t - T0) / .25)) * .55 });
-  for (const h of [th.L, th.R]) { circle(ctx, 560 + h[0] * 860, 1800 + h[1] * 860, .029 * 860); fillStroke(ctx, '#ffffff', 10); }
-  crumbHat(ctx, 560, 1800 - .835 * 860 - 40, 860, clamp((t - TK - .5) / .3));
-  crumbs(ctx, 560, cy, t - TK, 1760, 110, 1.1);
-  ctx.restore();
-  fwLight(ctx, t, T0, '#ff7ad0'); fwLight(ctx, t, T0 + .35, '#ffd23a'); fwLight(ctx, t, T0 + .6, '#5ad0ff');
-  if (t > TK && t < TK + .6) { const k = clamp((t - TK) / .12); ctx.save(); ctx.translate(540, 900); ctx.rotate(-.12); ctx.scale(.6 + .6 * k, .6 + .6 * k); burst(ctx, 0, 0, 220, 12, '#ffd23a'); text(ctx, 'KRAK!', 0, 10, 120, '#fff', INK, 16); ctx.restore(); }
-  if (t > T0) stampBig(ctx, 540, 260, 1.5, clamp((t - T0) / .1), '00:00', '#2f63c9');
-  flash(ctx, hitK(t, T0, .15) * .5);
+  if (t > wd(64) - .05) label(ctx, 'PLAT TOT MIDDERNACHT', 540, 250, 52, clamp((t - wd(64) + .05) / .2), '#fff', '#c8782e');
+  if (t > wd(74) - .1) stampBig(ctx, 540, 400, 1.4, clamp((t - wd(74) + .1) / .12), 'HEET OPROLLEN', '#d8303a');
+  if (t > wd(70)) label(ctx, 'HEET!', hl[0] - 150, hl[1] - 40, 44, clamp((t - wd(70)) / .2), '#fff', '#e8743a');
+  if (t > wd(71)) label(ctx, 'KOUD', 935, 1800 + th.L[1] * 830 - 40, 44, clamp((t - wd(71)) / .2), '#fff', '#5a8ad8');
 } });
 
 // ===== 7. warm ending: Sanne hands Tim a hot rolled one with cream; they clink their rolls like glasses; colourful fireworks; cream on Tim's nose =====
-SHOTS.push({ start: B[7], end: B[8], tr: 'whip', draw(ctx, lt, t) {
-  cam(ctx, lt, 1.08, 1.14, B[8] - B[7], 540, 1150);
-  roomNYE(ctx, t, { clock: '00:01', clockX: 290, clockY: 520, clockS: .5, fw: [[B[7] + .1, .4, .4, 120], [B[7] + .7, .7, .3, 90, '#ffd23a'], [B[7] + 1.2, .3, .35, 110, '#7aff8a'], [B[7] + 1.7, .6, .45, 120, '#ff5a8a']] });
-  const tGive = wd(86) - .1, tClink = wd(87) - .15, give = ease(clamp((t - tGive) / .35)), clink = ease(clamp((t - tClink) / .25)) * (1 - ease(clamp((t - tClink - .5) / .3)));
-  const sh = drawGuy(ctx, Object.assign({ x: 340, y: 1800, s: 800, arms: { L: [-.125, -.375], R: [lerp(.3, .38, give) - clink * .05, lerp(-.62, -.7, clink)] }, face: { eyes: 'happy', mouth: talk(t, 84, 86) ? 'open' : 'smile', turn: .35, look: [1, 0] } }, SANNE));
-  const th = drawGuy(ctx, { x: 760, y: 1800, s: 840, arms: { L: [lerp(-.125, -.3, give) + clink * .05, lerp(-.375, -.7, Math.max(give * .9, clink))], R: [.125, -.375] }, face: { eyes: 'happy', mouth: talk(t, 87, 88) ? 'open' : 'grin', turn: -.35, look: [-1, 0] } });
+SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
+  cam(ctx, lt, 1.08, 1.14, B[7] - B[6], 540, 1150);
+  roomNYE(ctx, t, { clock: '00:01', clockX: 290, clockY: 520, clockS: .5, fw: [[B[6] + .1, .4, .4, 120], [B[6] + .7, .7, .3, 90, '#ffd23a'], [B[6] + 1.2, .3, .35, 110, '#7aff8a'], [B[6] + 1.7, .6, .45, 120, '#ff5a8a']] });
+  const tGive = wd(81) - .1, tClink = wd(82) - .15, give = ease(clamp((t - tGive) / .35)), clink = ease(clamp((t - tClink) / .25)) * (1 - ease(clamp((t - tClink - .5) / .3)));
+  const sh = drawGuy(ctx, Object.assign({ x: 340, y: 1800, s: 800, arms: { L: [-.125, -.375], R: [lerp(.3, .38, give) - clink * .05, lerp(-.62, -.7, clink)] }, face: { eyes: 'happy', mouth: talk(t, 79, 81) ? 'open' : 'smile', turn: .35, look: [1, 0] } }, SANNE));
+  const th = drawGuy(ctx, { x: 760, y: 1800, s: 840, arms: { L: [lerp(-.125, -.3, give) + clink * .05, lerp(-.375, -.7, Math.max(give * .9, clink))], R: [.125, -.375] }, face: { eyes: 'happy', mouth: talk(t, 82, 83) ? 'open' : 'grin', turn: -.35, look: [-1, 0] } });
   const sH = [340 + sh.R[0] * 800, 1800 + sh.R[1] * 800], tH = [760 + th.L[0] * 840, 1800 + th.L[1] * 840];
   kniep(ctx, sH[0] + 10, sH[1] - 30, 80, t, { roll: 1, tilt: .5, cream: 1, steam: .6, rot: -.2 });
   if (give > .5) kniep(ctx, tH[0] - 10, tH[1] - 30, 80, t, { roll: 1, tilt: .5, cream: 1, steam: .6, rot: .2 });
   for (const h of [sH, tH]) { circle(ctx, h[0], h[1], .029 * 820); fillStroke(ctx, '#ffffff', 10); }
   if (t > tClink + .2 && t < tClink + .7) { sparkle(ctx, (sH[0] + tH[0]) / 2, sH[1] - 80, 40, 1); text(ctx, 'TING!', (sH[0] + tH[0]) / 2, sH[1] - 170, 60, '#ffd23a', INK, 10); }
-  if (t > wd(88)) { circle(ctx, 760 - .05 * 840, 1800 - .8 * 840, 18); fillStroke(ctx, '#fffaf0', 5); }
+  if (t > wd(83)) { circle(ctx, 760 - .05 * 840, 1800 - .8 * 840, 18); fillStroke(ctx, '#fffaf0', 5); }
   grade3(ctx, 'warm');
-  fwLight(ctx, t, B[7] + .1, '#ff7ad0'); fwLight(ctx, t, B[7] + .7, '#ffd23a'); fwLight(ctx, t, B[7] + 1.2, '#7aff8a'); fwLight(ctx, t, B[7] + 1.7, '#ff5a8a');
-  if (t > wd(87) - .15) stampBig(ctx, 540, 270, 1.0, clamp((t - wd(87) + .15) / .12), 'ALVAST EEN GOED 2027 🎆', '#d8303a');
+  fwLight(ctx, t, B[6] + .1, '#ff7ad0'); fwLight(ctx, t, B[6] + .7, '#ffd23a'); fwLight(ctx, t, B[6] + 1.2, '#7aff8a'); fwLight(ctx, t, B[6] + 1.7, '#ff5a8a');
+  if (t > wd(82) - .15) stampBig(ctx, 540, 270, 1.0, clamp((t - wd(82) + .15) / .12), 'ALVAST EEN GOED 2027 🎆', '#d8303a');
 } });
 
 // ===== 8. loop frame: the 00:00 clock with a rolled cookie, as the right half of the hook =====
-SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
-  hookHero(ctx, t, { clock: '00:00', roll: 1, fw: true });
-  label(ctx, '00:00 → OPGEROLD', 540, 260, 66, 1, '#fff', '#2f63c9');
+SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
+  hookHero(ctx, t, { clock: '00:00', roll: 1, fw: 1 });
+  label(ctx, 'TOT 00:00 → PLAT', 540, 230, 64, 1, '#fff', '#c8782e');
+  label(ctx, 'DAARNA → OPGEROLD', 540, 340, 64, 1, '#fff', '#2f63c9');
 } });

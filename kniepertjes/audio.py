@@ -7,8 +7,7 @@ SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
 we = lambda i: WD[i]['e']
-B = [0, wd(12) - .1, wd(29) - .1, wd(42) - .1, wd(56) - .1, wd(66) - .1, wd(81) - .1, wd(84) - .1, we(88) - .12, VO_DUR + .6]
-T0 = we(83) + .12; TK = T0 + .28
+B = [0, wd(10) - .1, wd(27) - .1, wd(40) - .1, wd(54) - .1, wd(64) - .1, wd(79) - .1, we(83) - .12, VO_DUR + .6]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -102,36 +101,30 @@ def hiss(dur): n = int(dur * SR); t = T(n); return hp(rng.standard_normal(n), 40
 def clocktick(): return tick() * .9
 sfx = np.zeros(N); music = np.zeros(N)
 for b in B[1:-1]: place(sfx, whoosh(.25), b - .12, .3)
-# 0 hook: clock flips, cookie rolls with a pop, purple flip with question boings
-place(sfx, thud(90, .25, .9), 0, .6); place(sfx, tick(), wd(4) - .05, .7)
-place(sfx, beep(), wd(5) - .05, .7); place(sfx, boom(.6), wd(5), .6); place(sfx, crackle(.9), wd(5) + .2, .3)
-place(sfx, whoosh(.3), wd(8) - .15, .6); place(sfx, pop(700), wd(8) + .15, .7); place(sfx, sparkle_sfx(), wd(8) + .2, .4)
-place(sfx, stamp(), wd(9) - .05, .7); place(sfx, boing(260, .5), wd(9) + .05, .5)
+# 0 hook (calm): soft tick, at 'daarna' a gentle chime + cookie rolls with a soft whoosh, distant fireworks
+place(sfx, tick(), 0, .4); place(sfx, tick(), 1.0, .3)
+place(sfx, chime(1760, .8), wd(8) - .1, .5); place(sfx, whoosh(.6), wd(8) - .05, .4); place(sfx, sparkle_sfx(), wd(9), .35); place(sfx, boom(.3), wd(8) + .1, .35); place(sfx, crackle(.9), wd(8) + .3, .2)
 # 1 Tim starts rolling, Sanne: NEE stamp, label, Goeie vraag zoom
-place(sfx, whoosh(.3, False), wd(13), .4); place(sfx, stamp(), wd(21) - .1, .8); place(sfx, pop(600), wd(22) - .1, .4)
-place(sfx, whoosh(.3), wd(27) - .15, .6); place(sfx, stamp(), wd(27) - .1, .6); place(sfx, boing(220, .5), wd(27) + .1, .4)
+place(sfx, whoosh(.3, False), wd(11), .4); place(sfx, stamp(), wd(19) - .1, .8); place(sfx, pop(600), wd(20) - .1, .4)
+place(sfx, whoosh(.3), wd(25) - .15, .6); place(sfx, stamp(), wd(25) - .1, .6); place(sfx, boing(220, .5), wd(25) + .1, .4)
 # 2 zoom to map, regions pop
-place(sfx, whoosh(.45), wd(30) - .25, .7)
-for i, tt in enumerate([wd(32), wd(32) + .12, wd(34) - .05, wd(34) + .1, wd(34) + .25]): place(sfx, pop(700 + i * 80), tt, .45)
-place(sfx, scribble(), wd(41) - .15, .5)
+place(sfx, whoosh(.45), wd(28) - .25, .7)
+for i, tt in enumerate([wd(30), wd(30) + .12, wd(32) - .05, wd(32) + .1, wd(32) + .25]): place(sfx, pop(700 + i * 80), tt, .45)
+place(sfx, scribble(), wd(39) - .15, .5)
 # 3 book opens, pictures flicker
-place(sfx, stamp(), wd(42) - .05, .6); place(sfx, whoosh(.4, False), wd(44) - .25, .6)
-t = wd(45)
+place(sfx, stamp(), wd(40) - .05, .6); place(sfx, whoosh(.4, False), wd(42) - .25, .6)
+t = wd(43)
 while t < B[4] - .2: place(sfx, tick(), t, .35); t += .3
 # 4 cookie rolls up, paper slides, cream pops
-place(sfx, whoosh(.5), wd(58) - .35, .6); place(sfx, stamp(), wd(58) - .1, .6); place(sfx, sparkle_sfx(), wd(59), .5)
-for i in range(4): place(sfx, bloop(400 + i * 60), wd(65) - .3 + i * .08, .5)
+place(sfx, whoosh(.5), wd(56) - .35, .6); place(sfx, stamp(), wd(56) - .1, .6); place(sfx, sparkle_sfx(), wd(57), .5)
+for i in range(4): place(sfx, bloop(400 + i * 60), wd(63) - .3 + i * .08, .5)
 # 5 kitchen: steam hiss, lid, stamp
-place(sfx, hiss(B[6] - B[5]), B[5], .4); place(sfx, thud(200, .12, .6), wd(72) - .2, .5); place(sfx, stamp(), wd(76) - .1, .6)
-# 6 countdown ticks, firework boom, KRAK, crumbs raining down
-for tt in (wd(81), wd(82), wd(83)): place(sfx, clocktick(), tt - .05, 1.0)
-place(sfx, boom(1.0), T0, .9); place(sfx, crackle(1.2), T0 + .3, .5); place(sfx, boom(.6), T0 + .35, .5)
-place(sfx, krak(), TK, 1.0); place(sfx, rattle(1.3), TK + .1, .9)
+place(sfx, hiss(B[6] - B[5]), B[5], .4); place(sfx, thud(200, .12, .6), wd(70) - .2, .5); place(sfx, stamp(), wd(74) - .1, .6)
 # 7 fireworks, TING, happy
-for k, tt in enumerate([B[7] + .1, B[7] + .7, B[7] + 1.2, B[7] + 1.7]): place(sfx, boom(.4), tt, .45); place(sfx, crackle(.6), tt + .2, .25)
-place(sfx, chime(2637, .8), wd(87) + .05, .7); place(sfx, chime(3520, .8), wd(87) + .1, .5)
-place(sfx, sparkle_sfx(), B[8], .4)
-# ---- music: festive pizz jingle; hush for the countdown; burst of joy at the end ----
+for k, tt in enumerate([B[6] + .1, B[6] + .7, B[6] + 1.2, B[6] + 1.7]): place(sfx, boom(.4), tt, .45); place(sfx, crackle(.6), tt + .2, .25)
+place(sfx, chime(2637, .8), wd(82) + .05, .7); place(sfx, chime(3520, .8), wd(82) + .1, .5)
+place(sfx, sparkle_sfx(), B[7], .4)
+# ---- music: festive pizz jingle throughout, brighter at the end ----
 BEAT = 60 / 124
 def playful(t0, t1, prog, g=1.0, mel=None):
     t = t0; bar = 0
@@ -147,10 +140,8 @@ def playful(t0, t1, prog, g=1.0, mel=None):
         t += 4 * BEAT; bar += 1
 DMAJ = [(38, (62, 66, 69)), (43, (62, 67, 71)), (45, (61, 64, 69)), (38, (62, 66, 69))]
 playful(.05, B[6] - .05, DMAJ, .6, mel=[(0, 81), (.5, 83), (1, 86), (2, 81)])
-place(music, strings((50, 57, 62), TK - B[6], .2), B[6])
-music[int(TK * SR):int((B[7] - .05) * SR)] = 0
-playful(B[7] - .05, B[9], DMAJ, .65, mel=[(0, 86), (1, 88), (2, 90), (3, 93)])
-music *= np.minimum(1, np.maximum(0, (B[9] - T(N)) / .25))
+playful(B[6] - .05, B[8], DMAJ, .65, mel=[(0, 86), (1, 88), (2, 90), (3, 93)])
+music *= np.minimum(1, np.maximum(0, (B[8] - T(N)) / .25))
 # ---- VO + mix ----
 vo, vsr = sf.read('audio/vo.wav')
 if vo.ndim > 1: vo = vo.mean(1)

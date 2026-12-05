@@ -19,19 +19,54 @@
       "voice": "narrator",
       "say": "Jouw boerenkool heeft waarschijnlijk nooit vorst gezien.",
       "show": "Jouw boerenkool heeft waarschijnlijk nooit vorst gezien.",
-      "pause": 0.15,
+      "pause": 0.12,
       "solo": true
     },
     {
-      "scene": 1,
+      "voice": "narrator",
+      "say": "Maar waarom maakt dat uit?",
+      "show": "Maar waarom maakt dat uit?",
+      "pause": 0.25,
+      "solo": true,
+      "prev_ctx": "Jouw boerenkool heeft waarschijnlijk nooit vorst gezien.",
+      "scene": 1
+    },
+    {
       "voice": "tim",
-      "say": "Boerenkool eet je toch pas ná de vorst? Waarom eigenlijk?",
-      "show": "Boerenkool eet je toch pas ná de vorst? Waarom eigenlijk?",
-      "pause": 0.15,
-      "solo": true
+      "say": "Boerenkool is boerenkool. Zak erin, klaar.",
+      "show": "Boerenkool is boerenkool. Zak erin, klaar.",
+      "pause": 0.12,
+      "solo": true,
+      "scene": 2
     },
     {
-      "scene": 2,
+      "voice": "sanne",
+      "say": "Nee. Echte eet je ná de vorst.",
+      "show": "Nee. Echte eet je ná de vorst.",
+      "pause": 0.12,
+      "solo": true,
+      "prev_ctx": "Boerenkool is boerenkool.",
+      "scene": 3
+    },
+    {
+      "voice": "tim",
+      "say": "Waarom dan?",
+      "show": "Waarom dan?",
+      "pause": 0.2,
+      "solo": true,
+      "prev_ctx": "Nee. Tot middernacht plat.",
+      "scene": 4
+    },
+    {
+      "voice": "narrator",
+      "say": "Goeie vraag.",
+      "show": "Goeie vraag.",
+      "pause": 0.25,
+      "solo": true,
+      "scene": 5
+    },
+    {
+      "scene": 6,
       "voice": "sanne",
       "say": "Kijk. Als het vriest, maakt de plant van zetmeel suiker.",
       "show": "Kijk. Als het vriest, maakt de plant van zetmeel suiker.",
@@ -39,7 +74,7 @@
       "solo": true
     },
     {
-      "scene": 3,
+      "scene": 7,
       "voice": "sanne",
       "say": "Suiker bevriest minder snel. Zo beschermt hij zichzelf.",
       "show": "Suiker bevriest minder snel. Zo beschermt hij zichzelf.",
@@ -48,7 +83,7 @@
       "prev_ctx": "Als het vriest, maakt de plant van zetmeel suiker."
     },
     {
-      "scene": 4,
+      "scene": 8,
       "voice": "narrator",
       "say": "Langzaam, nacht na nacht. Daardoor wordt hij zoeter.",
       "show": "Langzaam, nacht na nacht. Daardoor wordt hij zoeter.",
@@ -56,7 +91,7 @@
       "solo": true
     },
     {
-      "scene": 5,
+      "scene": 9,
       "voice": "narrator",
       "say": "En echte boerenkool kan zo tegen min vijftien.",
       "show": "En echte boerenkool kan zo tegen min vijftien.",
@@ -65,7 +100,7 @@
       "prev_ctx": "Daardoor wordt hij zoeter."
     },
     {
-      "scene": 6,
+      "scene": 10,
       "voice": "narrator",
       "say": "Maar die zak? Vaak maai-boerenkool: kleine plantjes, vóór de vorst gemaaid en meteen gehakseld.",
       "show": "Maar die zak? Vaak maaiboerenkool: kleine plantjes, vóór de vorst gemaaid en meteen gehakseld.",
@@ -73,7 +108,7 @@
       "solo": true
     },
     {
-      "scene": 7,
+      "scene": 11,
       "voice": "sanne",
       "say": "Daarom heeft jouw zak dat suikertrucje vaak nooit gedaan.",
       "show": "Daarom heeft jouw zak dat suikertrucje vaak nooit gedaan.",
@@ -81,7 +116,7 @@
       "solo": true
     },
     {
-      "scene": 8,
+      "scene": 12,
       "voice": "tim",
       "say": "Dan koop ik een échte. Die kan tegen min vijftien!",
       "show": "Dan koop ik een échte. Die kan tegen min vijftien!",
@@ -89,7 +124,7 @@
       "solo": true
     },
     {
-      "scene": 9,
+      "scene": 13,
       "voice": "sanne",
       "say": "Tim. Min achttien.",
       "show": "Tim. Min achttien.",
@@ -99,7 +134,7 @@
       "tempo": 1.05
     },
     {
-      "scene": 10,
+      "scene": 14,
       "voice": "tim",
       "say": "Hij heeft het bijna gehaald.",
       "show": "…Hij heeft het bijna gehaald.",
