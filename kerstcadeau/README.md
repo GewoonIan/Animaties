@@ -8,4 +8,4 @@
 - `bash make.sh` renders `kerstcadeau.mp4`
 
 No Sint, Pieten or Santa in view; no brands or logos (pump = "24/7 TANKSTATION", shops have generic names).
-Facts: Raisin Nationale Sint en Kerst-enquête 2026 (36% / 13% of gift buyers, 57% spends more at Christmas); Helsloot and Van Leer, Volkskundig Bulletin 1996.
+Facts: Raisin Nationale Sint en Kerst-enquête 2026 (36% only Christmas / 13% only Sint / 51% both, of gift buyers, 57% spends more at Christmas); Helsloot and Van Leer, Volkskundig Bulletin 1996.

@@ -98,7 +98,11 @@ place(sfx, crumple_sfx(.6), B[1], .7); place(sfx, stamp(), wd(8) - .05, .7)
 for i in range(5): place(sfx, pop(600 + i * 60), wd(15) + i * .1, .35)
 g0, g1 = wd(20) - .05, wd(30) + .2
 for i in range(11): place(sfx, thud(140 + i * 8, .15, .55), g0 + (((i + 1) / 11) ** (1 / 3)) * (g1 - g0))
-place(sfx, thud(70, .3, .9), g1); place(sfx, stamp(), wd(27) - .1, .6); place(sfx, stamp(), wd(34) - .1, .6)
+place(sfx, thud(70, .3, .9), g1);
+gb0 = we(35) - .1
+for i in range(11): place(sfx, thud(150 + i * 8, .15, .55), gb0 + (((i + 1) / 11) ** (1 / 3)) * .55)
+place(sfx, thud(70, .3, 1.0), gb0 + .55); place(sfx, stamp(), we(35) + .05, .6)
+ place(sfx, stamp(), wd(27) - .1, .6); place(sfx, stamp(), wd(34) - .1, .6)
 # 3 golden glow shimmer, then dims; stamp
 place(sfx, sparkle_sfx(), wd(37) - .1, .5); place(sfx, whoosh(.35, False), wd(43) - .1, .5); place(sfx, stamp(), wd(43), .8)
 # 4 VHS rewind whoosh, banners slam

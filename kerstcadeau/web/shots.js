@@ -317,8 +317,8 @@ function coldShadow(ctx, x, y, r, k) { if (k <= 0) return; ctx.save(); ctx.globa
 function infoBg(ctx, t, c1 = '#f4f6fa', c2 = '#dfe5ef') { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.fillStyle = 'rgba(40,60,100,.07)'; for (let y = 0; y < H; y += 60) for (let x = (y / 60 % 2) * 30; x < W; x += 60) { circle(ctx, x, y, 4); ctx.fill(); } }
 function bokehBg(ctx, t) { ctx.fillStyle = '#3a1e1a'; ctx.fillRect(-300, -300, W + 600, H + 600); const R = rng(4); const cols = ['255,210,90', '255,90,90', '120,200,255', '140,230,120'];
   for (let i = 0; i < 30; i++) { const x = R() * W, y = R() * H, r = 40 + R() * 90, a = .15 + .15 * Math.sin(t * 2 + i); const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${cols[i % 4]},${a + .15})`); g.addColorStop(1, `rgba(${cols[i % 4]},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); } }
-function stack(ctx, x, base, n, seed, t, tNew) { const R = rng(seed); let y = base; const cols = ['#d8303a', '#2f8048', '#2f63c9', '#f2c94c', '#e86ab0', '#8a5ad8'];
-  for (let i = 0; i < Math.floor(n); i++) { const w = 200 + R() * 80, h = 90 + R() * 30, dx = (R() - .5) * 40; let yy = y; if (i === Math.floor(n) - 1 && tNew != null) yy = y - 120 * (1 - easeOut(clamp(tNew / .15))); gift(ctx, x + dx, yy, w, h, cols[(i + seed) % 6], i % 2 ? '#ffffff' : '#ffd23a'); y -= h + 16; } return y; }
+function stack(ctx, x, base, n, seed, t, tNew, sc = 1) { const R = rng(seed); let y = base; const cols = ['#d8303a', '#2f8048', '#2f63c9', '#f2c94c', '#e86ab0', '#8a5ad8'];
+  for (let i = 0; i < Math.floor(n); i++) { const w = (200 + R() * 80) * sc, h = (90 + R() * 30) * sc, dx = (R() - .5) * 40 * sc; let yy = y; if (i === Math.floor(n) - 1 && tNew != null) yy = y - 120 * (1 - easeOut(clamp(tNew / .15))); gift(ctx, x + dx, yy, w, h, cols[(i + seed) % 6], i % 2 ? '#ffffff' : '#ffd23a'); y -= h + 16; } return y; }
 // 80s passer-by: perm / mullet, headband, shades, neon jacket, carrying a present
 function guy80(ctx, x, y, s, t, i) { const cols = [['#ff4fa8', '#d83a88'], ['#3ad0ff', '#2aa8d8'], ['#b84aff', '#9032d8']][i % 3], hy = y - .835 * s - Math.abs(Math.sin(t * 7 + i)) * 10;
   if (i % 3 !== 1) { ctx.fillStyle = i % 3 ? '#e8c060' : '#5a3a1a'; for (let k = 0; k < 11; k++) { const a = Math.PI * (.85 + k * .13); circle(ctx, x + Math.cos(a) * .17 * s, hy + Math.sin(a) * .15 * s, .075 * s); ctx.fill(); ctx.lineWidth = .012 * s; ctx.strokeStyle = INK; ctx.stroke(); } }
@@ -375,21 +375,23 @@ SHOTS.push({ start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) {
   infoBg(ctx, t);
   const crowdK = clamp(1 - (t - wd(20) + .1) / .3);
   if (crowdK > 0) for (let i = 0; i < 5; i++) { const k = backOut(clamp((t - wd(15) - i * .1) / .25)) * crowdK; if (k <= 0) continue; ctx.save(); ctx.translate(140 + i * 200, 1150); ctx.scale(k, k); drawGuy(ctx, { x: 0, y: 0, s: 380, arms: { L: [-.16, -.5, 1], R: [.16, -.5, 1] }, face: { eyes: 'happy', mouth: 'grin' } }); gift(ctx, 0, -.38 * 380, 120, 85, ['#d8303a', '#2f8048', '#2f63c9'][i % 3]); ctx.restore(); }
-  const g0 = wd(20) - .05, g1 = wd(30) + .2, kk = clamp((t - g0) / (g1 - g0)), n = lerp(2, 13, easeIn(kk)) + (t > g0 ? 0 : 0);
+  const g0 = wd(20) - .05, g1 = wd(30) + .2, kk = clamp((t - g0) / (g1 - g0)), n = lerp(2, 9, easeIn(kk)), gb0 = we(35) - .1, gb1 = gb0 + .55, kb = clamp((t - gb0) / (gb1 - gb0)), nb = lerp(2, 13, easeIn(kb)), ns = t > wd(34) - .1 ? 3 : 2;
   if (t > g0 - .3) {
     const app = backOut(clamp((t - g0 + .3) / .3));
     ctx.save(); ctx.translate(0, (1 - app) * 600);
-    const nI = Math.floor(n), tNew = (t - g0) - ((nI - 2) / 11) ** (1 / 3) * (g1 - g0);
-    const topY = stack(ctx, 300, 1600, n, 1, t, tNew);
-    stack(ctx, 790, 1600, 2, 4, t);
-    calPage(ctx, 300, 1760, .55, '25', 'DEC'); calPage(ctx, 790, 1760, .55, '5', 'DEC');
-    if (n >= 12.9) { ctx.save(); ctx.globalAlpha = clamp((t - g1) / .1); burst(ctx, 300, 170, 90 * hitK(t, g1, .4) + 1, 10, '#ffd23a', 2); ctx.restore(); }
+    const nI = Math.floor(n), tNew = (t - g0) - ((nI - 2) / 7) ** (1 / 3) * (g1 - g0), nbI = Math.floor(nb), tNewB = (t - gb0) - ((nbI - 2) / 11) ** (1 / 3) * (gb1 - gb0);
+    const topY = stack(ctx, 190, 1600, n, 1, t, tNew, .8);
+    stack(ctx, 540, 1600, nb, 3, t, t > gb0 ? tNewB : null, .8);
+    stack(ctx, 890, 1600, ns, 4, t, ns === 3 ? t - wd(34) + .1 : null, .8);
+    calPage(ctx, 190, 1760, .5, '25', 'DEC'); calPage(ctx, 890, 1760, .5, '5', 'DEC');
+    ctx.save(); ctx.translate(540, 1760); ctx.scale(.5, .5); rrect(ctx, -170, -190, 340, 380, 18); fillStroke(ctx, '#ffffff', 9); rrect(ctx, -170, -190, 340, 100, [18, 18, 0, 0]); fillStroke(ctx, '#7a3ac8', 9); text(ctx, 'DEC', 0, -138, 52, '#fff', INK, 0); text(ctx, '5+25', 0, 50, 120, INK, INK, 0); ctx.restore();
+    if (nb >= 12.9) { ctx.save(); ctx.globalAlpha = clamp((t - gb1) / .1); burst(ctx, 540, 170, 90 * hitK(t, gb1, .4) + 1, 10, '#ffd23a', 2); ctx.restore(); }
     ctx.restore();
   }
-  line(ctx, 0, 110, W, 110, 10, '#5a6478');
   if (t > wd(25) - .1) label(ctx, 'van de cadeaukopers', 540, 210, 44, clamp((t - wd(25) + .1) / .25), '#fff', '#5a6478');
-  if (t > wd(27) - .1) { const k = clamp((t - wd(27) + .1) / .25); label(ctx, Math.round(36 * easeOut(clamp((t - wd(27) + .1) / .5))) + '%', 300, 760, 120, k, '#fff', '#d8303a'); label(ctx, 'ALLÉÉN KERST', 300, 900, 48, k, '#fff', '#d8303a'); }
-  if (t > wd(34) - .1) { const k = clamp((t - wd(34) + .1) / .25); label(ctx, Math.round(13 * easeOut(clamp((t - wd(34) + .1) / .5))) + '%', 790, 1160, 110, k, '#fff', '#2f63c9'); label(ctx, 'ALLÉÉN SINT', 790, 1290, 44, k, '#fff', '#2f63c9'); }
+  if (t > wd(27) - .1) { const k = clamp((t - wd(27) + .1) / .25); label(ctx, Math.round(36 * easeOut(clamp((t - wd(27) + .1) / .5))) + '%', 200, 600, 110, k, '#fff', '#d8303a'); label(ctx, 'ALLÉÉN KERST', 200, 725, 42, k, '#fff', '#d8303a'); }
+  if (t > wd(34) - .1) { const k = clamp((t - wd(34) + .1) / .25); label(ctx, Math.round(13 * easeOut(clamp((t - wd(34) + .1) / .5))) + '%', 885, 1060, 100, k, '#fff', '#2f63c9'); label(ctx, 'ALLÉÉN SINT', 885, 1175, 40, k, '#fff', '#2f63c9'); }
+  if (t > we(35) + .05) { const k = clamp((t - we(35) - .05) / .25); label(ctx, Math.round(51 * easeOut(clamp((t - we(35) - .05) / .5))) + '%', 545, 960, 110, k, '#fff', '#7a3ac8'); label(ctx, 'ALLEBEI', 545, 1085, 44, k, '#fff', '#7a3ac8'); }
 } });
 
 // ===== 3. "5 DEC" glows gold... dims; "25 DEC" lights up: WAT IS ER GEBEURD? =====
@@ -508,7 +510,7 @@ SHOTS.push({ start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(lerp(540, 540, zIn), lerp(960, 960, zIn)); ctx.scale(1 + zIn, 1 + zIn); ctx.translate(-lerp(540, hx0 - 30, zIn), -lerp(960, hy0 - 10, zIn));
   livingBg(ctx, t, { label: 1 });
   const opened = t > tOpen;
-  const sHands = drawGuy(ctx, Object.assign({ x: sx, y: 1720, s: 760, arms: opened ? { L: [-.125, -.375], R: [.2, -.82, 1] } : { L: [-.05, -.5, 1], R: [.12, -.55, 1] }, face: { eyes: t > wd(98) - .1 ? 'half' : (opened ? 'normal' : 'normal'), mouth: talk(t, 98, 98) ? 'open' : 'flat', turn: .3, look: opened ? [.5, -.6] : [1, 0], browOne: opened ? 1 : 0 } }, SANNE));
+  const sHands = drawGuy(ctx, Object.assign({ x: sx, y: 1720, s: 760, arms: opened ? { L: [-.125, -.375], R: [.2, -.82, 1] } : { L: [-.05, -.5, 1], R: [.12, -.55, 1] }, face: { eyes: 'normal', mouth: talk(t, 98, 98) ? 'open' : 'flat', turn: .3, look: opened ? (t > wd(98) - .15 ? [.4, 0] : [.5, -.6]) : [1, 0], browOne: opened ? 1 : 0 } }, SANNE));
   const tHands = drawGuy(ctx, { x: 820, y: 1760, s: 800, wet: 1, arms: t < tGive + .9 ? { L: [lerp(-.15, -.33, clamp((t - tGive) / .4)), -.55, 1], R: [.1, -.43, 'hip'] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'happy', mouth: talk(t, 90, 97) ? 'open' : 'grin', turn: -.4, look: [-1, 0] } });
   for (let i = 0; i < 4; i++) { const f = (t * 1.3 + i / 4) % 1; ellipse(ctx, 740 + i * 50, 1240 + f * 500, 8, 12); ctx.save(); ctx.globalAlpha = 1 - f; ctx.fillStyle = '#8fd8ff'; ctx.fill(); ctx.restore(); }
   // the wad travels from Tim's hand to Sanne's hands, then bursts open into the scraper
