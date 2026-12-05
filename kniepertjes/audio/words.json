@@ -1,0 +1,598 @@
+{
+ "words": [
+  {
+   "w": "Om",
+   "s": 0.0,
+   "e": 0.111,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "één",
+   "s": 0.171,
+   "e": 0.283,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "voor",
+   "s": 0.323,
+   "e": 0.434,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "twaalf:",
+   "s": 0.464,
+   "e": 0.838,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "plat.",
+   "s": 0.97,
+   "e": 1.292,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "Om",
+   "s": 1.474,
+   "e": 1.575,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "twaalf",
+   "s": 1.625,
+   "e": 1.857,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "uur:",
+   "s": 1.929,
+   "e": 2.13,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "opgerold.",
+   "s": 2.291,
+   "e": 2.908,
+   "line": 0,
+   "spk": "narrator"
+  },
+  {
+   "w": "Wacht.",
+   "s": 3.065,
+   "e": 3.418,
+   "line": 1,
+   "spk": "tim"
+  },
+  {
+   "w": "Waarom",
+   "s": 3.711,
+   "e": 3.923,
+   "line": 1,
+   "spk": "tim"
+  },
+  {
+   "w": "moet",
+   "s": 3.943,
+   "e": 4.035,
+   "line": 1,
+   "spk": "tim"
+  },
+  {
+   "w": "dat",
+   "s": 4.055,
+   "e": 4.135,
+   "line": 1,
+   "spk": "tim"
+  },
+  {
+   "w": "koekje",
+   "s": 4.175,
+   "e": 4.377,
+   "line": 1,
+   "spk": "tim"
+  },
+  {
+   "w": "opeens",
+   "s": 4.408,
+   "e": 4.6,
+   "line": 1,
+   "spk": "tim"
+  },
+  {
+   "w": "opgerold?",
+   "s": 4.64,
+   "e": 5.246,
+   "line": 1,
+   "spk": "tim"
+  },
+  {
+   "w": "Kijk.",
+   "s": 5.401,
+   "e": 5.734,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "In",
+   "s": 6.189,
+   "e": 6.29,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "het",
+   "s": 6.32,
+   "e": 6.4,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "noorden",
+   "s": 6.451,
+   "e": 6.713,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "en",
+   "s": 6.744,
+   "e": 6.814,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "oosten",
+   "s": 6.885,
+   "e": 7.158,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "eet",
+   "s": 7.208,
+   "e": 7.289,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "je",
+   "s": 7.319,
+   "e": 7.37,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "rond",
+   "s": 7.4,
+   "e": 7.541,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "oud",
+   "s": 7.612,
+   "e": 7.773,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "en",
+   "s": 7.824,
+   "e": 7.885,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "nieuw",
+   "s": 7.935,
+   "e": 8.066,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "kniepertjes.",
+   "s": 8.117,
+   "e": 8.793,
+   "line": 2,
+   "spk": "sanne"
+  },
+  {
+   "w": "In",
+   "s": 8.953,
+   "e": 9.074,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "december",
+   "s": 9.105,
+   "e": 9.448,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "plat.",
+   "s": 9.488,
+   "e": 9.801,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "Dat",
+   "s": 10.134,
+   "e": 10.265,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "is",
+   "s": 10.296,
+   "e": 10.346,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "het",
+   "s": 10.377,
+   "e": 10.458,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "oude",
+   "s": 10.498,
+   "e": 10.649,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "jaar:",
+   "s": 10.679,
+   "e": 10.962,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "helemaal",
+   "s": 11.093,
+   "e": 11.356,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "open,",
+   "s": 11.417,
+   "e": 11.679,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "je",
+   "s": 11.77,
+   "e": 11.831,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "kunt",
+   "s": 11.871,
+   "e": 11.992,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "het",
+   "s": 12.012,
+   "e": 12.083,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "overzien.",
+   "s": 12.124,
+   "e": 12.628,
+   "line": 3,
+   "spk": "sanne"
+  },
+  {
+   "w": "Vanaf",
+   "s": 12.786,
+   "e": 12.988,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "nieuwjaarsdag",
+   "s": 13.049,
+   "e": 13.503,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "opgerold.",
+   "s": 13.553,
+   "e": 14.068,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "Het",
+   "s": 14.311,
+   "e": 14.431,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "nieuwe",
+   "s": 14.472,
+   "e": 14.644,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "jaar",
+   "s": 14.674,
+   "e": 14.825,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "moet",
+   "s": 14.866,
+   "e": 14.977,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "zich",
+   "s": 14.998,
+   "e": 15.118,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "nog",
+   "s": 15.149,
+   "e": 15.23,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "ontrollen.",
+   "s": 15.27,
+   "e": 15.775,
+   "line": 4,
+   "spk": "sanne"
+  },
+  {
+   "w": "Daarom:",
+   "s": 15.983,
+   "e": 16.447,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "plat",
+   "s": 16.609,
+   "e": 16.801,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "tot",
+   "s": 16.872,
+   "e": 16.993,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "middernacht,",
+   "s": 17.033,
+   "e": 17.578,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "daarna",
+   "s": 17.709,
+   "e": 17.921,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "opgerold.",
+   "s": 17.962,
+   "e": 18.467,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "En",
+   "s": 18.648,
+   "e": 18.749,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "oprollen",
+   "s": 18.8,
+   "e": 19.154,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "doe",
+   "s": 19.183,
+   "e": 19.314,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "je",
+   "s": 19.345,
+   "e": 19.415,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "heet,",
+   "s": 19.466,
+   "e": 19.8,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "meteen",
+   "s": 19.91,
+   "e": 20.223,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "uit",
+   "s": 20.254,
+   "e": 20.354,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "het",
+   "s": 20.374,
+   "e": 20.455,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "ijzer.",
+   "s": 20.496,
+   "e": 20.95,
+   "line": 5,
+   "spk": "narrator"
+  },
+  {
+   "w": "Drie…",
+   "s": 21.163,
+   "e": 21.604,
+   "line": 6,
+   "spk": "tim"
+  },
+  {
+   "w": "twee…",
+   "s": 21.941,
+   "e": 22.394,
+   "line": 6,
+   "spk": "tim"
+  },
+  {
+   "w": "één…",
+   "s": 22.545,
+   "e": 23.113,
+   "line": 6,
+   "spk": "tim"
+  },
+  {
+   "w": "…Het",
+   "s": 24.101,
+   "e": 24.234,
+   "line": 7,
+   "spk": "tim"
+  },
+  {
+   "w": "nieuwe",
+   "s": 24.267,
+   "e": 24.456,
+   "line": 7,
+   "spk": "tim"
+  },
+  {
+   "w": "jaar",
+   "s": 24.488,
+   "e": 24.643,
+   "line": 7,
+   "spk": "tim"
+  },
+  {
+   "w": "ligt",
+   "s": 24.677,
+   "e": 24.82,
+   "line": 7,
+   "spk": "tim"
+  },
+  {
+   "w": "al",
+   "s": 24.853,
+   "e": 24.919,
+   "line": 7,
+   "spk": "tim"
+  },
+  {
+   "w": "in",
+   "s": 24.953,
+   "e": 24.997,
+   "line": 7,
+   "spk": "tim"
+  },
+  {
+   "w": "stukken.",
+   "s": 25.03,
+   "e": 25.517,
+   "line": 7,
+   "spk": "tim"
+  },
+  {
+   "w": "Heet",
+   "s": 25.766,
+   "e": 25.958,
+   "line": 8,
+   "spk": "sanne"
+  },
+  {
+   "w": "rollen,",
+   "s": 26.008,
+   "e": 26.25,
+   "line": 8,
+   "spk": "sanne"
+  },
+  {
+   "w": "Tim.",
+   "s": 26.27,
+   "e": 26.695,
+   "line": 8,
+   "spk": "sanne"
+  },
+  {
+   "w": "Gelukkig",
+   "s": 26.953,
+   "e": 27.277,
+   "line": 9,
+   "spk": "tim"
+  },
+  {
+   "w": "nieuwjaar!",
+   "s": 27.327,
+   "e": 27.882,
+   "line": 9,
+   "spk": "tim"
+  }
+ ],
+ "scenes": {
+  "0": 0.0,
+  "1": 3.065,
+  "2": 5.401,
+  "3": 8.953,
+  "4": 12.786,
+  "5": 15.983,
+  "6": 21.163,
+  "7": 24.101,
+  "8": 25.766,
+  "9": 26.953
+ },
+ "dur": 27.893
+}
