@@ -67,8 +67,8 @@
     {
       "scene": 6,
       "voice": "sanne",
-      "say": "En kerst is makkelijk. Geen surprise, geen gedicht. Gewoon iets kopen.",
-      "show": "En kerst is makkelijk. Geen surprise, geen gedicht. Gewoon iets kopen.",
+      "say": "En kerst is makkelijk. Niks knutselen, geen gedicht. Gewoon iets kopen.",
+      "show": "En kerst is makkelijk. Niks knutselen, geen gedicht. Gewoon iets kopen.",
       "pause": 0.12,
       "solo": true
     },

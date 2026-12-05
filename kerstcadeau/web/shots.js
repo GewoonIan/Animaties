@@ -205,8 +205,27 @@ function stampBig(ctx, x, y, s, k, txt, col) { if (k <= 0) return; ctx.save(); c
 
 // ---------- props for the kerstcadeau reel (no Sint, no Pieten, no Santa; no brands or logos) ----------
 const FLR = 1450;
-function gift(ctx, x, y, w, h, col, rib = '#ffd23a') { rrect(ctx, x - w / 2, y - h, w, h, 6); fillStroke(ctx, col, 6); ctx.fillStyle = rib; ctx.fillRect(x - w * .07, y - h + 3, w * .14, h - 6); ctx.fillRect(x - w / 2 + 3, y - h * .55, w - 6, h * .12); rrect(ctx, x - w / 2, y - h, w, h, 6); fillStroke(ctx, null, 6);
-  ellipse(ctx, x - w * .12, y - h - 8, w * .13, h * .08, -.4); fillStroke(ctx, rib, 5); ellipse(ctx, x + w * .12, y - h - 8, w * .13, h * .08, .4); fillStroke(ctx, rib, 5); }
+function gift(ctx, x, y, w, h, col, rib = '#ffd23a') {
+  const d = w * .2, dx = w * .14, lw = Math.max(4, w * .028), top = mixHex(col, '#ffffff', .2), side = mixHex(col, '#000000', .28), rb = w * .1;
+  const L = x - w / 2, Rr = x + w / 2, T = y - h;
+  path(ctx, [[L, T], [L + dx, T - d], [Rr + dx, T - d], [Rr, T]]); fillStroke(ctx, top, lw);
+  path(ctx, [[Rr, T], [Rr + dx, T - d], [Rr + dx, y - d], [Rr, y]]); fillStroke(ctx, side, lw);
+  ctx.beginPath(); ctx.rect(L, T, w, h); fillStroke(ctx, col, lw);
+  // ribbon: front vertical, top cross, side horizontal
+  ctx.fillStyle = rib; ctx.fillRect(x - rb / 2, T + lw / 2, rb, h - lw);
+  path(ctx, [[x - rb / 2, T], [x - rb / 2 + dx, T - d], [x + rb / 2 + dx, T - d], [x + rb / 2, T]]); ctx.fill();
+  path(ctx, [[L + dx / 2, T - d / 2 - rb * .3], [Rr + dx / 2, T - d / 2 - rb * .3], [Rr + dx / 2, T - d / 2 + rb * .3], [L + dx / 2, T - d / 2 + rb * .3]]); ctx.fill();
+  path(ctx, [[Rr, T + h * .45], [Rr + dx, T + h * .45 - d], [Rr + dx, T + h * .45 - d + rb], [Rr, T + h * .45 + rb]]); ctx.fillStyle = mixHex(rib, '#000000', .2); ctx.fill();
+  ctx.lineWidth = lw * .6; ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.strokeRect(x - rb / 2, T, rb, h);
+  // bow: two loops, knot, two tails
+  const bx = x + dx / 2, by = T - d / 2, bs = Math.min(w * .26, 70);
+  for (const sd of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.bezierCurveTo(bx + sd * bs * .4, by - bs * 1.1, bx + sd * bs * 1.3, by - bs * .9, bx + sd * bs * .9, by - bs * .1); ctx.closePath(); fillStroke(ctx, rib, lw);
+    line(ctx, bx + sd * bs * .15, by - bs * .15, bx + sd * bs * .6, by - bs * .55, lw * .6, 'rgba(0,0,0,.25)');
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + sd * bs * .55, by + bs * .55); ctx.lineTo(bx + sd * bs * .3, by + bs * .62); ctx.closePath(); fillStroke(ctx, rib, lw * .8);
+  }
+  ellipse(ctx, bx, by - bs * .05, bs * .2, bs * .17); fillStroke(ctx, mixHex(rib, '#000000', .12), lw);
+}
 // giant present with a hanging tag: labelK 0 = scribble (unreadable), 1 = "VOOR TIM" + heart
 function giantBox(ctx, x, y, w, h, labelK = 0, tagS = 1) {
   gift(ctx, x, y, w, h, '#d8303a', '#ffd23a');
@@ -225,11 +244,32 @@ function crumple(ctx, x, y, r, kind, seed, rot = 0) {
   ctx.lineWidth = Math.max(2, r * .04); ctx.strokeStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < 3; i++) { const a = R() * TAU; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r * .6, Math.sin(a) * r * .5); ctx.stroke(); }
   ctx.restore();
 }
+// a torn sheet of wrapping paper: jagged edges, pattern, a folded corner showing the white back
+function tornSheet(ctx, x, y, w, h, rot, kind, seed) {
+  const R = rng(seed), [c, dcol] = PAPERS[kind % 4]; ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  const pts = [], jag = (x0, y0, x1, y1, n) => { for (let i = 0; i < n; i++) { const u = i / n; pts.push([lerp(x0, x1, u) + (R() - .5) * 14, lerp(y0, y1, u) + (R() - .5) * 14 + (i % 2 ? 9 : -9) * (Math.abs(y1 - y0) < 1 ? 1 : 0)]); } };
+  jag(-w / 2, -h / 2, w / 2, -h / 2, 9); pts.push([w / 2, -h / 2]); jag(w / 2, -h / 2 + 8, w / 2 - 10, h / 2, 3); jag(w / 2 - 10, h / 2, -w / 2, h / 2, 9); jag(-w / 2, h / 2, -w / 2 + 6, -h / 2, 3);
+  path(ctx, pts); ctx.fillStyle = c; ctx.fill();
+  ctx.save(); path(ctx, pts); ctx.clip(); ctx.fillStyle = dcol;
+  if (kind % 4 === 1) for (let i = -w; i < w; i += 46) { ctx.save(); ctx.translate(i, 0); ctx.rotate(.6); ctx.fillRect(-7, -h, 14, h * 2); ctx.restore(); }
+  else if (kind % 4 === 2) for (let gx = -w / 2; gx < w / 2; gx += 44) for (let gy = -h / 2; gy < h / 2; gy += 44) { circle(ctx, gx + 20, gy + 20, 6); ctx.fill(); }
+  else for (let gx = -w / 2; gx < w / 2; gx += 58) for (let gy = -h / 2; gy < h / 2; gy += 52) star5(ctx, gx + 28 + (gy / 52 % 2) * 20, gy + 26, 11, 0, dcol);
+  ctx.restore(); path(ctx, pts); fillStroke(ctx, null, 5);
+  // folded-over corner (white back of the paper)
+  path(ctx, [[w / 2 - 50, h / 2], [w / 2 - 10, h / 2], [w / 2 - 6, h / 2 - 44]]); fillStroke(ctx, '#f6f2ea', 4);
+  ctx.restore();
+}
+function ribbonCurl(ctx, x, y, s, col, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); for (let i = 0; i <= 40; i++) { const u = i / 40; ctx.lineTo(u * 140 * s, Math.sin(u * 14) * 18 * s * (1 - u * .4)); } ctx.lineWidth = 16 * s; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineWidth = 9 * s; ctx.strokeStyle = col; ctx.stroke(); ctx.restore(); }
 // the pile of torn paper Tim sits in (k: 1 = up to his neck, 0 = scattered on the floor)
 function paperPile(ctx, t, k = 1, cx = 720) {
-  const R = rng(21);
-  for (let i = 0; i < 46; i++) { const a = R() * Math.PI, d = Math.sqrt(R()), px = cx + Math.cos(a) * 360 * d * (i % 3 ? 1 : 1.15), pyTop = 1560 + (1 - Math.sin(a)) * 160, py = lerp(1880, pyTop + d * 260 * (1 - Math.sin(a) * .2), k), r = 55 + R() * 45;
-    crumple(ctx, px + Math.sin(t * 2 + i) * 2 * k, py, r * lerp(.75, 1, k), i, 100 + i, R() * 6); }
+  const R = rng(21), items = [];
+  for (let i = 0; i < 30; i++) { const a = R() * Math.PI, d = Math.sqrt(R()), px = cx + Math.cos(a) * 380 * d, pyTop = 1680 + (1 - Math.sin(a)) * 130, py = lerp(1890, pyTop + d * 220, k); items.push([py, px, i, R()]); }
+  items.sort((a, b) => a[0] - b[0]).forEach(([py, px, i, r]) => {
+    const sc = lerp(.7, 1, k);
+    if (i % 7 === 3) ribbonCurl(ctx, px - 60, py, sc, ['#ffd23a', '#d8303a', '#ffffff'][i % 3], r * 3);
+    else tornSheet(ctx, px + Math.sin(t * 2 + i) * 2 * k, py, (190 + r * 90) * sc, (120 + r * 60) * sc, (r - .5) * 1.6, i, 100 + i);
+    if (i === 11 || i === 22) { const bx = px, by = py - 20; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(bx, by); ctx.bezierCurveTo(bx + sd * 20, by - 55, bx + sd * 65, by - 45, bx + sd * 45, by - 5); ctx.closePath(); fillStroke(ctx, '#ffd23a', 5); } circle(ctx, bx, by - 4, 10); fillStroke(ctx, '#e8b020', 5); }
+  });
 }
 function paperWad(ctx, x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); crumple(ctx, 0, 0, 70, 0, 7);
   ctx.fillStyle = 'rgba(240,232,200,.75)'; ctx.strokeStyle = 'rgba(120,110,80,.6)'; ctx.lineWidth = 2; for (let i = 0; i < 9; i++) { ctx.save(); ctx.rotate(i * .7 + .3); ctx.fillRect(-85, -9, 170, 18); ctx.strokeRect(-85, -9, 170, 18); ctx.restore(); } ctx.restore(); }
@@ -407,7 +447,7 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
   if (beep) { const k = clamp((t - wd(66) + .05) / .15); ctx.save(); ctx.globalAlpha = clamp(1.6 - (t - wd(66)) * 1.2); text(ctx, 'PIEP!', 760, 1000 - k * 30, 80, '#2fb04a', INK, 14); ctx.restore(); }
   ctx.restore();
   line(ctx, 540, 0, 540, H, 14, INK); line(ctx, 540, 0, 540, H, 6, '#fff');
-  if (t > wd(62) - .1) label(ctx, 'GEEN SURPRISE', 540, 260, 64, clamp((t - wd(62) + .1) / .25), '#fff', '#d8202f');
+  if (t > wd(62) - .1) label(ctx, 'NIKS KNUTSELEN', 540, 260, 64, clamp((t - wd(62) + .1) / .25), '#fff', '#d8202f');
   if (t > wd(64) - .1) label(ctx, 'GEEN GEDICHT', 540, 400, 64, clamp((t - wd(64) + .1) / .25), '#fff', '#d8202f');
 } });
 
