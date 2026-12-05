@@ -1,0 +1,120 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.15,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "tim",
+      "say": "Net bijgekomen van pakjesavond... en nu wéér cadeaus?",
+      "show": "Net bijgekomen van pakjesavond… en nu wéér cadeaus?",
+      "pause": 0.15,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "tim",
+      "say": "Sinds wanneer doen we dít met kerst?",
+      "show": "Sinds wanneer doen we dít met kerst?",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "Net bijgekomen van pakjesavond... en nu wéér cadeaus?"
+    },
+    {
+      "scene": 2,
+      "voice": "narrator",
+      "say": "Hij is niet de enige. Ruim een derde van de cadeaukopers geeft alléén nog met kerst.",
+      "show": "Hij is niet de enige. Ruim een derde van de cadeaukopers geeft alléén nog met kerst.",
+      "pause": 0.1,
+      "solo": true
+    },
+    {
+      "scene": 3,
+      "voice": "narrator",
+      "say": "Alleen met Sint? Dertien procent.",
+      "show": "Alleen met Sint? Dertien procent.",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "Ruim een derde van de cadeaukopers geeft alléén nog met kerst."
+    },
+    {
+      "scene": 4,
+      "voice": "narrator",
+      "say": "Terwijl vijf december hier lang hét cadeaumoment was.",
+      "show": "Terwijl 5 december hier lang hét cadeaumoment was.",
+      "pause": 0.15,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "sanne",
+      "say": "Kijk. Sinds eind jaren tachtig geven we ook met kerst. Winkels pushten dat flink.",
+      "show": "Kijk. Sinds eind jaren tachtig geven we ook met kerst. Winkels pushten dat flink.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "sanne",
+      "say": "En kerst is makkelijk. Geen surprise, geen gedicht. Gewoon iets kopen.",
+      "show": "En kerst is makkelijk. Geen surprise, geen gedicht. Gewoon iets kopen.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Sindsdien geven we gewoon twee keer.",
+      "show": "Sindsdien geven we gewoon twee keer.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 8,
+      "voice": "tim",
+      "say": "Dus kerst is een winkelding? Dan sla ik 'm over. Ik deed Sint al.",
+      "show": "Dus kerst is een winkelding? Dan sla ik 'm over. Ik deed Sint al.",
+      "pause": 0.5,
+      "solo": true
+    },
+    {
+      "scene": 9,
+      "voice": "tim",
+      "say": "Oei.",
+      "show": "…oei.",
+      "pause": 1.1,
+      "solo": true,
+      "prev_ctx": "Dan sla ik 'm over. Ik deed Sint al.",
+      "tempo": 1.0
+    },
+    {
+      "scene": 10,
+      "voice": "tim",
+      "say": "Met kerst hoeft er geen gedicht bij, toch?",
+      "show": "Met kerst hoeft er geen gedicht bij, toch?",
+      "pause": 1.0,
+      "solo": true
+    },
+    {
+      "scene": 11,
+      "voice": "sanne",
+      "say": "Praktisch.",
+      "show": "…Praktisch.",
+      "pause": 0,
+      "solo": true,
+      "prev_ctx": "Met kerst hoeft er geen gedicht bij, toch?",
+      "tempo": 1.05
+    }
+  ]
+}
