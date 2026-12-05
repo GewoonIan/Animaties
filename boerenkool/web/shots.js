@@ -316,6 +316,28 @@ function harvester(ctx, x, y, s, t) { ctx.save(); ctx.translate(x, y); ctx.scale
   for (const [wx, r] of [[-140, 95], [110, 65]]) { ctx.save(); ctx.translate(wx, -r + 10); ctx.rotate(t * 8); circle(ctx, 0, 0, r); fillStroke(ctx, '#2a2a34', 8); circle(ctx, 0, 0, r * .45); fillStroke(ctx, '#ffd23a', 6); line(ctx, -r * .4, 0, r * .4, 0, 6); ctx.restore(); }
   ctx.restore(); }
 
+// thought bubble from the sunbathing bag: a real frosty field (what it never saw), crossed out at "nooit"
+function frostDream(ctx, t) {
+  const k = backOut(clamp((t + .05) / .2)), cx = 610, cy = 1000, rw = 250, rh = 190;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-cx, -cy);
+  for (const [x, y, r] of [[430, 1300, 16], [480, 1235, 24]]) { circle(ctx, x, y, r); fillStroke(ctx, '#ffffff', 6); }
+  const shape = () => { ctx.beginPath(); for (let i = 0; i <= 48; i++) { const a = i / 48 * TAU, w = 1 + .07 * Math.cos(a * 9); ctx.lineTo(cx + Math.cos(a) * rw * w, cy + Math.sin(a) * rh * w); } ctx.closePath(); };
+  shape(); fillStroke(ctx, '#ffffff', 16);
+  ctx.save(); shape(); ctx.clip();
+  const g = ctx.createLinearGradient(0, cy - rh, 0, cy + rh); g.addColorStop(0, '#5a78c8'); g.addColorStop(1, '#b8d0f0'); ctx.fillStyle = g; ctx.fillRect(cx - rw * 1.2, cy - rh * 1.2, rw * 2.4, rh * 2.4);
+  ctx.fillStyle = '#f4f8ff'; ctx.fillRect(cx - rw * 1.2, cy + 40, rw * 2.4, rh);
+  for (const [px, ps] of [[470, .32], [610, .4], [750, .32]]) kalePlant(ctx, px, cy + 120, ps, t, { frost: 1, col: '#3a7a5a' });
+  ctx.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 18; i++) { const x = cx - rw + ((i * 97) % (rw * 2)), y = cy - rh + ((i * 61 + t * 90) % (rh * 2)); circle(ctx, x, y, 5); ctx.fill(); }
+  // icicles on the top edge + frost rim
+  for (let i = 0; i < 9; i++) { const x = cx - 180 + i * 45; ctx.beginPath(); ctx.moveTo(x - 12, cy - rh + 10); ctx.lineTo(x + 12, cy - rh + 10); ctx.lineTo(x, cy - rh + 50 + (i % 3) * 14); ctx.closePath(); fillStroke(ctx, '#e8f6ff', 4); }
+  ctx.restore();
+  shape(); ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.stroke(); shape(); ctx.lineWidth = 8; ctx.strokeStyle = '#cfe8ff'; ctx.stroke();
+  label(ctx, '❄ VORST', cx, cy - rh + 4, 46, 1, '#fff', '#2f63c9');
+  ctx.restore();
+  const xk = clamp((t - wd(4) + .05) / .15);
+  if (xk > 0) { ctx.save(); ctx.translate(cx, cy); ctx.scale(1 + (1 - xk) * .6, 1 + (1 - xk) * .6); ctx.globalAlpha = xk; for (const sd of [-1, 1]) { line(ctx, -190, -150 * sd, 190, 150 * sd, 58, INK); line(ctx, -190, -150 * sd, 190, 150 * sd, 40, '#e8303a'); } ctx.restore(); }
+}
+
 const B = [0, wd(7) - .1, wd(17) - .1, wd(35) - .1, wd(51) - .1, wd(65) - .1, wd(74) - .1, we(83) + .45, VO_DUR + .7];
 const PLANT_BLUE = (ctx, k) => { if (k <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(150,170,230)'; ctx.fillRect(0, 0, W, H); ctx.restore(); };
 
@@ -324,12 +346,13 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   cam(ctx, lt, 1.0, 1.06, B[1], 540, 1300);
   const g = ctx.createLinearGradient(0, 0, 0, 1250); g.addColorStop(0, '#3aa0f0'); g.addColorStop(1, '#bfe6ff'); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, 1600);
   ctx.fillStyle = '#7ac85a'; ctx.fillRect(-300, 1250, W + 600, 1000); { const R = rng(3); for (let i = 0; i < 60; i++) { const gx = R() * W, gy = 1290 + R() * 600; line(ctx, gx, gy, gx - 6, gy - 22, 5, '#5aa840'); line(ctx, gx + 8, gy, gx + 12, gy - 18, 5, '#5aa840'); } }
-  sunK(ctx, 860, 640, 120, t);
+  sunK(ctx, 880, 560, 100, t);
   for (let i = 0; i < 3; i++) { ctx.save(); ctx.globalAlpha = .35; ctx.beginPath(); for (let k = 0; k <= 20; k++) { const yy = 1150 - k * 22; ctx.lineTo(560 + i * 120 + Math.sin(k * .8 + t * 6 + i) * 14, yy); } ctx.lineWidth = 7; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore(); }
   calPage(ctx, 230, 690, .85, '15', 'SEPTEMBER');
   lounger(ctx, 520, 1640, 1.1);
   kaleBag(ctx, 360, 1440, 1.0, -.5, { shades: true, smile: true });
   rrect(ctx, 820, 1560, 170, 24, 8); fillStroke(ctx, '#ffffff', 6); line(ctx, 905, 1584, 905, 1760, 12); cocktail(ctx, 905, 1560, .9, t);
+  frostDream(ctx, t);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const k = 1 - clamp(t / .25); ctx.save(); ctx.translate(540, 290); ctx.scale(1 + .2 * k, 1 + .2 * k); stampBig(ctx, 0, 0, 1.5, 1, 'NOOIT GEVROREN?!', '#2f63c9'); ctx.restore();
 } });
