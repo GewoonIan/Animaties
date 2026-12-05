@@ -318,7 +318,7 @@ function harvester(ctx, x, y, s, t) { ctx.save(); ctx.translate(x, y); ctx.scale
 
 // thought bubble from the sunbathing bag: a real frosty field (what it never saw), crossed out at "nooit"
 function frostDream(ctx, t) {
-  const k = backOut(clamp((t + .05) / .2)), cx = 610, cy = 1000, rw = 250, rh = 190;
+  const k = backOut(clamp((t - HB + .05) / .2)), cx = 610, cy = 1000, rw = 250, rh = 190;
   ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-cx, -cy);
   for (const [x, y, r] of [[430, 1300, 16], [480, 1235, 24]]) { circle(ctx, x, y, r); fillStroke(ctx, '#ffffff', 6); }
   const shape = () => { ctx.beginPath(); for (let i = 0; i <= 48; i++) { const a = i / 48 * TAU, w = 1 + .07 * Math.cos(a * 9); ctx.lineTo(cx + Math.cos(a) * rw * w, cy + Math.sin(a) * rh * w); } ctx.closePath(); };
@@ -342,7 +342,20 @@ const B = [0, wd(7) - .1, wd(17) - .1, wd(35) - .1, wd(51) - .1, wd(65) - .1, wd
 const PLANT_BLUE = (ctx, k) => { if (k <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = k; ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgb(150,170,230)'; ctx.fillRect(0, 0, W, H); ctx.restore(); };
 
 // ===== 0. HOOK: a bag of kale sunbathing on a lounger with shades and a cocktail, blazing sun, calendar SEPTEMBER: NOOIT GEVROREN?! =====
-SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
+// ===== 0a. DIRECT ADDRESS: Tim holds a bag right at the camera and points at YOU: JOUW BOERENKOOL? =====
+const HB = wd(3) - .08;
+SHOTS.push({ start: 0, end: HB, tr: 'cut', draw(ctx, lt, t) {
+  const pk = 1 - clamp(lt / .2); ctx.save(); ctx.translate(540, 960); ctx.scale(1.08 + .12 * pk - lt * .04, 1.08 + .12 * pk - lt * .04); ctx.translate(-540, -960);
+  burstBg(ctx, t, '#ffd23a', '#ffbf1a', 540, 900, 1);
+  const hands = drawGuy(ctx, { x: 620, y: 1960, s: 1150, headTilt: -.05, arms: { L: [-.3, -.78, 1], R: [.1, -.43, 'hip'] }, lean: -.04, face: { eyes: 'normal', mouth: 'grin', turn: 0, look: [0, 0], browOne: 1 } });
+  kaleBag(ctx, 620 + hands.L[0] * 1150 + 10, 1960 + hands.L[1] * 1150 + 40, .78, -.12);
+  circle(ctx, 620 + hands.L[0] * 1150, 1960 + hands.L[1] * 1150, .029 * 1150); fillStroke(ctx, '#ffffff', 12);
+  ctx.restore();
+  stampBig(ctx, 540, 300, 1.3, 1, 'JOUW BOERENKOOL?', '#d8303a');
+  label(ctx, 'JA, JIJ!', 540, 470, 62, clamp(lt / .12), '#fff', '#2f63c9');
+} });
+
+SHOTS.push({ start: HB, end: B[1], tr: 'whip', draw(ctx, lt, t) {
   cam(ctx, lt, 1.0, 1.06, B[1], 540, 1300);
   const g = ctx.createLinearGradient(0, 0, 0, 1250); g.addColorStop(0, '#3aa0f0'); g.addColorStop(1, '#bfe6ff'); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, 1600);
   ctx.fillStyle = '#7ac85a'; ctx.fillRect(-300, 1250, W + 600, 1000); { const R = rng(3); for (let i = 0; i < 60; i++) { const gx = R() * W, gy = 1290 + R() * 600; line(ctx, gx, gy, gx - 6, gy - 22, 5, '#5aa840'); line(ctx, gx + 8, gy, gx + 12, gy - 18, 5, '#5aa840'); } }
@@ -354,7 +367,7 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   rrect(ctx, 820, 1560, 170, 24, 8); fillStroke(ctx, '#ffffff', 6); line(ctx, 905, 1584, 905, 1760, 12); cocktail(ctx, 905, 1560, .9, t);
   frostDream(ctx, t);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const k = 1 - clamp(t / .25); ctx.save(); ctx.translate(540, 290); ctx.scale(1 + .2 * k, 1 + .2 * k); stampBig(ctx, 0, 0, 1.5, 1, 'NOOIT GEVROREN?!', '#2f63c9'); ctx.restore();
+  const k = 1 - clamp((t - HB) / .25); ctx.save(); ctx.translate(540, 290); ctx.scale(1 + .2 * k, 1 + .2 * k); stampBig(ctx, 0, 0, 1.5, 1, 'NOOIT GEVROREN?!', '#2f63c9'); ctx.restore();
 } });
 
 // ===== 1. kitchen: Tim with the bag above the potatoes, surprised at the camera; freezer behind him with -18°C =====

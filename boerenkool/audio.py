@@ -96,7 +96,7 @@ def icy(dur=.6): n = int(dur * SR); t = T(n); return hp(rng.standard_normal(n), 
 sfx = np.zeros(N); music = np.zeros(N)
 for b in B[1:-1]: place(sfx, whoosh(.25), b - .12, .3)
 # 0 hook stamp + sun sparkle; 1 stamp
-place(sfx, stamp(), 0, .8); place(sfx, pop(700), .05, .4); place(sfx, stamp(), wd(4) - .05, .7); place(sfx, stamp(), wd(11) - .1, .7)
+place(sfx, stamp(), 0, .8); place(sfx, pop(700), .05, .4); place(sfx, stamp(), wd(4) - .05, .7); place(sfx, whoosh(.25), wd(3) - .2, .45); place(sfx, stamp(), wd(3) - .05, .5); place(sfx, stamp(), wd(11) - .1, .7)
 # 2 zoom into the frosty field, thermometer drops, magnifier, sugar sparkle, snowflake boing, scarf pop
 place(sfx, whoosh(.45), wd(18) - .2, .7); place(sfx, icy(1.0), wd(18) + .1, .6)
 place(sfx, drop(), wd(20) - .2, .8); place(sfx, pop(700), wd(25) - .25, .5); place(sfx, sparkle_sfx(), wd(26), .5)
