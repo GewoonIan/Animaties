@@ -7,7 +7,7 @@ SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
 we = lambda i: WD[i]['e']
-B = [0, wd(9) - .1, wd(16) - .1, wd(29) - .1, wd(43) - .1, wd(53) - .1, wd(68) - .1, wd(78) - .1, we(82) - .12, VO_DUR + .6]
+B = [0, wd(9) - .1, wd(16) - .1, wd(29) - .1, wd(43) - .1, wd(53) - .1, wd(68) - .1, wd(71) - .1, we(75) - .12, VO_DUR + .6]
 T0 = we(70) + .12; TK = T0 + .28
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
@@ -126,7 +126,7 @@ place(sfx, boom(1.0), T0, .9); place(sfx, crackle(1.2), T0 + .3, .5); place(sfx,
 place(sfx, krak(), TK, 1.0); place(sfx, rattle(1.3), TK + .1, .9)
 # 7 fireworks, TING, happy
 for k, tt in enumerate([B[7] + .1, B[7] + .7, B[7] + 1.2, B[7] + 1.7]): place(sfx, boom(.4), tt, .45); place(sfx, crackle(.6), tt + .2, .25)
-place(sfx, chime(2637, .8), wd(81) + .05, .7); place(sfx, chime(3520, .8), wd(81) + .1, .5)
+place(sfx, chime(2637, .8), wd(74) + .05, .7); place(sfx, chime(3520, .8), wd(74) + .1, .5)
 place(sfx, sparkle_sfx(), B[8], .4)
 # ---- music: festive pizz jingle; hush for the countdown; burst of joy at the end ----
 BEAT = 60 / 124
