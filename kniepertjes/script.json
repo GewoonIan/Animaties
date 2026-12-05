@@ -87,19 +87,11 @@
       "voice": "narrator",
       "say": "Daarom: plat tot middernacht, daarna opgerold. En oprollen doe je heet, meteen uit het ijzer.",
       "show": "Daarom: plat tot middernacht, daarna opgerold. En oprollen doe je heet, meteen uit het ijzer.",
-      "pause": 0.35,
+      "pause": 0.9,
       "solo": true
     },
     {
       "scene": 9,
-      "voice": "sanne",
-      "say": "Heet rollen, Tim.",
-      "show": "Heet rollen, Tim.",
-      "pause": 0.25,
-      "solo": true
-    },
-    {
-      "scene": 10,
       "voice": "tim",
       "say": "Gelukkig nieuwjaar!",
       "show": "Gelukkig nieuwjaar!",

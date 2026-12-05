@@ -17,7 +17,7 @@ for p in "${pids[@]}"; do wait "$p"; done
 [ "$(ls seg/shot_??.mp4 | wc -l)" -eq "$N" ] || { echo "a shot failed, see seg/log*.txt"; exit 1; }
 for f in seg/shot_??.mp4; do echo "file '$PWD/$f'"; done > seg/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i seg/list.txt -c copy silent.mp4
-ffmpeg -v error -y -i silent.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p \
+ffmpeg -v error -y -i silent.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p \
   -af "alimiter=limit=0.8:attack=2:release=60,loudnorm=I=-14:TP=-1.5:LRA=9" \
   -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart kniepertjes.mp4
 echo "done: $PWD/kniepertjes.mp4"
