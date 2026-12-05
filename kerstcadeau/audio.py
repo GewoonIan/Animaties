@@ -7,7 +7,7 @@ SR = 44100
 D = json.load(open('audio/words.json')); WD = D['words']; VO_DUR = D['dur']
 wd = lambda i: WD[i]['s']
 we = lambda i: WD[i]['e']
-B = [0, wd(8) - .1, wd(15) - .1, wd(36) - .1, wd(44) - .1, wd(58) - .1, wd(69) - .1, wd(75) - .1, we(89) + .2, wd(90) - .12, VO_DUR + .7]
+B = [0, wd(8) - .1, wd(15) - .1, wd(45) - .1, wd(53) - .1, wd(67) - .1, wd(78) - .1, wd(84) - .1, we(98) + .2, wd(99) - .12, VO_DUR + .7]
 DUR = B[-1]; N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
@@ -99,30 +99,31 @@ for i in range(5): place(sfx, pop(600 + i * 60), wd(15) + i * .1, .35)
 g0, g1 = wd(20) - .05, wd(30) + .2
 for i in range(11): place(sfx, thud(140 + i * 8, .15, .55), g0 + (((i + 1) / 11) ** (1 / 3)) * (g1 - g0))
 place(sfx, thud(70, .3, .9), g1);
-gb0 = we(35) - .1
-for i in range(11): place(sfx, thud(150 + i * 8, .15, .55), gb0 + (((i + 1) / 11) ** (1 / 3)) * .55)
-place(sfx, thud(70, .3, 1.0), gb0 + .55); place(sfx, stamp(), we(35) + .05, .6)
+gb0, gb1 = wd(39) - .05, wd(43) + .05
+for i in range(11): place(sfx, thud(150 + i * 8, .15, .55), gb0 + ((i + 1) / 11) * (gb1 - gb0))
+place(sfx, thud(70, .3, 1.0), gb1); place(sfx, stamp(), wd(41) - .1, .6)
+place(sfx, whoosh(.35), wd(31) - .2, .6); place(sfx, whoosh(.35), wd(36) - .15, .6)
 place(sfx, stamp(), wd(27) - .1, .6); place(sfx, stamp(), wd(34) - .1, .6)
 # 3 golden glow shimmer, then dims; stamp
-place(sfx, sparkle_sfx(), wd(37) - .1, .5); place(sfx, whoosh(.35, False), wd(43) - .1, .5); place(sfx, stamp(), wd(43), .8)
+place(sfx, sparkle_sfx(), wd(46) - .1, .5); place(sfx, whoosh(.35, False), wd(52) - .1, .5); place(sfx, stamp(), wd(52), .8)
 # 4 VHS rewind whoosh, banners slam
-place(sfx, static(.35), wd(45) - .2, .5); place(sfx, whoosh(.4), wd(45) - .2, .6); place(sfx, stamp(), wd(46) - .1, .6)
-for i in range(2): place(sfx, thud(160, .15, .8), wd(54) + .1 + i * .25)
+place(sfx, static(.35), wd(54) - .2, .5); place(sfx, whoosh(.4), wd(54) - .2, .6); place(sfx, stamp(), wd(55) - .1, .6)
+for i in range(2): place(sfx, thud(160, .15, .8), wd(63) + .1 + i * .25)
 # 5 X stamps, beep, thumbs up
-place(sfx, stamp(), wd(62) - .05, .7); place(sfx, stamp(), wd(64) - .05, .7); place(sfx, beep(), wd(66) - .05, .9); place(sfx, pop(900), wd(67), .5)
+place(sfx, stamp(), wd(71) - .05, .7); place(sfx, stamp(), wd(73) - .05, .7); place(sfx, beep(), wd(75) - .05, .9); place(sfx, pop(900), wd(76), .5)
 # 6 calendar flip, wallet squeezes with coins
-place(sfx, whoosh(.3), wd(70) - .15, .7); place(sfx, stamp(), wd(70) - .05, .6)
-for t0 in (wd(73) - .05, wd(74) - .05):
+place(sfx, whoosh(.3), wd(79) - .15, .7); place(sfx, stamp(), wd(79) - .05, .6)
+for t0 in (wd(82) - .05, wd(83) - .05):
     place(sfx, boing(150, .3), t0, .5)
     for i in range(6): place(sfx, chime(2400 + i * 150, .25) * .5, t0 + .05 + i * .04, .5)
 # 7 tag reveal, freeze
-place(sfx, whoosh(.35), wd(86) - .1, .5); place(sfx, sparkle_sfx(), wd(86) + .25, .35); place(sfx, thud(50, .5, .9), wd(89) - .45, .8)
+place(sfx, whoosh(.35), wd(95) - .1, .5); place(sfx, sparkle_sfx(), wd(95) + .25, .35); place(sfx, thud(50, .5, .9), wd(98) - .45, .8)
 # 8 rain, running steps, door bell of the pump
 place(sfx, env_in_out(rainbed(B[9] - B[8] + .2, 1.2) * 2.2, .03, .15), B[8], 1.0)
 for k in range(7): place(sfx, step(), B[8] + .05 + k * .13, .8)
 place(sfx, doorbell(), B[9] - .3, .9)
 # 9 wad handover rustle, paper burst, a beat of silence, last sparkle
-place(sfx, crumple_sfx(.5), wd(96) + .5, .6); place(sfx, crumple_sfx(.3), we(97) + .05, .8); place(sfx, pop(500), we(97) + .1, .5)
+place(sfx, crumple_sfx(.5), wd(105) + .5, .6); place(sfx, crumple_sfx(.3), we(106) + .05, .8); place(sfx, pop(500), we(106) + .1, .5)
 place(sfx, jingle(), B[10] - .8, .4)
 # ---- music: cosy pizzicato jingle (D major), neutral infographic, 80s synth, back to cosy; stops for the silence ----
 BEAT = 60 / 124
@@ -155,11 +156,11 @@ while t < B[5] - .1:
     for m in (64, 67, 71): place(music, synth80(m, 1.0, .45), t + 2.5 * BEAT)
     t += 4 * BEAT
 playful(B[5], B[8], DMAJ, .55, mel=[(0, 78), (1, 81), (2, 86)])
-cut = wd(89) - .45; music[int(cut * SR):] = 0
+cut = wd(98) - .45; music[int(cut * SR):] = 0
 place(music, strings((50, 57, 62), B[8] - cut, .25), cut)
-playful(B[9], we(97) + .05, DMAJ, .55, mel=[(0, 81), (2, 86)])
-music[int((we(97) + .05) * SR):] = 0
-place(music, glock(86, 1.6, .5), wd(98) + .5); place(music, glock(81, 1.6, .4), wd(98) + .62)
+playful(B[9], we(106) + .05, DMAJ, .55, mel=[(0, 81), (2, 86)])
+music[int((we(106) + .05) * SR):] = 0
+place(music, glock(86, 1.6, .5), wd(107) + .5); place(music, glock(81, 1.6, .4), wd(107) + .62)
 music *= np.minimum(1, np.maximum(0, (B[10] - T(N)) / .25))
 # ---- VO + mix ----
 vo, vsr = sf.read('audio/vo.wav')

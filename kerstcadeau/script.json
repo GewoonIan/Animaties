@@ -44,9 +44,18 @@
       "voice": "narrator",
       "say": "Alleen met Sint? Dertien procent.",
       "show": "Alleen met Sint? Dertien procent.",
-      "pause": 1.0,
+      "pause": 0.15,
       "solo": true,
       "prev_ctx": "Ruim een derde van de cadeaukopers geeft alléén nog met kerst."
+    },
+    {
+      "scene": 3,
+      "voice": "narrator",
+      "say": "En de rest? Ruim de helft geeft gewoon allebei.",
+      "show": "En de rest? Ruim de helft geeft gewoon allebei.",
+      "pause": 0.5,
+      "solo": true,
+      "prev_ctx": "Alleen met Sint? Dertien procent."
     },
     {
       "scene": 4,

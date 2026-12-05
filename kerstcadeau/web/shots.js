@@ -339,7 +339,7 @@ function register(ctx, x, y, s, t, beep) { ctx.save(); ctx.translate(x, y); ctx.
   if (beep) text(ctx, 'OK', 0, -95, 40, '#1a3a1a', INK, 0); rrect(ctx, 120, -30, 90, 30, 6); fillStroke(ctx, '#2a2a34', 5); if (beep) { ctx.save(); ctx.globalAlpha = .7; line(ctx, 130, -32, 200, -32, 6, '#ff3a3a'); ctx.restore(); } ctx.restore(); }
 function rain(ctx, t, a = 1, n = 90) { const R = rng(9); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(200,220,255,.6)'; ctx.lineWidth = 4; ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { const x = R() * (W + 300) - 150, sp = 1400 + R() * 600, y = ((R() * H + t * sp) % (H + 200)) - 100; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 18, y + 60); ctx.stroke(); } ctx.restore(); }
 
-const B = [0, wd(8) - .1, wd(15) - .1, wd(36) - .1, wd(44) - .1, wd(58) - .1, wd(69) - .1, wd(75) - .1, we(89) + .2, wd(90) - .12, VO_DUR + .7];
+const B = [0, wd(8) - .1, wd(15) - .1, wd(45) - .1, wd(53) - .1, wd(67) - .1, wd(78) - .1, wd(84) - .1, we(98) + .2, wd(99) - .12, VO_DUR + .7];
 // Tim seated on the sofa (sofa at 720,1880): shift the SEAT-based pose down
 const SOFA_DY = 355;
 function timOnSofa(ctx, extra) { ctx.save(); ctx.translate(0, SOFA_DY); const h = drawGuy(ctx, sitFront(720, 700, extra)); ctx.restore(); return h; }
@@ -370,35 +370,38 @@ SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
   if (t > wd(8) - .05) stampBig(ctx, 540, 300, 1.4, clamp((t - wd(8) + .05) / .12), 'SINDS WANNEER?', '#d8202f');
 } });
 
-// ===== 2. infographic: "niet de enige" → two stacks (25 DEC grows to the ceiling, 5 DEC stays small): 36% vs 13% of gift buyers =====
+// ===== 2. infographic, slide by slide: Christmas-only stack grows (36%) → Sint stack slides in beside it (13%) → both slide apart, the "allebei" stack rises in the middle to the ceiling (51%) =====
 SHOTS.push({ start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) {
   infoBg(ctx, t);
   const crowdK = clamp(1 - (t - wd(20) + .1) / .3);
   if (crowdK > 0) for (let i = 0; i < 5; i++) { const k = backOut(clamp((t - wd(15) - i * .1) / .25)) * crowdK; if (k <= 0) continue; ctx.save(); ctx.translate(140 + i * 200, 1150); ctx.scale(k, k); drawGuy(ctx, { x: 0, y: 0, s: 380, arms: { L: [-.16, -.5, 1], R: [.16, -.5, 1] }, face: { eyes: 'happy', mouth: 'grin' } }); gift(ctx, 0, -.38 * 380, 120, 85, ['#d8303a', '#2f8048', '#2f63c9'][i % 3]); ctx.restore(); }
-  const g0 = wd(20) - .05, g1 = wd(30) + .2, kk = clamp((t - g0) / (g1 - g0)), n = lerp(2, 9, easeIn(kk)), gb0 = we(35) - .1, gb1 = gb0 + .55, kb = clamp((t - gb0) / (gb1 - gb0)), nb = lerp(2, 13, easeIn(kb)), ns = t > wd(34) - .1 ? 3 : 2;
+  const g0 = wd(20) - .05, g1 = wd(30) + .2, kk = clamp((t - g0) / (g1 - g0)), n = lerp(2, 9, easeIn(kk));
+  const tS = wd(31) - .15, tA = wd(36) - .1, gb0 = wd(39) - .05, gb1 = wd(43) + .05;
+  const s1 = ease(clamp((t - tS) / .4)), s2 = ease(clamp((t - tA) / .4));
+  const kx = lerp(lerp(540, 330, s1), 190, s2), sx = lerp(lerp(1300, 760, s1), 890, s2), bY = lerp(900, 0, backOut(clamp((t - tA - .15) / .4)));
+  const kb = clamp((t - gb0) / (gb1 - gb0)), nb = lerp(2, 13, kb), ns = t > wd(34) - .1 ? 3 : 2;
   if (t > g0 - .3) {
     const app = backOut(clamp((t - g0 + .3) / .3));
     ctx.save(); ctx.translate(0, (1 - app) * 600);
-    const nI = Math.floor(n), tNew = (t - g0) - ((nI - 2) / 7) ** (1 / 3) * (g1 - g0), nbI = Math.floor(nb), tNewB = (t - gb0) - ((nbI - 2) / 11) ** (1 / 3) * (gb1 - gb0);
-    const topY = stack(ctx, 190, 1600, n, 1, t, tNew, .8);
-    stack(ctx, 540, 1600, nb, 3, t, t > gb0 ? tNewB : null, .8);
-    stack(ctx, 890, 1600, ns, 4, t, ns === 3 ? t - wd(34) + .1 : null, .8);
-    calPage(ctx, 190, 1760, .5, '25', 'DEC'); calPage(ctx, 890, 1760, .5, '5', 'DEC');
-    ctx.save(); ctx.translate(540, 1760); ctx.scale(.5, .5); rrect(ctx, -170, -190, 340, 380, 18); fillStroke(ctx, '#ffffff', 9); rrect(ctx, -170, -190, 340, 100, [18, 18, 0, 0]); fillStroke(ctx, '#7a3ac8', 9); text(ctx, 'DEC', 0, -138, 52, '#fff', INK, 0); text(ctx, '5+25', 0, 50, 120, INK, INK, 0); ctx.restore();
+    const nI = Math.floor(n), tNew = (t - g0) - ((nI - 2) / 7) ** (1 / 3) * (g1 - g0), nbI = Math.floor(nb), tNewB = (t - gb0) - ((nbI - 2) / 11) * (gb1 - gb0);
+    stack(ctx, kx, 1600, n, 1, t, tNew, .8); calPage(ctx, kx, 1760, .5, '25', 'DEC');
+    if (s1 > 0) { stack(ctx, sx, 1600, ns, 4, t, ns === 3 ? t - wd(34) + .1 : null, .8); calPage(ctx, sx, 1760, .5, '5', 'DEC'); }
+    if (t > tA) { ctx.save(); ctx.translate(0, bY); stack(ctx, 540, 1600, nb, 3, t, t > gb0 ? tNewB : null, .8);
+      ctx.translate(540, 1760); ctx.scale(.5, .5); rrect(ctx, -170, -190, 340, 380, 18); fillStroke(ctx, '#ffffff', 9); rrect(ctx, -170, -190, 340, 100, [18, 18, 0, 0]); fillStroke(ctx, '#7a3ac8', 9); text(ctx, 'DEC', 0, -138, 52, '#fff', INK, 0); text(ctx, '5+25', 0, 50, 120, INK, INK, 0); ctx.restore(); }
     if (nb >= 12.9) { ctx.save(); ctx.globalAlpha = clamp((t - gb1) / .1); burst(ctx, 540, 170, 90 * hitK(t, gb1, .4) + 1, 10, '#ffd23a', 2); ctx.restore(); }
     ctx.restore();
   }
   if (t > wd(25) - .1) label(ctx, 'van de cadeaukopers', 540, 210, 44, clamp((t - wd(25) + .1) / .25), '#fff', '#5a6478');
-  if (t > wd(27) - .1) { const k = clamp((t - wd(27) + .1) / .25); label(ctx, Math.round(36 * easeOut(clamp((t - wd(27) + .1) / .5))) + '%', 200, 600, 110, k, '#fff', '#d8303a'); label(ctx, 'ALLÉÉN KERST', 200, 725, 42, k, '#fff', '#d8303a'); }
-  if (t > wd(34) - .1) { const k = clamp((t - wd(34) + .1) / .25); label(ctx, Math.round(13 * easeOut(clamp((t - wd(34) + .1) / .5))) + '%', 885, 1060, 100, k, '#fff', '#2f63c9'); label(ctx, 'ALLÉÉN SINT', 885, 1175, 40, k, '#fff', '#2f63c9'); }
-  if (t > we(35) + .05) { const k = clamp((t - we(35) - .05) / .25); label(ctx, Math.round(51 * easeOut(clamp((t - we(35) - .05) / .5))) + '%', 545, 960, 110, k, '#fff', '#7a3ac8'); label(ctx, 'ALLEBEI', 545, 1085, 44, k, '#fff', '#7a3ac8'); }
+  if (t > wd(27) - .1) { const k = clamp((t - wd(27) + .1) / .25); label(ctx, Math.round(36 * easeOut(clamp((t - wd(27) + .1) / .5))) + '%', kx + 10 * s2, 600, 110, k, '#fff', '#d8303a'); label(ctx, 'ALLÉÉN KERST', kx + 10 * s2, 725, 42, k, '#fff', '#d8303a'); }
+  if (t > wd(34) - .1) { const k = clamp((t - wd(34) + .1) / .25); label(ctx, Math.round(13 * easeOut(clamp((t - wd(34) + .1) / .5))) + '%', sx - 5 * s2, 1060, 100, k, '#fff', '#2f63c9'); label(ctx, 'ALLÉÉN SINT', sx - 5 * s2, 1175, 40, k, '#fff', '#2f63c9'); }
+  if (t > wd(41) - .1) { const k = clamp((t - wd(41) + .1) / .25); label(ctx, Math.round(51 * easeOut(clamp((t - wd(41) + .1) / .5))) + '%', 545, 960, 110, k, '#fff', '#7a3ac8'); label(ctx, 'ALLEBEI', 545, 1085, 44, k, '#fff', '#7a3ac8'); }
 } });
 
 // ===== 3. "5 DEC" glows gold... dims; "25 DEC" lights up: WAT IS ER GEBEURD? =====
 SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
   infoBg(ctx, t, '#f6f1e6', '#e6dccb');
-  const tD = wd(43) - .1, dk = ease(clamp((t - tD) / .35));
-  const glow = clamp((t - wd(37) + .1) / .3) * (1 - dk);
+  const tD = wd(52) - .1, dk = ease(clamp((t - tD) / .35));
+  const glow = clamp((t - wd(46) + .1) / .3) * (1 - dk);
   const x5 = lerp(540, 290, dk), s5 = lerp(1.6, .95, dk);
   if (glow > 0) { const g = ctx.createRadialGradient(x5, 900, 50, x5, 900, 520); g.addColorStop(0, `rgba(255,210,60,${.85 * glow})`); g.addColorStop(1, 'rgba(255,210,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 300, W, 1200); for (let i = 0; i < 6; i++) sparkle(ctx, x5 + Math.cos(t * 2 + i) * 300, 900 + Math.sin(t * 2 + i) * 280, 30, glow); }
   ctx.save(); if (dk > 0) ctx.filter = `grayscale(${dk}) brightness(${1 - .3 * dk})`; calPage(ctx, x5, 900, s5, '5', 'DEC'); ctx.restore();
@@ -409,19 +412,19 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
 
 // ===== 4. Sanne steps in: "Kijk." → 80s flashback: neon shop windows full of KERSTCADEAUS! banners =====
 SHOTS.push({ start: B[4], end: B[5], tr: 'whip', draw(ctx, lt, t) {
-  const tF = wd(45) - .15, fk = ease(clamp((t - tF) / .3));
+  const tF = wd(54) - .15, fk = ease(clamp((t - tF) / .3));
   infoBg(ctx, t, '#f6f1e6', '#e6dccb');
   if (fk > 0) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W * fk, H); ctx.clip();
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a1450'); g.addColorStop(1, '#14204a'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#3a3050'; ctx.fillRect(0, 1450, W, 500); line(ctx, 0, 1450, W, 1450, 6, '#ff4fa8');
-    const nb = t < wd(54) - .1 ? 1 : 1 + clamp((t - wd(54) + .1) / .5) * 2;
+    const nb = t < wd(63) - .1 ? 1 : 1 + clamp((t - wd(63) + .1) / .5) * 2;
     shopFront(ctx, 20, 380, 500, 1070, 'SPEELGOED', t, Math.min(nb, 3)); shopFront(ctx, 560, 380, 500, 1070, 'MODE', t, Math.min(Math.max(nb - .3, 1), 3));
     for (let i = 0; i < 3; i++) guy80(ctx, ((lt * 160 + i * 380) % 1300) - 120, 1560, 520, t, i);
     ctx.restore(); vhs(ctx, t);
-    if (t > wd(46) - .1) stampBig(ctx, 540, 250, 1.4, clamp((t - wd(46) + .1) / .12), 'EIND JAREN 80', '#d8208f');
+    if (t > wd(55) - .1) stampBig(ctx, 540, 250, 1.4, clamp((t - wd(55) + .1) / .12), 'EIND JAREN 80', '#d8208f');
     if (fk < 1) line(ctx, W * fk, 0, W * fk, H, 10, '#fff'); }
   const inK = easeOut(clamp(lt / .3));
-  drawGuy(ctx, Object.assign({ x: lerp(1250, 860, inK), y: 2000, s: 950, arms: { L: [-.3, -.75, 1], R: [.1, -.43, 'hip'] }, face: { eyes: 'normal', mouth: talk(t, 44, 57) ? 'open' : 'smile', turn: -.3, look: [-1, -.1], browUp: t < wd(45) } }, SANNE));
+  drawGuy(ctx, Object.assign({ x: lerp(1250, 860, inK), y: 2000, s: 950, arms: { L: [-.3, -.75, 1], R: [.1, -.43, 'hip'] }, face: { eyes: 'normal', mouth: talk(t, 53, 66) ? 'open' : 'smile', turn: -.3, look: [-1, -.1], browUp: t < wd(54) } }, SANNE));
 } });
 
 // ===== 5. split screen: left Tim sweats over half a poem + a cardboard-and-glue surprise; right: beep, done, thumbs up =====
@@ -435,40 +438,40 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(390, 1230); ctx.rotate(.08); ctx.beginPath(); ctx.moveTo(-80, 60); ctx.lineTo(-60, -60); ctx.lineTo(70, -70); ctx.lineTo(85, 60); ctx.closePath(); fillStroke(ctx, '#c89c62', 6); line(ctx, -40, -40, 40, 30, 14, 'rgba(240,232,200,.85)'); line(ctx, 50, -50, -20, 40, 14, 'rgba(240,232,200,.85)'); ctx.restore();
   rrect(ctx, 470, 1170, 44, 110, 10); fillStroke(ctx, '#ffffff', 5); rrect(ctx, 480, 1145, 24, 30, 6); fillStroke(ctx, '#ff8a2a', 4);
   for (let i = 0; i < 3; i++) { const f = (t * 1.5 + i / 3) % 1; sweat(ctx, 270 + (i - 1) * 120, 940 + f * 120, 22, 1 - f); }
-  const x1 = clamp((t - wd(62) + .05) / .15), x2 = clamp((t - wd(64) + .05) / .15);
+  const x1 = clamp((t - wd(71) + .05) / .15), x2 = clamp((t - wd(73) + .05) / .15);
   if (x1 > 0) { ctx.save(); ctx.globalAlpha = x1; line(ctx, 320, 1150, 460, 1310, 22, '#d8202f'); line(ctx, 460, 1150, 320, 1310, 22, '#d8202f'); ctx.restore(); }
   if (x2 > 0) { ctx.save(); ctx.globalAlpha = x2; line(ctx, 80, 1160, 220, 1320, 22, '#d8202f'); line(ctx, 220, 1160, 80, 1320, 22, '#d8202f'); ctx.restore(); }
   ctx.restore();
   // right
   ctx.save(); ctx.beginPath(); ctx.rect(540, 0, 540, H); ctx.clip();
   ctx.fillStyle = '#e8f4ff'; ctx.fillRect(540, 0, 540, H); for (let x = 560; x < W; x += 90) line(ctx, x, 0, x, 1300, 4, 'rgba(60,120,200,.12)');
-  const beep = t > wd(66) - .05, thumbs = t > wd(67);
+  const beep = t > wd(75) - .05, thumbs = t > wd(76);
   const hands = drawGuy(ctx, { x: 810, y: 1640, s: 720, arms: thumbs ? { L: [-.125, -.375], R: [.24, -.85, 1] } : { L: [-.125, -.375], R: [.2, -.5, 1] }, face: { eyes: beep ? 'happy' : 'normal', mouth: beep ? 'grin' : 'smile', turn: .2 } });
   register(ctx, 830, 1310, .9, t, beep);
-  if (thumbs) { ctx.save(); ctx.translate(810 + hands.R[0] * 720, 1640 + hands.R[1] * 720 - 20); const k = backOut(clamp((t - wd(67)) / .25)); thumbIcon(ctx, 110 * k, '#ffd23a'); ctx.restore(); }
-  if (beep) { const k = clamp((t - wd(66) + .05) / .15); ctx.save(); ctx.globalAlpha = clamp(1.6 - (t - wd(66)) * 1.2); text(ctx, 'PIEP!', 760, 1000 - k * 30, 80, '#2fb04a', INK, 14); ctx.restore(); }
+  if (thumbs) { ctx.save(); ctx.translate(810 + hands.R[0] * 720, 1640 + hands.R[1] * 720 - 20); const k = backOut(clamp((t - wd(76)) / .25)); thumbIcon(ctx, 110 * k, '#ffd23a'); ctx.restore(); }
+  if (beep) { const k = clamp((t - wd(75) + .05) / .15); ctx.save(); ctx.globalAlpha = clamp(1.6 - (t - wd(75)) * 1.2); text(ctx, 'PIEP!', 760, 1000 - k * 30, 80, '#2fb04a', INK, 14); ctx.restore(); }
   ctx.restore();
   line(ctx, 540, 0, 540, H, 14, INK); line(ctx, 540, 0, 540, H, 6, '#fff');
-  if (t > wd(62) - .1) label(ctx, 'NIKS KNUTSELEN', 540, 260, 64, clamp((t - wd(62) + .1) / .25), '#fff', '#d8202f');
-  if (t > wd(64) - .1) label(ctx, 'GEEN GEDICHT', 540, 400, 64, clamp((t - wd(64) + .1) / .25), '#fff', '#d8202f');
+  if (t > wd(71) - .1) label(ctx, 'NIKS KNUTSELEN', 540, 260, 64, clamp((t - wd(71) + .1) / .25), '#fff', '#d8202f');
+  if (t > wd(73) - .1) label(ctx, 'GEEN GEDICHT', 540, 400, 64, clamp((t - wd(73) + .1) / .25), '#fff', '#d8202f');
 } });
 
 // ===== 6. calendar jumps 5 → 25 DEC; Tim's wallet squeezes empty twice: 57% spends more at Christmas =====
 SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
   bokehBg(ctx, t);
-  const tJ = wd(70) - .1, jk = clamp((t - tJ) / .2);
+  const tJ = wd(79) - .1, jk = clamp((t - tJ) / .2);
   ctx.save(); ctx.translate(540, 540); const sc = 1 + .25 * Math.sin(jk * Math.PI); ctx.scale(sc, sc); calPage(ctx, 0, 0, 1.1, jk < .5 ? '5' : '25', 'DEC'); ctx.restore();
   if (t > tJ && t < tJ + .3) { ctx.save(); ctx.globalAlpha = 1 - (t - tJ) / .3; for (let i = 0; i < 5; i++) line(ctx, 280 - i * 30, 420 + i * 60, 160 - i * 30, 420 + i * 60, 10, '#fff'); ctx.restore(); }
-  const s1 = hitK(t, wd(73) - .05, .3), s2 = hitK(t, wd(74) - .05, .3), sq = Math.max(Math.sin(s1 * Math.PI), Math.sin(s2 * Math.PI));
-  wallet(ctx, 540, 1040, 1.25, sq, t > wd(74) + .2);
-  for (const [t0, seed] of [[wd(73) - .05, 1], [wd(74) - .05, 2]]) { const f = t - t0; if (f > 0 && f < 1) { const R = rng(seed); for (let i = 0; i < 7; i++) { const vx = (R() - .5) * 900, vy = -500 - R() * 400; coin(ctx, 540 + vx * f, 980 + vy * f + 1400 * f * f, 34, t * 12 + i); } } }
-  if (t > wd(74) + .25) { const f = t - wd(74) - .25; ctx.save(); ctx.translate(560 + Math.sin(f * 14) * 40, 930 - f * 260); for (const sd of [-1, 1]) { ellipse(ctx, sd * 18, 0, 20, 12, sd * .5 + Math.sin(f * 40) * .4); fillStroke(ctx, '#d8d0c0', 4); } ctx.restore(); }
+  const s1 = hitK(t, wd(82) - .05, .3), s2 = hitK(t, wd(83) - .05, .3), sq = Math.max(Math.sin(s1 * Math.PI), Math.sin(s2 * Math.PI));
+  wallet(ctx, 540, 1040, 1.25, sq, t > wd(83) + .2);
+  for (const [t0, seed] of [[wd(82) - .05, 1], [wd(83) - .05, 2]]) { const f = t - t0; if (f > 0 && f < 1) { const R = rng(seed); for (let i = 0; i < 7; i++) { const vx = (R() - .5) * 900, vy = -500 - R() * 400; coin(ctx, 540 + vx * f, 980 + vy * f + 1400 * f * f, 34, t * 12 + i); } } }
+  if (t > wd(83) + .25) { const f = t - wd(83) - .25; ctx.save(); ctx.translate(560 + Math.sin(f * 14) * 40, 930 - f * 260); for (const sd of [-1, 1]) { ellipse(ctx, sd * 18, 0, 20, 12, sd * .5 + Math.sin(f * 40) * .4); fillStroke(ctx, '#d8d0c0', 4); } ctx.restore(); }
   label(ctx, '57% GEEFT NU', 540, 1580, 64, clamp((lt - .2) / .25), '#fff', '#d8303a'); label(ctx, 'MÉÉR UIT AAN KERST', 540, 1700, 56, clamp((lt - .3) / .25), '#fff', '#d8303a');
 } });
 
 // ===== 7. Tim leans back, arms folded: "kerst is een winkelding, ik sla over". Pan to the giant box: VOOR TIM ♥. Sanne looks at him. Tim freezes, cold shadow: "…oei." =====
 SHOTS.push({ start: B[7], end: B[8], tr: 'whip', draw(ctx, lt, t) {
-  const tP = wd(86) - .05, tB = wd(89) - .45;
+  const tP = wd(95) - .05, tB = wd(98) - .45;
   const [fx, fy, z] = kf(t, [[B[7], [720, 1450, 1.3]], [tP, [720, 1450, 1.34]], [tP + .35, [690, 1150, 1.7]], [tB, [690, 1150, 1.74]], [tB + .2, [720, 1440, 1.6]], [B[8], [720, 1440, 1.65]]]);
   ctx.save(); ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-fx, -fy + (960 - 960));
   const read = t > tP + .2;
@@ -476,7 +479,7 @@ SHOTS.push({ start: B[7], end: B[8], tr: 'whip', draw(ctx, lt, t) {
   drawGuy(ctx, Object.assign({ x: 975, y: FLR + 10, s: 640, arms: FOLD, face: { eyes: 'half', mouth: 'flat', turn: -.4, look: [-1, .4], browOne: 1 } }, SANNE));
   sofa(ctx, 720, 1880, 1.0);
   const froze = t > tB;
-  timOnSofa(ctx, { lean: froze ? 0 : -.1, arms: FOLD, face: froze ? { eyes: 'wide', mouth: talk(t, 89, 89) ? 'o' : 'wavy', turn: .3, look: [.6, -.6], browUp: 1 } : { eyes: 'half', mouth: talk(t, 75, 88) ? 'open' : 'smile', turn: -.2, look: [0, -.2], browOne: 1 } });
+  timOnSofa(ctx, { lean: froze ? 0 : -.1, arms: FOLD, face: froze ? { eyes: 'wide', mouth: talk(t, 98, 98) ? 'o' : 'wavy', turn: .3, look: [.6, -.6], browUp: 1 } : { eyes: 'half', mouth: talk(t, 84, 97) ? 'open' : 'smile', turn: -.2, look: [0, -.2], browOne: 1 } });
   paperPile(ctx, t, .2);
   if (froze) { coldShadow(ctx, 720, 1430, 260, clamp((t - tB) / .25)); sweat(ctx, 820, 1360, 24, 1); }
   ctx.restore();
@@ -504,14 +507,14 @@ SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
 
 // ===== 9. back home, same frame as the hook: soaked Tim hands Sanne a wad of the old paper with far too much tape → ice scraper, €3,99 sticker (held 1 s) → "…Praktisch." → back to the opening frame =====
 SHOTS.push({ start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
-  const tGive = wd(96), tOpen = we(97) + .05, tZ = tOpen + .15, tOut = wd(98) + .55;
+  const tGive = wd(105), tOpen = we(106) + .05, tZ = tOpen + .15, tOut = wd(107) + .55;
   const zIn = ease(clamp((t - tZ) / .3)) * (1 - ease(clamp((t - tOut) / .45)));
   const sx = 380, hx0 = sx + .2 * 760, hy0 = 1720 - .82 * 760;
   ctx.save(); ctx.translate(lerp(540, 540, zIn), lerp(960, 960, zIn)); ctx.scale(1 + zIn, 1 + zIn); ctx.translate(-lerp(540, hx0 - 30, zIn), -lerp(960, hy0 - 10, zIn));
   livingBg(ctx, t, { label: 1 });
   const opened = t > tOpen;
-  const sHands = drawGuy(ctx, Object.assign({ x: sx, y: 1720, s: 760, arms: opened ? { L: [-.125, -.375], R: [.2, -.82, 1] } : { L: [-.05, -.5, 1], R: [.12, -.55, 1] }, face: { eyes: 'normal', mouth: talk(t, 98, 98) ? 'open' : 'flat', turn: .3, look: opened ? (t > wd(98) - .15 ? [.4, 0] : [.5, -.6]) : [1, 0], browOne: opened ? 1 : 0 } }, SANNE));
-  const tHands = drawGuy(ctx, { x: 820, y: 1760, s: 800, wet: 1, arms: t < tGive + .9 ? { L: [lerp(-.15, -.33, clamp((t - tGive) / .4)), -.55, 1], R: [.1, -.43, 'hip'] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'happy', mouth: talk(t, 90, 97) ? 'open' : 'grin', turn: -.4, look: [-1, 0] } });
+  const sHands = drawGuy(ctx, Object.assign({ x: sx, y: 1720, s: 760, arms: opened ? { L: [-.125, -.375], R: [.2, -.82, 1] } : { L: [-.05, -.5, 1], R: [.12, -.55, 1] }, face: { eyes: 'normal', mouth: talk(t, 107, 107) ? 'open' : 'flat', turn: .3, look: opened ? (t > wd(107) - .15 ? [.4, 0] : [.5, -.6]) : [1, 0], browOne: opened ? 1 : 0 } }, SANNE));
+  const tHands = drawGuy(ctx, { x: 820, y: 1760, s: 800, wet: 1, arms: t < tGive + .9 ? { L: [lerp(-.15, -.33, clamp((t - tGive) / .4)), -.55, 1], R: [.1, -.43, 'hip'] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'happy', mouth: talk(t, 99, 106) ? 'open' : 'grin', turn: -.4, look: [-1, 0] } });
   for (let i = 0; i < 4; i++) { const f = (t * 1.3 + i / 4) % 1; ellipse(ctx, 740 + i * 50, 1240 + f * 500, 8, 12); ctx.save(); ctx.globalAlpha = 1 - f; ctx.fillStyle = '#8fd8ff'; ctx.fill(); ctx.restore(); }
   // the wad travels from Tim's hand to Sanne's hands, then bursts open into the scraper
   if (!opened) { const pass = clamp((t - tGive - .5) / .45); const wx = lerp(820 + tHands.L[0] * 800, sx + (sHands.R[0] + sHands.L[0]) / 2 * 760, ease(pass)), wy = lerp(1760 + tHands.L[1] * 800, 1720 + sHands.R[1] * 760, ease(pass)) - Math.sin(pass * Math.PI) * 60; paperWad(ctx, wx, wy - 10, 1, t * .5); }
