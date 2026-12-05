@@ -428,9 +428,10 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   const ang = t < T_BAM ? creakAng(t, 0, T_BAM) : snapAng(t, T_BAM);
   spoon(ctx, px + 20, py, 300, ang, 26);
   ctx.restore();
-  nightGrade(ctx); moonBeam(ctx, 640, 0, 560, 1500, 380, .22);
+  nightGrade(ctx, .45); moonBeam(ctx, 640, 0, 560, 1500, 380, .3);
+  { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(560, 900, 60, 560, 900, 620); g.addColorStop(0, 'rgba(255,210,120,.55)'); g.addColorStop(1, 'rgba(255,210,120,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   // creak marks
-  if (t < T_BAM) { const R = rng(Math.floor(t * 10)); ctx.save(); ctx.globalAlpha = .9; text(ctx, 'krrr...', 300 + R() * 40, 760 + R() * 30, 64, '#cfe0ff', INK, 12); ctx.restore(); }
+  if (t < T_BAM) { const R = rng(Math.floor(t * 10)); ctx.save(); ctx.globalAlpha = .9; ctx.translate(330 + R() * 16, 700 + R() * 16); ctx.rotate(-.12 + (R() - .5) * .08); text(ctx, 'KRRR...', 0, 0, 96, '#ffd23a', INK, 16); ctx.restore(); }
   if (t > T_BAM && t < T_BAM + .35) { burst(ctx, 590, 980, 260 * easeOut(clamp((t - T_BAM) / .12)), 12, '#ffd23a', 4); text(ctx, 'BAM!', 590, 990, 120, '#d8202f', INK, 18); }
   if (t > wd(6) - .12) stampBig(ctx, 540, 430, 1.7, clamp((t - wd(6) + .12) / .12), 'VANZELF?!', '#d8202f');
   flash(ctx, hit * .6);
