@@ -103,7 +103,7 @@ sfx = np.zeros(N); music = np.zeros(N)
 for b in B[1:-1]: place(sfx, whoosh(.25), b - .12, .3)
 # 0 hook (calm): soft tick, at 'daarna' a gentle chime + cookie rolls with a soft whoosh, distant fireworks
 place(sfx, tick(), 0, .4); place(sfx, tick(), 1.0, .3)
-place(sfx, chime(1760, .8), wd(8) - .1, .5); place(sfx, whoosh(.6), wd(8) - .05, .4); place(sfx, sparkle_sfx(), wd(9), .35); place(sfx, boom(.3), wd(8) + .1, .35); place(sfx, crackle(.9), wd(8) + .3, .2)
+place(sfx, chime(1760, .8), wd(8) - .1, .5); place(sfx, whoosh(.4), wd(8) - .2, .7); place(sfx, thud(70, .35, 1.0), wd(8) - .1, .7); place(sfx, whoosh(.6), wd(8) - .05, .4); place(sfx, sparkle_sfx(), wd(9), .35); place(sfx, boom(.3), wd(8) + .1, .35); place(sfx, crackle(.9), wd(8) + .3, .2)
 # 1 Tim starts rolling, Sanne: NEE stamp, label, Goeie vraag zoom
 place(sfx, whoosh(.3, False), wd(11), .4); place(sfx, stamp(), wd(19) - .1, .8); place(sfx, pop(600), wd(20) - .1, .4)
 place(sfx, whoosh(.3), wd(25) - .15, .6); place(sfx, stamp(), wd(25) - .1, .6); place(sfx, boing(220, .5), wd(25) + .1, .4)

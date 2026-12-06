@@ -313,19 +313,25 @@ const B = [0, wd(10) - .1, wd(27) - .1, wd(40) - .1, wd(54) - .1, wd(64) - .1, w
 // hero (schoen-style): one big kniepertje on a sunburst, a clock above it. roll 0..1
 function hookHero(ctx, t, o = {}) {
   burstBg(ctx, 0, '#ffc63e', '#ffa514', 540, 1000, 0);
+  // new-year background wipes in as a circle from the cookie (wipe 0..1)
+  if (o.wipe > 0) { ctx.save(); ctx.beginPath(); ctx.arc(540, 1080, 2300 * easeOut(clamp(o.wipe)), 0, TAU); ctx.clip(); burstBg(ctx, 0, '#3a2a9a', '#5236c4', 540, 1000, 0);
+    const R = rng(12); for (let i = 0; i < 40; i++) { circle(ctx, R() * W, R() * 1500, 3 + R() * 3); ctx.fillStyle = `rgba(255,255,255,${.5 + .5 * Math.abs(Math.sin(t * 3 + i))})`; ctx.fill(); } ctx.restore();
+    if (o.wipe < 1) { ctx.save(); ctx.beginPath(); ctx.arc(540, 1080, 2300 * easeOut(clamp(o.wipe)), 0, TAU); ctx.lineWidth = 26; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore(); } }
   const ck = o.clockPunch || 0;
   ctx.save(); ctx.translate(540, 560); ctx.scale(1 + .06 * ck, 1 + .06 * ck); ledClock(ctx, 0, 0, .8, o.clock || '23:59', { col: o.clock === '00:00' ? '#7affc8' : '#ff5a4a', glow: false }); ctx.restore();
   ellipse(ctx, 540, 1215, 300, 55); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fill();
   kniep(ctx, 540, 1080, 280, t, { roll: o.roll || 0, tilt: .5 });
-  if (o.fw > 0) { ctx.save(); fwBurst(ctx, 200, 320, 130, ((t + .3) % 1.6)); fwBurst(ctx, 880, 300, 110, ((t + 1.1) % 1.6), '#ffffff'); ctx.restore(); }
+  if (o.fw > 0) { ctx.save(); fwBurst(ctx, 190, 820, 150, ((t + .3) % 1.4)); fwBurst(ctx, 890, 760, 130, ((t + .8) % 1.4), '#ffd23a'); fwBurst(ctx, 820, 1500, 120, ((t + 1.2) % 1.4), '#5ad0ff'); fwBurst(ctx, 250, 1480, 110, ((t + .5) % 1.4), '#ff5a8a'); ctx.restore(); }
 }
 
 // ===== 0. HOOK: one calm, continuous shot. A big flat cookie under a 23:59 clock (TOT 00:00 → PLAT); at "daarna" the clock ticks to 00:00 and the cookie slowly rolls up (DAARNA → OPGEROLD) =====
 SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
   const tD = wd(8) - .1, roll = ease(clamp((t - tD) / .7));
-  ctx.save(); ctx.translate(540, 960); const z = 1; ctx.scale(z, z); ctx.translate(-540, -960);
-  hookHero(ctx, t, { clock: t < tD ? '23:59' : '00:00', clockPunch: hitK(t, tD, .4), roll, fw: (t - tD) / .4 });
+  const zk = ease(clamp((t - tD) / .35)), z = 1 + .16 * zk + .05 * hitK(t, tD + .3, .3);
+  ctx.save(); ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-540, -1000);
+  hookHero(ctx, t, { clock: t < tD ? '23:59' : '00:00', clockPunch: hitK(t, tD, .4), roll, fw: (t - tD) / .4, wipe: (t - tD) / .4 });
   ctx.restore();
+  flash(ctx, hitK(t, tD, .15) * .45);
   label(ctx, 'TOT 00:00 → PLAT', 540, 230, 64, clamp((t + .1) / .2), '#fff', '#c8782e');
   if (t > tD) label(ctx, 'DAARNA → OPGEROLD', 540, 340, 64, clamp((t - tD) / .3), '#fff', '#2f63c9');
 } });
@@ -466,7 +472,8 @@ SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
 
 // ===== 8. loop frame: the 00:00 clock with a rolled cookie, as the right half of the hook =====
 SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
-  hookHero(ctx, t, { clock: '00:00', roll: 1, fw: 1 });
+  ctx.save(); ctx.translate(540, 1000); ctx.scale(1.16, 1.16); ctx.translate(-540, -1000);
+  hookHero(ctx, t, { clock: '00:00', roll: 1, fw: 1, wipe: 1 }); ctx.restore();
   label(ctx, 'TOT 00:00 → PLAT', 540, 230, 64, 1, '#fff', '#c8782e');
   label(ctx, 'DAARNA → OPGEROLD', 540, 340, 64, 1, '#fff', '#2f63c9');
 } });
