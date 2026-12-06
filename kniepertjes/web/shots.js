@@ -318,20 +318,26 @@ function hookHero(ctx, t, o = {}) {
     const R = rng(12); for (let i = 0; i < 40; i++) { circle(ctx, R() * W, R() * 1500, 3 + R() * 3); ctx.fillStyle = `rgba(255,255,255,${.5 + .5 * Math.abs(Math.sin(t * 3 + i))})`; ctx.fill(); } ctx.restore();
     if (o.wipe < 1) { ctx.save(); ctx.beginPath(); ctx.arc(540, 1080, 2300 * easeOut(clamp(o.wipe)), 0, TAU); ctx.lineWidth = 26; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore(); } }
   const ck = o.clockPunch || 0;
-  ctx.save(); ctx.translate(540, 560); ctx.scale(1 + .06 * ck, 1 + .06 * ck); ledClock(ctx, 0, 0, .8, o.clock || '23:59', { col: o.clock === '00:00' ? '#7affc8' : '#ff5a4a', glow: false }); ctx.restore();
+  ctx.save(); ctx.translate(540, 560); ctx.scale(1 + .06 * ck, 1 + .06 * ck); ledClock(ctx, 0, 0, .8, o.clock || '23:59', { col: (o.clock || '').startsWith('00:00') ? '#7affc8' : '#ff5a4a', glow: false }); ctx.restore();
   ellipse(ctx, 540, 1215, 300, 55); ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fill();
-  kniep(ctx, 540, 1080, 280, t, { roll: o.roll || 0, tilt: .5 });
+  ctx.save(); ctx.translate(540, 1080 + (o.dy || 0)); ctx.scale(o.sx || 1, o.sy || 1); kniep(ctx, 0, 0, 280, t, { roll: o.roll || 0, tilt: .5 }); ctx.restore();
   if (o.fw > 0) { ctx.save(); fwBurst(ctx, 190, 820, 150, ((t + .3) % 1.4)); fwBurst(ctx, 890, 760, 130, ((t + .8) % 1.4), '#ffd23a'); fwBurst(ctx, 820, 1500, 120, ((t + 1.2) % 1.4), '#5ad0ff'); fwBurst(ctx, 250, 1480, 110, ((t + .5) % 1.4), '#ff5a8a'); ctx.restore(); }
 }
 
 // ===== 0. HOOK: one calm, continuous shot. A big flat cookie under a 23:59 clock (TOT 00:00 → PLAT); at "daarna" the clock ticks to 00:00 and the cookie slowly rolls up (DAARNA → OPGEROLD) =====
 SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
   const tD = wd(8) - .1, roll = ease(clamp((t - tD) / .7));
-  const zk = ease(clamp((t - tD) / .35)), z = 1 + .16 * zk + .05 * hitK(t, tD + .3, .3);
+  const zk = ease(clamp((t - tD) / .35)), z = 1 + .06 * ease(clamp(t / tD)) * (1 - zk) + .16 * zk + .05 * hitK(t, tD + .3, .3);
+  // the cookie drops in and bounces; at "plat" it gets squashed flat with a smack
+  const fall = clamp(t / .28), dy = t < .28 ? -230 * (1 - fall * fall) : 0, land = hitK(t, .28, .35), smack = hitK(t, wd(6) - .02, .4);
+  const sx = 1 + .18 * land + .22 * smack, sy = 1 - .3 * land - .45 * smack;
+  const secs = t < .85 ? '23:59:57' : t < 1.55 ? '23:59:58' : t < tD ? '23:59:59' : '00:00:00';
   ctx.save(); ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-540, -1000);
-  hookHero(ctx, t, { clock: t < tD ? '23:59' : '00:00', clockPunch: hitK(t, tD, .4), roll, fw: (t - tD) / .4, wipe: (t - tD) / .4 });
+  hookHero(ctx, t, { clock: secs, clockPunch: Math.max(hitK(t, .85, .2), hitK(t, 1.55, .2), hitK(t, tD, .4)), roll, fw: (t - tD) / .4, wipe: (t - tD) / .4, dy, sx, sy });
+  if (smack > .05) { ctx.save(); ctx.globalAlpha = smack; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; line(ctx, 540 + Math.cos(a) * 330, 1080 + Math.sin(a) * 170, 540 + Math.cos(a) * 420, 1080 + Math.sin(a) * 230, 12, '#ffffff'); } ctx.restore(); }
   ctx.restore();
   flash(ctx, hitK(t, tD, .15) * .45);
+  if (t > wd(6) - .02 && t < tD) { const k = clamp((t - wd(6) + .02) / .12); ctx.save(); ctx.translate(540, 830); ctx.rotate(-.08); ctx.scale(.7 + .3 * backOut(k), .7 + .3 * backOut(k)); text(ctx, 'PLAT!', 0, 0, 110, '#ffffff', INK, 16); ctx.restore(); }
   label(ctx, 'TOT 00:00 → PLAT', 540, 230, 64, clamp((t + .1) / .2), '#fff', '#c8782e');
   if (t > tD) label(ctx, 'DAARNA → OPGEROLD', 540, 340, 64, clamp((t - tD) / .3), '#fff', '#2f63c9');
 } });
@@ -473,7 +479,7 @@ SHOTS.push({ start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) {
 // ===== 8. loop frame: the 00:00 clock with a rolled cookie, as the right half of the hook =====
 SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(540, 1000); ctx.scale(1.16, 1.16); ctx.translate(-540, -1000);
-  hookHero(ctx, t, { clock: '00:00', roll: 1, fw: 1, wipe: 1 }); ctx.restore();
+  hookHero(ctx, t, { clock: '00:00:00', roll: 1, fw: 1, wipe: 1 }); ctx.restore();
   label(ctx, 'TOT 00:00 → PLAT', 540, 230, 64, 1, '#fff', '#c8782e');
   label(ctx, 'DAARNA → OPGEROLD', 540, 340, 64, 1, '#fff', '#2f63c9');
 } });
