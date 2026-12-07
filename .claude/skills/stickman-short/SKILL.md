@@ -47,6 +47,9 @@ De **schoen-Short (±39K views)** is het model. Scripts van de gebruiker volgen 
 - **Per beat één duidelijk beeldidee:** camerazooms, whip-pans en smash cuts; stempels, labels, glitters en flitsen; props die in- of uitschuiven.
 - Belangrijke beelden blijven vrij van de ondertitelzone (y ≈ 1345).
 - Gebruik geen whip-blur over een belangrijk moment (bijv. het aantikken), maar een harde cut.
+- **Beeld klopt met wat gezegd wordt.** Laat het getal zien dat de VO noemt (bijv. de grens van 46 cm), zonder een afwijkend voorbeeld-getal ernaast. Dat maakt het onoverzichtelijk.
+- **Uitleg moet in één blik te snappen zijn.** Bij een kans of percentage ("elke tweede keer") zet je een kort label dat het uitlegt ("1 OP DE 2 = KNOOP").
+- **Eén ding = één object.** "Jouw meterslange lampjes" is één lange streng, geen losse stapels.
 
 ## 4. Personages
 - **Tim:** hoofdpersoon. Blond, navy jas met rits. Enthousiast en eigenwijs; de grap valt altijd op hem.
@@ -61,6 +64,9 @@ De **schoen-Short (±39K views)** is het model. Scripts van de gebruiker volgen 
 - Wie zit, legt de handen in de schoot.
 - Ogen met pupillen als de emotie dat vraagt.
 - Props zien er echt uit (3D, echte verpakkingen) en zijn niet plat of vaag.
+- Props zijn fysiek logisch: een lampjessnoer heeft precies één uiteinde met een stekker, de rest zit in de kluwen.
+- Armen en handen komen nooit achter het hoofd terecht; kies een pose waarin de arm voor of naast het lichaam blijft.
+- Gedachtewolkjes zijn groot genoeg dat het hele object én de tekst erin passen.
 - **Geen merken of logo's**, alleen de productnaam ("BOERENKOOL").
 - **Kindvriendelijk:** niets engs, geen bloed, geen alcohol. Gevoelige geschiedenis (bijv. oorlog) laat je alleen zien met neutrale objecten zoals een klok of kalenderblad, nooit met soldaten, vlaggen, symbolen of dramatische muziek. Iets wat "doodgaat" wordt slap of glazig.
 
