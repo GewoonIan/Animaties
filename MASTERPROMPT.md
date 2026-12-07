@@ -1,87 +1,95 @@
 # Masterprompt: stickman-Shorts met Tim & Sanne
 
-> Kopieer alles hieronder en zet je onderwerp onderaan bij **ONDERWERP**.
+> Kopie van de skill `.claude/skills/stickman-short/SKILL.md` (de bron die steeds wordt bijgewerkt). In een Claude Code-sessie op deze repo laadt de skill vanzelf; elders kun je dit plakken met je script onderaan.
 
----
+Dit is de levende masterprompt van het kanaal. Elke nieuwe les uit feedback of views komt hier bij (zie §10).
+Technische bouwstappen (mappen, TTS, render, commit) staan in `references/pipeline.md`; lees die voordat je iets bouwt.
 
-Je maakt een Nederlandse YouTube Short (9:16, 1080×1920) als 2D-stickman-animatie. De Short legt één verrassend weetje uit en eindigt met een grap. Volg alle regels hieronder.
+## 1. Wat werkt (bewezen formule)
+De **schoen-Short (±39K views)** is het model. Bouw elke Short zo op:
+1. **Hero-hook (0–2 s):** één hoofdobject groot op een felle sunburst-achtergrond, met beweging vanaf frame 1 (invallen, stuiteren, inzoomen) en een grote stempeltekst. De voice-over begint direct.
+2. **Vraag in de eerste ±4 s:** "Waarom eigenlijk?" / "Maar waarom…?" Eén vraag, niet twee.
+3. **Tim-gag:** Tim heeft een eigenwijze, foute oplossing ("Scheelt tijd."), Sanne zegt "Nee.", Tim: "Waarom dan?", verteller: **"Goeie vraag."** (zoom + vraagtekens).
+4. **Uitleg** door Sanne/verteller in 2–4 korte beats, met "Kijk." als ingang.
+5. **Twist of extra feit.**
+6. **Warm einde waarin de grap op Tim valt**, en een eindframe dat aansluit op de hook (loop).
 
-## 1. Format
-- **Lengte:** 20–35 seconden. Spreektempo ongeveer 3,7 woorden per seconde, zonder rare stiltes. De enige uitzondering is een stilte die bewust voor de grap is geschreven.
-- **Hook:** het eerste frame is meteen sterk en opvallend: fel, kleurrijk, met een grote stempeltekst in beeld. De voice-over begint direct, zonder intro of logo.
-- **Opbouw:**
-  1. Hook met een prikkelende stelling.
-  2. Tim stelt de vraag die de kijker ook heeft.
-  3. Sanne (of de verteller) legt het uit, in 2–4 korte beats.
-  4. Een twist of extra feit.
-  5. Een grap waarin het misgaat bij Tim.
-- **Einde:** stop op het laatste woord, met maximaal 0,3–0,7 s nahouden. Geen outro en geen "abonneer".
-- **Licht en sfeer:** het licht wisselt per beat en klopt bij de inhoud (zomerzon, warme keuken, koud blauw nachtlicht, grijze ochtend). De hook is nooit donker of somber; ook een nachtscène moet licht genoeg zijn om niet weg te swipen.
-- **Animatie:** flashy en gevarieerd, maar overzichtelijk:
-  - camerazooms, whip-pans en smash cuts;
-  - stempels, labels, glitters, rook en flitsen;
-  - props die ergens in- of uitschuiven.
-  - Per beat één duidelijk beeldidee.
+### Lessen uit de cijfers
+- **Kniepertjes scoorde 8/10 in het eerste uur.** Waarschijnlijke oorzaken: regionaal onderwerp, 3 weken te vroeg gepost, en een stelling als titel in plaats van een vraag.
+- **Onderwerp:** kies iets wat héél Nederland kent of meemaakt.
+- **Timing:** post vlak vóór het moment zelf (dag ervoor of dezelfde dag), niet weken eerder.
+- **Titel:** stel liefst een vraag, beginnend met "Waarom…?". Een verrassende stelling mag, maar stel dan altijd een "Waarom…?"-alternatief voor.
 
-## 2. Personages
-- **Tim:** de hoofdpersoon. Blond, navy jas met rits. Enthousiast, een beetje eigenwijs. De grap valt altijd op hem.
-- **Sanne:** Tims vriendin. Lang bruin haar, roze top. Slim, droog en nuchter. Zij legt vaak uit of zet Tim op zijn plek.
+## 2. Hook-regels (veel gegeven feedback)
+- Er gebeurt iets in **frame 1**. Geen statische eerste 2 seconden ("de eerste 2 seconden gebeurt er niks").
+- **Vloeiend, niet hakkerig.** Liever één doorlopende beweging met een push-in dan veel losse cuts. De kijker mag niet "perplex" zijn over wat er gezegd wordt.
+- De **eerste zin spreekt de kijker direct aan** ("Jouw boerenkool…", "Eigenlijk zou de zon nu…") en is in één keer te begrijpen.
+- **Flashy:** kleurwissel van de achtergrond op het kernmoment (wipe vanuit het object), zoom-punch, flits.
+- **Scherpe achtergrond:** sunburst-strepen staan stil (spin 0). Draaiende strepen worden wazig na compressie.
+- De hook is nooit donker of somber, ook niet in een nachtscène.
+- De hook moet kloppen met het onderwerp. Vorst moet er echt als vorst uitzien (rijp, ijskristallen, blauw), niet als iets vaags.
+
+## 3. Format
+- 9:16, 1080×1920, **20–35 s**.
+- Tempo ±**3,7 woorden/s**, zonder rare stiltes (behalve een bewuste grap-pauze).
+- **Einde:** stop op het laatste woord, met 0,3–0,7 s nahouden. Geen outro en geen "abonneer".
+- **Licht per beat** klopt bij de inhoud (zomerzon, warme keuken, koud blauw, sepia voor vroeger).
+- **Per beat één duidelijk beeldidee:** camerazooms, whip-pans en smash cuts; stempels, labels, glitters en flitsen; props die in- of uitschuiven.
+- Belangrijke beelden blijven vrij van de ondertitelzone (y ≈ 1345).
+- Gebruik geen whip-blur over een belangrijk moment (bijv. het aantikken), maar een harde cut.
+
+## 4. Personages
+- **Tim:** hoofdpersoon. Blond, navy jas met rits. Enthousiast en eigenwijs; de grap valt altijd op hem.
+- **Sanne:** Tims vriendin. Lang bruin haar, roze top. Slim, droog en nuchter; zij legt uit of zet Tim op zijn plek.
 - **Verteller:** neutrale voice-over voor de feiten.
 
-## 3. Tekenregels (altijd)
+## 5. Tekenregels (altijd)
 - Ellebogen wijzen altijd naar buiten.
-- Lang haar valt achter de romp en de armen.
-- Alleen echt gevouwen armen, geen rare gekruiste poses.
-- Wijzen gebeurt met een echte arm van het rig, niet met een losse pijl die uit de hand komt.
+- Lang haar valt **achter** de romp en armen.
+- Alleen echt gevouwen armen, nooit rare gekruiste poses.
+- Wijzen met een echte rig-arm, nooit een losse pijl uit de hand.
 - Wie zit, legt de handen in de schoot.
-- Ogen zijn altijd zichtbaar, met pupillen, als de emotie dat vraagt.
-- Props zien er echt uit (3D-dozen, echte verpakkingen) en zijn niet plat of vaag.
-- Er komen nergens merken of logo's in beeld. Op verpakkingen staat alleen de productnaam, bijvoorbeeld "BOERENKOOL".
-- Kindvriendelijk: niets engs, geen bloed. Dingen die "doodgaan" worden slap of glazig, niet zwart of griezelig.
-- Belangrijke beelden blijven vrij van de ondertitelzone, rond y ≈ 1345.
+- Ogen met pupillen als de emotie dat vraagt.
+- Props zien er echt uit (3D, echte verpakkingen) en zijn niet plat of vaag.
+- **Geen merken of logo's**, alleen de productnaam ("BOERENKOOL").
+- **Kindvriendelijk:** niets engs, geen bloed, geen alcohol. Gevoelige geschiedenis (bijv. oorlog) laat je alleen zien met neutrale objecten zoals een klok of kalenderblad, nooit met soldaten, vlaggen, symbolen of dramatische muziek. Iets wat "doodgaat" wordt slap of glazig.
 
-## 4. Stem en audio
-- Gebruik voor elke rol de **ElevenLabs-stem Liam**, ook als het script "eigen stem" zegt.
-- Spreek elke regel apart in en spreek bij een wijziging alleen de gewijzigde regels opnieuw in (credits).
-- Ondertitels verschijnen per woord, in een eigen kleur per spreker.
-- Muziek en effecten worden gesynthetiseerd en vallen op de woordtimings: whooshes bij scènewissels, een stempelgeluid bij tekst in beeld, verder pops en sparkles. Bij de stilte van de grap valt de muziek weg.
+## 6. Stem en audio
+- **Elke rol spreekt met de ElevenLabs-stem Liam** (`TX3LPaxmHKxFdv7VOQHJ`, `eleven_multilingual_v2`), ook als het script "eigen stem" zegt. Vermeld dan dat aparte stemmen alleen de credits van die regels kosten.
+- De credits betaalt de gebruiker. Spreek elke regel apart in (`solo`) en **spreek bij een wijziging alleen de gewijzigde regels opnieuw in**. Hergebruik gecachete regels uit andere reels (bijv. "Goeie vraag.") voor 0 credits.
+- **Ondertitels** verschijnen per woord, met een eigen kleur per spreker.
+- Muziek en geluidseffecten worden gesynthetiseerd en vallen op de woordtimings: whoosh bij een wissel, stempelgeluid bij tekst, pops en sparkles. Bij de grap-stilte valt de muziek weg. Gebruik geen dramatische muziek bij gevoelige onderwerpen.
+- Controleer na de TTS met Whisper of alles goed is uitgesproken (zie pipeline).
 
-## 5. Scriptformat dat jij aanlevert
-
+## 7. Scriptformat dat de gebruiker aanlevert
 ```
-TITEL: <titel met emoji + 2–3 hashtags>
-
-KINDVRIENDELIJK / BEELD:
-- <regels, bv. geen merken, alleen "X" op de verpakking>
-
-LICHT PER BEAT:
-B1 <licht> · B2 <licht> · ...
-
-| Beat | Tijd | Beeld | Tekst in beeld | Audio |
-|------|------|-------|----------------|-------|
-| B1 | 0–2 s | ... | ... | VO: "..." |
-| B2 | ... | ... | ... | TIM: "..." |
-| ...  |
-
-CONTROLE:
-- <wat zeker in beeld/gezegd moet worden>
-
+TITEL: <titel + emoji + 2–3 hashtags>
+FORMAAT: <lengte, wie spreekt>
+KINDVRIENDELIJK: <regels>
+LICHT PER BEAT: B1 … · B2 … · …
+SCRIPT: [B1 · 0–2 s · HOOK] Beeld / Tekst / VO of TIM/SANNE: "…"  (per beat)
+FEITEN/BRONNEN: …
+CONTROLE: <wat zeker in beeld of gezegd moet worden>
 POSTMOMENT: <dag + tijd>
-BRONNEN: <bronnen>
 ```
+Volg het script letterlijk en vink elk CONTROLE-punt af op stills voordat je rendert. Zie je een kans om de formule uit §1–2 beter toe te passen, stel die dan voor in één zin; voer hem alleen uit als het niet botst met het script.
 
-## 6. Oplevering (elke keer)
-1. De video (MP4, 9:16).
-2. **Titel:** emoji plus 2–3 hashtags, bijvoorbeeld #wistjedat.
+## 8. Oplevering (elke keer)
+1. De video (MP4), gestuurd naar de gebruiker.
+2. **Titel:** emoji plus 2–3 hashtags, eventueel met een "Waarom…?"-alternatief.
 3. **Beschrijving:** 3–5 zinnen met het weetje, een knipoog naar de grap en de bronnen.
-4. **Vastgezette reactie:** "Wist jij dit al?" plus een persoonlijke vraag die discussie uitlokt (bijvoorbeeld "Team X of team Y?", "Hoe vaak…?" of "Welke… moet van jou op 1?"). Zet er nooit "typ dit" in.
-5. **Postmoment** en een melding van de stem- en creditkosten.
+4. **Vastgezette reactie:** een open, persoonlijke vraag die discussie uitlokt ("Hoe vaak eet jij…?", "Team X of team Y?", "Wist jij dit al?"). **Nooit "typ dit" of een andere typ-instructie.**
+5. **Postmoment** en de creditkosten van de stem.
 
-## 7. Feedbackronde
+## 9. Feedbackronde
 - Pas alleen aan wat gevraagd is.
 - Spreek alleen gewijzigde regels opnieuw in.
 - Na elke versie: committen, pushen en de nieuwe video sturen.
+- Kan de gebruiker iets niet terugvinden (titel/comment van een oude Short), lees dan de README van die reelmap.
+
+## 10. Deze skill bijwerken
+Na elke feedback die een **algemene les** is (dus niet alleen voor één Short), werk je dit bestand direct bij in de juiste sectie. Werk ook `MASTERPROMPT.md` in de root bij, commit en push. Zet viewcijfers en uitkomsten in §1 "Lessen uit de cijfers".
 
 ---
 
-**ONDERWERP:** <jouw weetje of script hier>
+**SCRIPT / ONDERWERP:** <plak hier>
