@@ -239,10 +239,11 @@ function cordPiece(ctx, x1, y1, x2, y2, n, dark, sag = 14, off = 0) {
 // cardboard box with KERST on it; lid 0..1 opens (hinged at the back)
 function kerstBox(ctx, x, y, s, lid, shakeA = 0, label = 'KERST') {
   ctx.save(); ctx.translate(x, y); ctx.rotate(shakeA); ctx.scale(s, s);
+  if (lid > .05) { const lh = lid * 170; ctx.beginPath(); ctx.moveTo(-190, -226); ctx.lineTo(-175, -226 - lh); ctx.lineTo(175, -226 - lh); ctx.lineTo(190, -226); ctx.closePath(); fillStroke(ctx, '#a8743e', 8); }
   rrect(ctx, -190, -230, 380, 230, 8); fillStroke(ctx, '#c8945a', 8); ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(60, -226, 126, 222);
   line(ctx, -190, -150, 190, -150, 4, 'rgba(90,60,30,.5)');
   if (label) { ctx.save(); ctx.rotate(-.04); text(ctx, label, -10, -90, 78, '#c8202f', INK, 0); ctx.restore(); }
-  ctx.save(); ctx.translate(195, -230); ctx.rotate(lid * 1.75); rrect(ctx, -400, -30, 400, 34, 6); fillStroke(ctx, '#d8a46a', 8); ctx.restore();
+  if (lid <= .05) { rrect(ctx, -200, -252, 400, 30, 6); fillStroke(ctx, '#d8a46a', 8); }
   ctx.restore();
 }
 // bare attic: slanted roof beams, planks, a swinging bare bulb with a hard light cone
@@ -262,11 +263,13 @@ function attic(ctx, t, swing = 1) {
 // warm living room with a bare tree
 function lampRoom(ctx, t) { room2(ctx, t); }
 // sepia lab: tiles, a bench
-function lab(ctx, t) {
+function lab(ctx, t, cy = 1100) {
   ctx.fillStyle = '#e8e2d4'; ctx.fillRect(-300, -300, W + 600, H + 600);
   for (let x = -300; x < W + 300; x += 90) line(ctx, x, -300, x, 1100, 3, 'rgba(0,0,0,.1)'); for (let y = 0; y < 1100; y += 90) line(ctx, -300, y, W + 300, y, 3, 'rgba(0,0,0,.1)');
   rrect(ctx, 60, 150, 300, 200, 10); fillStroke(ctx, '#f6f2e6', 6); text(ctx, '2007', 210, 250, 90, INK, INK, 0);
-  rrect(ctx, -300, 1100, W + 600, 70, 6); fillStroke(ctx, '#8a8f98', 8); ctx.fillStyle = '#b8bcc4'; ctx.fillRect(-300, 1170, W + 600, 900); line(ctx, -300, 1170, W + 300, 1170, 6);
+  if (cy !== false) labCounter(ctx, cy);
+}
+function labCounter(ctx, cy) { rrect(ctx, -300, cy, W + 600, 70, 6); fillStroke(ctx, '#8a8f98', 8); ctx.fillStyle = '#b8bcc4'; ctx.fillRect(-300, cy + 70, W + 600, 900); line(ctx, -300, cy + 70, W + 300, cy + 70, 6);
 }
 // box on a motor, spinning like a dryer. ang = rotation, x,y = axle centre
 function spinBox(ctx, x, y, s, ang, lid = 0) {
@@ -302,20 +305,24 @@ const TIMH = (x, y, s, h, k) => [x + h[k][0] * s, y + h[k][1] * s];
 SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
   const tPop = .15, pk = t - tPop, spr = pk > 0 ? 1 - Math.exp(-pk * 5.5) * Math.cos(pk * 16) : 0, tKn = wd(6) - .05, zk = ease(clamp((t - tKn) / .35)), bk = ease(clamp(pk / .25));
   const [shx, shy] = pk > 0 && pk < .5 ? [Math.sin(pk * 90) * 14 * (1 - pk * 2), Math.cos(pk * 70) * 10 * (1 - pk * 2)] : [0, 0];
-  ctx.save(); const punch = hitK(t, tPop + .05, .35) * .1, z = 1.0 + lt * .04 + zk * .14 + punch; ctx.translate(540 + shx, 900 + shy); ctx.scale(z, z); ctx.translate(-540, -900 + zk * -40);
+  ctx.save(); const punch = hitK(t, tPop + .05, .35) * .1, z = 1.0 + lt * .02 + zk * .06 + punch; ctx.translate(540 + shx, 900 + shy); ctx.scale(z, z); ctx.translate(-540, -900 + zk * -40);
   attic(ctx, t);
   if (bk > 0) { ctx.save(); ctx.globalAlpha = bk; burstBg(ctx, t, '#ffcf3a', '#ff8a2a', 640, 760, 0); ctx.restore(); }
   if (bk > 0) for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + .3, f = clamp(pk / .6); if (f < 1) sparkle(ctx, 640 + Math.cos(a) * (200 + f * 520), 760 + Math.sin(a) * (200 + f * 520), 26 * (1 - f) + 6, 1 - f); }
   // Tim on the left: lifts the lid, then falls backwards
-  const fall = ease(clamp(pk / .4)), timX = 260;
-  ctx.save(); ctx.translate(timX - 60, 1530 + fall * 90); ctx.rotate(-fall * .3); ctx.translate(-(timX - 40), -1530);
+  const fall = ease(clamp(pk / .4)), timX = 330;
+  ctx.save(); ctx.translate(timX - 60, 1530 + fall * 60); ctx.rotate(-fall * .18); ctx.translate(-(timX - 60), -1530);
   const arms = pk < 0 ? { L: [-.125, -.375], R: [.33, -.7] } : { L: [-.3, -.92, 1], R: [.3, -.95, 1] };
   drawGuy(ctx, { x: timX, y: 1530, s: 640, arms, face: pk < 0 ? { eyes: 'normal', mouth: 'smile', turn: .4, look: [1, 0] } : { eyes: 'wide', mouth: 'o', turn: .3, look: [1, -1], browUp: 1 } });
   ctx.restore();
   const sh = pk < 0 ? Math.sin(t * 70) * .04 : 0;
-  kerstBox(ctx, 660, 1530, 1.1, pk < 0 ? .3 : Math.min(1, .3 + pk * 5), sh);
-  if (pk > 0) { const top = 1270 - spr * 560; ctx.save(); ctx.beginPath(); for (let i = 0; i <= 60; i++) { const yy = lerp(1300, top + 140, i / 60); ctx.lineTo(660 + Math.sin(i * 1.1) * 60, yy); } ctx.lineWidth = 12; ctx.strokeStyle = '#9aa4b2'; ctx.stroke(); ctx.restore();
-    const wob = Math.exp(-pk * 3) * Math.sin(pk * 20) * .08, gr = 360 * (.4 + .6 * clamp(pk / .25)); tangle(ctx, 660, top, gr, t, { sq: 1 + wob, rot: wob }); }
+  kerstBox(ctx, 700, 1530, 1.1, pk < 0 ? .3 : Math.min(1, .3 + pk * 5), sh);
+  if (pk > 0) { const top = 1270 - spr * 560; ctx.save(); ctx.beginPath(); for (let i = 0; i <= 60; i++) { const yy = lerp(1300, top + 140, i / 60); ctx.lineTo(700 + Math.sin(i * 1.1) * 60, yy); } ctx.lineWidth = 12; ctx.strokeStyle = '#9aa4b2'; ctx.stroke(); ctx.restore();
+    const wob = Math.exp(-pk * 3) * Math.sin(pk * 20) * .08, gr = 300 * (.4 + .6 * clamp(pk / .25));
+    // the ONE end of the string: from inside the tangle, over the front edge of the box, down to a loose plug on the floor
+    { const ex = 920, pts = []; for (let j = 0; j <= 20; j++) { const u = j / 20; pts.push(u < .5 ? [lerp(700, 905, u * 2) + Math.sin(u * 9 + t * 3) * 10, lerp(top, 1270, u * 2)] : [ex + (u - .5) * 30, lerp(1270, 1545, (u - .5) * 2)]); }
+      wireTo(ctx, pts, '#1f4a2a', 7); [.3, .6, .85].forEach((u, i) => { const [bx, by] = pts[Math.round(u * 20)]; ellipse(ctx, bx + 12, by, 10, 14); fillStroke(ctx, BULBC[i + 1], 4); }); plug(ctx, ex + 15, 1545, .7, 0); }
+    tangle(ctx, 700, top, gr, t, { sq: 1 + wob, rot: wob }); }
   ctx.restore();
   slam(ctx, 'WAAROM ALTIJD IN DE KNOOP?', 540, 250, 66, t, -.11, '#d8303a', -.04);
   if (t > wd(9) - .1) { questionMark(ctx, 170, 560, .8, clamp((t - wd(9) + .1) / .2), t); questionMark(ctx, 930, 520, .7, clamp((t - wd(9)) / .2), t); }
@@ -335,9 +342,9 @@ SHOTS.push({ start: B[1], end: B[2], tr: 'whip', draw(ctx, lt, t) {
   ctx.save(); cam(ctx, lt, 1.08, 1.0, 1.5, 540, 1100);
   settingRoom(ctx, t);
   const snip = t < tS ? .2 + Math.max(0, Math.sin(t * 14)) * .5 : .55;
-  const h = drawGuy(ctx, { x: 300, y: 1560, s: 760, arms: { L: [-.125, -.375], R: [.34, -.6] }, face: t < tS ? { eyes: 'happy', mouth: talk(t, 12, 16) ? 'open' : 'grin', turn: .3, look: [1, 1] } : { eyes: 'wide', mouth: 'o', turn: .3, look: [1, 0], browUp: 1 } });
-  const [hx, hy] = TIMH(300, 1560, 760, h, 'R'); scissors(ctx, hx + 20, hy + 10, 260, .9, snip);
-  if (sk > 0) { const sx = lerp(1250, 640, sk); drawGuy(ctx, Object.assign({ x: sx, y: 1560, s: 740, arms: { L: [-.33, -.82], R: [.125, -.375] }, face: { eyes: 'normal', mouth: talk(t, 17, 24) ? 'open' : 'frown', turn: -.4, look: [-1, 0], browAng: .3 } }, SANNE)); }
+  const h = drawGuy(ctx, { x: 300, y: 1560, s: 760, arms: { L: [-.125, -.375], R: [.3, -.45] }, face: t < tS ? { eyes: 'happy', mouth: talk(t, 12, 16) ? 'open' : 'grin', turn: .3, look: [1, 1] } : { eyes: 'wide', mouth: 'o', turn: .3, look: [1, 0], browUp: 1 } });
+  const [hx, hy] = TIMH(300, 1560, 760, h, 'R'); scissors(ctx, hx + 10, hy + 10, 240, 1.15, snip);
+  if (sk > 0) { const sx = lerp(1250, 640, sk); drawGuy(ctx, Object.assign({ x: sx, y: 1560, s: 740, arms: { L: [-.3, -.58], R: [.125, -.375] }, face: { eyes: 'normal', mouth: talk(t, 17, 24) ? 'open' : 'frown', turn: -.4, look: [-1, 0], browAng: .3 } }, SANNE)); }
   ctx.restore(); grade3(ctx, 'warm');
 } });
 
@@ -348,9 +355,12 @@ SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
   room2(ctx, t); tree(ctx, 920, 1500, 1.05, {});
   const sag = Math.sin(t * 3) * 6;
   // limp strands hanging down from the tangle
-  drawGuy(ctx, { x: 400, y: 1760, s: 860, arms: { L: [-.125, -.375], R: [.36, -.98] }, face: { eyes: t > tW ? 'wide' : 'normal', mouth: talk(t, 25, 33) ? 'open' : 'wavy', turn: .25, look: [1, -1], browAng: -.4 } });
-  { const pts = []; for (let j = 0; j <= 14; j++) pts.push([760 + Math.sin(j * .7 + t * 2) * 16 + j * 4, 960 + j * 26 + sag]); wireTo(ctx, pts, '#1f4a2a', 7); const [ex, ey] = pts[pts.length - 1]; plug(ctx, ex, ey, .8, Math.PI / 2); }
-  tangle(ctx, 740, 800 + sag, 210, t, { seed: 3, blink: 5, lit: .2 });
+  drawGuy(ctx, { x: 400, y: 1760, s: 860, arms: { L: [-.125, -.375], R: [.36, -.76] }, face: { eyes: t > tW ? 'wide' : 'normal', mouth: talk(t, 25, 33) ? 'open' : 'wavy', turn: .25, look: [1, -1], browAng: -.4 } });
+  socket(ctx, 1000, 1420, .8);
+  { const pts = []; for (let j = 0; j <= 18; j++) { const u = j / 18; pts.push([lerp(760, 916, u) + Math.sin(j * .6 + t * 2) * 12 * Math.sin(u * Math.PI), lerp(1040 + sag, 1420, u) + Math.sin(u * Math.PI) * 120]); } wireTo(ctx, pts, '#1f4a2a', 7);
+    [7, 12].forEach((j, i) => { const [bx, by] = pts[j]; ellipse(ctx, bx, by + 14, 10, 14); fillStroke(ctx, '#6a6a6a', 4); });
+    plug(ctx, 916, 1420, .8, 0); }
+  tangle(ctx, 740, 1010 + sag, 200, t, { seed: 3, blink: 5, dark: true });
   ctx.restore(); grade3(ctx, 'warm');
   // thought: last year it was neatly rolled up
   thoughtCloud(ctx, 370, 440, 560, 440, ck, c => { c.save(); c.translate(0, -30); c.rotate(rk * TAU * .5 - TAU * .5);
@@ -365,8 +375,8 @@ SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
 SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); cam(ctx, lt, 1.0, 1.12, .9, 540, 900);
   room2(ctx, t); tree(ctx, 200, 1500, 1.1, {});
-  const tap = Math.abs(Math.sin(lt * 9)) * .03;
-  drawGuy(ctx, Object.assign({ x: 560, y: 1720, s: 940, arms: { L: [-.125, -.375], R: [.03, -.74 + tap] }, face: { eyes: 'normal', mouth: talk(t, 34, 35) ? 'open' : 'flat', turn: .3, look: [1, -1], browAng: .15 } }, SANNE));
+  const tap = Math.abs(Math.sin(lt * 9)) * .025;
+  drawGuy(ctx, Object.assign({ x: 560, y: 1720, s: 940, arms: { L: [-.125, -.375], R: [.07, -.655 + tap] }, face: { eyes: 'normal', mouth: talk(t, 34, 35) ? 'open' : 'flat', turn: .3, look: [1, -1], browAng: .15 } }, SANNE));
   ctx.restore(); grade3(ctx, 'warm');
   questionMark(ctx, 220, 520, 1, clamp(lt / .2), t); questionMark(ctx, 880, 470, .85, clamp((lt - .1) / .2), t);
 } });
@@ -381,8 +391,9 @@ function drumBox(ctx, x, y, s, ang, t, o = {}) { // box with a round window on a
   ctx.save(); ctx.translate(320, 0); ctx.rotate(ang * 3); for (let i = 0; i < 3; i++) { ctx.rotate(TAU / 3); line(ctx, 0, 0, 0, 40, 8, '#c8ccd2'); } ctx.restore();
   ctx.beginPath(); ctx.moveTo(390, 20); ctx.bezierCurveTo(470, 60, 430, 260, 520, 300); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
   // the box
-  ctx.save(); ctx.rotate(ang); rrect(ctx, -170, -170, 340, 340, 16); fillStroke(ctx, '#d8b080', 8); ctx.fillStyle = 'rgba(0,0,0,.1)'; ctx.fillRect(60, -166, 106, 332);
-  if (o.lid != null && o.lid > 0) { ctx.save(); ctx.translate(170, -170); ctx.rotate(o.lid * 1.7); rrect(ctx, -340, -26, 340, 28, 6); fillStroke(ctx, '#e0c090', 7); ctx.restore(); }
+  ctx.save(); ctx.rotate(ang);
+  if (o.lid != null && o.lid > .05) { const lh = o.lid * 150; ctx.beginPath(); ctx.moveTo(-168, -166); ctx.lineTo(-155, -166 - lh); ctx.lineTo(155, -166 - lh); ctx.lineTo(168, -166); ctx.closePath(); fillStroke(ctx, '#b8905e', 7); }
+  rrect(ctx, -170, -170, 340, 340, 16); fillStroke(ctx, '#d8b080', 8); ctx.fillStyle = 'rgba(0,0,0,.1)'; ctx.fillRect(60, -166, 106, 332);
   circle(ctx, 0, 0, 112); fillStroke(ctx, '#3a3530', 10); ctx.save(); circle(ctx, 0, 0, 102); ctx.clip(); ctx.fillStyle = '#f4ead4'; ctx.fillRect(-110, -110, 220, 220);
   if (o.rope) { ctx.rotate(-ang * 1.4); tangle(ctx, 0, 30, 70 + (o.knot || 0) * 10, t, { rope: true, seed: 5 }); }
   ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(-35, -45, 50, 22, -.6, 0, TAU); ctx.fill(); ctx.restore();
@@ -392,24 +403,31 @@ function drumBox(ctx, x, y, s, ang, t, o = {}) { // box with a round window on a
 function spinArcs(ctx, x, y, r, a, k) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.lineCap = 'round'; for (let i = 0; i < 3; i++) { const a0 = a + i * TAU / 3; ctx.beginPath(); ctx.arc(x, y, r, a0, a0 + 1.1); ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(90,60,30,.6)'; ctx.stroke(); } ctx.restore(); }
 SHOTS.push({ start: B[4], end: B[5], tr: 'whip', draw(ctx, lt, t) {
   const tDrop = wd(42) - .2, tLid = wd(44) - .05, tSpin = wd(46) - .2, tSW = wd(54) - .1, tOpen = wd(57) - .1;
-  const angAt = tt => { const t1 = Math.min(tt, tOpen); if (t1 < tSpin) return 0; const d = t1 - tSpin; return d < .6 ? 10 * d * d : 10 * (.36 + (d - .6) * 1.2); };
-  const ang = angAt(t), spinning = t > tSpin && t < tOpen, open = ease(clamp((t - tOpen) / .25)), zk = ease(clamp((t - tSW) / .4));
-  const lid = t < tLid ? 1 : t < tOpen ? 1 - ease(clamp((t - tLid) / .2)) : open;
-  ctx.save(); cam(ctx, lt, 1.0, 1.04, 6, 540, 900); ctx.translate(540, 720); ctx.scale(1 + zk * .22, 1 + zk * .22); ctx.translate(-540, -720);
-  lab(ctx, t);
-  // right researcher holds the rope above the open box and lets go
-  const dropK = clamp((t - tDrop) / .45), holdX = 700, holdY = 330;
-  const r2 = drawGuy(ctx, Object.assign({ x: 900, y: 1500, s: 640, arms: dropK < 1 ? { L: [-.33, -.92], R: [.125, -.375] } : { L: [-.1, -.43, 'hip'], R: [.125, -.375] }, face: { eyes: 'normal', mouth: 'smile', turn: -.4, look: [-1, -.5] } }, RES1));
-  drawGuy(ctx, Object.assign({ x: 150, y: 1500, s: 600, arms: { L: [-.075, -.53], R: [.075, -.5] }, face: { eyes: t > tOpen ? 'wide' : 'normal', mouth: t > tOpen ? 'o' : 'flat', turn: .4, look: [1, -.5] } }, RES2));
-  drumBox(ctx, 520, 760, 1.0, ang, t, { lid, rope: t > tDrop + .4, on: spinning, knot: clamp((t - tSpin) / 2) });
-  if (dropK < 1) { const hx = 900 + (-.33) * 640, hy = 1500 - .92 * 640, fy = dropK > .2 ? lerp(hy, 700, easeIn(clamp((dropK - .2) / .8))) : hy, fx = lerp(hx, 520, clamp((dropK - .1) / .5));
-    const pts = []; for (let j = 0; j <= 14; j++) pts.push([fx + Math.sin(j * 1.3 + t * 6) * 14, fy + j * 22]); ctx.save(); ctx.globalAlpha = 1 - clamp((dropK - .85) / .15); wireTo(ctx, pts, '#d8b878', 10); ctx.restore(); }
-  spinArcs(ctx, 520, 760, 290, ang * 1.0, spinning ? clamp((t - tSpin) / .4) : 0);
-  if (open > 0) { const pk = t - tOpen, spr = 1 - Math.exp(-pk * 6) * Math.cos(pk * 15); tangle(ctx, 520, 560 - spr * 170, 210, t, { rope: true, seed: 5 }); }
+  // speed: spins up (.6 s), runs, then brakes over the last .5 s; the box stops upright (multiple of 90°) so the lid is on top again
+  const V = 12, tDec = tOpen - .5;
+  const raw = tt => { if (tt < tSpin) return 0; const d = Math.min(tt, tDec) - tSpin; let a = d < .6 ? V * d * d / 1.2 : V * .3 + V * (d - .6);
+    if (tt > tDec) { const e = Math.min(tt, tOpen) - tDec; a += V * e - V * e * e / (2 * .5); } return a; };
+  const full = raw(tOpen), target = Math.ceil(full / (Math.PI / 2)) * (Math.PI / 2);
+  const ang = raw(t) * target / full, spinning = t > tSpin && t < tOpen, open = ease(clamp((t - tOpen) / .25)), zk = ease(clamp((t - tSW) / .4));
+  const lid = t < tLid ? .55 : t < tOpen ? .55 * (1 - ease(clamp((t - tLid) / .2))) : open * .55;
+  const CY = 1200, BX = 520, BY = 900, BS = .9, boxTop = BY - 170 * BS;
+  ctx.save(); cam(ctx, lt, 1.0, 1.04, 6, 540, 900); ctx.translate(540, 820); ctx.scale(1 + zk * .2, 1 + zk * .2); ctx.translate(-540, -820);
+  lab(ctx, t, false);
+  // researchers stand BEHIND the bench; the right one holds the rope above the open box and lets go
+  const dropK = clamp((t - tDrop) / .45), hold = [-.25, -.9];
+  drawGuy(ctx, Object.assign({ x: 860, y: 1500, s: 1000, arms: dropK < 1 ? { L: hold, R: [.125, -.375] } : { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'normal', mouth: 'smile', turn: -.4, look: [-1, .5] } }, RES1));
+  drawGuy(ctx, Object.assign({ x: 140, y: 1500, s: 820, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: t > tOpen ? 'wide' : 'normal', mouth: t > tOpen ? 'o' : 'flat', turn: .4, look: [1, -.3] } }, RES2));
+  labCounter(ctx, CY);
+  drumBox(ctx, BX, BY, BS, ang, t, { lid, rope: t > tDrop + .35, on: spinning, knot: clamp((t - tSpin) / 2) });
+  if (dropK < 1) { const hx = 860 + hold[0] * 1000, hy = 1500 + hold[1] * 1000, fy = hy + 10 + easeIn(clamp((dropK - .15) / .85)) * 330;
+    const pts = []; for (let j = 0; j <= 14; j++) pts.push([hx + Math.sin(j * 1.3 + t * 6) * 10, fy + j * 22]);
+    ctx.save(); ctx.beginPath(); ctx.rect(-500, -500, 2100, boxTop + 520); ctx.clip(); wireTo(ctx, pts, '#d8b878', 10); ctx.restore(); if (dropK < .15) { circle(ctx, hx, hy, 29); fillStroke(ctx, '#ffffff', 8); } }
+  spinArcs(ctx, BX, BY, 270, ang, spinning ? clamp((t - tSpin) / .4) * clamp((tOpen - t) / .3) : 0);
+  if (open > 0) { const pk = t - tOpen, spr = 1 - Math.exp(-pk * 6) * Math.cos(pk * 15); tangle(ctx, BX, boxTop - 60 - spr * 150, 190, t, { rope: true, seed: 5 }); }
   ctx.restore();
   if (t > wd(45) - .2) { const ck = clamp((t - wd(45) + .2) / .2); const n = 3415 * ease(clamp((t - wd(46)) / (tSW - wd(46) - .2))); ctx.save(); ctx.globalAlpha = Math.min(ck, zk > .5 ? 1 - (zk - .5) * 2 : 1); counterBox(ctx, 540, 1180, 1, n); ctx.restore(); }
-  if (t > tSW) { const k = clamp((t - tSW) / .2); ctx.save(); ctx.translate(850, 1150); ctx.scale(backOut(k), backOut(k)); stopwatch(ctx, 0, 0, .9, 10 * clamp((t - tSW) / (tOpen - tSW))); ctx.restore(); }
-  if (t > tOpen) stampBig(ctx, 540, 260, 1.3, clamp((t - tOpen) / .12), 'KNOOP!', '#d8303a');
+  if (t > tSW) { const k = clamp((t - tSW) / .2), fo = 1 - clamp((t - tOpen) / .2); if (fo > 0) { ctx.save(); ctx.globalAlpha = fo; ctx.translate(870, 1170); ctx.scale(backOut(k), backOut(k)); stopwatch(ctx, 0, 0, .8, 10 * clamp((t - tSW) / (tOpen - tSW))); ctx.restore(); } }
+  if (t > tOpen) stampBig(ctx, 540, 1180, 1.2, clamp((t - tOpen) / .12), 'KNOOP!', '#d8303a');
   grade3(ctx, 'sepia'); flash(ctx, hitK(t, tOpen, .15) * .4);
 } });
 
@@ -433,14 +451,16 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
 SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
   ctx.save(); cam(ctx, lt, 1.0, 1.05, 2, 540, 900);
   lab(ctx, t);
-  const pos = [[290, 820], [790, 820], [290, 1260], [790, 1260]];
-  pos.forEach(([x, y], i) => { const tO = wd(65) + .2 + i * .38, ok = clamp((t - tO) / .2), knot = i % 2 === 0;
-    kerstBox(ctx, x, y, .85, ease(ok), 0, '1,5 M');
-    if (ok > 0) { const pk = t - tO, spr = 1 - Math.exp(-pk * 6) * Math.cos(pk * 15);
-      if (knot) tangle(ctx, x, y - 230 - spr * 120, 120, t, { rope: true, seed: 7 + i }); else { ctx.save(); ctx.translate(x, y - 260 - spr * 60); ellipse(ctx, 0, 0, 110, 40); ctx.lineWidth = 22; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 14; ctx.strokeStyle = '#d8b878'; ctx.stroke(); ctx.restore(); }
-      if (knot && t > wd(69) - .1) { ctx.save(); ctx.globalAlpha = clamp((t - wd(69) + .1) / .2); ctx.beginPath(); ctx.arc(x, y - 330, 190, 0, TAU); ctx.lineWidth = 12; ctx.strokeStyle = '#d8303a'; ctx.stroke(); ctx.restore(); } } });
+  const S6 = .6, y = 1100, top = y - 230 * S6;
+  [150, 410, 670, 930].forEach((x, i) => { const tO = wd(65) + .2 + i * .38, ok = clamp((t - tO) / .2), knot = i % 2 === 0;
+    kerstBox(ctx, x, y, S6, ease(ok), 0, '1,5 M');
+    if (ok > 0) { const pk = t - tO, spr = 1 - Math.exp(-pk * 6) * Math.cos(pk * 15), cy = top - 90 - spr * 90;
+      // the rope hangs out of the box to the lifted bundle
+      line(ctx, x - 20, top + 6, x - 10, cy + 40, 16, INK); line(ctx, x - 20, top + 6, x - 10, cy + 40, 9, '#d8b878');
+      if (knot) tangle(ctx, x, cy, 95, t, { rope: true, seed: 7 + i }); else { ctx.save(); ctx.translate(x, cy); for (let r = 0; r < 3; r++) { ellipse(ctx, 0, 0, 80 - r * 18, 34 - r * 6); ctx.lineWidth = 20; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 12; ctx.strokeStyle = '#d8b878'; ctx.stroke(); } ctx.restore(); checkMark(ctx, x, cy - 110, .35, clamp((t - tO - .3) / .2)); }
+      if (knot && t > wd(69) - .1) { ctx.save(); ctx.globalAlpha = clamp((t - wd(69) + .1) / .2); ctx.beginPath(); ctx.arc(x, cy, 120, 0, TAU); ctx.lineWidth = 10; ctx.strokeStyle = '#d8303a'; ctx.stroke(); ctx.restore(); } } });
   ctx.restore(); grade3(ctx, 'sepia');
-  if (t > wd(69) - .1) label(ctx, '1 OP DE 2 = KNOOP', 540, 330, 58, clamp((t - wd(69) + .1) / .2), '#fff', '#d8303a');
+  if (t > wd(69) - .1) label(ctx, '1 OP DE 2 = KNOOP', 540, 420, 58, clamp((t - wd(69) + .1) / .2), '#fff', '#d8303a');
 } });
 
 // ===== 7. dissolve back to Tim's tangle: a tape measure rolls along the lights and never stops =====
@@ -449,10 +469,16 @@ SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); ctx.translate(-k * 500, 0);
   room2(ctx, t); ctx.fillStyle = '#5a3a2a'; ctx.fillRect(1100, 1500, 900, 900);
   // the light string snakes across the floor in a long knotted chain
-  drawGuy(ctx, { x: 330 + k * 500, y: 1500, s: 620, arms: { L: [-.1, -.43, 'hip'], R: [.1, -.43, 'hip'] }, face: { eyes: 'wide', mouth: 'o', turn: .4, look: [1, 1] } });
+  const tx = 330 + k * 500, ph = lt * 9, st = Math.sin(ph) * .07, by = -Math.abs(Math.cos(ph)) * 12;
+  const th = drawGuy(ctx, { x: tx, y: 1500 + by, s: 620, legs: { L: [-.045 + st, 0], R: [.045 - st, 0] }, arms: { L: [-.1, -.43, 'hip'], R: [.26, -.42] }, face: { eyes: 'wide', mouth: 'o', turn: .4, look: [1, 1] } });
+  const [cx, cy] = TIMH(tx, 1500 + by, 620, th, 'R');
   { const pts = []; for (let x = 60; x <= 2200; x += 20) pts.push([x, 1600 + Math.sin(x * .012) * 28]); wireTo(ctx, pts, '#1f4a2a', 7); plug(ctx, 60, 1600, .9, Math.PI);
     for (let x = 120, n = 0; x <= 2200; x += 62, n++) { const y = 1600 + Math.sin(x * .012) * 28, col = BULBC[n % 5]; ctx.save(); ctx.globalAlpha = .35; circle(ctx, x, y + 16, 24); ctx.fillStyle = col; ctx.fill(); ctx.restore(); ellipse(ctx, x, y + 16, 10, 14); fillStroke(ctx, col, 4); } }
-  tapeMeasure(ctx, 40, 1720, 260 + k * 1500, 1);
+  // tape: hook at the plug end, along the floor, up into the case in Tim's hand
+  { const fy = 1690, ex = cx + 40; rrect(ctx, 60, fy - 16, ex - 60, 32, 4); fillStroke(ctx, '#ffd23a', 5);
+    for (let m = 1; 60 + m * 300 < ex; m++) { line(ctx, 60 + m * 300, fy - 16, 60 + m * 300, fy + 4, 4); text(ctx, m + ' m', 60 + m * 300 - 40, fy + 4, 24, INK, INK, 0); }
+    line(ctx, ex, fy, cx + 10, cy + 30, 20, INK); line(ctx, ex, fy, cx + 10, cy + 30, 13, '#ffd23a');
+    ctx.save(); ctx.translate(cx + 10, cy + 10); circle(ctx, 0, 0, 52); fillStroke(ctx, '#e8402f', 8); circle(ctx, 0, 0, 20); fillStroke(ctx, '#c8ccd2', 5); ctx.restore(); }
   ctx.restore();
   ctx.save(); ctx.globalAlpha = 1 - ease(clamp(lt / .9)); grade3(ctx, 'sepia'); ctx.restore(); ctx.save(); ctx.globalAlpha = ease(clamp(lt / .9)); grade3(ctx, 'warm'); ctx.restore();
   if (t > wd(76) - .1) label(ctx, '… METERS …', 540, 330, 60, clamp((t - wd(76) + .1) / .2), INK, '#ffd23a');
@@ -471,10 +497,10 @@ SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
       const rk = ease(clamp((t - (tB + .3)) / .4)); rulerProp(ctx, lerp(-300, 400, rk), 1680, 230 * 2, 0); };
     // Tim kneels behind the cord with scissors
     const nx = cutsDone < 3 ? xs[cutsDone + 1] : xs[3], px = cutsDone > 0 ? xs[cutsDone] : xs[1] - 120, mk = clamp((t - (cutsDone ? snips[cutsDone - 1] : tB + .3)) / .25), sx = lerp(px, nx, ease(mk)) + cutsDone * 18; const sn = snips.some(s => t > s - .12 && t < s + .05) ? .05 : .5;
-    const tx = sx - 150, s0 = 700, hy = 1390;
-    drawGuy(ctx, { x: tx, y: 1640, s: s0, arms: { L: [-.125, -.375], R: [(sx - tx) / s0, (hy - 1640) / s0] }, face: { eyes: t < tB + .2 ? 'wide' : 'happy', mouth: talk(t, 82, 88) ? 'open' : 'grin', turn: .3, look: [1, 1] } });
+    const tx = Math.max(sx - 150, 190), s0 = 700, hy = 1450, sq = .2;
+    drawGuy(ctx, { x: tx, y: 1640 + sq * s0, s: s0, legs: { L: [-.13, -sq, 1], R: [.13, -sq, -1] }, arms: { L: [-.1, -.43, 'hip'], R: [(sx - tx) / s0, (hy - 1640 - sq * s0) / s0] }, face: { eyes: t < tB + .2 ? 'wide' : 'happy', mouth: talk(t, 82, 88) ? 'open' : 'grin', turn: .3, look: [1, 1] } });
     redraw(); scissors(ctx, sx, hy + 10, 240, Math.PI / 2, sn);
-    bulb(ctx, tx, 830, .9, clamp((t - tB) / .25));
+    bulb(ctx, tx, 960, .9, clamp((t - tB) / .25));
     ctx.restore(); grade3(ctx, 'warm'); flash(ctx, hitK(t, tB, .15) * .4);
   } else {
     const lk = t - tTree;
@@ -483,7 +509,7 @@ SHOTS.push({ start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
     drawGuy(ctx, Object.assign(sitFront(900, 460, { face: { eyes: 'half', mouth: talk(t, 89, 91) ? 'open' : 'flat', turn: -.4, look: [-1, 0] } }), SANNE));
     tree(ctx, 330, 1500, 1.4, {});
     // loose straight pieces hanging in the tree, all dark
-    [[160, 1330, 500, 1330], [190, 1130, 470, 1130], [230, 930, 430, 930], [260, 760, 400, 760]].forEach(([a, b, c, d], i) => { if (lk > i * .12) cordPiece(ctx, a, b, c, d, 4, true, 12, i * 3); });
+    [[160, 1330, 500, 1330], [190, 1130, 470, 1130], [230, 930, 430, 930], [260, 760, 400, 760]].forEach(([a, b, c, d], i) => { if (lk > i * .12) { cordPiece(ctx, a, b, c, d, 4, true, 12, i * 3); if (i === 0) { wireTo(ctx, [[a, b], [a - 20, b + 60], [a - 10, b + 110]], '#3a3f48', 6); plug(ctx, a - 10, b + 110, .7, Math.PI / 2); } } });
     drawGuy(ctx, { x: 640, y: 1600, s: 640, arms: { L: [-.33, -.75], R: [.1, -.43, 'hip'] }, face: { eyes: 'happy', mouth: talk(t, 82, 88) ? 'open' : 'grin', turn: -.2, look: [-1, -.5] } });
     ctx.restore(); grade3(ctx, 'warm');
     if (t > wd(91) - .1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .25 * clamp((t - wd(91) + .1) / .3); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.restore(); }

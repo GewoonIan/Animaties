@@ -64,6 +64,13 @@ De **schoen-Short (±39K views)** is het model. Scripts van de gebruiker volgen 
 - Props zijn fysiek logisch: een lampjessnoer heeft precies één uiteinde met een stekker, de rest zit in de kluwen.
 - Armen en handen komen nooit achter het hoofd terecht; kies een pose waarin de arm voor of naast het lichaam blijft.
 - Gedachtewolkjes zijn groot genoeg dat het hele object én de tekst erin passen.
+- **Logica-check zoals in het echt:** loop vóór het renderen elke 0,5 s een still na en vraag bij elk beeld: zou een mens dit zo doen?
+  - Een hand bij kin of gezicht blijft buiten de hoofdcirkel (afstand > 0,19 vanaf het hoofdmidden (0, −0,835)), anders verdwijnt hij achter het hoofd.
+  - Wie iets ergens in laat vallen, houdt het **boven** de opening. Wie knipt, raakt met de schaar echt het snoer (desnoods door te hurken).
+  - Iets wat brandt of knippert zit in het stopcontact; een losse stekker betekent dat alles uit is.
+  - Een doos van voren gezien: open deksel = paneel dat boven de rand uitsteekt, geen stokje. Draaiende dingen remmen af en stoppen recht.
+  - Wie loopt, beweegt zijn benen; niemand glijdt over de vloer. Een rolmaat zit in iemands hand.
+  - Een hand van iemand anders prikt niet in een gezicht; labels en stempels dekken het belangrijkste object niet af.
 - **Geen merken of logo's**, alleen de productnaam ("BOERENKOOL").
 - **Kindvriendelijk:** niets engs, geen bloed, geen alcohol. Gevoelige geschiedenis (bijv. oorlog) laat je alleen zien met neutrale objecten zoals een klok of kalenderblad, nooit met soldaten, vlaggen, symbolen of dramatische muziek. Iets wat "doodgaat" wordt slap of glazig.
 
