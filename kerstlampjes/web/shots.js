@@ -348,16 +348,16 @@ SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
   room2(ctx, t); tree(ctx, 920, 1500, 1.05, {});
   const sag = Math.sin(t * 3) * 6;
   // limp strands hanging down from the tangle
-  drawGuy(ctx, { x: 400, y: 1760, s: 860, arms: { L: [-.06, -.98], R: [.36, -.98] }, face: { eyes: t > tW ? 'wide' : 'normal', mouth: talk(t, 25, 33) ? 'open' : 'wavy', turn: .25, look: [1, -1], browAng: -.4 } });
-  for (let i = 0; i < 4; i++) { const x0 = 640 + i * 60; const pts = []; for (let j = 0; j <= 10; j++) pts.push([x0 + Math.sin(j * .9 + i + t * 2) * 18, 860 + j * 36 + sag]); wireTo(ctx, pts, '#1f4a2a', 6); }
+  drawGuy(ctx, { x: 400, y: 1760, s: 860, arms: { L: [-.125, -.375], R: [.36, -.98] }, face: { eyes: t > tW ? 'wide' : 'normal', mouth: talk(t, 25, 33) ? 'open' : 'wavy', turn: .25, look: [1, -1], browAng: -.4 } });
+  { const pts = []; for (let j = 0; j <= 14; j++) pts.push([760 + Math.sin(j * .7 + t * 2) * 16 + j * 4, 960 + j * 26 + sag]); wireTo(ctx, pts, '#1f4a2a', 7); const [ex, ey] = pts[pts.length - 1]; plug(ctx, ex, ey, .8, Math.PI / 2); }
   tangle(ctx, 740, 800 + sag, 210, t, { seed: 3, blink: 5, lit: .2 });
   ctx.restore(); grade3(ctx, 'warm');
   // thought: last year it was neatly rolled up
-  thoughtCloud(ctx, 290, 420, 420, 300, ck, c => { c.save(); c.rotate(rk * TAU * .5 - TAU * .5);
+  thoughtCloud(ctx, 370, 440, 560, 440, ck, c => { c.save(); c.translate(0, -30); c.rotate(rk * TAU * .5 - TAU * .5);
     for (let r = 0; r < 4; r++) { ellipse(c, 0, 0, 120 - r * 22, 120 - r * 22); c.lineWidth = 13; c.strokeStyle = INK; c.stroke(); c.lineWidth = 7; c.strokeStyle = '#2f8048'; c.stroke(); }
     for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, rr = 120 - (i % 4) * 22; ellipse(c, Math.cos(a) * rr, Math.sin(a) * rr, 9, 12); fillStroke(c, BULBC[i % 5], 3); } c.restore();
-    text(c, 'VORIG JAAR', 0, 150, 38, INK, INK, 0); });
-  if (ck > 0) { for (const [bx, by, br] of [[330, 640, 22], [360, 700, 14]]) { ctx.save(); ctx.globalAlpha = Math.min(1, ck * 2); circle(ctx, bx, by, br); fillStroke(ctx, '#fff', 5); ctx.restore(); } }
+    text(c, 'VORIG JAAR', 0, 160, 50, INK, INK, 0); });
+  if (ck > 0) { for (const [bx, by, br] of [[380, 720, 24], [410, 790, 15]]) { ctx.save(); ctx.globalAlpha = Math.min(1, ck * 2); circle(ctx, bx, by, br); fillStroke(ctx, '#fff', 5); ctx.restore(); } }
   if (t > tW) { questionMark(ctx, 160, 600, .9, clamp((t - tW) / .2), t); questionMark(ctx, 930, 560, .8, clamp((t - tW - .1) / .2), t); }
 } });
 
@@ -419,18 +419,14 @@ SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
   ctx.save(); cam(ctx, lt, 1.05, 1.0, 1.5, 540, 900);
   lab(ctx, t);
   // ruler 0..50 cm: 12 px per cm, starting at x0
-  const x0 = 200, cm = 13.5, ry = 720;
+  const x0 = 120, cm = 16.5, ry = 760;
   rrect(ctx, x0 - 20, ry - 50, 50 * cm + 40, 100, 8); fillStroke(ctx, '#ffe066', 6);
   for (let c = 0; c <= 50; c++) line(ctx, x0 + c * cm, ry - 50, x0 + c * cm, ry - 50 + (c % 10 === 0 ? 40 : c % 5 === 0 ? 28 : 16), c % 10 === 0 ? 4 : 2.5);
-  for (let c = 0; c <= 50; c += 10) text(ctx, String(c), x0 + c * cm, ry + 14, 30, INK, INK, 0);
+  for (let c = 0; c <= 50; c += 10) text(ctx, String(c), x0 + c * cm, ry + 16, 36, INK, INK, 0);
   // the 46 cm limit
-  kerstBox(ctx, 260, 1260, .8, 1, 0, 'TOUW');
-  // the 40 cm string slides out of the box and lies straight under the ruler
-  const sx = lerp(260, x0, sl), sy = lerp(1080, ry + 150, sl), ex = lerp(300, x0 + 40 * cm, sl); wireTo(ctx, [[sx, sy], [ex, sy + Math.sin(t * 3) * 2]], '#d8b878', 16);
-  if (sl > .8) text(ctx, '40 cm', (x0 + x0 + 40 * cm) / 2, ry + 220, 50, INK, INK, 0);
   ctx.restore(); grade3(ctx, 'sepia');
   if (gk > 0) { ctx.save(); cam(ctx, lt, 1.05, 1.0, 1.5, 540, 900); ctx.globalAlpha = gk; line(ctx, x0 + 46 * cm, ry - 150, x0 + 46 * cm, ry + 360, 10, '#e8202f'); ctx.globalAlpha = 1; label(ctx, 'GRENS 46 CM', x0 + 46 * cm - 60, ry - 200, 50, gk, '#fff', '#e8202f'); ctx.restore(); }
-  checkMark(ctx, 820, 1020, 1.0, clamp((t - ok) / .25));
+  checkMark(ctx, 420, 1050, 1.2, clamp((t - ok) / .25));
 } });
 
 // ===== 6. strings of 1,5 m: every second box opens with a knot =====
@@ -454,7 +450,8 @@ SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
   room2(ctx, t); ctx.fillStyle = '#5a3a2a'; ctx.fillRect(1100, 1500, 900, 900);
   // the light string snakes across the floor in a long knotted chain
   drawGuy(ctx, { x: 330 + k * 500, y: 1500, s: 620, arms: { L: [-.1, -.43, 'hip'], R: [.1, -.43, 'hip'] }, face: { eyes: 'wide', mouth: 'o', turn: .4, look: [1, 1] } });
-  for (let i = 0; i < 5; i++) tangle(ctx, 160 + i * 330, 1560 + (i % 2) * 40, 170, t, { seed: 3 + i, sq: .6, lit: .5 });
+  { const pts = []; for (let x = 60; x <= 2200; x += 20) pts.push([x, 1600 + Math.sin(x * .012) * 28]); wireTo(ctx, pts, '#1f4a2a', 7); plug(ctx, 60, 1600, .9, Math.PI);
+    for (let x = 120, n = 0; x <= 2200; x += 62, n++) { const y = 1600 + Math.sin(x * .012) * 28, col = BULBC[n % 5]; ctx.save(); ctx.globalAlpha = .35; circle(ctx, x, y + 16, 24); ctx.fillStyle = col; ctx.fill(); ctx.restore(); ellipse(ctx, x, y + 16, 10, 14); fillStroke(ctx, col, 4); } }
   tapeMeasure(ctx, 40, 1720, 260 + k * 1500, 1);
   ctx.restore();
   ctx.save(); ctx.globalAlpha = 1 - ease(clamp(lt / .9)); grade3(ctx, 'sepia'); ctx.restore(); ctx.save(); ctx.globalAlpha = ease(clamp(lt / .9)); grade3(ctx, 'warm'); ctx.restore();
