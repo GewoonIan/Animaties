@@ -1,0 +1,124 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.15,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Je haalt je kerstlampjes van zolder. Eén grote knoop. Maar waarom eigenlijk?",
+      "show": "Je haalt je kerstlampjes van zolder. Eén grote knoop. Maar waarom eigenlijk?",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "tim",
+      "say": "Ik knip hem gewoon door.",
+      "show": "Ik knip hem gewoon door.",
+      "pause": 0.1,
+      "solo": true,
+      "prev_ctx": "Maar waarom eigenlijk?"
+    },
+    {
+      "scene": 2,
+      "voice": "sanne",
+      "say": "Niet knippen! Dan doen ze het niet meer.",
+      "show": "Niet knippen! Dan doen ze het niet meer.",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "Ik knip hem gewoon door."
+    },
+    {
+      "scene": 3,
+      "voice": "tim",
+      "say": "Ik had ze vorig jaar netjes opgerold! Waarom dan?",
+      "show": "Ik had ze vorig jaar netjes opgerold! Waarom dan?",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "Niet knippen! Dan doen ze het niet meer."
+    },
+    {
+      "scene": 4,
+      "voice": "sanne",
+      "say": "Goeie vraag.",
+      "show": "Goeie vraag.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Kijk, in 2007 lieten twee natuurkundigen een touw ruim drieduizend keer ronddraaien in een doos, net een wasdroger.",
+      "show": "Kijk, in 2007 lieten twee natuurkundigen een touw ruim drieduizend keer ronddraaien in een doos, net een wasdroger.",
+      "pause": 0.1,
+      "solo": true,
+      "say_el": "Kijk, in tweeduizendzeven lieten twee natuurkundigen een touw ruim drieduizend keer ronddraaien in een doos, net een wasdroger."
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "Binnen tien seconden: knopen.",
+      "show": "Binnen tien seconden: knopen.",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "net een wasdroger."
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Korter dan zesenveertig centimeter? Nooit een knoop.",
+      "show": "Korter dan 46 centimeter? Nooit een knoop.",
+      "pause": 0.12,
+      "solo": true,
+      "prev_ctx": "Binnen tien seconden: knopen."
+    },
+    {
+      "scene": 8,
+      "voice": "narrator",
+      "say": "Langer dan anderhalve meter? Elke tweede keer.",
+      "show": "Langer dan anderhalve meter? Elke tweede keer.",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "Nooit een knoop."
+    },
+    {
+      "scene": 9,
+      "voice": "narrator",
+      "say": "Sindsdien weten we: jouw meterslange lampjes hadden nooit een kans.",
+      "show": "Sindsdien weten we: jouw meterslange lampjes hadden nooit een kans.",
+      "pause": 0.2,
+      "solo": true,
+      "prev_ctx": "Elke tweede keer."
+    },
+    {
+      "scene": 10,
+      "voice": "tim",
+      "say": "Dus korter dan zesenveertig centimeter knoopt nooit!",
+      "show": "Dus korter dan 46 centimeter knoopt nooit!",
+      "pause": 0.25,
+      "solo": true,
+      "prev_ctx": "hadden nooit een kans."
+    },
+    {
+      "scene": 11,
+      "voice": "sanne",
+      "say": "Knoopvrij. En lichtvrij.",
+      "show": "Knoopvrij. En lichtvrij.",
+      "pause": 0,
+      "solo": true,
+      "prev_ctx": "Dus korter dan zesenveertig centimeter knoopt nooit!"
+    }
+  ]
+}
