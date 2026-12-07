@@ -300,27 +300,26 @@ const TIMH = (x, y, s, h, k) => [x + h[k][0] * s, y + h[k][1] * s];
 
 // ===== 0. HOOK: attic, Tim lifts the lid, a huge tangle springs out like a jack-in-the-box, Tim falls back =====
 SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
-  const tPop = .42, pk = t - tPop, spr = pk > 0 ? 1 - Math.exp(-pk * 5.5) * Math.cos(pk * 16) : 0, tKn = wd(6) - .05, zk = ease(clamp((t - tKn) / .35));
-  ctx.save(); const z = 1.0 + lt * .03 + zk * .18; ctx.translate(540, 900); ctx.scale(z, z); ctx.translate(-540, -900 + zk * -40);
+  const tPop = .15, pk = t - tPop, spr = pk > 0 ? 1 - Math.exp(-pk * 5.5) * Math.cos(pk * 16) : 0, tKn = wd(6) - .05, zk = ease(clamp((t - tKn) / .35)), bk = ease(clamp(pk / .25));
+  const [shx, shy] = pk > 0 && pk < .5 ? [Math.sin(pk * 90) * 14 * (1 - pk * 2), Math.cos(pk * 70) * 10 * (1 - pk * 2)] : [0, 0];
+  ctx.save(); const punch = hitK(t, tPop + .05, .35) * .1, z = 1.0 + lt * .04 + zk * .14 + punch; ctx.translate(540 + shx, 900 + shy); ctx.scale(z, z); ctx.translate(-540, -900 + zk * -40);
   attic(ctx, t);
-  if (zk > 0) burstBg2(ctx, 600, 700, zk);
+  if (bk > 0) { ctx.save(); ctx.globalAlpha = bk; burstBg(ctx, t, '#ffcf3a', '#ff8a2a', 640, 760, 0); ctx.restore(); }
+  if (bk > 0) for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + .3, f = clamp(pk / .6); if (f < 1) sparkle(ctx, 640 + Math.cos(a) * (200 + f * 520), 760 + Math.sin(a) * (200 + f * 520), 26 * (1 - f) + 6, 1 - f); }
   // Tim on the left: lifts the lid, then falls backwards
-  const fall = ease(clamp(pk / .45)), timX = 290;
-  ctx.save(); ctx.translate(timX - 60, 1530 + fall * 90); ctx.rotate(-fall * .28); ctx.translate(-(timX - 40), -1530);
-  const arms = pk < 0 ? { L: [-.125, -.375], R: [.33, -.62 - clamp(t / tPop) * .15] } : { L: [-.3, -.92, 1], R: [.3, -.95, 1] };
+  const fall = ease(clamp(pk / .4)), timX = 260;
+  ctx.save(); ctx.translate(timX - 60, 1530 + fall * 90); ctx.rotate(-fall * .3); ctx.translate(-(timX - 40), -1530);
+  const arms = pk < 0 ? { L: [-.125, -.375], R: [.33, -.7] } : { L: [-.3, -.92, 1], R: [.3, -.95, 1] };
   drawGuy(ctx, { x: timX, y: 1530, s: 640, arms, face: pk < 0 ? { eyes: 'normal', mouth: 'smile', turn: .4, look: [1, 0] } : { eyes: 'wide', mouth: 'o', turn: .3, look: [1, -1], browUp: 1 } });
   ctx.restore();
-  // box shakes from frame 1 until it pops
-  const sh = pk < 0 ? Math.sin(t * 60) * .03 : 0;
-  kerstBox(ctx, 640, 1530, 1.1, pk < 0 ? clamp(t / tPop) * .35 : Math.min(1, .35 + pk * 4), sh);
-  // spring + tangle
-  if (pk > 0) { const top = 1270 - spr * 620; ctx.save(); ctx.beginPath(); for (let i = 0; i <= 60; i++) { const yy = lerp(1300, top + 120, i / 60); ctx.lineTo(640 + Math.sin(i * 1.1) * 60, yy); } ctx.lineWidth = 12; ctx.strokeStyle = '#9aa4b2'; ctx.stroke(); ctx.restore();
-    const wob = Math.exp(-pk * 3) * Math.sin(pk * 20) * .08; tangle(ctx, 640, top, 300, t, { sq: 1 + wob, rot: wob }); }
+  const sh = pk < 0 ? Math.sin(t * 70) * .04 : 0;
+  kerstBox(ctx, 660, 1530, 1.1, pk < 0 ? .3 : Math.min(1, .3 + pk * 5), sh);
+  if (pk > 0) { const top = 1270 - spr * 560; ctx.save(); ctx.beginPath(); for (let i = 0; i <= 60; i++) { const yy = lerp(1300, top + 140, i / 60); ctx.lineTo(660 + Math.sin(i * 1.1) * 60, yy); } ctx.lineWidth = 12; ctx.strokeStyle = '#9aa4b2'; ctx.stroke(); ctx.restore();
+    const wob = Math.exp(-pk * 3) * Math.sin(pk * 20) * .08, gr = 360 * (.4 + .6 * clamp(pk / .25)); tangle(ctx, 660, top, gr, t, { sq: 1 + wob, rot: wob }); }
   ctx.restore();
-  // fixed overlay text from frame 1
   slam(ctx, 'WAAROM ALTIJD IN DE KNOOP?', 540, 250, 66, t, -.11, '#d8303a', -.04);
-  if (t > wd(9) - .1) { questionMark(ctx, 190, 520, .8, clamp((t - wd(9) + .1) / .2), t); questionMark(ctx, 910, 480, .7, clamp((t - wd(9)) / .2), t); }
-  flash(ctx, hitK(t, tPop, .18) * .6 + hitK(t, tKn, .15) * .35);
+  if (t > wd(9) - .1) { questionMark(ctx, 170, 560, .8, clamp((t - wd(9) + .1) / .2), t); questionMark(ctx, 930, 520, .7, clamp((t - wd(9)) / .2), t); }
+  flash(ctx, hitK(t, tPop, .2) * .7 + hitK(t, tKn, .15) * .35);
 } });
 function burstBg2(ctx, cx, cy, k) { ctx.save(); ctx.globalAlpha = k * .55; ctx.translate(cx, cy); ctx.fillStyle = '#fff6b0'; for (let i = 0; i < 18; i++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 2000, i * TAU / 18, (i + .5) * TAU / 18); ctx.closePath(); ctx.fill(); } ctx.restore(); }
 
@@ -344,13 +343,21 @@ SHOTS.push({ start: B[1], end: B[2], tr: 'whip', draw(ctx, lt, t) {
 
 // ===== 2. ESCALATIE: Tim holds the tangle up in despair, one bulb blinks sadly =====
 SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
-  const tW = wd(32) - .1, zk = ease(clamp((t - tW) / .3));
-  ctx.save(); cam(ctx, lt, 1.0, 1.06, 2, 540, 900); ctx.translate(540, 800); ctx.scale(1 + zk * .15, 1 + zk * .15); ctx.translate(-540, -800);
-  room2(ctx, t); tree(ctx, 900, 1500, 1.1, {});
-  const bob = Math.sin(t * 7) * 10;
-  drawGuy(ctx, { x: 540, y: 1700, s: 900, bob: bob / 900, arms: { L: [-.28, -1.02, 1], R: [.28, -1.02, 1] }, face: { eyes: t > tW ? 'wide' : 'normal', mouth: talk(t, 25, 33) ? 'open' : 'wavy', turn: 0, look: [0, -1], browAng: -.35 } });
-  tangle(ctx, 540, 640 + bob, 280, t, { seed: 3, blink: 5, dark: false, lit: .25 });
+  const tW = wd(32) - .1, zk = ease(clamp((t - tW) / .3)), tC = wd(28) - .15, ck = clamp((t - tC) / .25) * (1 - clamp((t - tW) / .15)), rk = ease(clamp((t - (wd(31) - .1)) / .3));
+  ctx.save(); cam(ctx, lt, 1.0, 1.05, 2, 540, 1000); ctx.translate(540, 900); ctx.scale(1 + zk * .12, 1 + zk * .12); ctx.translate(-540, -900);
+  room2(ctx, t); tree(ctx, 920, 1500, 1.05, {});
+  const sag = Math.sin(t * 3) * 6;
+  // limp strands hanging down from the tangle
+  drawGuy(ctx, { x: 400, y: 1760, s: 860, arms: { L: [-.06, -.98], R: [.36, -.98] }, face: { eyes: t > tW ? 'wide' : 'normal', mouth: talk(t, 25, 33) ? 'open' : 'wavy', turn: .25, look: [1, -1], browAng: -.4 } });
+  for (let i = 0; i < 4; i++) { const x0 = 640 + i * 60; const pts = []; for (let j = 0; j <= 10; j++) pts.push([x0 + Math.sin(j * .9 + i + t * 2) * 18, 860 + j * 36 + sag]); wireTo(ctx, pts, '#1f4a2a', 6); }
+  tangle(ctx, 740, 800 + sag, 210, t, { seed: 3, blink: 5, lit: .2 });
   ctx.restore(); grade3(ctx, 'warm');
+  // thought: last year it was neatly rolled up
+  thoughtCloud(ctx, 290, 420, 420, 300, ck, c => { c.save(); c.rotate(rk * TAU * .5 - TAU * .5);
+    for (let r = 0; r < 4; r++) { ellipse(c, 0, 0, 120 - r * 22, 120 - r * 22); c.lineWidth = 13; c.strokeStyle = INK; c.stroke(); c.lineWidth = 7; c.strokeStyle = '#2f8048'; c.stroke(); }
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, rr = 120 - (i % 4) * 22; ellipse(c, Math.cos(a) * rr, Math.sin(a) * rr, 9, 12); fillStroke(c, BULBC[i % 5], 3); } c.restore();
+    text(c, 'VORIG JAAR', 0, 150, 38, INK, INK, 0); });
+  if (ck > 0) { for (const [bx, by, br] of [[330, 640, 22], [360, 700, 14]]) { ctx.save(); ctx.globalAlpha = Math.min(1, ck * 2); circle(ctx, bx, by, br); fillStroke(ctx, '#fff', 5); ctx.restore(); } }
   if (t > tW) { questionMark(ctx, 160, 600, .9, clamp((t - tW) / .2), t); questionMark(ctx, 930, 560, .8, clamp((t - tW - .1) / .2), t); }
 } });
 
@@ -365,26 +372,42 @@ SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
 } });
 
 // ===== 4. UITLEG (sepia): lab 2007, rope in a box on a motor, spins like a dryer, counter → 3.415, stopwatch → 10, lid open: knot =====
+function drumBox(ctx, x, y, s, ang, t, o = {}) { // box with a round window on a motor rig; rope tumbles inside
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  // rig: two uprights, axle, motor with blinking lamp and cable
+  rrect(ctx, -250, -40, 40, 330, 10); fillStroke(ctx, '#8a8f98', 7); rrect(ctx, 210, -40, 40, 330, 10); fillStroke(ctx, '#8a8f98', 7);
+  rrect(ctx, -290, 270, 580, 60, 14); fillStroke(ctx, '#5a606a', 8); line(ctx, -230, 0, 230, 0, 18, '#c8ccd2'); line(ctx, -230, 0, 230, 0, 5, INK);
+  rrect(ctx, 250, -60, 140, 120, 16); fillStroke(ctx, '#3a3f48', 8); circle(ctx, 320, -80, 16); ctx.fillStyle = (o.on && Math.sin(t * 14) > 0) ? '#ff5a4a' : '#6a3030'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.save(); ctx.translate(320, 0); ctx.rotate(ang * 3); for (let i = 0; i < 3; i++) { ctx.rotate(TAU / 3); line(ctx, 0, 0, 0, 40, 8, '#c8ccd2'); } ctx.restore();
+  ctx.beginPath(); ctx.moveTo(390, 20); ctx.bezierCurveTo(470, 60, 430, 260, 520, 300); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
+  // the box
+  ctx.save(); ctx.rotate(ang); rrect(ctx, -170, -170, 340, 340, 16); fillStroke(ctx, '#d8b080', 8); ctx.fillStyle = 'rgba(0,0,0,.1)'; ctx.fillRect(60, -166, 106, 332);
+  if (o.lid != null && o.lid > 0) { ctx.save(); ctx.translate(170, -170); ctx.rotate(o.lid * 1.7); rrect(ctx, -340, -26, 340, 28, 6); fillStroke(ctx, '#e0c090', 7); ctx.restore(); }
+  circle(ctx, 0, 0, 112); fillStroke(ctx, '#3a3530', 10); ctx.save(); circle(ctx, 0, 0, 102); ctx.clip(); ctx.fillStyle = '#f4ead4'; ctx.fillRect(-110, -110, 220, 220);
+  if (o.rope) { ctx.rotate(-ang * 1.4); tangle(ctx, 0, 30, 70 + (o.knot || 0) * 10, t, { rope: true, seed: 5 }); }
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(-35, -45, 50, 22, -.6, 0, TAU); ctx.fill(); ctx.restore();
+  for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; circle(ctx, Math.cos(a) * 125, Math.sin(a) * 125, 7); ctx.fillStyle = '#9aa4b2'; ctx.fill(); }
+  ctx.restore(); circle(ctx, 0, 0, 24); fillStroke(ctx, '#9aa4b2', 6);
+  ctx.restore(); }
+function spinArcs(ctx, x, y, r, a, k) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.lineCap = 'round'; for (let i = 0; i < 3; i++) { const a0 = a + i * TAU / 3; ctx.beginPath(); ctx.arc(x, y, r, a0, a0 + 1.1); ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(90,60,30,.6)'; ctx.stroke(); } ctx.restore(); }
 SHOTS.push({ start: B[4], end: B[5], tr: 'whip', draw(ctx, lt, t) {
-  const tIn = wd(42) - .1, tSpin = wd(44), tSW = wd(54) - .1, tOpen = wd(57) - .1;
-  const spinV = t < tSpin ? 0 : t < tOpen ? Math.min(1, (t - tSpin) / .5) * 18 : 0;
-  const angAt = tt => { const t1 = Math.min(tt, tOpen); if (t1 < tSpin) return 0; const d = t1 - tSpin; return d < .5 ? 18 * d * d : 18 * (.25 + (d - .5)); };
-  const ang = angAt(t), open = ease(clamp((t - tOpen) / .25)), zk = ease(clamp((t - tSW) / .4));
-  ctx.save(); cam(ctx, lt, 1.0, 1.04, 6, 540, 900); ctx.translate(540, 760); ctx.scale(1 + zk * .25, 1 + zk * .25); ctx.translate(-540, -760);
+  const tDrop = wd(42) - .2, tLid = wd(44) - .05, tSpin = wd(46) - .2, tSW = wd(54) - .1, tOpen = wd(57) - .1;
+  const angAt = tt => { const t1 = Math.min(tt, tOpen); if (t1 < tSpin) return 0; const d = t1 - tSpin; return d < .6 ? 10 * d * d : 10 * (.36 + (d - .6) * 1.2); };
+  const ang = angAt(t), spinning = t > tSpin && t < tOpen, open = ease(clamp((t - tOpen) / .25)), zk = ease(clamp((t - tSW) / .4));
+  const lid = t < tLid ? 1 : t < tOpen ? 1 - ease(clamp((t - tLid) / .2)) : open;
+  ctx.save(); cam(ctx, lt, 1.0, 1.04, 6, 540, 900); ctx.translate(540, 720); ctx.scale(1 + zk * .22, 1 + zk * .22); ctx.translate(-540, -720);
   lab(ctx, t);
-  // researchers: left one throws the rope in, right one watches
-  const throwK = clamp((t - (wd(42) - .4)) / .4);
-  drawGuy(ctx, Object.assign({ x: 170, y: 1500, s: 620, arms: throwK < 1 ? { L: [-.125, -.375], R: [.35, -.85 + throwK * .2] } : { L: [-.1, -.43, 'hip'], R: [.125, -.375] }, face: { eyes: 'normal', mouth: 'smile', turn: .4, look: [1, -.5] } }, RES1));
-  drawGuy(ctx, Object.assign({ x: 920, y: 1500, s: 600, arms: { L: [-.075, -.53], R: [.075, -.5] }, face: { eyes: t > tOpen ? 'wide' : 'normal', mouth: t > tOpen ? 'o' : 'flat', turn: -.4, look: [-1, -.5] } }, RES2));
-  // rope flying in
-  if (t < tIn + .2) { const k = clamp((t - (wd(36))) / (tIn - wd(36))); const rx = lerp(330, 540, k), ry = lerp(800, 690, k) - Math.sin(k * Math.PI) * 220;
-    ctx.save(); ctx.globalAlpha = clamp((tIn + .2 - t) / .2); wireTo(ctx, [[rx - 90, ry + 30], [rx - 40, ry - 20], [rx + 10, ry + 25], [rx + 60, ry - 15], [rx + 100, ry + 20]], '#d8b878', 10); ctx.restore(); }
-  spinBox(ctx, 540, 760, 1.05, ang, open);
-  if (spinV > 6) speedLines(ctx, t, 540, 760, .6, 'rgba(90,60,30,.5)', 18);
-  if (open > 0) { const pk = t - tOpen, spr = 1 - Math.exp(-pk * 6) * Math.cos(pk * 15); tangle(ctx, 540, 620 - spr * 180, 230, t, { rope: true, seed: 5 }); }
+  // right researcher holds the rope above the open box and lets go
+  const dropK = clamp((t - tDrop) / .45), holdX = 700, holdY = 330;
+  const r2 = drawGuy(ctx, Object.assign({ x: 900, y: 1500, s: 640, arms: dropK < 1 ? { L: [-.33, -.92], R: [.125, -.375] } : { L: [-.1, -.43, 'hip'], R: [.125, -.375] }, face: { eyes: 'normal', mouth: 'smile', turn: -.4, look: [-1, -.5] } }, RES1));
+  drawGuy(ctx, Object.assign({ x: 150, y: 1500, s: 600, arms: { L: [-.075, -.53], R: [.075, -.5] }, face: { eyes: t > tOpen ? 'wide' : 'normal', mouth: t > tOpen ? 'o' : 'flat', turn: .4, look: [1, -.5] } }, RES2));
+  drumBox(ctx, 520, 760, 1.0, ang, t, { lid, rope: t > tDrop + .4, on: spinning, knot: clamp((t - tSpin) / 2) });
+  if (dropK < 1) { const hx = 900 + (-.33) * 640, hy = 1500 - .92 * 640, fy = dropK > .2 ? lerp(hy, 700, easeIn(clamp((dropK - .2) / .8))) : hy, fx = lerp(hx, 520, clamp((dropK - .1) / .5));
+    const pts = []; for (let j = 0; j <= 14; j++) pts.push([fx + Math.sin(j * 1.3 + t * 6) * 14, fy + j * 22]); ctx.save(); ctx.globalAlpha = 1 - clamp((dropK - .85) / .15); wireTo(ctx, pts, '#d8b878', 10); ctx.restore(); }
+  spinArcs(ctx, 520, 760, 290, ang * 1.0, spinning ? clamp((t - tSpin) / .4) : 0);
+  if (open > 0) { const pk = t - tOpen, spr = 1 - Math.exp(-pk * 6) * Math.cos(pk * 15); tangle(ctx, 520, 560 - spr * 170, 210, t, { rope: true, seed: 5 }); }
   ctx.restore();
-  // counter and stopwatch overlays
-  if (t > wd(45) - .2) { const ck = clamp((t - wd(45) + .2) / .2); const n = 3415 * ease(clamp((t - wd(45)) / (tSW - wd(45) - .2))); ctx.save(); ctx.globalAlpha = Math.min(ck, zk > .5 ? 1 - (zk - .5) * 2 : 1); counterBox(ctx, 540, 1180, 1, n); ctx.restore(); }
+  if (t > wd(45) - .2) { const ck = clamp((t - wd(45) + .2) / .2); const n = 3415 * ease(clamp((t - wd(46)) / (tSW - wd(46) - .2))); ctx.save(); ctx.globalAlpha = Math.min(ck, zk > .5 ? 1 - (zk - .5) * 2 : 1); counterBox(ctx, 540, 1180, 1, n); ctx.restore(); }
   if (t > tSW) { const k = clamp((t - tSW) / .2); ctx.save(); ctx.translate(850, 1150); ctx.scale(backOut(k), backOut(k)); stopwatch(ctx, 0, 0, .9, 10 * clamp((t - tSW) / (tOpen - tSW))); ctx.restore(); }
   if (t > tOpen) stampBig(ctx, 540, 260, 1.3, clamp((t - tOpen) / .12), 'KNOOP!', '#d8303a');
   grade3(ctx, 'sepia'); flash(ctx, hitK(t, tOpen, .15) * .4);
@@ -392,14 +415,22 @@ SHOTS.push({ start: B[4], end: B[5], tr: 'whip', draw(ctx, lt, t) {
 
 // ===== 5. a 40 cm string next to a ruler comes out smooth: green check =====
 SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
-  const tOut = wd(58) + .1, ok = wd(62) - .1, sl = ease(clamp((t - tOut) / .5));
+  const tOut = wd(58) + .1, ok = wd(62) - .1, sl = ease(clamp((t - tOut) / .5)), gk = clamp((t - (wd(58) - .05)) / .25);
   ctx.save(); cam(ctx, lt, 1.05, 1.0, 1.5, 540, 900);
   lab(ctx, t);
-  kerstBox(ctx, 260, 1100, .9, 1, 0, 'TOUW');
-  rulerProp(ctx, 600, 820, 560, 0); text(ctx, '40 cm', 600, 760, 52, INK, INK, 0);
-  const x1 = lerp(240, 330, sl), y1 = lerp(980, 900, sl); wireTo(ctx, [[x1, y1], [lerp(240, 880, sl), lerp(1000, 900, sl)]], '#d8b878', 14);
+  // ruler 0..50 cm: 12 px per cm, starting at x0
+  const x0 = 200, cm = 13.5, ry = 720;
+  rrect(ctx, x0 - 20, ry - 50, 50 * cm + 40, 100, 8); fillStroke(ctx, '#ffe066', 6);
+  for (let c = 0; c <= 50; c++) line(ctx, x0 + c * cm, ry - 50, x0 + c * cm, ry - 50 + (c % 10 === 0 ? 40 : c % 5 === 0 ? 28 : 16), c % 10 === 0 ? 4 : 2.5);
+  for (let c = 0; c <= 50; c += 10) text(ctx, String(c), x0 + c * cm, ry + 14, 30, INK, INK, 0);
+  // the 46 cm limit
+  kerstBox(ctx, 260, 1260, .8, 1, 0, 'TOUW');
+  // the 40 cm string slides out of the box and lies straight under the ruler
+  const sx = lerp(260, x0, sl), sy = lerp(1080, ry + 150, sl), ex = lerp(300, x0 + 40 * cm, sl); wireTo(ctx, [[sx, sy], [ex, sy + Math.sin(t * 3) * 2]], '#d8b878', 16);
+  if (sl > .8) text(ctx, '40 cm', (x0 + x0 + 40 * cm) / 2, ry + 220, 50, INK, INK, 0);
   ctx.restore(); grade3(ctx, 'sepia');
-  checkMark(ctx, 860, 520, 1.1, clamp((t - ok) / .25));
+  if (gk > 0) { ctx.save(); cam(ctx, lt, 1.05, 1.0, 1.5, 540, 900); ctx.globalAlpha = gk; line(ctx, x0 + 46 * cm, ry - 150, x0 + 46 * cm, ry + 360, 10, '#e8202f'); ctx.globalAlpha = 1; label(ctx, 'GRENS 46 CM', x0 + 46 * cm - 60, ry - 200, 50, gk, '#fff', '#e8202f'); ctx.restore(); }
+  checkMark(ctx, 820, 1020, 1.0, clamp((t - ok) / .25));
 } });
 
 // ===== 6. strings of 1,5 m: every second box opens with a knot =====
@@ -413,6 +444,7 @@ SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
       if (knot) tangle(ctx, x, y - 230 - spr * 120, 120, t, { rope: true, seed: 7 + i }); else { ctx.save(); ctx.translate(x, y - 260 - spr * 60); ellipse(ctx, 0, 0, 110, 40); ctx.lineWidth = 22; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 14; ctx.strokeStyle = '#d8b878'; ctx.stroke(); ctx.restore(); }
       if (knot && t > wd(69) - .1) { ctx.save(); ctx.globalAlpha = clamp((t - wd(69) + .1) / .2); ctx.beginPath(); ctx.arc(x, y - 330, 190, 0, TAU); ctx.lineWidth = 12; ctx.strokeStyle = '#d8303a'; ctx.stroke(); ctx.restore(); } } });
   ctx.restore(); grade3(ctx, 'sepia');
+  if (t > wd(69) - .1) label(ctx, '1 OP DE 2 = KNOOP', 540, 330, 58, clamp((t - wd(69) + .1) / .2), '#fff', '#d8303a');
 } });
 
 // ===== 7. dissolve back to Tim's tangle: a tape measure rolls along the lights and never stops =====

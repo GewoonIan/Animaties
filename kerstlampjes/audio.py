@@ -102,8 +102,8 @@ def clocktick(): return tick() * .9
 sfx = np.zeros(N); music = np.zeros(N)
 for b in B[1:-1]: place(sfx, whoosh(.25), b - .12, .3)
 # 0 hook: box rattles, lid creaks, tangle springs out (boing), Tim falls (thud), zoom on 'knoop'
-place(sfx, rattle(.42), 0, .6); place(sfx, creak(.3), .15, .4)
-place(sfx, boing(160, .7), .42, .9); place(sfx, whoosh(.3), .38, .6); place(sfx, thud(70, .35), .85, .8)
+place(sfx, rattle(.2), 0, .6)
+place(sfx, boing(160, .7), .15, .9); place(sfx, whoosh(.3), .1, .6); place(sfx, boom(.5), .15, .5); place(sfx, sparkle_sfx(), .2, .4); place(sfx, thud(70, .35), .55, .8)
 place(sfx, stamp(), wd(6) - .05, .5); place(sfx, sparkle_sfx(), wd(6), .3); place(sfx, pop(500), wd(9), .3)
 # 1 scissors snip-snap, Sanne steps in
 for k in range(4): place(sfx, chop(), wd(12) + .1 + k * .22, .7)
@@ -112,7 +112,7 @@ place(sfx, whoosh(.3, False), wd(17) - .3, .6); place(sfx, step(), wd(17) - .1, 
 for k in range(5): place(sfx, beep() * .5, B[2] + .3 + k * .45, .25)
 place(sfx, pop(700), wd(32) - .1, .4); place(sfx, pop(600), B[3] + .02, .4); place(sfx, pop(750), B[3] + .12, .4)
 # 4 lab: rope throw, motor drum, counter ticks, stopwatch, lid pops: knot
-place(sfx, whoosh(.4), wd(41), .5)
+place(sfx, whoosh(.4, False), wd(42) - .1, .5); place(sfx, thud(150, .2), wd(44) - .05, .6)
 place(sfx, env_in_out(engine(wd(57) - wd(44)), .3, .1), wd(44), .6)
 t = wd(45)
 while t < wd(54) - .2: place(sfx, tick(), t, .25); t += .09
