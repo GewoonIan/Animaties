@@ -1,15 +1,22 @@
 ---
 name: stickman-short
-description: Maak of verbeter een Nederlandse YouTube Short (9:16) als stickman-animatie met Tim & Sanne, inclusief Liam-voice-over, gekleurde ondertitels, titel, beschrijving en vastgezette reactie. Gebruik deze skill ALTIJD als de gebruiker een script, weetje of onderwerp voor een Short stuurt, een bestaande Short wil aanpassen, of vraagt om titel/beschrijving/comment van een Short.
+description: Maak een Nederlandse YouTube Short (9:16) als stickman-animatie met Tim & Sanne, inclusief Liam-voice-over, gekleurde ondertitels, titel, beschrijving en vastgezette reactie. Gebruik deze skill ALTIJD als de gebruiker een script, weetje of onderwerp voor een Short stuurt, een bestaande Short wil aanpassen, of vraagt om titel/beschrijving/comment van een Short.
 ---
 
 # Stickman-Shorts met Tim & Sanne
 
 Dit is de levende masterprompt van het kanaal. Elke nieuwe les uit feedback of views komt hier bij (zie §10).
+
+## 0. Belangrijkste regel: het script is leidend
+De gebruiker levert het **volledige script** aan. Jouw taak is alleen **beeld, geluid en spraak** te maken die precies bij dat script passen.
+- Verander niets aan de tekst, de volgorde, de beats, de titel of de grap. Herschrijf of 'verbeter' het script niet, en voeg geen zinnen toe of laat er geen weg.
+- Pas het script alleen aan als de gebruiker daar voor die video expliciet om vraagt.
+- De regels hieronder (formule, hook, lessen) gebruik je om het **beeld en geluid** zo sterk mogelijk te maken binnen het script. Ze zijn geen reden om het script te wijzigen.
+- Lijkt iets in het script echt niet te kunnen (bijv. tegen de kindvriendelijkheidsregels in, of de timing klopt niet)? Bouw het zo goed mogelijk zoals geschreven en meld het in één zin. Herschrijf het niet zelf.
 Technische bouwstappen (mappen, TTS, render, commit) staan in `references/pipeline.md`; lees die voordat je iets bouwt.
 
 ## 1. Wat werkt (bewezen formule)
-De **schoen-Short (±39K views)** is het model. Bouw elke Short zo op:
+De **schoen-Short (±39K views)** is het model. Scripts van de gebruiker volgen meestal deze opbouw; gebruik hem om het beeld per beat te kiezen (niet om het script om te bouwen):
 1. **Hero-hook (0–2 s):** één hoofdobject groot op een felle sunburst-achtergrond, met beweging vanaf frame 1 (invallen, stuiteren, inzoomen) en een grote stempeltekst. De voice-over begint direct.
 2. **Vraag in de eerste ±4 s:** "Waarom eigenlijk?" / "Maar waarom…?" Eén vraag, niet twee.
 3. **Tim-gag:** Tim heeft een eigenwijze, foute oplossing ("Scheelt tijd."), Sanne zegt "Nee.", Tim: "Waarom dan?", verteller: **"Goeie vraag."** (zoom + vraagtekens).
@@ -21,7 +28,7 @@ De **schoen-Short (±39K views)** is het model. Bouw elke Short zo op:
 - **Kniepertjes scoorde 8/10 in het eerste uur.** Waarschijnlijke oorzaken: regionaal onderwerp, 3 weken te vroeg gepost, en een stelling als titel in plaats van een vraag.
 - **Onderwerp:** kies iets wat héél Nederland kent of meemaakt.
 - **Timing:** post vlak vóór het moment zelf (dag ervoor of dezelfde dag), niet weken eerder.
-- **Titel:** stel liefst een vraag, beginnend met "Waarom…?". Een verrassende stelling mag, maar stel dan altijd een "Waarom…?"-alternatief voor.
+- **Titel:** een vraag ("Waarom…?") deed het beter dan een stelling. Dit is achtergrond voor de gebruiker; neem de titel uit het script over zoals hij is.
 
 ## 2. Hook-regels (veel gegeven feedback)
 - Er gebeurt iets in **frame 1**. Geen statische eerste 2 seconden ("de eerste 2 seconden gebeurt er niks").
@@ -75,20 +82,20 @@ FEITEN/BRONNEN: …
 CONTROLE: <wat zeker in beeld of gezegd moet worden>
 POSTMOMENT: <dag + tijd>
 ```
-Volg het script letterlijk en vink elk CONTROLE-punt af op stills voordat je rendert. Zie je een kans om de formule uit §1–2 beter toe te passen, stel die dan voor in één zin; voer hem alleen uit als het niet botst met het script.
+Volg het script **letterlijk**: elke VO-zin woord voor woord, elke tekst in beeld zoals geschreven, elk beeld zoals beschreven. Vink elk CONTROLE-punt af op stills voordat je rendert. Geen eigen herschrijvingen of 'verbeteringen' van het script (zie §0).
 
 ## 8. Oplevering (elke keer)
 1. De video (MP4), gestuurd naar de gebruiker.
-2. **Titel:** emoji plus 2–3 hashtags, eventueel met een "Waarom…?"-alternatief.
-3. **Beschrijving:** 3–5 zinnen met het weetje, een knipoog naar de grap en de bronnen.
+2. **Titel:** precies zoals in het script (TITEL).
+3. **Beschrijving:** (als de gebruiker die niet zelf aanlevert) 3–5 zinnen met het weetje, een knipoog naar de grap en de bronnen.
 4. **Vastgezette reactie:** een open, persoonlijke vraag die discussie uitlokt ("Hoe vaak eet jij…?", "Team X of team Y?", "Wist jij dit al?"). **Nooit "typ dit" of een andere typ-instructie.**
 5. **Postmoment** en de creditkosten van de stem.
 
 ## 9. Feedbackronde
-- Pas alleen aan wat gevraagd is.
+- Pas alleen aan wat gevraagd is; laat de rest van het script en de video ongemoeid.
 - Spreek alleen gewijzigde regels opnieuw in.
 - Na elke versie: committen, pushen en de nieuwe video sturen.
 - Kan de gebruiker iets niet terugvinden (titel/comment van een oude Short), lees dan de README van die reelmap.
 
 ## 10. Deze skill bijwerken
-Na elke feedback die een **algemene les** is (dus niet alleen voor één Short), werk je dit bestand direct bij in de juiste sectie. Werk ook `MASTERPROMPT.md` in de root bij, commit en push. Zet viewcijfers en uitkomsten in §1 "Lessen uit de cijfers".
+Dit gaat over **werkwijze en stijl** (beeld, geluid, spraak, oplevering), nooit over het herschrijven van scripts. Na elke feedback die een **algemene les** is (dus niet alleen voor één Short), werk je dit bestand direct bij in de juiste sectie. Werk ook `MASTERPROMPT.md` in de root bij, commit en push. Zet viewcijfers en uitkomsten in §1 "Lessen uit de cijfers".
