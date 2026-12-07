@@ -1,0 +1,115 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.15,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Je laat 's avonds je gordijnen open. Maar waarom eigenlijk?",
+      "show": "Je laat 's_avonds je gordijnen open. Maar waarom eigenlijk?",
+      "pause": 0.2,
+      "solo": true,
+      "say_el": "Je laat savonds je gordijnen open. Maar waarom eigenlijk?"
+    },
+    {
+      "scene": 1,
+      "voice": "tim",
+      "say": "Even dicht. Ik ga karaoke doen.",
+      "show": "Even dicht. Ik ga karaoke doen.",
+      "pause": 0.1,
+      "solo": true,
+      "prev_ctx": "Maar waarom eigenlijk?"
+    },
+    {
+      "scene": 2,
+      "voice": "sanne",
+      "say": "Niet dicht! Wat moeten de buren denken?",
+      "show": "Niet dicht! Wat moeten de buren denken?",
+      "pause": 0.12,
+      "solo": true,
+      "prev_ctx": "Even dicht. Ik ga karaoke doen."
+    },
+    {
+      "scene": 3,
+      "voice": "tim",
+      "say": "Het is toch míjn huis? Waarom dan?",
+      "show": "Het is toch míjn huis? Waarom dan?",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "Niet dicht! Wat moeten de buren denken?"
+    },
+    {
+      "scene": 4,
+      "voice": "sanne",
+      "say": "Goeie vraag.",
+      "show": "Goeie vraag.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Kijk, volgens de bekendste verklaring komt het van de calvinisten, vooral boven de rivieren: een fatsoenlijk mens heeft niks te verbergen.",
+      "show": "Kijk, volgens de bekendste verklaring komt het van de calvinisten, vooral boven de rivieren: een fatsoenlijk mens heeft niks te verbergen.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "En met open gordijnen ziet iedereen dat je niks stiekems doet.",
+      "show": "En met open gordijnen ziet iedereen dat je niks stiekems doet.",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "een fatsoenlijk mens heeft niks te verbergen."
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Sindsdien laat jij ze open, en kijkt de hele straat mee.",
+      "show": "Sindsdien laat jij ze open, en kijkt de hele straat mee.",
+      "pause": 0.2,
+      "solo": true,
+      "prev_ctx": "dat je niks stiekems doet."
+    },
+    {
+      "scene": 8,
+      "voice": "tim",
+      "say": "Niks te verbergen? Dan zing ik gewoon open en bloot!",
+      "show": "Niks te verbergen? Dan zing ik gewoon open en bloot!",
+      "pause": 0.08,
+      "solo": true,
+      "prev_ctx": "en kijkt de hele straat mee."
+    },
+    {
+      "scene": 9,
+      "voice": "tim",
+      "say": "Laaa-laaa!",
+      "show": "♪Laaa-laaa!♪",
+      "pause": 0.25,
+      "solo": true,
+      "prev_ctx": "Dan zing ik gewoon open en bloot!"
+    },
+    {
+      "scene": 10,
+      "voice": "sanne",
+      "say": "Kijk. Nu doen zíj ze dicht.",
+      "show": "Kijk. Nu doen zíj ze dicht.",
+      "pause": 0,
+      "solo": true,
+      "prev_ctx": "Laaa-laaa!"
+    }
+  ]
+}

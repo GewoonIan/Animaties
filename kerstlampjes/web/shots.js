@@ -348,7 +348,7 @@ SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); cam(ctx, lt, 1.0, 1.06, 2, 540, 900); ctx.translate(540, 800); ctx.scale(1 + zk * .15, 1 + zk * .15); ctx.translate(-540, -800);
   room2(ctx, t); tree(ctx, 900, 1500, 1.1, {});
   const bob = Math.sin(t * 7) * 10;
-  drawGuy(ctx, { x: 540, y: 1700, s: 900, bob: bob * .2, arms: { L: [-.28, -1.02, 1], R: [.28, -1.02, 1] }, face: { eyes: t > tW ? 'wide' : 'normal', mouth: talk(t, 25, 33) ? 'open' : 'wavy', turn: 0, look: [0, -1], browAng: -.35 } });
+  drawGuy(ctx, { x: 540, y: 1700, s: 900, bob: bob / 900, arms: { L: [-.28, -1.02, 1], R: [.28, -1.02, 1] }, face: { eyes: t > tW ? 'wide' : 'normal', mouth: talk(t, 25, 33) ? 'open' : 'wavy', turn: 0, look: [0, -1], browAng: -.35 } });
   tangle(ctx, 540, 640 + bob, 280, t, { seed: 3, blink: 5, dark: false, lit: .25 });
   ctx.restore(); grade3(ctx, 'warm');
   if (t > tW) { questionMark(ctx, 160, 600, .9, clamp((t - tW) / .2), t); questionMark(ctx, 930, 560, .8, clamp((t - tW - .1) / .2), t); }
