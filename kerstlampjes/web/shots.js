@@ -317,7 +317,7 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'whip', draw(ctx, lt, t) {
   ctx.restore();
   const sh = pk < 0 ? Math.sin(t * 70) * .04 : 0;
   kerstBox(ctx, 700, 1530, 1.1, pk < 0 ? .3 : Math.min(1, .3 + pk * 5), sh);
-  if (pk > 0) { const top = 1270 - spr * 560; ctx.save(); ctx.beginPath(); for (let i = 0; i <= 60; i++) { const yy = lerp(1300, top + 140, i / 60); ctx.lineTo(700 + Math.sin(i * 1.1) * 60, yy); } ctx.lineWidth = 12; ctx.strokeStyle = '#9aa4b2'; ctx.stroke(); ctx.restore();
+  if (pk > 0) { const top = 1270 - spr * 560; 
     const wob = Math.exp(-pk * 3) * Math.sin(pk * 20) * .08, gr = 300 * (.4 + .6 * clamp(pk / .25));
     // the ONE end of the string: from inside the tangle, over the front edge of the box, down to a loose plug on the floor
     { const ex = 920, pts = []; for (let j = 0; j <= 20; j++) { const u = j / 20; pts.push(u < .5 ? [lerp(700, 905, u * 2) + Math.sin(u * 9 + t * 3) * 10, lerp(top, 1270, u * 2)] : [ex + (u - .5) * 30, lerp(1270, 1545, (u - .5) * 2)]); }
