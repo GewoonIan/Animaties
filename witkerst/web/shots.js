@@ -182,6 +182,7 @@ const punchZ = (ctx, t, times, cx = 540, cy = 900, amt = .07) => { const k = Mat
 const WIN = [190, 300, 700, 820];
 const TIMX = 10, TIMY = -40, TIMS = 460; // the living-room window
 
+function mixHex(a, b, k) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B2 = p(b); return '#' + A.map((v, i) => Math.round(v + (B2[i] - v) * k).toString(16).padStart(2, '0')).join(''); }
 function googlyEye(ctx, x, y, r, lx, ly) { circle(ctx, x, y, r); fillStroke(ctx, '#fff', r * .16); circle(ctx, x + lx * r * .4, y + ly * r * .4, r * .45); ctx.fillStyle = INK; ctx.fill(); circle(ctx, x + lx * r * .4 - r * .15, y + ly * r * .4 - r * .15, r * .13); ctx.fillStyle = '#fff'; ctx.fill(); }
 // the christmas card as a character: googly eyes + mouth on the red frame
 function cardFace(ctx, x, y, s, t, mood) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
@@ -197,14 +198,24 @@ SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
   const tw = wd(8) - .05, wet = t > tw, hit0 = hitK(t, .1, .35), hitW = hitK(t, tw, .4), hitN = hitK(t, wd(13), .35);
   ctx.save(); const [sx, sy] = shake(t, 26 * Math.max(hit0, hitW, hitN * .7), 3); ctx.translate(sx, sy);
   if (!wet) {
-    burstBg(ctx, t, '#2f63c9', '#4f86e8', 540, 1000, .5);
-    snowFall(ctx, t, 90, [-60, -60, W + 60, H + 60], 21, 2.2, 260);
-    const bob = Math.sin(t * 6) * 18, sq = 1 + hit0 * .12;
-    ctx.save(); ctx.translate(540, 900 + bob); ctx.rotate(Math.sin(t * 3) * .05); ctx.scale(sq, 2 - sq);
-    xmasCard(ctx, 0, 0, 1.15, t); cardFace(ctx, 0, 0, 1.15, t, 'happy'); ctx.restore();
-    for (let i = 0; i < 5; i++) sparkle(ctx, 540 + Math.cos(i * 1.3 + t * 2) * 420, 1050 + Math.sin(i * 1.9 + t * 2) * 520, 34, 1);
+    // a grumpy rain cloud slides in just before "Maar…": the sky turns grey, the card gets worried
+    const ck = ease(clamp((t - (tw - .6)) / .4)), worried = ck > .5;
+    burstBg(ctx, t, mixHex('#2f63c9', '#5a6478', ck), mixHex('#4f86e8', '#7a8498', ck), 540, 1000, 0);
+    snowFall(ctx, t, 90 * (1 - ck * .8), [-60, -60, W + 60, H + 60], 21, 2.2, 260);
+    // the card swoops in from the top, spinning, lands with a squash, then dances in the snow
+    const ink = clamp(lt / .32), land = t - .32, cy = lerp(-100, 900, easeOut(ink));
+    const sq = 1 + (land > 0 ? Math.exp(-land * 7) * Math.sin(land * 22) * .16 : 0);
+    const dance = land > 0 && !worried ? Math.sin(land * 7) : 0, hop = land > .5 && !worried ? -Math.abs(Math.sin(land * 7)) * 50 : 0;
+    ctx.save(); ctx.translate(540 + dance * 40, cy + hop); ctx.rotate((1 - easeOut(ink)) * -2.4 + dance * .12 + (worried ? Math.sin(t * 40) * .02 : 0)); ctx.scale(sq, 2 - sq);
+    xmasCard(ctx, 0, 0, 1.15, t); cardFace(ctx, 0, 0, 1.15, t, worried ? 'sad' : 'happy'); ctx.restore();
+    if (!worried) for (let i = 0; i < 5; i++) sparkle(ctx, 540 + Math.cos(i * 1.3 + t * 2) * 420, 1050 + Math.sin(i * 1.9 + t * 2) * 520, 34, 1);
+    if (land > 0 && land < .5) { const k = land / .5; ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = '#fff'; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; circle(ctx, 540 + Math.cos(a) * (380 + k * 300), 900 + Math.sin(a) * (460 + k * 300), 18 * (1 - k) + 6); ctx.fill(); } ctx.restore(); }
     { const k = clamp((lt + .06) / .12); if (k > 0) { ctx.save(); ctx.translate(540, 330); ctx.rotate(-.12); const sc = 1.45 * (1 + (1 - easeOut(k)) * .7); ctx.scale(sc, sc); ctx.font = '700 64px Poppins'; const w = ctx.measureText('WITTE KERST').width + 50; rrect(ctx, -w / 2 - 10, -58, w + 20, 116, 16); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); ctx.restore(); }
       stampMark(ctx, 540, 330, 1.45, k, 'WITTE KERST', '#2f63c9'); }
+    if (ck > 0) { const cx = lerp(1500, 560, ck), cyc = 400 + Math.sin(t * 5) * 10;
+      const bumps = [[-190, 40, 95], [-90, -30, 130], [40, -60, 145], [170, -10, 115], [240, 50, 80], [0, 60, 120]]; bumps.forEach(([bx, by, br]) => { circle(ctx, cx + bx, cyc + by, br + 9); ctx.fillStyle = INK; ctx.fill(); }); bumps.forEach(([bx, by, br]) => { circle(ctx, cx + bx, cyc + by, br); ctx.fillStyle = '#6a7284'; ctx.fill(); });
+      googlyEye(ctx, cx - 70, cyc - 10, 40, -.4, .5); googlyEye(ctx, cx + 70, cyc - 10, 40, -.4, .5); line(ctx, cx - 115, cyc - 60, cx - 35, cyc - 40, 12); line(ctx, cx + 115, cyc - 60, cx + 35, cyc - 40, 12);
+      if (ck > .95) for (let i = 0; i < 9; i++) { const R = rng(i + 70), dx = cx - 200 + R() * 400, dy = cyc + 150 + ((R() * 300 + t * 900) % 380); line(ctx, dx, dy - 40, dx - 6, dy, 8, 'rgba(160,200,255,.9)'); } }
   } else {
     const zk = ease(clamp((t - tw - .15) / .45)), z = lerp(2.1, 1.3, zk);
     ctx.translate(540, 1080); ctx.scale(z, z); ctx.translate(-540, -1080); ctx.translate(0, -260 * (1 - zk) - 170 * zk);
