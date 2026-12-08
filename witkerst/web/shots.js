@@ -192,47 +192,47 @@ function cardFace(ctx, x, y, s, t, mood) { ctx.save(); ctx.translate(x, y); ctx.
   else { ctx.beginPath(); ctx.arc(0, -170, 70, .15 * Math.PI, .85 * Math.PI); ctx.closePath(); fillStroke(ctx, '#7a1f2a', 10); }
   ctx.restore(); }
 
-// ===== 0. Hook (schoen-style): sunburst, the christmas card is a happy character in swirling snow, WITTE KERST stamps in with a flash.
-//          "Maar..." SPLASH: a bucket of rain hits it, cut to the soaked card on the sill with rain pouring behind, NOOIT?! =====
+// ===== 0. Hook: extreme close-up of Tim, tongue out, eyes up. ONE giant snowflake twirls down towards his tongue...
+//          just before it lands it melts into a raindrop: SPLASH in his face. Then Tim soaked in the pouring rain, NOOIT?! =====
+function snowflakeShape(ctx, x, y, r, rot, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot); const k = r / 80;
+  for (let i = 0; i < 3; i++) { ctx.rotate(Math.PI / 3); for (const [c, w] of [[INK, 9], ['#ffffff', 0]]) { const lw = (w ? 14 + w : 14) * k, st = c; line(ctx, -80 * k, 0, 80 * k, 0, lw, st); line(ctx, 50 * k, 0, 75 * k, -22 * k, lw * .75, st); line(ctx, 50 * k, 0, 75 * k, 22 * k, lw * .75, st); line(ctx, -50 * k, 0, -75 * k, -22 * k, lw * .75, st); line(ctx, -50 * k, 0, -75 * k, 22 * k, lw * .75, st); } }
+  ctx.restore(); }
 SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
-  const tw = wd(8) - .05, wet = t > tw, hit0 = hitK(t, .1, .35), hitW = hitK(t, tw, .4), hitN = hitK(t, wd(13), .35);
-  ctx.save(); const [sx, sy] = shake(t, 26 * Math.max(hit0, hitW, hitN * .7), 3); ctx.translate(sx, sy);
+  const tw = wd(8) - .05, wet = t > tw, hitW = hitK(t, tw, .4), hitN = hitK(t, wd(13), .35);
+  const HX = 540, HY = 860, TS = 2100, mouthY = HY + .072 * TS;
+  ctx.save(); const [sx, sy] = shake(t, 30 * Math.max(hitW, hitN * .7), 3); ctx.translate(sx, sy);
   if (!wet) {
-    // a grumpy rain cloud slides in just before "Maar…": the sky turns grey, the card gets worried
-    const ck = ease(clamp((t - (tw - .6)) / .4)), worried = ck > .5;
-    burstBg(ctx, t, mixHex('#2f63c9', '#5a6478', ck), mixHex('#4f86e8', '#7a8498', ck), 540, 1000, 0);
-    snowFall(ctx, t, 90 * (1 - ck * .8), [-60, -60, W + 60, H + 60], 21, 2.2, 260);
-    // the card swoops in from the top, spinning, lands with a squash, then dances in the snow
-    const ink = clamp(lt / .32), land = t - .32, cy = lerp(-100, 900, easeOut(ink));
-    const sq = 1 + (land > 0 ? Math.exp(-land * 7) * Math.sin(land * 22) * .16 : 0);
-    const dance = land > 0 && !worried ? Math.sin(land * 7) : 0, hop = land > .5 && !worried ? -Math.abs(Math.sin(land * 7)) * 50 : 0;
-    ctx.save(); ctx.translate(540 + dance * 40, cy + hop); ctx.rotate((1 - easeOut(ink)) * -2.4 + dance * .12 + (worried ? Math.sin(t * 40) * .02 : 0)); ctx.scale(sq, 2 - sq);
-    xmasCard(ctx, 0, 0, 1.15, t); cardFace(ctx, 0, 0, 1.15, t, worried ? 'sad' : 'happy'); ctx.restore();
-    if (!worried) for (let i = 0; i < 5; i++) sparkle(ctx, 540 + Math.cos(i * 1.3 + t * 2) * 420, 1050 + Math.sin(i * 1.9 + t * 2) * 520, 34, 1);
-    if (land > 0 && land < .5) { const k = land / .5; ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = '#fff'; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; circle(ctx, 540 + Math.cos(a) * (380 + k * 300), 900 + Math.sin(a) * (460 + k * 300), 18 * (1 - k) + 6); ctx.fill(); } ctx.restore(); }
-    { const k = clamp((lt + .06) / .12); if (k > 0) { ctx.save(); ctx.translate(540, 330); ctx.rotate(-.12); const sc = 1.45 * (1 + (1 - easeOut(k)) * .7); ctx.scale(sc, sc); ctx.font = '700 64px Poppins'; const w = ctx.measureText('WITTE KERST').width + 50; rrect(ctx, -w / 2 - 10, -58, w + 20, 116, 16); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); ctx.restore(); }
-      stampMark(ctx, 540, 330, 1.45, k, 'WITTE KERST', '#2f63c9'); }
-    if (ck > 0) { const cx = lerp(1500, 560, ck), cyc = 400 + Math.sin(t * 5) * 10;
-      const bumps = [[-190, 40, 95], [-90, -30, 130], [40, -60, 145], [170, -10, 115], [240, 50, 80], [0, 60, 120]]; bumps.forEach(([bx, by, br]) => { circle(ctx, cx + bx, cyc + by, br + 9); ctx.fillStyle = INK; ctx.fill(); }); bumps.forEach(([bx, by, br]) => { circle(ctx, cx + bx, cyc + by, br); ctx.fillStyle = '#6a7284'; ctx.fill(); });
-      googlyEye(ctx, cx - 70, cyc - 10, 40, -.4, .5); googlyEye(ctx, cx + 70, cyc - 10, 40, -.4, .5); line(ctx, cx - 115, cyc - 60, cx - 35, cyc - 40, 12); line(ctx, cx + 115, cyc - 60, cx + 35, cyc - 40, 12);
-      if (ck > .95) for (let i = 0; i < 9; i++) { const R = rng(i + 70), dx = cx - 200 + R() * 400, dy = cyc + 150 + ((R() * 300 + t * 900) % 380); line(ctx, dx, dy - 40, dx - 6, dy, 8, 'rgba(160,200,255,.9)'); } }
+    const z = 1.0 + ease(clamp(lt / tw)) * .12; ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-540, -1000);
+    burstBg(ctx, t, '#2f63c9', '#4f86e8', 540, 700, 0);
+    snowFall(ctx, t, 50, [-60, -60, W + 60, H + 60], 21, 1.4, 200);
+    const eager = Math.sin(t * 7) * 8;
+    drawGuy(ctx, { x: HX, y: HY + .835 * TS + eager, s: TS, shadow: false, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'wide', mouth: 'open', turn: 0, look: [0, -1], browUp: 1 } });
+    // tongue out, waiting
+    { const ty = mouthY + eager + 34, tl = 40 + Math.sin(t * 9) * 4; ctx.save(); ctx.beginPath(); ctx.moveTo(HX - 30, ty - 10); ctx.lineTo(HX - 30, ty + tl - 26); ctx.arc(HX, ty + tl - 26, 30, Math.PI, 0, true); ctx.lineTo(HX + 30, ty - 10); fillStroke(ctx, '#ff7a8a', 7); line(ctx, HX, ty, HX, ty + tl - 12, 4, 'rgba(160,40,60,.6)'); ctx.restore(); }
+    // the ONE giant flake twirls down towards the tongue; just before it lands it melts into a raindrop
+    const f = clamp(lt / tw), fx = lerp(760, HX, ease(f)) + Math.sin(lt * 4.5) * 120 * (1 - f), fy = lerp(380, mouthY + 60, easeIn(f) * .25 + f * .75);
+    const melt = clamp((t - (tw - .4)) / .25);
+    if (melt < 1) { snowflakeShape(ctx, fx, fy, lerp(170, 90, f), lt * 2.5, 1 - melt); if (melt <= 0) for (let i = 0; i < 3; i++) sparkle(ctx, fx + Math.cos(t * 5 + i * 2) * 130, fy + Math.sin(t * 5 + i * 2) * 130, 26, 1); }
+    if (melt > 0) { ctx.save(); ctx.globalAlpha = melt; ctx.translate(fx, fy); const r = 55; ctx.beginPath(); ctx.moveTo(0, -r * 1.7); ctx.quadraticCurveTo(r * 1.05, -r * .2, r, r * .25); ctx.arc(0, r * .25, r, 0, Math.PI); ctx.quadraticCurveTo(-r * 1.05, -r * .2, 0, -r * 1.7); fillStroke(ctx, '#7cc8f5', 9); ellipse(ctx, -18, 0, 12, 20); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill(); ctx.restore(); }
+    if (melt > .3) { ctx.save(); ctx.globalAlpha = clamp((melt - .3) / .3); ctx.font = '800 90px Poppins'; text(ctx, '?!', HX + 330, HY - 330, 110, '#ffd84a', INK, 10, 'Poppins', 800); ctx.restore(); }
+    { const k = clamp((lt + .06) / .15); if (k > 0) { ctx.save(); ctx.translate(540, 250); ctx.rotate(-.06); const sc = 1 + (1 - easeOut(k)) * .8; ctx.scale(sc, sc); label(ctx, 'WITTE KERST?', 0, 0, 92, clamp(k * 2), '#fff', '#2f63c9'); ctx.restore(); } }
   } else {
-    const zk = ease(clamp((t - tw - .15) / .45)), z = lerp(2.1, 1.3, zk);
-    ctx.translate(540, 1080); ctx.scale(z, z); ctx.translate(-540, -1080); ctx.translate(0, -260 * (1 - zk) - 170 * zk);
-    homeRoom(ctx, t);
-    windowPane(ctx, WIN[0], WIN[1], WIN[2], WIN[3], () => rainyOutside(ctx, t, WIN[0], WIN[1], WIN[2], WIN[3], 2));
-    ctx.save(); ctx.translate(540, 1040); ctx.rotate(-.04); xmasCard(ctx, 0, 0, .55, t); cardFace(ctx, 0, 0, .55, t, 'sad');
-    for (let i = 0; i < 5; i++) { const R = rng(i + 40), dx = -120 + R() * 240, dy = -150 + ((R() * 300 + t * 220) % 330); line(ctx, dx, dy - 30, dx, dy, 7, 'rgba(160,200,255,.8)'); } ctx.restore();
-    rain(ctx, t, { n: 60, col: 'rgba(220,232,245,.6)', width: 5, len: 70 });
+    // soaked: same close-up, rain pouring, deadpan; camera slowly pulls back
+    const z = lerp(1.18, 1.0, ease(clamp((t - tw) / 1.0))); ctx.translate(540, 1000); ctx.scale(z, z); ctx.translate(-540, -1000);
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5a6478'); g.addColorStop(1, '#3a4252'); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600);
+    rain(ctx, t, { n: 90, col: 'rgba(200,215,235,.55)', width: 5, len: 70 });
+    drawGuy(ctx, { x: HX, y: HY + .835 * TS, s: TS, shadow: false, wet: 2.5, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'half', mouth: 'flat', turn: 0, look: [0, 0] } });
+    for (let i = 0; i < 7; i++) { const R = rng(i + 90), dx = HX - 230 + R() * 460, d = (R() + t * 1.3) % 1; ctx.save(); ctx.globalAlpha = 1 - d; ctx.translate(dx, HY - 120 + d * 520); ctx.beginPath(); ctx.moveTo(0, -24); ctx.quadraticCurveTo(15, 0, 0, 14); ctx.quadraticCurveTo(-15, 0, 0, -24); fillStroke(ctx, '#7cc8f5', 5); ctx.restore(); }
+    rain(ctx, t + 3, { n: 50, col: 'rgba(220,232,245,.7)', width: 6, len: 90 });
   }
   ctx.restore();
-  if (wet) { // the splash: a big blue droplet burst over the cut
-    const k = clamp((t - tw) / .35); if (k < 1) { ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = '#7cc8f5'; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + .3, r = 150 + k * 800, px = 540 + Math.cos(a) * r, py = 900 + Math.sin(a) * r; ctx.save(); ctx.translate(px, py); ctx.rotate(a + Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, -90); ctx.quadraticCurveTo(50, 0, 0, 40); ctx.quadraticCurveTo(-50, 0, 0, -90); fillStroke(ctx, '#7cc8f5', 6); ctx.restore(); } ctx.restore(); }
+  if (wet) {
+    const k = clamp((t - tw) / .35); if (k < 1) { ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = '#7cc8f5'; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + .3, r = 120 + k * 800, px = HX + Math.cos(a) * r, py = mouthY - 80 + Math.sin(a) * r; ctx.save(); ctx.translate(px, py); ctx.rotate(a + Math.PI / 2); ellipse(ctx, 0, 0, 22, 44); ctx.fill(); ctx.restore(); } ctx.restore(); }
     if (t < wd(13) - .05) slam(ctx, 'SPLASH!', 540, 300, 96, t, tw, '#2f63c9');
     if (t > wd(13) - .05) { questionMark(ctx, 870, 560, 1.0, clamp((t - wd(13)) / .2), t); const k = clamp((t - wd(13) + .05) / .12); ctx.save(); ctx.translate(540, 300); ctx.rotate(-.18); const sc = 1.9 * (1 + (1 - easeOut(k)) * .6); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 1.5); rrect(ctx, -150, -58, 300, 116, 16); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); ctx.restore(); stampMark(ctx, 540, 300, 1.9, k, 'NOOIT?!', '#d8202f'); }
-    grade3(ctx, 'warm');
+    coolGrade(ctx);
   }
-  const fl = Math.max(hit0, hitW) * .5; if (fl > 0) { ctx.save(); ctx.globalAlpha = fl; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  const fl = hitW * .5; if (fl > 0) { ctx.save(); ctx.globalAlpha = fl; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 } });
 
 // ===== 1. Christmas eve: Tim yanks the curtains open, sled under his arm. It pours. =====
