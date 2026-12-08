@@ -392,12 +392,12 @@ SHOTS.push({ start: B[13], end: B[14], tr: 'whip', draw(ctx, lt, t) {
   const x = lerp(-200, 560, ease(clamp(lt / .9))), bob = Math.sin(lt * 30) * 3;
   snowCannon(ctx, x - 640, 1450 + bob, 1.15, t);
   car(ctx, x, 1440 + bob, 1.3, t, true);
-  // Tim sticks out of the sunroof, scarf flapping, grinning into the wind
-  const roof = 1440 + bob - 210 * 1.3;
-  ctx.save(); ctx.beginPath(); ctx.rect(x - 400, 0, 800, roof + 4); ctx.clip();
-  drawGuy(ctx, { x: x + TIMX, y: 1440 + bob + TIMY, s: TIMS, shadow: false, arms: { L: [-.3, -.95, 1], R: [.32, -.9, 1] }, face: { eyes: 'happy', mouth: 'grin', turn: .35, look: [1, 0] } });
+  // Tim DRIVES: seated behind the wheel, head and one waving arm out of the open driver's window
+  const roof = 1440 + bob - 210 * 1.3, cy = 1440 + bob, DS = 400;
+  ctx.save(); ctx.beginPath(); ctx.moveTo(x + 25 * 1.3, cy - 135 * 1.3); ctx.lineTo(x + 25 * 1.3, roof - 200); ctx.lineTo(x + 400, roof - 200); ctx.lineTo(x + 140 * 1.3, cy - 135 * 1.3); ctx.closePath(); ctx.clip();
+  drawGuy(ctx, { x: x + 95, y: cy - 135 * 1.3 + .5 * DS, s: DS, shadow: false, arms: { L: [.16, -.5], R: [.42, -.95] }, face: { eyes: 'happy', mouth: 'grin', turn: .35, look: [1, 0] } });
   ctx.restore();
-  rrect(ctx, x + TIMX - 120, roof - 8, 240, 18, 8); fillStroke(ctx, '#24488f', 6);
+  line(ctx, x + 25 * 1.3, cy - 136 * 1.3, x + 140 * 1.3, cy - 136 * 1.3, 8, INK);
   for (let i = 0; i < 3; i++) line(ctx, x - 200 - i * 60, roof - 260 + i * 70, x - 330 - i * 60, roof - 260 + i * 70, 7, 'rgba(255,255,255,.5)');
   for (let i = 0; i < 4; i++) line(ctx, x - 900 - i * 40, 1280 + i * 40, x - 1100 - i * 40, 1280 + i * 40, 8, 'rgba(255,255,255,.4)');
   slam(ctx, 'KERSTNACHT', 540, 200, 76, lt, .05, '#2f63c9');
@@ -408,8 +408,8 @@ SHOTS.push({ start: B[14], end: B[15], tr: 'cut', draw(ctx, lt, t) {
   cam(ctx, lt, 1.0, 1.05, B[15] - B[14], 540, 1100);
   const wk = ease(clamp(lt / 1.2));
   field(ctx, t, wk, { night: true });
-  snowCannon(ctx, 980, 1450, .9, t, -.7);
-  snowSpray(ctx, 900, 1240, t, -1, clamp(1.6 - lt), 160); snowFall(ctx, t, 40 * clamp(1.6 - lt), [0, 600, 900, 1500], 11, 1.6, 300);
+  snowCannon(ctx, 980, 1450, .9, t, Math.PI + .7);
+  snowSpray(ctx, 838, 1230, t, -1, clamp(1.6 - lt), 160); snowFall(ctx, t, 40 * clamp(1.6 - lt), [0, 600, 900, 1500], 11, 1.6, 300);
   const proud = lt > .9;
   drawGuy(ctx, { x: 600, y: 1600, s: 600, arms: proud ? { L: [-.1, -.43, 'hip'], R: [.1, -.43, 'hip'] } : { L: [-.125, -.375], R: [.3, -.6] }, face: proud ? { eyes: 'happy', mouth: 'grin', turn: 0 } : { eyes: 'happy', mouth: 'open', turn: .4, look: [1, 0] } });
   if (proud) for (let i = 0; i < 4; i++) sparkle(ctx, 600 + [-200, 200, -150, 170][i], 1000 + [0, -40, 200, 220][i], 30, 1);
