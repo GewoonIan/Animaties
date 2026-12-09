@@ -344,23 +344,37 @@ const B = [0, wd(8) - .1, wd(15) - .1, wd(45) - .1, wd(53) - .1, wd(67) - .1, wd
 const SOFA_DY = 355;
 function timOnSofa(ctx, extra) { ctx.save(); ctx.translate(0, SOFA_DY); const h = drawGuy(ctx, sitFront(720, 700, extra)); ctx.restore(); return h; }
 
-// ===== 0. HOOK: BAM, the lights jump on. Tim buried to his neck in torn paper; a mountain of presents + one giant box; the 24/7 pump sign through the window =====
+function xmasPile(ctx) { [[1000, 0, 150, 120, '#d8303a'], [960, -120, 120, 100, '#2f8048'], [1040, -110, 100, 85, '#f2c94c'], [990, -215, 110, 90, '#2f63c9'], [880, 10, 120, 95, '#8a4fc0'], [60, 70, 140, 110, '#d8303a'], [180, 80, 120, 90, '#f2c94c'], [110, -30, 110, 90, '#2f8048']]
+    .forEach(([x, dy, w, h, c], i) => gift(ctx, x, FLR + 60 + dy, w, h, c, i % 2 ? '#ffffff' : '#ffd23a')); }
+// ===== 0. HOOK: extreme close-up, Tim sinks back in the torn Sint paper, eyes closed, PFFF... paper shreds still drifting down.
+//          "en nu": whip zoom-out + the tree lights BAM on: behind him the room is full of CHRISTMAS presents. NU WÉÉR?! =====
 SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
-  ctx.save(); const [sx, sy] = shake(t, 26 * clamp(1 - t / .35), 3); ctx.translate(sx, sy);
+  const tR = wd(4) - .12, rk = ease(clamp((t - tR) / .3)), rev = t > tR, hx = 720, hy = 1434;
+  const z = lerp(2.3, 1.0, rk) + hitK(t, tR + .3, .3) * .05, fx = lerp(hx, 540, rk), fy = lerp(hy + 20, 880, rk);
+  ctx.save(); const [sx, sy] = shake(t, 28 * hitK(t, tR + .25, .35), 3); ctx.translate(540 + sx, 900 + sy); ctx.scale(z, z); ctx.translate(-fx, -fy - (1 - rk) * lt * 18);
   livingBg(ctx, t, {});
-  // light burst from the tree
+  // the room is FULL of Christmas presents: a pile against the right wall and one in front of the tree
+  xmasPile(ctx);
   sofa(ctx, 720, 1880, 1.0);
-  timOnSofa(ctx, { face: { eyes: 'wide', mouth: talk(t, 0, 7) ? 'open' : 'o', turn: -.35, look: [-1, -.3], browUp: 1 } });
+  const breathe = rev ? 0 : Math.sin(t * 3) * .012;
+  timOnSofa(ctx, { headTilt: rev ? 0 : -.18 + breathe, face: rev ? { eyes: 'wide', mouth: talk(t, 0, 7) ? 'open' : 'o', turn: -.35, look: [-1, -.3], browUp: 1 } : { eyes: 'closed', mouth: talk(t, 0, 7) ? 'open' : 'smile', turn: .1 } });
   paperPile(ctx, t, 1);
   ctx.restore();
-  roomDark(ctx, lerp(.42, .2, clamp(t / 1.2)));
-  const k = 1 - clamp(t / .25); ctx.save(); ctx.translate(540, 300); ctx.scale(1 + .2 * k, 1 + .2 * k); stampBig(ctx, 0, 0, 1.7, 1, 'NU WÉÉR?!', '#d8202f'); ctx.restore();
+  // still dim and cosy during the sigh; the lights BAM on at the reveal
+  roomDark(ctx, rev ? lerp(.45, 0, clamp((t - tR - .2) / .2)) : .45);
+  // torn paper shreds drifting down from frame 1
+  if (!rev || rk < 1) for (let i = 0; i < 14; i++) { const R = rng(i + 7), px = R() * W, py = ((R() * H + t * (120 + R() * 80)) % (H + 200)) - 100, cols = ['#d8303a', '#2f8048', '#2f63c9', '#f2c230'];
+    ctx.save(); ctx.globalAlpha = 1 - rk; ctx.translate(px + Math.sin(t * 2 + i) * 30, py); ctx.rotate(t * 2 + i); ctx.fillStyle = cols[i % 4]; ctx.fillRect(-26, -16, 52, 32); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeRect(-26, -16, 52, 32); ctx.restore(); }
+  if (!rev) { const k = clamp((t + .05) / .15); ctx.save(); ctx.globalAlpha = k; text(ctx, 'PFFF…', 760, 420 - lt * 30, 110, '#fff', INK, 12); ctx.restore(); }
+  if (rev) { ctx.save(); ctx.globalAlpha = .55 * hitK(t, tR + .25, .25); ctx.fillStyle = '#fff6c0'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  if (t > wd(6) - .08) { const k = clamp((t - wd(6) + .08) / .12); ctx.save(); ctx.translate(540, 300); const sc = 1 + .5 * (1 - easeOut(k)); ctx.scale(sc, sc); stampBig(ctx, 0, 0, 1.7, k, 'NU WÉÉR?!', '#d8202f'); ctx.restore(); }
 } });
 
 // ===== 1. Tim climbs out of the paper and points at the tree: SINDS WANNEER? =====
 SHOTS.push({ start: B[1], end: B[2], tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); cam(ctx, lt, 1.12, 1.16, B[2] - B[1], 520, 1300);
   livingBg(ctx, t, {});
+  xmasPile(ctx);
   sofa(ctx, 720, 1880, 1.0);
   const up = backOut(clamp(lt / .35));
   drawGuy(ctx, { x: 780, y: lerp(2150, 1860, up), s: 820, lean: -.06, arms: { L: [-.34, -.88, 1], R: [.1, -.43, 'hip'] }, face: { eyes: 'normal', mouth: talk(t, 8, 14) ? 'open' : 'frown', turn: -.4, look: [-1, -.2], browAng: .35 } });
