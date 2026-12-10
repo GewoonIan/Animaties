@@ -361,10 +361,10 @@ SHOTS.push({ start: B[1], end: B[2], draw(ctx, lt, t) {
   if (t > wd(13) - .1) label(ctx, 'TOT MAART', 300, 560, 64, clamp((t - wd(13) + .1) / .2), '#fff', '#2f63c9');
 } });
 
-// ===== 2. ESCALATIE (tighter, punchier): Tim ducks under her arm, Sanne drops her arm and blocks, Tim clings to the doorpost and yawns in her face =====
+// ===== 2. ESCALATIE (tighter, punchier): Tim tries to shuffle past her, Sanne drops her arm and blocks, Tim clings to the doorpost and yawns in her face =====
 SHOTS.push({ start: B[2], end: B[3], draw(ctx, lt, t) {
   const tY = wd(24) - .1, tC = wd(26) - .05, s0 = 760, sx = 830;
-  const yank = ease(clamp((t - tY) / .2)), duck = t < tC ? ease(clamp(lt / .3)) * (1 - ease(clamp((t - tC + .2) / .2))) : 0;
+  const yank = ease(clamp((t - tY) / .2)), duck = 0; // no crouching: he just tries to walk past her, sleepy and upright
   ctx.save(); const [shx, shy] = shake(t, 18 * hitK(t, tY + .1, .3), 5); ctx.translate(shx, shy);
   const zp = hitK(t, tY + .1, .35) * .08 + (t > tC + .15 ? ease(clamp((t - tC - .15) / .5)) * .18 : 0);
   cam(ctx, lt, 1.3 + zp, 1.36 + zp, B[3] - B[2], 700, 1120);
