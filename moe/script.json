@@ -1,0 +1,132 @@
+{
+  "voices": {
+    "narrator": "TX3LPaxmHKxFdv7VOQHJ",
+    "tim": "TX3LPaxmHKxFdv7VOQHJ",
+    "sanne": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  "el_model": "eleven_multilingual_v2",
+  "el_settings": {
+    "stability": 0.65,
+    "similarity_boost": 0.8,
+    "style": 0.1,
+    "use_speaker_boost": true,
+    "speed": 1.15
+  },
+  "el_tempo": 1.15,
+  "lines": [
+    {
+      "scene": 0,
+      "voice": "narrator",
+      "say": "Je bent in december altijd moe. Maar waarom eigenlijk?",
+      "show": "Je bent in december altijd moe. Maar waarom eigenlijk?",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 1,
+      "voice": "tim",
+      "say": "Ik meld me ziek. Tot maart.",
+      "show": "Ik meld me ziek. Tot maart.",
+      "pause": 0.1,
+      "solo": true,
+      "prev_ctx": "Maar waarom eigenlijk?"
+    },
+    {
+      "scene": 2,
+      "voice": "sanne",
+      "say": "Nee. Jij gaat gewoon naar je werk.",
+      "show": "Nee. Jij gaat gewoon naar je werk.",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "Ik meld me ziek. Tot maart."
+    },
+    {
+      "scene": 3,
+      "voice": "tim",
+      "say": "Ik slaap acht uur en ben nóg kapot! Waarom dan?",
+      "show": "Ik slaap acht uur en ben nóg kapot! Waarom dan?",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "Jij gaat gewoon naar je werk."
+    },
+    {
+      "scene": 4,
+      "voice": "sanne",
+      "say": "Goeie vraag.",
+      "show": "Goeie vraag.",
+      "pause": 0.2,
+      "solo": true
+    },
+    {
+      "scene": 5,
+      "voice": "narrator",
+      "say": "Kijk, in het donker maakt je lijf melatonine: het slaaphormoon.",
+      "show": "Kijk, in het donker maakt je lijf melatonine: het slaaphormoon.",
+      "pause": 0.12,
+      "solo": true
+    },
+    {
+      "scene": 6,
+      "voice": "narrator",
+      "say": "In negentienveertig kregen we Duitse tijd, veertig minuten vóór op de zon.",
+      "show": "In 1940 kregen we Duitse tijd, veertig minuten vóór op de zon.",
+      "pause": 0.12,
+      "solo": true,
+      "prev_ctx": "het slaaphormoon."
+    },
+    {
+      "scene": 7,
+      "voice": "narrator",
+      "say": "Sindsdien sta je in december om zeven uur op, terwijl het pas rond negen uur licht wordt.",
+      "show": "Sindsdien sta je in december om zeven uur op, terwijl het pas rond negen uur licht wordt.",
+      "pause": 0.1,
+      "solo": true,
+      "prev_ctx": "veertig minuten vóór op de zon."
+    },
+    {
+      "scene": 8,
+      "voice": "narrator",
+      "say": "En je lijf staat nog in nachtstand.",
+      "show": "En je lijf staat nog in nachtstand.",
+      "pause": 0.2,
+      "solo": true,
+      "prev_ctx": "terwijl het pas rond negen uur licht wordt."
+    },
+    {
+      "scene": 9,
+      "voice": "tim",
+      "say": "Zie je? Mijn lijf denkt dat het nacht is. Winterslaap!",
+      "show": "Zie je? Mijn lijf denkt dat het nacht is. Winterslaap!",
+      "pause": 0.15,
+      "solo": true,
+      "prev_ctx": "En je lijf staat nog in nachtstand."
+    },
+    {
+      "scene": 10,
+      "voice": "sanne",
+      "say": "Prima.",
+      "show": "Prima.",
+      "pause": 0.2,
+      "solo": true,
+      "prev_ctx": "Winterslaap!"
+    },
+    {
+      "scene": 11,
+      "voice": "sanne",
+      "say": "Dan eet ik jouw oliebollen op.",
+      "show": "Dan eet ik jouw oliebollen op.",
+      "pause": 0.25,
+      "solo": true,
+      "prev_ctx": "Prima."
+    },
+    {
+      "scene": 12,
+      "voice": "sanne",
+      "say": "Kijk, dan ben je wél wakker.",
+      "show": "Kijk, dan ben je wél wakker.",
+      "pause": 0,
+      "solo": true,
+      "prev_ctx": "Dan eet ik jouw oliebollen op."
+    }
+  ]
+}
