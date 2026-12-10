@@ -111,13 +111,13 @@ sfx = np.zeros(N); music = np.zeros(N)
 for b in B[1:-1]: place(sfx, whoosh(.25), b - .12, .3)
 # 0 hook: fridge hum, alarm rings, BAM slide down the fridge, stamp from frame 1
 place(sfx, hum(B[1]) * .5, 0, .4); place(sfx, stamp(), .0, .6); place(sfx, whoosh(.25), 0, .4)
-place(sfx, ring(1.9), .25, .7); place(sfx, slide(.3), .55, .7); place(sfx, thud(70, .35), .8, 1.0); place(sfx, boom(.4), .8, .5)
+place(sfx, ring(2.3), 0, .75); place(sfx, whoosh(.4, False), .3, .7); place(sfx, boing(240, .5), .8, .9); place(sfx, thud(120, .2), 1.13, .6); place(sfx, sparkle_sfx(), .85, .3)
 place(sfx, pop(600), wd(6) - .1, .35); place(sfx, pop(720), wd(6), .35)
 # 1 shuffling with duvet cape, Sanne steps into the doorway (keys jingle)
 for k in range(5): place(sfx, step() * .6, B[1] + .1 + k * .3, .4)
 place(sfx, whoosh(.3, False), wd(15) - .45, .4); place(sfx, jingle() * .4, wd(15) - .2, .35); place(sfx, pop(500), wd(13) - .1, .3)
 # 2 duck, duvet yanked, cling, yawn, question pops
-place(sfx, whoosh(.3), wd(24) - .1, .8); place(sfx, thud(140, .15), wd(26) - .05, .5); place(sfx, yawn(1.0), wd(26) + .15, .6)
+place(sfx, thud(110, .2), wd(24), .8); place(sfx, thud(140, .15), wd(26) - .05, .5); place(sfx, yawn(1.0), wd(26) + .15, .6)
 place(sfx, pop(700), wd(30) - .1, .4)
 # 3 goeie vraag: question marks pop
 place(sfx, pop(600), B[3] + .02, .4); place(sfx, pop(750), B[3] + .12, .4)
@@ -134,17 +134,17 @@ t = wd(65) - .1
 while t < wd(65) + 1.0: place(sfx, tick(), t, .2); t += .08
 place(sfx, chime(1568, 1.0), wd(71) - .1, .6); place(sfx, sparkle_sfx(), wd(71) - .05, .35); place(sfx, stamp(), wd(69) - .1, .35)
 # 7 switch tries to flip and snaps back
-for k in range(3): place(sfx, click(), B[7] + .2 + k * 1.26, .6)
+for k in range(3): place(sfx, click(), B[7] + .2 + k * 1.26, .6); place(sfx, thud(200, .12), B[7] + .6 + k * .8, .4)
 place(sfx, stamp(), wd(79) - .1, .45)
 # 8 sign knock, walk to bed, duvet whoosh, mask snap, Sanne opens door
 place(sfx, thud(300, .12), B[8] + .25, .5); place(sfx, thud(300, .12), B[8] + .4, .4)
 for k in range(3): place(sfx, step() * .6, wd(82) - .5 + k * .16, .4)
-place(sfx, whoosh(.35, False), wd(82) - .05, .5); place(sfx, pop(400), wd(88) + .05, .4); place(sfx, stamp(), wd(89) - .1, .4)
+place(sfx, boing(200, .4), wd(82) - .35, .5); place(sfx, thud(90, .25), wd(82) - .05, .7); place(sfx, whoosh(.35, False), wd(82) - .05, .5); place(sfx, pop(400), wd(88) + .05, .4); place(sfx, stamp(), wd(89) - .1, .4)
 place(sfx, creak(.4), wd(90) - .45, .4)
 # 9 bowl lifted, bite crunch
-place(sfx, whoosh(.25), B[9] + .2, .4); place(sfx, crunch(), wd(95) - .05, .9)
+place(sfx, whoosh(.25), B[9] + .2, .4); place(sfx, crunch(), wd(95) - .05, 1.0); place(sfx, whoosh(.3), wd(95) - .45, .4)
 # 10 rocket out of bed, land
-place(sfx, rocket(.5), B[10] + .1, .8); place(sfx, boing(180, .5), B[10] + .15, .5); place(sfx, thud(80, .3), B[10] + .57, .8)
+place(sfx, rocket(.5), B[10] + .1, .8); place(sfx, boing(180, .5), B[10] + .15, .5); place(sfx, thud(80, .3), B[10] + .58, .9)
 # ---- music: sleepy lullaby pizz → sepia softer → warm; drop on 'Prima.' pause, bright for the twist ----
 BEAT = 60 / 118
 def playful(t0, t1, prog, g=1.0, mel=None):

@@ -284,208 +284,243 @@ function modeSwitch(ctx, x, y, s, k) { // k: 0 = NACHT (left), 1 = DAG (right)
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rrect(ctx, -260, -90, 520, 180, 90); fillStroke(ctx, mixHex('#2a3060', '#ffd84a', k), 10);
   moon(ctx, -150, 0, 48); sunDisc(ctx, 150, 0, 36, 0, false); circle(ctx, lerp(-130, 130, k), 0, 78); fillStroke(ctx, '#ffffff', 9); moon(ctx, lerp(-130, 130, k), 0, 44); ctx.restore(); }
 
+
+// ---------- life: every character breathes, blinks, sways and nods while talking ----------
+const _drawGuy = drawGuy; let CUR_T = 0;
+function hashS(str) { let h = 0; for (const c of str) h = (h * 31 + c.charCodeAt(0)) % 997; return h; }
+drawGuy = function (ctx, o) {
+  if (o.still) return _drawGuy(ctx, o);
+  const t = CUR_T, sd = hashS((o.cols && o.cols.jacket) || 'x') * .37, f = Object.assign({}, o.face || {});
+  if (!f.blink && (!f.eyes || f.eyes === 'normal' || f.eyes === 'wide' || f.eyes === 'half')) { const p = (t + sd) % 2.9; f.blink = p < .14 ? Math.sin(p / .14 * Math.PI) : 0; }
+  const talking = f.mouth === 'open';
+  return _drawGuy(ctx, Object.assign({}, o, { face: f,
+    bob: (o.bob || 0) + Math.sin(t * 2.6 + sd) * .007,
+    headTilt: (o.headTilt || 0) + Math.sin(t * 1.4 + sd) * .03 + (talking ? Math.sin(t * 11) * .04 : 0),
+    lean: (o.lean || 0) + Math.sin(t * 1.1 + sd * 2) * .01 }));
+};
+// walking: feet lift in turn, body bobs, arms swing
+function walkO(ph, amt = 1) { const st = Math.sin(ph) * .06 * amt, c = Math.cos(ph);
+  return { legs: { L: [-.045 + st, -Math.max(0, c) * .045 * amt], R: [.045 - st, -Math.max(0, -c) * .045 * amt] }, bob: -Math.abs(c) * .014 * amt, arms: { L: [-.12 - st * .9, -.37], R: [.12 - st * .9, -.37] } }; }
+function sepia2(ctx) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'color'; ctx.fillStyle = 'rgba(190,130,70,.6)'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+  const g = ctx.createRadialGradient(540, 960, 700, 540, 960, 1350); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(70,40,15,.4)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function dizzy(ctx, x, y, r, t, k) { if (k <= 0) return; for (let i = 0; i < 3; i++) { const a = t * 7 + i * TAU / 3; ctx.save(); ctx.globalAlpha = k; ctx.translate(x + Math.cos(a) * r, y + Math.sin(a) * r * .35); ctx.rotate(a); ctx.beginPath();
+  for (let j = 0; j < 10; j++) { const rr = j % 2 ? 12 : 28, aa = j / 10 * TAU - Math.PI / 2; ctx.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); } ctx.closePath(); fillStroke(ctx, '#ffd84a', 5); ctx.restore(); } }
+function pendulum(ctx, x, y, r, t) { ctx.save(); rrect(ctx, x - r * .5, y + r * 1.25, r, r * 1.6, r * .1); ctx.clip(); const a = Math.sin(t * 4.2) * .32, px = x, py = y + r * 1.2, L = r * 1.2;
+  line(ctx, px, py, px + Math.sin(a) * L, py + Math.cos(a) * L, 8, '#c8a040'); circle(ctx, px + Math.sin(a) * L, py + Math.cos(a) * L, r * .2); fillStroke(ctx, '#e8c050', 6); ctx.restore(); }
+function office(ctx, t) { ctx.fillStyle = '#c8d4e0'; ctx.fillRect(-W, -H, W * 3, H * 3); ctx.fillStyle = 'rgba(255,255,255,.25)'; for (let y = 0; y < H; y += 90) ctx.fillRect(-100, y, W + 200, 4);
+  rrect(ctx, 760, 640, 260, 280, 10); fillStroke(ctx, '#202848', 8); circle(ctx, 960, 700, 28); ctx.fillStyle = '#fff3c4'; ctx.fill(); line(ctx, 890, 640, 890, 920, 6);
+  rrect(ctx, 50, 700, 220, 170, 8); fillStroke(ctx, '#fff', 6); for (let i = 0; i < 3; i++) line(ctx, 80, 740 + i * 40, 240 - (i % 2) * 50, 740 + i * 40, 6, '#9aa4b2'); }
+function desk(ctx, y, t, typing = '') { rrect(ctx, 60, y, 960, 60, 10); fillStroke(ctx, '#a8784a', 8); ctx.fillStyle = '#8a5f38'; ctx.fillRect(100, y + 60, 880, 900); line(ctx, 100, y + 60, 980, y + 60, 6);
+  // laptop seen from the side of the screen (screen faces us), keyboard towards Tim
+  rrect(ctx, 650, y - 300, 330, 230, 14); fillStroke(ctx, '#3a3f4a', 8); rrect(ctx, 670, y - 282, 290, 194, 6); fillStroke(ctx, '#eaf2ff', 4);
+  if (typing) text(ctx, typing, 815, y - 180, 46, '#2f63c9', INK, 0); rrect(ctx, 620, y - 70, 390, 34, 8); fillStroke(ctx, '#5a5f6a', 7);
+  rrect(ctx, 150, y - 130, 120, 130, 14); fillStroke(ctx, '#ffffff', 7); ctx.beginPath(); ctx.arc(282, y - 66, 30, -1.2, 1.2); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke(); ctx.fillStyle = '#6a3a1a'; ctx.fillRect(160, y - 118, 100, 18); }
+
 // ---------- shots ----------
 const B = [0, wd(9) - .1, wd(22) - .1, wd(32) - .1, wd(34) - .1, wd(44) - .1, wd(56) - .1, wd(73) - .1, wd(80) - .1, wd(91) - .1, wd(97) - .1, VO_DUR + .5];
 const KF = KITCHEN.floor, KT = KITCHEN.top;
 
-// ===== 0. HOOK: 07:00, pitch dark kitchen, Tim asleep standing against the open fridge (bright fridge light). Oliebollen on the counter. Alarm rings: BAM, he slides down. ALTIJD MOE?! =====
-function darkKitchen(ctx, t, fx = 300, glow = 1) {
+// ===== 0. HOOK: extreme close-up of the ringing alarm (07:00) → zoom out: Tim asleep standing against the open fridge, light from the fridge; the alarm startles him, then he stands there groggy. ALTIJD MOE?! from frame 1 =====
+function darkKitchen(ctx, t, fx = 300) {
   kitchen2(ctx, t, { fridge: fx, fridgeOpen: true });
-  // dark room, a hole of light around the fridge
-  const g = ctx.createRadialGradient(fx + 60, KF - 420, 120, fx + 60, KF - 420, 900); g.addColorStop(0, 'rgba(10,14,30,0)'); g.addColorStop(.45, 'rgba(10,14,30,.55)'); g.addColorStop(1, 'rgba(10,14,30,.9)'); ctx.fillStyle = g; ctx.fillRect(-W, -H, W * 3, H * 3);
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .35 * glow; for (let i = 0; i < 9; i++) { const a = -.9 + i * .22; ctx.beginPath(); ctx.moveTo(fx, KF - 420); ctx.lineTo(fx + Math.cos(a) * 1400, KF - 420 + Math.sin(a) * 1400); ctx.lineTo(fx + Math.cos(a + .09) * 1400, KF - 420 + Math.sin(a + .09) * 1400); ctx.closePath(); ctx.fillStyle = 'rgba(255,245,190,.5)'; ctx.fill(); } ctx.restore();
+  const g = ctx.createRadialGradient(fx + 60, KF - 420, 140, fx + 60, KF - 420, 950); g.addColorStop(0, 'rgba(20,30,70,0)'); g.addColorStop(.5, 'rgba(20,30,70,.45)'); g.addColorStop(1, 'rgba(20,30,70,.78)'); ctx.fillStyle = g; ctx.fillRect(-W, -H, W * 3, H * 3);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .4; for (let i = 0; i < 9; i++) { const a = -.9 + i * .22; ctx.beginPath(); ctx.moveTo(fx, KF - 420); ctx.lineTo(fx + Math.cos(a) * 1400, KF - 420 + Math.sin(a) * 1400); ctx.lineTo(fx + Math.cos(a + .09) * 1400, KF - 420 + Math.sin(a + .09) * 1400); ctx.closePath(); ctx.fillStyle = 'rgba(255,245,190,.5)'; ctx.fill(); } ctx.restore();
 }
-SHOTS.push({ start: B[0], end: B[1], tr: 'cut', draw(ctx, lt, t) {
-  const tR = .25, tS = .55, sk = ease(clamp((t - tS) / .3)), ring = t > tR ? 1 : 0;
-  ctx.save(); const [sx, sy] = shake(t, 26 * hitK(t, tS + .25, .35), 3); ctx.translate(sx, sy);
-  const z = 1.04 + lt * .03 + hitK(t, tS + .25, .3) * .06; ctx.translate(540, 1100); ctx.scale(z, z); ctx.translate(-540, -1100);
+SHOTS.push({ start: B[0], end: B[1], draw(ctx, lt, t) {
+  const tZ = .32, zk = ease(clamp((t - tZ) / .38)), tS = .8, sk = ease(clamp((t - tS) / .22)), tI = tS + .22;
+  ctx.save(); const [sx, sy] = shake(t, 14 * (1 - zk) + 30 * hitK(t, tI, .35), 3); ctx.translate(sx, sy);
+  const fx = lerp(940, 540, zk), fy = lerp(KT - 100, 1100, zk), z = lerp(3.4, 1.05, zk) + lt * .025 + hitK(t, tI, .3) * .09;
+  ctx.translate(540, 960 + (1 - zk) * 40); ctx.scale(z, z); ctx.translate(-fx, -fy);
   darkKitchen(ctx, t, 300);
-  bowlOB(ctx, 720, KT - 20, .7); alarmClock(ctx, 940, KT - 90, .55, t, ring && t < 2.2 ? 1 : 0, 7, 0);
-  // Tim leans his shoulder against the open fridge door (door edge at x≈420), asleep; then slides down to sitting
-  const s0 = 680, tx = 540, d = sk * .4 * s0, sway = Math.sin(t * 2.2) * .02 * (1 - sk);
-  drawGuy(ctx, Object.assign({ x: tx - sk * 30, y: KF + d, s: s0, lean: -.2 + sk * .1 + sway, legs: sk > 0 ? { L: [-.22 * sk - .04, -d / s0, 1], R: [.22 * sk + .04, -d / s0, -1] } : undefined,
-    arms: { L: [-.16, -.5], R: [.125, -.36] }, face: t < tS + .1 ? { eyes: 'closed', mouth: 'o', turn: -.2, mouthS: .7 } : { eyes: t < wd(6) ? 'wide' : 'half', mouth: 'wavy', turn: .1, look: [1, -.3], browUp: 1 } }, TIM_PJ));
+  alarmClock(ctx, 940, KT - 100, .55, t, t < 2.4 ? 1 : 0, 7, 0);
+  // Tim: shoulder against the fridge door, asleep, head nodding; slides down to the floor on the BAM
+  const s0 = 680, tx = 540, hop = t > tS && t < tS + .35 ? Math.sin((t - tS) / .35 * Math.PI) * 90 : 0, nod = t < tS ? Math.sin(t * 4) * .09 : 0, after = t > tI + .35;
+  drawGuy(ctx, Object.assign({ x: tx + (t > tS ? 40 : 0), y: KF - hop, s: s0, lean: t < tS ? -.2 : after ? .04 + Math.sin(t * 1.8) * .05 : 0, headTilt: t < tS ? -.12 + nod : after ? .16 + Math.sin(t * 1.8) * .05 : 0,
+    legs: hop > 0 ? { L: [-.08, -.04, 1], R: [.08, -.04, -1] } : undefined, arms: t < tS ? { L: [-.16, -.5], R: [.125, -.36] } : !after ? { L: [-.3, -.86], R: [.3, -.86] } : { L: [-.1, -.3], R: [.1, -.3] },
+    face: t < tS + .05 ? { eyes: 'closed', mouth: 'o', turn: -.2, mouthS: .7 + Math.sin(t * 4) * .2 } : t < tI + .35 ? { eyes: 'wide', mouth: 'o', mouthS: 1.4, turn: 0, browUp: 1 } : { eyes: 'half', mouth: 'wavy', turn: .1, look: [1, -.3], browUp: .5 } }, TIM_PJ));
   ctx.restore();
-  if (t < tS) zzz(ctx, tx - 40, 760, t, 1, 1);
-  if (t > tS + .2) { const k = clamp((t - tS - .2) / .2); ctx.save(); ctx.globalAlpha = k * (1 - clamp((t - tS - .7) / .2)); text(ctx, 'BAM!', 300, 1180, 120, '#ffd84a', INK, 12); ctx.restore(); }
-  if (t > wd(6) - .1) { questionMark(ctx, 820, 640, .9, clamp((t - wd(6) + .1) / .2), t); questionMark(ctx, 240, 600, .7, clamp((t - wd(6)) / .2), t); }
+  if (zk > 0 && zk < 1) speedLines(ctx, t, 540, 960, Math.sin(zk * Math.PI), 'rgba(255,255,255,.6)');
+  if (t < tS && zk > .6) zzz(ctx, 500, 720, t, 1, 1);
+  if (t > tS && t < tS + .6) { const k = 1 - clamp((t - tS - .4) / .2); for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * .32; line(ctx, 580 + Math.cos(a) * 190, 700 + Math.sin(a) * 190, 580 + Math.cos(a) * 270, 700 + Math.sin(a) * 270, 10, `rgba(255,216,74,${k})`); } }
+  if (t > wd(6) - .1) { questionMark(ctx, 840, 640, .9, clamp((t - wd(6) + .1) / .2), t); questionMark(ctx, 220, 600, .7, clamp((t - wd(6)) / .2), t); }
   stampBig(ctx, 540, 280, 1.5, clamp((t + .04) / .12), 'ALTIJD MOE?!', '#d8303a');
-  flash(ctx, hitK(t, tS + .25, .15) * .5);
+  flash(ctx, hitK(t, tI, .15) * .55);
 } });
 
-// ===== 1. SETTING: Tim shuffles with the duvet as a cape towards the bedroom door; Sanne (coat, keys) steps into the doorway =====
+// ===== 1. SETTING: Tim shuffles (camera follows) sleepy, arms dangling; Sanne (coat, keys) steps into the doorway =====
 const DX0 = 640, DX1 = 1000, DY0 = 700, DF = 1560;
-SHOTS.push({ start: B[1], end: B[2], tr: 'whip', draw(ctx, lt, t) {
+SHOTS.push({ start: B[1], end: B[2], draw(ctx, lt, t) {
   const tSn = wd(15) - .45, snk = ease(clamp((t - tSn) / .3)), walkK = clamp(lt / (tSn - B[1] + .2));
-  ctx.save(); cam(ctx, lt, 1.0, 1.05, B[2] - B[1], 600, 1100);
+  const tx = lerp(160, 470, ease(walkK)), s0 = 760, w = walkO(lt * 7, walkK < 1 ? 1 : 0);
+  ctx.save(); cam(ctx, lt, 1.25, 1.08, B[2] - B[1], lerp(330, 640, ease(walkK)), 1150);
   hallway(ctx, t); doorFrame(ctx, DX0, DX1, DY0, DF);
-  const tx = lerp(160, 470, ease(walkK)), ph = lt * 7, st = walkK < 1 ? Math.sin(ph) * .05 : 0, s0 = 760;
-  duvetCape(ctx, tx, DF, s0, t);
-  drawGuy(ctx, Object.assign({ x: tx, y: DF - (walkK < 1 ? Math.abs(Math.cos(ph)) * 6 : 0), s: s0, lean: .06, legs: { L: [-.045 + st, 0], R: [.045 - st, 0] }, arms: { L: [-.03, -.52], R: [.03, -.52] }, face: { eyes: 'half', mouth: talk(t, 9, 14) ? 'open' : 'flat', turn: .35, look: [1, 0], browAng: -.2 } }, TIM_PJ));
-  // Sanne steps in from inside the bedroom, into the doorway; keys in her right hand
+  drawGuy(ctx, Object.assign({ x: tx, y: DF, s: s0, lean: .06, headTilt: .14, bob: w.bob, legs: w.legs, arms: w.arms, face: { eyes: 'half', mouth: talk(t, 9, 14) ? 'open' : 'flat', turn: .35, look: [1, .3], browAng: -.2 } }, TIM_PJ));
   if (snk > 0) { const sx = 830, ss = lerp(560, 760, snk); ctx.save(); if (snk < 1) { ctx.beginPath(); ctx.rect(DX0, -H, DX1 - DX0, DF + H + 400 * snk); ctx.clip(); } const h = drawGuy(ctx, Object.assign({ x: sx, y: lerp(DF - 90, DF, snk), s: ss, arms: { L: [(DX0 - sx) / 760 * snk - .125 * (1 - snk), lerp(-.375, -.62, snk)], R: [.125, -.375] }, face: { eyes: 'normal', mouth: talk(t, 15, 21) ? 'open' : 'flat', turn: -.35, look: [-1, 0], browAng: .3 } }, SANNE_COAT));
-    const [kx, ky] = [sx + h.R[0] * ss, lerp(DF - 90, DF, snk) + h.R[1] * ss]; circle(ctx, kx + 6, ky + 30, 16); ctx.lineWidth = 5; ctx.strokeStyle = '#9aa4b2'; ctx.stroke(); rrect(ctx, kx + 10, ky + 40, 14, 44, 4); fillStroke(ctx, '#e8c050', 4); rrect(ctx, kx - 14, ky + 42, 12, 36, 4); fillStroke(ctx, '#c8ccd2', 4); ctx.restore(); }
+    const [kx, ky] = [sx + h.R[0] * ss, lerp(DF - 90, DF, snk) + h.R[1] * ss], kr = Math.sin(t * 6) * .2; ctx.save(); ctx.translate(kx, ky); ctx.rotate(kr); circle(ctx, 6, 30, 16); ctx.lineWidth = 5; ctx.strokeStyle = '#9aa4b2'; ctx.stroke(); rrect(ctx, 10, 40, 14, 44, 4); fillStroke(ctx, '#e8c050', 4); rrect(ctx, -14, 42, 12, 36, 4); fillStroke(ctx, '#c8ccd2', 4); ctx.restore(); ctx.restore(); }
   ctx.restore(); grade3(ctx, 'warm');
-  if (t > wd(13) - .1) label(ctx, 'TOT MAART', 300, 560, 60, clamp((t - wd(13) + .1) / .2), '#fff', '#2f63c9');
+  if (t > wd(13) - .1) label(ctx, 'TOT MAART', 300, 560, 64, clamp((t - wd(13) + .1) / .2), '#fff', '#2f63c9');
 } });
 
-// ===== 2. ESCALATIE: Tim ducks under her arm, Sanne yanks the duvet off, Tim clings to the doorpost and yawns in her face =====
-SHOTS.push({ start: B[2], end: B[3], tr: 'cut', draw(ctx, lt, t) {
+// ===== 2. ESCALATIE (tighter, punchier): Tim ducks under her arm, Sanne drops her arm and blocks, Tim clings to the doorpost and yawns in her face =====
+SHOTS.push({ start: B[2], end: B[3], draw(ctx, lt, t) {
   const tY = wd(24) - .1, tC = wd(26) - .05, s0 = 760, sx = 830;
-  const yank = ease(clamp((t - tY) / .25)), duck = t < tC ? ease(clamp(lt / .3)) * (1 - ease(clamp((t - tC + .2) / .2))) : 0;
-  ctx.save(); cam(ctx, lt, 1.08, 1.14, B[3] - B[2], 660, 1150);
+  const yank = ease(clamp((t - tY) / .2)), duck = t < tC ? ease(clamp(lt / .3)) * (1 - ease(clamp((t - tC + .2) / .2))) : 0;
+  ctx.save(); const [shx, shy] = shake(t, 18 * hitK(t, tY + .1, .3), 5); ctx.translate(shx, shy);
+  const zp = hitK(t, tY + .1, .35) * .08 + (t > tC + .15 ? ease(clamp((t - tC - .15) / .5)) * .18 : 0);
+  cam(ctx, lt, 1.3 + zp, 1.36 + zp, B[3] - B[2], 700, 1120);
   hallway(ctx, t); doorFrame(ctx, DX0, DX1, DY0, DF);
-  // Tim: first crouched, creeping towards the gap under her arm; then upright, clinging to the doorpost with his right hand
   const tx = t < tC ? lerp(470, 560, ease(clamp(lt / .9))) : 520, d = duck * .25 * s0;
-  if (yank < 1) duvetCape(ctx, tx, DF, s0, t, yank * -60);
   const cling = t >= tC, yawn = cling && t > tC + .15;
-  drawGuy(ctx, Object.assign({ x: tx, y: DF + d, s: s0, lean: duck * .25 + (cling ? .1 : 0), legs: duck > 0 ? { L: [-.13 * duck - .04, -d / s0, 1], R: [.13 * duck + .04, -d / s0, -1] } : undefined,
-    arms: cling ? { L: [-.125, -.375], R: [(DX0 - tx) / s0, -.66] } : { L: [-.03, -.52], R: [.03, -.52] },
-    face: yawn ? { eyes: 'closed', mouth: 'o', mouthS: 2.6, turn: .4, look: [1, 0] } : { eyes: 'half', mouth: talk(t, 22, 31) ? 'open' : 'wavy', turn: .4, look: [1, -.2] } }, TIM_PJ));
-  if (yawn) { for (let i = 0; i < 3; i++) { const p = ((t - tC) * 1.4 + i / 3) % 1; ctx.save(); ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.arc(tx + 140 + p * 120, DF - .75 * s0 + (i - 1) * 40, 30 + p * 30, -.8, .8); ctx.lineWidth = 7; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore(); } }
-  // Sanne in the doorway: left arm on the doorpost (the gap under it); right hand yanks the duvet away and holds it
-  const h = drawGuy(ctx, Object.assign({ x: sx, y: DF, s: 760, lean: yawn ? -.07 : 0, arms: { L: [(DX0 - sx) / 760, -.62], R: yank > 0 ? [lerp(.125, .3, yank), lerp(-.375, -.7, yank)] : [.125, -.375] }, face: yawn ? { eyes: 'squint', mouth: 'frown', turn: -.3, look: [-1, 0] } : { eyes: 'normal', mouth: 'flat', turn: -.35, look: [-1, .3], browAng: .3 } }, SANNE_COAT));
-  if (yank > 0) duvetBundle(ctx, sx + h.R[0] * 760, DF + h.R[1] * 760, .9, .15);
+  const w = walkO(lt * 9, t < tC && lt < .9 ? .6 : 0);
+  const drawTim = () => drawGuy(ctx, Object.assign({ x: tx, y: DF + d, s: s0, lean: duck * .25 + (cling ? .1 : 0), bob: w.bob, legs: duck > 0 ? { L: [-.13 * duck - .04, -d / s0, 1], R: [.13 * duck + .04, -d / s0, -1] } : w.legs,
+    arms: cling ? { L: [-.125, -.375], R: [(DX0 - tx) / s0, -.66] } : duck > 0 ? { L: [-.2, -.3], R: [.2, -.3] } : w.arms, headTilt: yawn ? -.15 : 0,
+    face: yawn ? { eyes: 'closed', mouth: 'o', mouthS: 2.8, turn: .4, look: [1, 0] } : t > tY && t < tY + .5 ? { eyes: 'wide', mouth: 'o', turn: .4, look: [1, 0], browUp: 1 } : { eyes: 'half', mouth: talk(t, 22, 31) ? 'open' : 'wavy', turn: .4, look: [1, -.2] } }, TIM_PJ));
+  if (!cling) drawTim();
+  const yawnLines = () => { if (yawn) for (let i = 0; i < 4; i++) { const p = ((t - tC) * 1.5 + i / 4) % 1; ctx.save(); ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.arc(tx + 130 + p * 140, DF - .78 * s0 + (i - 1.5) * 36, 30 + p * 34, -.8, .8); ctx.lineWidth = 8; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.restore(); } };
+  const h = drawGuy(ctx, Object.assign({ x: sx, y: DF, s: 760, lean: yawn ? -.1 : yank > 0 && yank < 1 ? -.06 : 0, headTilt: yawn ? .12 : 0, arms: { L: yank > 0 ? [lerp((DX0 - sx) / 760, -.3, yank), lerp(-.62, -.4, yank)] : [(DX0 - sx) / 760, -.62], R: [.125, -.375] }, face: yawn ? { eyes: 'squint', mouth: 'frown', turn: -.3, look: [-1, 0] } : { eyes: 'normal', mouth: 'flat', turn: -.35, look: [-1, .3], browAng: .3 } }, SANNE_COAT));
+  if (cling) drawTim(); yawnLines();
   ctx.restore(); grade3(ctx, 'warm');
   if (t > wd(30) - .1) { questionMark(ctx, 230, 560, .9, clamp((t - wd(30) + .1) / .2), t); questionMark(ctx, 420, 480, .7, clamp((t - wd(30)) / .2), t); }
 } });
 
-// ===== 3. MYSTERIE: Sanne holds the duvet up and thinks. "Goeie vraag." =====
-SHOTS.push({ start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
-  ctx.save(); cam(ctx, lt, 1.0, 1.1, .9, 540, 1000);
-  hallway(ctx, t); doorFrame(ctx, 680, 1040, 600, DF);
+// ===== 3. MYSTERIE: close-up of Sanne on a warm sunburst thinking. "Goeie vraag." =====
+SHOTS.push({ start: B[3], end: B[4], draw(ctx, lt, t) {
+  burstBg(ctx, t, '#ffb347', '#ffc970', 540, 760, 0);
+  ctx.save(); cam(ctx, lt, 1.0, 1.12, .9, 540, 900);
   const tap = Math.abs(Math.sin(lt * 9)) * .025;
-  const h = drawGuy(ctx, Object.assign({ x: 560, y: 1760, s: 940, arms: { L: [-.07, -.655 + tap], R: [.3, -.86] }, face: { eyes: 'normal', mouth: talk(t, 32, 33) ? 'open' : 'flat', turn: .2, look: [1, -1], browAng: .15 } }, SANNE_COAT));
-  duvetBundle(ctx, 560 + h.R[0] * 940, 1760 + h.R[1] * 940, 1.0, .1);
-  ctx.restore(); grade3(ctx, 'warm');
-  questionMark(ctx, 220, 520, 1, clamp(lt / .2), t); questionMark(ctx, 300, 380, .7, clamp((lt - .1) / .2), t);
+  const h = drawGuy(ctx, Object.assign({ x: 560, y: 1820, s: 1050, headTilt: -.1, arms: { L: [-.07, -.655 + tap], R: [.1, -.43, 'hip'] }, face: { eyes: 'normal', mouth: talk(t, 32, 33) ? 'open' : 'flat', turn: .2, look: [1, -1], browAng: .15, browOne: 1 } }, SANNE_COAT));
+  ctx.restore();
+  questionMark(ctx, 210, 470, 1.1, clamp(lt / .15), t); questionMark(ctx, 330, 330, .75, clamp((lt - .1) / .15), t);
 } });
 
-// ===== 4. UITLEG (sepia): in the dark your body makes melatonin: a moon with a nightcap drips it into Tim's head =====
-SHOTS.push({ start: B[4], end: B[5], tr: 'whip', draw(ctx, lt, t) {
-  ctx.save(); cam(ctx, lt, 1.0, 1.05, B[5] - B[4], 540, 960);
-  ctx.fillStyle = '#20284a'; ctx.fillRect(-W, -H, W * 3, H * 3); const R = rng(4); for (let i = 0; i < 40; i++) { circle(ctx, R() * W, R() * 900, 3 + R() * 3); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill(); }
-  const mx = 780, my = 470, hx = 420, hy = 1900 - .835 * 1100;
-  nightcapMoon(ctx, mx, my, 150, t);
-  // drops fall from the moon's tip into the top of Tim's head
+// ===== 4. UITLEG (sepia): close-up of Tim's head under a starry sky; the moon with a nightcap drips melatonin into it; eyelids go heavy =====
+SHOTS.push({ start: B[4], end: B[5], draw(ctx, lt, t) {
+  ctx.save(); cam(ctx, lt, 1.0, 1.06, B[5] - B[4], 540, 900);
+  ctx.fillStyle = '#20284a'; ctx.fillRect(-W, -H, W * 3, H * 3); const R = rng(4); for (let i = 0; i < 50; i++) { circle(ctx, R() * W, R() * 1000, 3 + R() * 3); ctx.fillStyle = `rgba(255,255,255,${.4 + .5 * Math.abs(Math.sin(t * 3 + i))})`; ctx.fill(); }
+  const mx = 800, my = 330, hx = 520, s = 1700, y = 2330, hy = y - .835 * s, hr = .158 * s;
+  nightcapMoon(ctx, mx, my, 130, t);
   const tD = wd(37) - .1;
-  for (let i = 0; i < 4; i++) { const p = clamp((t - tD - i * .45) / .8); if (p <= 0 || p >= 1) continue; const x = lerp(mx - 90, hx + 40, p), y = lerp(my + 120, hy - 150, p) - Math.sin(p * Math.PI) * 120; melaDrop(ctx, x, y, 34); }
-  const sleepy = clamp((t - tD - .6) / 1.6);
-  drawGuy(ctx, Object.assign({ x: hx, y: 1900, s: 1100, headTilt: sleepy * .15, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: sleepy < .4 ? 'normal' : sleepy < .85 ? 'half' : 'closed', mouth: sleepy > .85 ? 'o' : 'flat', mouthS: .6, turn: .2, look: [1, -1] } }, TIM_PJ));
-  if (sleepy > .85) zzz(ctx, hx + 160, hy - 120, t, 1, .8);
-  ctx.restore(); grade3(ctx, 'sepia');
-  if (t > wd(41) - .1) label(ctx, 'MELATONINE = SLAAPHORMOON', 540, 1200, 54, clamp((t - wd(41) + .1) / .2), '#fff', '#7a4ac8');
+  for (let i = 0; i < 5; i++) { const p = clamp((t - tD - i * .4) / .7); if (p <= 0 || p >= 1) continue; const x = lerp(mx - 80, hx + 30, p), yy = lerp(my + 110, hy - hr + 10, p) - Math.sin(p * Math.PI) * 80; melaDrop(ctx, x, yy, 36); }
+  const sleepy = clamp((t - tD - .5) / 1.8);
+  for (let i = 0; i < 5; i++) { const p = clamp((t - tD - i * .4 - .7) / .3); if (p > 0 && p < 1) { ctx.save(); ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.ellipse(hx + 30, hy - hr + 10, 40 + p * 70, 12 + p * 20, 0, 0, TAU); ctx.lineWidth = 6; ctx.strokeStyle = '#c8b0ff'; ctx.stroke(); ctx.restore(); } }
+  drawGuy(ctx, Object.assign({ x: hx, y, s, headTilt: sleepy * .18, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: sleepy < .35 ? 'normal' : sleepy < .8 ? 'half' : 'closed', mouth: sleepy > .8 ? 'o' : 'flat', mouthS: .6, turn: .2, look: [1, -1] } }, TIM_PJ));
+  if (sleepy > .8) zzz(ctx, hx + 260, hy - 200, t, 1, 1);
+  ctx.restore(); sepia2(ctx);
+  if (t > wd(41) - .1) label(ctx, 'MELATONINE = SLAAPHORMOON', 540, 1220, 56, clamp((t - wd(41) + .1) / .2), '#fff', '#7a4ac8');
 } });
 
-// ===== 5. 1940: an old clock and a calendar sheet; the hands jump 40 minutes ahead of the sun =====
-SHOTS.push({ start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
-  ctx.save(); cam(ctx, lt, 1.05, 1.0, B[6] - B[5], 540, 900);
-  oldPaperBg(ctx, t);
+// ===== 5. 1940: old pendulum clock + calendar sheet; the hands JUMP 40 minutes ahead of the sun =====
+SHOTS.push({ start: B[5], end: B[6], draw(ctx, lt, t) {
   const tJ = wd(50) - .05, jk = clamp((t - tJ) / .35), mins = 40 * (jk <= 0 ? 0 : jk >= 1 ? 1 : backOut(jk));
-  wallClock(ctx, 400, 640, 200, mins);
-  yearSheet(ctx, 830, 560, .9, '1940');
-  // the sun still says 12:00 (it rises and sets as always)
+  ctx.save(); const [shx, shy] = shake(t, 16 * hitK(t, tJ + .3, .3), 7); ctx.translate(shx, shy); cam(ctx, lt, 1.12, 1.0, B[6] - B[5], 540, 900);
+  oldPaperBg(ctx, t);
+  wallClock(ctx, 400, 640, 200, mins); pendulum(ctx, 400, 640, 200, t);
+  const sh = clamp((lt - .3) / .25); yearSheet(ctx, 830, 560 - (1 - backOut(sh)) * 600, .9, '1940');
   sunDisc(ctx, 830, 1000, 70, t, true); text(ctx, 'ZON: 12:00', 830, 1130, 40, INK, INK, 0);
-  if (jk > 0) { ctx.save(); ctx.globalAlpha = clamp(jk * 2); text(ctx, '+40 MIN', 400, 330, 72, '#c8302f', INK, 0); ctx.restore(); }
-  ctx.restore(); grade3(ctx, 'sepia');
-  if (t > wd(52) - .1) label(ctx, 'KLOK 40 MIN VÓÓR OP DE ZON', 540, 1220, 52, clamp((t - wd(52) + .1) / .2), '#fff', '#c8302f');
+  if (jk > 0) { ctx.save(); ctx.globalAlpha = clamp(jk * 2); ctx.translate(400, 330); ctx.scale(.6 + .4 * backOut(clamp(jk * 1.5)), .6 + .4 * backOut(clamp(jk * 1.5))); text(ctx, '+40 MIN', 0, 0, 80, '#c8302f', INK, 8); ctx.restore(); }
+  ctx.restore(); sepia2(ctx);
+  if (t > wd(52) - .1) label(ctx, 'KLOK 40 MIN VÓÓR OP DE ZON', 540, 1220, 54, clamp((t - wd(52) + .1) / .2), '#fff', '#c8302f');
 } });
 
-// ===== 6. Now: alarm 07:00 in the dark, Tim gets up like a zombie; the clock runs on to 09:00 and only then the sun peeps over the horizon =====
-SHOTS.push({ start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
-  const t9 = wd(65) - .1, run = clamp((t - t9) / 1.1), hh = 7 + 2 * ease(run), mm = Math.round((hh % 1) * 60), H_ = Math.floor(hh), light = clamp((run - .75) / .25);
-  ctx.save(); cam(ctx, lt, 1.0, 1.04, B[7] - B[6], 540, 900);
+// ===== 6. Now: alarm 07:00 in the dark; Tim sleepwalks like a zombie; the clock races to 09:00 and only then the sun peeps over the horizon =====
+SHOTS.push({ start: B[6], end: B[7], draw(ctx, lt, t) {
+  const t9 = wd(65) - .1, run = clamp((t - t9) / 1.1), hh = 7 + 2 * ease(run), mm = Math.round((hh % 1) * 60) % 60, H_ = Math.floor(hh), light = clamp((run - .75) / .25);
+  ctx.save(); cam(ctx, lt, 1.0, 1.06, B[7] - B[6], 540, 900);
   ctx.fillStyle = mixHex('#2a2840', '#b8806a', light * .7); ctx.fillRect(-W, -H, W * 3, H * 3);
-  // window: dark sky → sun peeps over the horizon at 9:00
   const wx = 160, wy = 300, ww = 520, wh = 520;
   rrect(ctx, wx, wy, ww, wh, 10); ctx.save(); ctx.clip(); ctx.fillStyle = mixHex('#141a34', '#ffd8a0', light); ctx.fillRect(wx, wy, ww, wh);
   if (light > 0) sunDisc(ctx, wx + ww / 2, wy + wh - 40 + (1 - light) * 120, 90, t, true);
   ctx.fillStyle = '#2a3a2a'; ctx.fillRect(wx, wy + wh - 90, ww, 90); if (light <= 0) { circle(ctx, wx + 400, wy + 120, 40); ctx.fillStyle = '#fff3c4'; ctx.fill(); }
   ctx.restore(); ctx.lineWidth = 9; ctx.strokeStyle = INK; rrect(ctx, wx, wy, ww, wh, 10); ctx.stroke(); line(ctx, wx + ww / 2, wy, wx + ww / 2, wy + wh, 7);
   ctx.fillStyle = '#4a3a3a'; ctx.fillRect(-300, 1560, W + 600, 900); line(ctx, -300, 1560, W + 300, 1560, 6);
-  // bedside table with the alarm clock
   rrect(ctx, 760, 1260, 260, 300, 10); fillStroke(ctx, '#8a5a3a', 8); alarmClock(ctx, 890, 1150, .7, t, lt < 1.3 ? 1 : 0, H_, mm);
-  digiClock(ctx, 890, 880, .55, String(H_).padStart(2, '0') + ':' + String(mm).padStart(2, '0'));
-  // Tim shuffles, zombie-like, half asleep
-  const ph = lt * 4, st = Math.sin(ph) * .04;
-  drawGuy(ctx, Object.assign({ x: 470 + lt * 25, y: 1640, s: 760, lean: .05, legs: { L: [-.045 + st, 0], R: [.045 - st, 0] }, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'half', mouth: 'wavy', turn: .3, look: [1, .3] } }, TIM_PJ));
-  ctx.restore(); grade3(ctx, 'sepia');
-  if (t > wd(62) - .1 && t < t9 + .2) label(ctx, '07:00 OPSTAAN', 540, 1230, 54, clamp((t - wd(62) + .1) / .2), '#fff', INK);
-  if (t > wd(69) - .1) label(ctx, '09:00 PAS LICHT', 540, 1230, 54, clamp((t - wd(69) + .1) / .2), INK, '#ffd84a');
+  ctx.save(); ctx.translate(890, 880); const dk = hitK(t, t9 + 1.1, .3); ctx.scale(1 + dk * .15, 1 + dk * .15); digiClock(ctx, 0, 0, .55, String(H_).padStart(2, '0') + ':' + String(mm).padStart(2, '0')); ctx.restore();
+  // sleepwalking zombie: arms forward, eyes half shut, slow steps, sway
+  const w = walkO(lt * 4.5, .8);
+  drawGuy(ctx, Object.assign({ x: 380 + lt * 45, y: 1640, s: 760, lean: .05 + Math.sin(lt * 2.2) * .04, headTilt: .15, bob: w.bob, legs: w.legs, arms: { L: [-.1 + Math.sin(lt * 4.5) * .04, -.3], R: [.1 + Math.sin(lt * 4.5) * .04, -.3] }, face: { eyes: 'half', mouth: 'o', mouthS: .7, turn: .3, look: [1, .3] } }, TIM_PJ));
+  ctx.restore(); sepia2(ctx);
+  if (t > wd(62) - .1 && t < t9 + .2) label(ctx, '07:00 OPSTAAN', 540, 1230, 56, clamp((t - wd(62) + .1) / .2), '#fff', INK);
+  if (t > wd(69) - .1) label(ctx, '09:00 PAS LICHT', 540, 1230, 56, clamp((t - wd(69) + .1) / .2), INK, '#ffd84a');
 } });
 
-// ===== 7. "En je lijf staat nog in nachtstand": Tim's day/night switch tries to flip to DAG and snaps back to NACHT =====
-SHOTS.push({ start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
-  ctx.save(); cam(ctx, lt, 1.0, 1.06, B[8] - B[7], 540, 960);
-  ctx.fillStyle = '#2a2840'; ctx.fillRect(-W, -H, W * 3, H * 3);
-  drawGuy(ctx, Object.assign({ x: 540, y: 1900, s: 1150, arms: { L: [-.125, -.375], R: [.125, -.375] }, face: { eyes: 'half', mouth: 'wavy', turn: 0 } }, TIM_PJ));
-  zzz(ctx, 700, 760, t, 1, .9);
+// ===== 7. "En je lijf staat nog in nachtstand": Tim at his desk at work, head keeps dropping and jerking up; the switch above him stays on NACHT =====
+SHOTS.push({ start: B[7], end: B[8], draw(ctx, lt, t) {
+  ctx.save(); cam(ctx, lt, 1.0, 1.08, B[8] - B[7], 540, 1000);
+  office(ctx, t);
+  const cyc = (lt % .8) / .8, drop = cyc < .75 ? ease(cyc / .75) : 1 - ease((cyc - .75) / .25), jerk = cyc > .75;
+  drawGuy(ctx, Object.assign({ x: 470, y: 1720, s: 900, headTilt: drop * .42, lean: drop * .05, arms: { L: [-.24, -.47], R: [.24, -.47] }, face: jerk ? { eyes: 'wide', mouth: 'o', turn: .1, browUp: 1 } : { eyes: drop > .5 ? 'closed' : 'half', mouth: 'wavy', turn: .1 } }, TIM_PJ));
+  desk(ctx, 1290, t, 'zzzzzz'.slice(0, 1 + Math.floor(lt * 8) % 6));
+  zzz(ctx, 620, 760, t, drop, .9);
   const tries = Math.max(0, Math.sin(lt * 5)) ** 3 * .35;
-  modeSwitch(ctx, 540, 400, .9, tries);
-  text(ctx, 'NACHT', 400, 560, 46, '#fff', INK, 8); text(ctx, 'DAG', 680, 560, 46, '#fff', INK, 8);
-  ctx.restore(); grade3(ctx, 'sepia');
-  if (t > wd(79) - .1) label(ctx, 'NACHTSTAND', 540, 1230, 64, clamp((t - wd(79) + .1) / .2), '#fff', '#2a3060');
+  modeSwitch(ctx, 540, 400, .9, tries); text(ctx, 'NACHT', 400, 560, 46, '#fff', INK, 8); text(ctx, 'DAG', 680, 560, 46, '#fff', INK, 8);
+  ctx.restore(); sepia2(ctx);
+  if (t > wd(79) - .1) label(ctx, 'NACHTSTAND', 540, 1230, 66, clamp((t - wd(79) + .1) / .2), '#fff', '#2a3060');
 } });
 
-// ===== 8. PIEK: Tim hangs NIET STOREN TOT MAART on the bedroom door, crawls into bed, mask down, grins. Sanne in the doorway: "Prima." =====
+// ===== 8. PIEK: Tim slaps NIET STOREN TOT MAART on the door (it swings), skips to the bed, JUMPS in, mask down, grins. Sanne opens the door: "Prima." =====
 const BEDX = 760;
-SHOTS.push({ start: B[8], end: B[9], tr: 'whip', draw(ctx, lt, t) {
-  const tBed = wd(82) - .05, inBed = t > tBed, tMask = wd(88) - .2, mk = ease(clamp((t - tMask) / .3)), tSan = wd(90) - .45, sk = ease(clamp((t - tSan) / .3));
-  ctx.save(); cam(ctx, lt, 1.0, 1.04, B[9] - B[8], 540, 1000);
+SHOTS.push({ start: B[8], end: B[9], draw(ctx, lt, t) {
+  const tBed = wd(82) - .05, tJ = tBed - .3, inBed = t > tBed, tMask = wd(88) - .2, mk = ease(clamp((t - tMask) / .3)), tSan = wd(90) - .45, sk = ease(clamp((t - tSan) / .3));
+  ctx.save(); const [shx, shy] = shake(t, 12 * hitK(t, tBed, .25), 9); ctx.translate(shx, shy); cam(ctx, lt, 1.0, 1.06, B[9] - B[8], 560, 1000);
   bedroom(ctx, t);
-  // door on the left (opens when Sanne arrives), sign on it
   const dOpen = sk; doorFrame(ctx, 40, 300, 760, 1560, '#3a2a28');
-  ctx.save(); const dw = lerp(260, 70, dOpen); rrect(ctx, 40, 760, dw, 800, 6); fillStroke(ctx, '#e8dcc8', 8); circle(ctx, 40 + dw - 28, 1180, 12); fillStroke(ctx, '#c8a040', 4);
-  const signK = inBed ? 1 : ease(clamp((lt - .2) / .3)); if (signK > 0) { ctx.save(); ctx.translate(40 + dw / 2, 980); ctx.scale(dw / 260, 1); rrect(ctx, -115, -70, 230, 140, 10); fillStroke(ctx, '#fff6c8', 6); text(ctx, 'NIET STOREN', 0, -26, 32, INK, INK, 0); text(ctx, 'TOT MAART', 0, 26, 38, '#c8302f', INK, 0); ctx.restore(); }
-  ctx.restore();
+  const dw = lerp(260, 70, dOpen); rrect(ctx, 40, 760, dw, 800, 6); fillStroke(ctx, '#e8dcc8', 8); circle(ctx, 40 + dw - 28, 1180, 12); fillStroke(ctx, '#c8a040', 4);
+  const hung = B[8] + .3, signK = t > hung ? 1 : 0;
+  if (signK) { ctx.save(); ctx.translate(40 + dw / 2, 900); ctx.rotate(Math.sin((t - hung) * 12) * .2 * Math.exp(-(t - hung) * 2.5)); ctx.scale(dw / 260, 1); line(ctx, -60, 0, 0, -40, 4); line(ctx, 60, 0, 0, -40, 4); rrect(ctx, -115, 0, 230, 140, 10); fillStroke(ctx, '#fff6c8', 6); text(ctx, 'NIET STOREN', 0, 44, 32, INK, INK, 0); text(ctx, 'TOT MAART', 0, 96, 38, '#c8302f', INK, 0); ctx.restore(); }
   if (sk > 0) drawGuy(ctx, Object.assign({ x: 170, y: 1560, s: 700, arms: FOLD, face: { eyes: 'half', mouth: talk(t, 90, 90) ? 'open' : 'flat', turn: .35, look: [1, 0], browAng: .2 } }, SANNE_COAT));
   bedBack(ctx, BEDX, 1560);
-  if (!inBed) { // at the door, hanging the sign with his left hand (at shoulder height, in front of him)
+  const ts = 620, tyB = 1560 - 260 + .3 * ts;
+  if (!inBed) {
     bedFront(ctx, BEDX, 1560, 1180, t);
-    const wk = ease(clamp((t - tBed + .45) / .45)), ph = t * 14, st = wk > 0 && wk < 1 ? Math.sin(ph) * .05 : 0;
-    drawGuy(ctx, Object.assign({ x: lerp(400, 640, wk), y: 1640, s: 740, legs: { L: [-.045 + st, 0], R: [.045 - st, 0] }, arms: wk > 0 ? { L: [-.125, -.375], R: [.125, -.375] } : { L: [-.27, -.6], R: [.125, -.375] }, face: { eyes: 'happy', mouth: talk(t, 80, 81) ? 'open' : 'grin', turn: wk > 0 ? .35 : -.35, look: [wk > 0 ? 1 : -1, 0] } }, TIM_PJ));
-  } else { // sitting up in bed against the headboard, duvet up to his chest; mask goes down, triumphant grin
-    const ts = 620, ty = 1560 - 260 + .3 * ts;
+    const wk = ease(clamp((t - hung - .25) / (tJ - hung - .25))), jk = clamp((t - tJ) / .3), w = walkO(t * 12, wk > 0 && wk < 1 ? 1 : 0);
+    const x = jk > 0 ? lerp(620, BEDX, jk) : lerp(400, 620, wk), y = jk > 0 ? lerp(1640, tyB, jk) - Math.sin(jk * Math.PI) * 260 : 1640;
+    drawGuy(ctx, Object.assign({ x, y, s: lerp(740, ts, jk), lean: jk * .2, bob: w.bob, legs: jk > 0 ? { L: [-.12, -.12, 1], R: [.12, -.12, -1] } : w.legs, arms: jk > 0 ? { L: [-.3, -.88], R: [.3, -.88] } : t < hung + .1 ? { L: [-.3, -.62], R: [.125, -.375] } : w.arms, face: { eyes: 'happy', mouth: talk(t, 80, 81) ? 'open' : 'grin', turn: t > hung + .1 ? .35 : -.35, look: [t > hung + .1 ? 1 : -1, 0] } }, TIM_PJ));
+  } else {
+    const ty = tyB + hitK(t, tBed, .25) * 30;
     drawGuy(ctx, Object.assign({ x: BEDX, y: ty, s: ts, shadow: false, arms: { L: [-.2, -.42], R: mk < 1 && t > tMask - .3 ? [.14, -.8] : [.2, -.42] }, face: { eyes: mk > .9 ? 'closed' : 'happy', mouth: talk(t, 82, 89) ? 'open' : 'grin', turn: 0 } }, TIM_PJ));
     sleepMask(ctx, BEDX, ty - .835 * ts - .02 * ts, .158 * ts, mk);
-    bedFront(ctx, BEDX, 1560, ty - .45 * ts, t);
+    bedFront(ctx, BEDX, 1560, ty - .45 * ts, t, hitK(t, tBed, .3) * .6);
     if (mk > .9) zzz(ctx, BEDX + 120, ty - ts, t, 1, .8);
   }
   ctx.restore(); grade3(ctx, 'warm');
-  if (t > wd(89) - .1) label(ctx, 'WINTERSLAAP!', 700, 300, 64, clamp((t - wd(89) + .1) / .2), '#fff', '#3a6ac8');
+  if (t > wd(89) - .1) { const k = clamp((t - wd(89) + .1) / .2); ctx.save(); ctx.translate(700, 300); ctx.scale(.7 + .3 * backOut(k), .7 + .3 * backOut(k)); label(ctx, 'WINTERSLAAP!', 0, 0, 70, k, '#fff', '#3a6ac8'); ctx.restore(); }
 } });
 
-// ===== 9. TWIST: warm kitchen. Sanne takes the bowl of oliebollen off the counter (there since the hook) and bites one =====
-SHOTS.push({ start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
+// ===== 9. TWIST: warm kitchen. Sanne takes the bowl of oliebollen off the counter and BITES one (punch-in on the bite) =====
+SHOTS.push({ start: B[9], end: B[10], draw(ctx, lt, t) {
   const tP = B[9] + .25, pk = ease(clamp((t - tP) / .3)), tB = wd(95) - .05, bite = clamp((t - tB) / .15);
-  ctx.save(); cam(ctx, lt, 1.0, 1.08, B[10] - B[9], 600, 1000);
+  ctx.save(); const zb = ease(clamp((t - tB + .4) / .4)) * .35; cam(ctx, lt, 1.05 + zb, 1.1 + zb, B[10] - B[9], lerp(600, 640, zb * 3), lerp(1050, 780, zb * 3));
   kitchen2(ctx, t, { fridge: 300, fridgeOpen: false });
   const g = ctx.createRadialGradient(600, 600, 50, 600, 600, 1200); g.addColorStop(0, 'rgba(255,210,140,.35)'); g.addColorStop(1, 'rgba(255,210,140,0)'); ctx.fillStyle = g; ctx.fillRect(-W, -H, W * 3, H * 3);
   alarmClock(ctx, 940, KT - 90, .55, t, 0, 7, 30);
   const s0 = 800, sx = 620;
-  // left hand: from the counter up to her chest with the bowl; right hand: an oliebol to her mouth (outside the head circle)
-  const h = drawGuy(ctx, Object.assign({ x: sx, y: KF + 160, s: s0, arms: { L: [lerp(.1, -.2, pk), lerp(-.5, -.45, pk)], R: bite > 0 || t > tB - .3 ? [.2, -.74] : [.2, -.45] }, face: { eyes: 'normal', mouth: bite > 0 && bite < 1 ? 'o' : talk(t, 91, 96) ? 'open' : 'smile', turn: -.15, look: [-1, 0], browAng: .3 } }, SANNE_COAT));
-  const [lx, ly] = [sx + h.L[0] * s0, KF + 160 + h.L[1] * s0], [rx, ry] = [sx + h.R[0] * s0, KF + 160 + h.R[1] * s0];
+  const h = drawGuy(ctx, Object.assign({ x: sx, y: KF + 160, s: s0, headTilt: bite > 0 ? -.06 : 0, arms: { L: [lerp(.1, -.2, pk), lerp(-.5, -.45, pk)], R: bite > 0 || t > tB - .3 ? [.2, -.74] : [.2, -.45] }, face: { eyes: bite >= 1 ? 'happy' : 'normal', mouth: bite > 0 && bite < 1 ? 'o' : talk(t, 91, 96) ? 'open' : 'smile', turn: -.15, look: [-1, 0], browAng: .3 } }, SANNE_COAT));
+  const [lx, ly] = [sx + h.L[0] * s0, KF + 160 + h.L[1] * s0];
   if (pk <= 0) bowlOB(ctx, 720, KT - 20, .7); else bowlOB(ctx, lx, ly + 40, .7, 5, 1);
   if (t > tB - .3) oliebol(ctx, sx + .1 * s0, KF + 160 - .77 * s0, 40, bite, -1);
-  if (bite > 0 && bite < 1) for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; circle(ctx, sx + .05 * s0 + Math.cos(a) * 60 * bite, KF + 160 - .8 * s0 + Math.sin(a) * 60 * bite, 6); ctx.fillStyle = '#fff'; ctx.fill(); }
+  if (bite > 0) for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, p = clamp((t - tB) / .5); circle(ctx, sx + .05 * s0 + Math.cos(a) * 90 * p, KF + 160 - .8 * s0 + Math.sin(a) * 90 * p + p * p * 60, 6 * (1 - p) + 2); ctx.fillStyle = '#fff'; ctx.fill(); }
   ctx.restore(); grade3(ctx, 'warm');
 } });
 
-// ===== 10. Tim shoots out of bed like a rocket, mask on his forehead, wide awake. Sanne in the doorway with the bowl. Hard cut on "wakker." =====
-SHOTS.push({ start: B[10], end: B[11], tr: 'cut', draw(ctx, lt, t) {
-  const tL = B[10] + .12, lk = clamp((t - tL) / .45), up = lk < 1 ? Math.sin(lk * Math.PI) : 0, land = lk >= 1;
-  ctx.save(); const [sx, sy] = shake(t, 22 * hitK(t, tL, .3), 3); ctx.translate(sx, sy); cam(ctx, lt, 1.04, 1.0, B[11] - B[10], 540, 1000);
+// ===== 10. Tim ROCKETS out of bed (camera follows), mask on his forehead, wide awake; lands with a thump. Sanne in the doorway, chewing. Hard cut on "wakker." =====
+SHOTS.push({ start: B[10], end: B[11], draw(ctx, lt, t) {
+  const tL = B[10] + .08, lk = clamp((t - tL) / .5), up = lk < 1 ? Math.sin(lk * Math.PI) : 0, land = lk >= 1;
+  ctx.save(); const [shx, shy] = shake(t, 22 * hitK(t, tL, .25) + 26 * hitK(t, tL + .5, .3), 3); ctx.translate(shx, shy);
+  cam(ctx, lt, 1.08, 1.02, B[11] - B[10], 560, 1000 - up * 300);
   bedroom(ctx, t); doorFrame(ctx, 40, 300, 760, 1560, '#3a2a28'); rrect(ctx, 40, 760, 70, 800, 6); fillStroke(ctx, '#e8dcc8', 8);
-  const h = drawGuy(ctx, Object.assign({ x: 170, y: 1560, s: 700, arms: { L: [-.2, -.45], R: [.16, -.69] }, face: { eyes: 'happy', mouth: talk(t, 97, 102) ? 'open' : 'smile', turn: .35, look: [1, 0], browAng: .2 } }, SANNE_COAT));
+  const chew = Math.sin(t * 14) > 0;
+  const h = drawGuy(ctx, Object.assign({ x: 170, y: 1560, s: 700, arms: { L: [-.2, -.45], R: [.16, -.69] }, face: { eyes: 'happy', mouth: talk(t, 97, 102) ? 'open' : chew ? 'smile' : 'flat', turn: .35, look: [1, 0], browAng: .2 } }, SANNE_COAT));
   bowlOB(ctx, 170 + h.L[0] * 700, 1560 + h.L[1] * 700 + 40, .6, 5, 2); oliebol(ctx, 170 + h.R[0] * 700 + 10, 1560 + h.R[1] * 700 - 20, 34, 1);
   bedBack(ctx, BEDX, 1560);
-  // rocket: from sitting in bed straight up, then lands standing on the bed's foot side, wide awake
   const ts = 700, tyBed = 1560 - 260 + .3 * 620;
-  const ty = land ? 1640 : lerp(tyBed, 1640, lk) - up * 520, tx = land ? 720 : lerp(BEDX, 720, lk);
-  if (!land) for (let i = 0; i < 6; i++) line(ctx, tx - 160 + i * 64, ty + 80, tx - 160 + i * 64, ty + 260 + up * 200, 10, 'rgba(255,255,255,.7)');
-  bedFront(ctx, BEDX, 1560, tyBed - .45 * 620, t, up);
-  drawGuy(ctx, Object.assign({ x: tx, y: ty, s: ts, shadow: land, arms: land ? { L: [-.34, -.6], R: [.12, -.4] } : { L: [-.3, -.9], R: [.3, -.9] }, face: { eyes: 'wide', mouth: land ? 'o' : 'open', turn: land ? -.3 : 0, look: [-1, 0], browUp: 1 } }, TIM_PJ));
+  const ty = land ? 1640 : lerp(tyBed, 1640, lk) - up * 820, tx = land ? 720 : lerp(BEDX, 720, lk);
+  if (!land) for (let i = 0; i < 7; i++) line(ctx, tx - 190 + i * 64, ty + 60, tx - 190 + i * 64, ty + 300 + up * 300, 11, 'rgba(255,255,255,.75)');
+  bedFront(ctx, BEDX, 1560, tyBed - .45 * 620, t, up * 1.4);
+  drawGuy(ctx, Object.assign({ x: tx, y: ty, s: ts, shadow: land, lean: land ? 0 : Math.sin(lk * TAU) * .08, legs: land ? { L: [-.09, -.06 * hitK(t, tL + .5, .3) / .3 * .3, 1], R: [.09, 0, -1] } : undefined, arms: land ? { L: [-.34, -.6], R: [.12, -.4] } : { L: [-.3, -.92], R: [.3, -.92] }, face: { eyes: 'wide', mouth: land ? 'o' : 'open', mouthS: 1.3, turn: land ? -.3 : 0, look: [-1, 0], browUp: 1 } }, TIM_PJ));
   sleepMask(ctx, tx, ty - .835 * ts - .02 * ts, .158 * ts, 0);
-  ctx.restore(); grade3(ctx, 'warm'); flash(ctx, hitK(t, tL, .12) * .35);
+  ctx.restore(); grade3(ctx, 'warm'); flash(ctx, hitK(t, tL, .12) * .4);
 } });
+
+// all hard cuts (no blurry whips) with a short punch-in at every cut; feed the clock to the life wrapper
+SHOTS.forEach((s, i) => { const d = s.draw; s.tr = 'cut'; s.draw = function (ctx, lt, t) { CUR_T = t;
+  if (i > 0 && lt < .18) { const k = 1 + .07 * (1 - easeOut(lt / .18)); ctx.save(); ctx.translate(540, 960); ctx.scale(k, k); ctx.translate(-540, -960); d.call(this, ctx, lt, t); ctx.restore(); } else d.call(this, ctx, lt, t); }; });
